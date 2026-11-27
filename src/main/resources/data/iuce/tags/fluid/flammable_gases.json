@@ -8,6 +8,12 @@
     "iuce:acetylene",
     "iuce:hydrogen",
     "iuce:coker_gas",
-    "iuce:flowing_coker_gas"
+    "iuce:flowing_coker_gas",
+    "iuce:methane",
+    "iuce:flowing_methane",
+    "iuce:associated_gas",
+    "iuce:flowing_associated_gas",
+    "iuce:refinery_gas",
+    "iuce:flowing_refinery_gas"
   ]
 }

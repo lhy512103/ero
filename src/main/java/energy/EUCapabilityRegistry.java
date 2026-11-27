@@ -14,6 +14,7 @@ public final class EUCapabilityRegistry {
         // 发电机
         register(event, ModBlockEntities.GENERATOR.get());
         register(event, ModBlockEntities.GEOTHERMAL_GENERATOR.get());
+        register(event, ModBlockEntities.GAS_POWER_PLANT.get());
         register(event, ModBlockEntities.SOLAR_GENERATOR.get());
         register(event, ModBlockEntities.ADVANCED_SOLAR_GENERATOR.get());
         register(event, ModBlockEntities.HYBRID_SOLAR_GENERATOR.get());

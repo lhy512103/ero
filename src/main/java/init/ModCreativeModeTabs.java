@@ -24,6 +24,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.COMPRESSOR,
         ModBlockItems.METAL_FORMER,
         ModBlockItems.GEOTHERMAL_GENERATOR,
+        ModBlockItems.GAS_POWER_PLANT,
         ModBlockItems.INDUCTION_FURNACE,
         ModBlockItems.TRANSFORMER,
         ModBlockItems.EV_TRANSFORMER,

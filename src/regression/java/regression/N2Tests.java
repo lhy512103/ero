@@ -1,10 +1,12 @@
 package regression;
 
+import block.ModBlocks;
 import blockentity.EnergyDisplay;
 import energy.EUEnergyStorageImpl;
 import fluid.MachineTank;
 import init.ModFluids;
 import item.ModItems;
+import machine.gas_power_plant.GasPowerPlantBlockEntity;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachines;
 import net.minecraft.core.BlockPos;
@@ -17,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Stage 3 N2 crude distillation and residue upgrading: desalter, fired heater, small atmospheric column, vacuum column, delayed coker and carbon black reactor. */
+/** Stage 3 N2 crude distillation and residue upgrading: desalter, fired heater, small atmospheric column, vacuum column, delayed coker, carbon black reactor and gas power plant. */
 final class N2Tests {
     private N2Tests() {}
 
@@ -28,6 +30,7 @@ final class N2Tests {
         tests.put("vacuum_column_cuts", N2Tests::vacuum);
         tests.put("delayed_coker_coking", N2Tests::coker);
         tests.put("carbon_black_reactor_black", N2Tests::carbonBlack);
+        tests.put("gas_power_plant_burns", N2Tests::gasPower);
     }
 
     /** A chemical fluid id and an amount in mB. */
@@ -158,6 +161,41 @@ final class N2Tests {
         Run run = run(helper, "carbon_black_reactor", 1, 1, 0, new Amount("vacuum_gas_oil", 250));
         expect(helper, "carbon black reactor", run, 100, 12800);
         expectItem(helper, "carbon black reactor", run, ModItems.CARBON_BLACK.get(), 2);
+        helper.succeed();
+    }
+
+    /** Input: the x to place a gas power plant at. Output: the plant, freshly placed. */
+    private static GasPowerPlantBlockEntity plant(GameTestHelper helper, int x) {
+        BlockPos pos = new BlockPos(x, 1, 1);
+        helper.setBlock(pos, ModBlocks.GAS_POWER_PLANT.get());
+        return helper.getBlockEntity(pos, GasPowerPlantBlockEntity.class);
+    }
+
+    /**
+     * Gas power plant. Input: 1000 mB of each of refinery gas, methane, associated gas and coker gas, then 20
+     * ticks. Output: 5120 EU made and 40 mB burnt for every gas, naphtha refused, and nothing burnt while the
+     * buffer is full.
+     */
+    private static void gasPower(GameTestHelper helper) {
+        List<String> gases = List.of("refinery_gas", "methane", "associated_gas", "coker_gas");
+        for (int i = 0; i < gases.size(); i++) {
+            String gas = gases.get(i);
+            var plant = plant(helper, 1 + 2 * i);
+            MachineTank tank = plant.getTank();
+            var energy = (EUEnergyStorageImpl) plant.getEnergyStorage();
+            helper.assertTrue(tank.fill(ModFluids.chemical("naphtha"), 1000) == 0, "gas power plant must refuse naphtha");
+            helper.assertTrue(tank.fill(ModFluids.chemical(gas), 1000) == 1000, "gas power plant must take 1000 mB " + gas);
+            for (int t = 0; t < 20; t++) plant.tick();
+            helper.assertTrue(energy.getEnergyStored() == 5120 && tank.getAmount() == 960 && plant.isRunning(),
+                "gas power plant on " + gas + " must make 5120 EU from 40 mB in 20 ticks, made " + energy.getEnergyStored()
+                    + " EU and left " + tank.getAmount() + " mB");
+        }
+        var full = plant(helper, 9);
+        var energy = (EUEnergyStorageImpl) full.getEnergyStorage();
+        energy.setEnergy(energy.getMaxEnergyStored());
+        full.getTank().fill(ModFluids.chemical("methane"), 1000);
+        for (int t = 0; t < 20; t++) full.tick();
+        helper.assertTrue(full.getTank().getAmount() == 1000 && !full.isRunning(), "a full gas power plant must not burn gas");
         helper.succeed();
     }
 }

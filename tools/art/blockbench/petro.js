@@ -18,6 +18,7 @@
 // delayed_coker   column-shell front: the coke drum filling, coker-gas and asphalt draws, the coke chute.
 // carbon_black_reactor  box-casing front: burner and smoke in the reactor tube, the bag-filter hopper.
 // petroleum_coke, carbon_black  item icons.
+// gas_power_plant box-casing front: the combustor flames, the turbine turning behind a round window, the output bus.
 (function () {
     const A = window.IUCEArt, I = window.IUCEItems;
     const { rng, mix, light, dark, STEEL, FRAME, HOT, COPPER } = A;
@@ -423,6 +424,35 @@
         return 'residue: 8 textures';
     }
 
+    // ---- N2 gas power plant
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the gas power plant front on the box casing:
+    // the fuel-gas inlet over the combustor window with flames in it while running, the turbine behind a
+    // round window with its three blades turning 15 degrees every frame, and the copper output
+    // bus sparking under it.
+    function gasPowerFront(g, f, on) {
+        A.casing(g, 124);
+        A.pipeH(g, 2, 6, 1);
+        g.px(7, 1, REFGAS); g.px(7, 2, dark(REFGAS, 0.35));
+        const BACK = [36, 24, 20];
+        A.recess(g, 2, 4, 5, 10, BACK);
+        for (let x = 3; x <= 4; x++) for (let y = 5; y <= 9; y++) {
+            g.px(x, y, on ? HOT[(x + y + f) % 3 + (y < 7 ? 1 : 0)] : mix(BACK, STEEL[0], 0.3));
+        }
+        A.pipeH(g, 6, 7, 7);
+        A.roundWindow(g, 10, 7, 3.2, A.blades(3, on ? f * 15 : 0, [210, 214, 220], [44, 50, 58]));
+        g.rect(6, 12, 10, 12, COPPER[1]); g.px(6, 12, COPPER[2]);
+        if (on) g.px(7 + (f * 3) % 4, 11, SPARK);
+        A.lamp(g, 12, 13, on);
+    }
+
+    // Writes only the gas power plant's idle front and running strip.
+    function gasPower() {
+        A.save(A.paint(g => gasPowerFront(g, 0, false)), 'block/machine/process/gas_power_plant_front.png');
+        A.save(A.paint((g, f) => gasPowerFront(g, f, true), 8), 'block/machine/process/gas_power_plant_front_active.png', 2);
+        return 'gas power: 2 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -434,11 +464,13 @@
         gasUnit();
         refinery();
         residue();
-        return 'petro: 22 textures';
+        gasPower();
+        return 'petro: 24 textures';
     }
 
     window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit,
                          desalterFront, heaterFront, atmColumnFront, refinery,
-                         vacuumFront, cokerFront, carbonBlackFront, petroleumCoke, carbonBlack, residue, all };
+                         vacuumFront, cokerFront, carbonBlackFront, petroleumCoke, carbonBlack, residue,
+                         gasPowerFront, gasPower, all };
     return 'petro loaded';
 })();

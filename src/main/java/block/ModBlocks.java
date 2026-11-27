@@ -121,6 +121,8 @@ public class ModBlocks {
         p -> new MachineBlock(p, machine.metal_former.MetalFormerBlockEntity::new, ModBlockEntities.METAL_FORMER), machineProperties());
     public static final DeferredBlock<GeothermalGeneratorBlock> GEOTHERMAL_GENERATOR = BLOCKS.registerBlock("geothermal_generator",
         GeothermalGeneratorBlock::new, machineProperties());
+    public static final DeferredBlock<MachineBlock> GAS_POWER_PLANT = BLOCKS.registerBlock("gas_power_plant",
+        p -> new MachineBlock(p, machine.gas_power_plant.GasPowerPlantBlockEntity::new, ModBlockEntities.GAS_POWER_PLANT), machineProperties());
     public static final DeferredBlock<InductionFurnaceBlock> INDUCTION_FURNACE = BLOCKS.registerBlock("induction_furnace",
         InductionFurnaceBlock::new, machineProperties());
     public static final DeferredBlock<TransformerBlock> TRANSFORMER = BLOCKS.registerBlock("transformer",

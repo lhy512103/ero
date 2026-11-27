@@ -57,6 +57,7 @@
   "block.iuce.advanced_compressor": "Advanced Compressor",
   "block.iuce.perfect_compressor": "Perfect Compressor",
   "block.iuce.geothermal_generator": "Geothermal Generator",
+  "block.iuce.gas_power_plant": "Gas Power Plant",
   "block.iuce.basic_geothermal_generator": "Basic Geothermal Generator",
   "block.iuce.advanced_geothermal_generator": "Advanced Geothermal Generator",
   "block.iuce.perfect_geothermal_generator": "Perfect Geothermal Generator",

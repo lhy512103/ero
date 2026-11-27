@@ -21,6 +21,10 @@ items: iuce:generator, iuce:geothermal_generator, iuce:coal_fuel
 
 消耗熔岩，输出 **20 EU/t**（低压）。一桶熔岩能烧 1000 tick，也就是 20 000 EU。
 
+## 燃气发电机
+
+烧炼厂气、甲烷、伴生气、焦化气等可燃气体，输出 **256 EU/t**（高压），每 1000 mB 气体发 128 000 EU。详见 [燃气发电机](petro/gas_power_plant)。
+
 ## 太阳能
 
 不烧燃料的方案见 [太阳能阶梯](power/solar)。

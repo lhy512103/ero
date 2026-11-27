@@ -233,6 +233,9 @@
 224. Added: The Fired Heater can also burn coker gas, and petroleum coke burns in furnaces like coke.
 225. Added: The Rubber Mixer can mix 4 rubber, 1 sulfur and 1 carbon black into 6 rubber compound.
 226. Added: Vacuum Column, Delayed Coker and Carbon Black Reactor pages in the guide's Petrochemicals chapter.
+227. Added: An HV Gas Power Plant that burns 2 mB of any flammable gas per tick into 256 EU/t, 128000 EU per 1000 mB.
+228. Added: Methane, associated gas and refinery gas now burn in boilers and flare at vent stacks like other fuel gases.
+229. Added: A Gas Power Plant page in the guide's Petrochemicals chapter and a Gas Power Plant section on the Generators page.
 
 ### 中文
 
@@ -463,3 +466,6 @@
 224. 新增：加热炉可以烧焦化气，石油焦可以像焦炭一样放进熔炉当燃料。
 225. 新增：密炼机可以用 4 个橡胶、1 个硫磺和 1 个炭黑密炼出 6 个混炼胶。
 226. 新增：指南「石油化工」分类新增减压塔、延迟焦化和炭黑反应炉页面。
+227. 新增：HV 燃气发电机，每 tick 烧 2 mB 可燃气体发 256 EU，每 1000 mB 发 128000 EU。
+228. 新增：甲烷、伴生气和炼厂气现在和其他燃料气一样，可以在锅炉里燃烧，在排放塔点火炬。
+229. 新增：指南「石油化工」分类新增燃气发电机页面，「发电机」页面新增燃气发电机一节。

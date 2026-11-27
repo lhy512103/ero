@@ -36,6 +36,7 @@
     "iuce:compressor",
     "iuce:metal_former",
     "iuce:geothermal_generator",
+    "iuce:gas_power_plant",
     "iuce:induction_furnace",
     "iuce:batbox",
     "iuce:cesu",

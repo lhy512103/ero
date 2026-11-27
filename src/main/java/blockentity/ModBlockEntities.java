@@ -68,6 +68,11 @@ public class ModBlockEntities {
             new BlockEntityType<>(GeothermalGeneratorBlockEntity::new, false, ModBlocks.GEOTHERMAL_GENERATOR.get())
         );
 
+    public static final Supplier<BlockEntityType<machine.gas_power_plant.GasPowerPlantBlockEntity>> GAS_POWER_PLANT =
+        BLOCK_ENTITIES.register("gas_power_plant", () ->
+            new BlockEntityType<>(machine.gas_power_plant.GasPowerPlantBlockEntity::new, false, ModBlocks.GAS_POWER_PLANT.get())
+        );
+
     public static final Supplier<BlockEntityType<InductionFurnaceBlockEntity>> INDUCTION_FURNACE =
         BLOCK_ENTITIES.register("induction_furnace", () ->
             new BlockEntityType<>(InductionFurnaceBlockEntity::new, false, ModBlocks.INDUCTION_FURNACE.get())

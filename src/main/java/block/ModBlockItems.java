@@ -51,6 +51,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> COMPRESSOR = registerBlockItem(ModBlocks.COMPRESSOR);
     public static final DeferredItem<BlockItem> METAL_FORMER = registerBlockItem(ModBlocks.METAL_FORMER);
     public static final DeferredItem<BlockItem> GEOTHERMAL_GENERATOR = registerBlockItem(ModBlocks.GEOTHERMAL_GENERATOR);
+    public static final DeferredItem<BlockItem> GAS_POWER_PLANT = registerBlockItem(ModBlocks.GAS_POWER_PLANT);
     public static final DeferredItem<BlockItem> INDUCTION_FURNACE = registerBlockItem(ModBlocks.INDUCTION_FURNACE);
     public static final DeferredItem<BlockItem> TRANSFORMER = registerBlockItem(ModBlocks.TRANSFORMER);
     public static final DeferredItem<BlockItem> EV_TRANSFORMER = registerBlockItem(ModBlocks.EV_TRANSFORMER);

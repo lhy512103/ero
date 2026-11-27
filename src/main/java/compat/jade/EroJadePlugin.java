@@ -58,6 +58,8 @@ public class EroJadePlugin implements IWailaPlugin {
 
         // 发电/其他机器 - 显示能量条
         registration.registerBlockDataProvider(MachineEnergyProvider.INSTANCE, GeothermalGeneratorBlockEntity.class);
+        registration.registerBlockDataProvider(MachineEnergyProvider.INSTANCE, machine.gas_power_plant.GasPowerPlantBlockEntity.class);
+        registration.registerBlockDataProvider(FluidInfoProvider.INSTANCE, machine.gas_power_plant.GasPowerPlantBlockEntity.class);
         registration.registerBlockDataProvider(MachineEnergyProvider.INSTANCE, PumpBlockEntity.class);
         registration.registerBlockDataProvider(ProcessingMachineProvider.INSTANCE, PlanterBlockEntity.class);
 

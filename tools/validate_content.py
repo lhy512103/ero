@@ -108,7 +108,7 @@ TERMINAL = set(STATION.values()) | {
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
-    "generator", "geothermal_generator", "industrial_workbench", "pump", "transformer", "ev_transformer", "chute", "conveyor", "factory_hub",
+    "generator", "geothermal_generator", "gas_power_plant", "industrial_workbench", "pump", "transformer", "ev_transformer", "chute", "conveyor", "factory_hub",
     "logistics_port", "silo", "fluid_tank", "configurator",
     "plant_controller", "plant_frame", "plant_drum", "item_input_hatch", "item_output_hatch", "energy_hatch",
     "energy_hatch_hv", "energy_hatch_ev", "mill_controller", "repair_bench", "lamp", "converter", "builder", "blueprint_terminal",
