@@ -661,6 +661,9 @@
   "fluid_type.iuce.heavy_well_fluid": "Heavy Well Fluid",
   "fluid_type.iuce.gassy_well_fluid": "Gassy Well Fluid",
   "fluid_type.iuce.produced_water": "Produced Water",
+  "fluid_type.iuce.light_crude_oil": "Light Crude Oil",
+  "fluid_type.iuce.heavy_crude_oil": "Heavy Crude Oil",
+  "fluid_type.iuce.associated_gas": "Associated Gas",
   "block.iuce.process_design_table": "Process Design Table",
   "gui.iuce.design.grade.1": "Injection grade",
   "gui.iuce.design.grade.2": "Film grade",
@@ -869,5 +872,6 @@
   "gui.iuce.multiblock.store_done": "All placed",
   "gui.iuce.multiblock.store_missing": "Missing %s",
   "gui.iuce.multiblock.store_ready": "Enough in the store to finish",
-  "block.iuce.retort_furnace": "Retort Furnace"
+  "block.iuce.retort_furnace": "Retort Furnace",
+  "block.iuce.three_phase_separator": "Three-Phase Separator"
 }

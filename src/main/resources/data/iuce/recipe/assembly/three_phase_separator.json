@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:glass",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:pump",
+      "iuce:machine_casing",
+      "iuce:pump"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:three_phase_separator",
+    "count": 1
+  }
+}

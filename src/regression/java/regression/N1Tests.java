@@ -33,13 +33,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Stage 3 N1 oil production: oil shale, the retort furnace and the pumpjack. */
+/** Stage 3 N1 oil production: oil shale, the retort furnace, the pumpjack and the three-phase separator. */
 final class N1Tests {
     private N1Tests() {}
 
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("retort_furnace_shale_oil", N1Tests::retort);
         tests.put("pumpjack_well_fluid", N1Tests::pumpjack);
+        tests.put("three_phase_separator_split", N1Tests::separator);
     }
 
     /** Four oil shale become three spent shale and 250 mB of shale oil; the machine then idles. */
@@ -171,5 +172,42 @@ final class N1Tests {
     /** Input: tanks and a fluid. Output: mB of that fluid across the tanks. */
     private static int amount(List<MachineTank> tanks, Fluid fluid) {
         return tanks.stream().filter(t -> t.getResource().getFluid().isSame(fluid)).mapToInt(MachineTank::getAmount).sum();
+    }
+
+    /** One well fluid and what 1000 mB of it splits into, in mB. */
+    private record Split(String well, String crude, int oil, int gas, int water) {}
+
+    /**
+     * Three-phase separator. Input: 1000 mB of each well fluid and 12800 EU in the buffer.
+     * Output: after exactly 50 ticks and all 12800 EU, that fluid's crude oil, associated gas and
+     * produced water in the three output tanks, with the well fluid used up.
+     */
+    private static void separator(GameTestHelper helper) {
+        List<Split> splits = List.of(
+            new Split("light_well_fluid", "light_crude_oil", 600, 150, 250),
+            new Split("heavy_well_fluid", "heavy_crude_oil", 500, 50, 450),
+            new Split("gassy_well_fluid", "light_crude_oil", 350, 400, 250));
+        Fluid gas = ModFluids.chemical("associated_gas"), water = ModFluids.chemical("produced_water");
+        for (int i = 0; i < splits.size(); i++) {
+            Split split = splits.get(i);
+            BlockPos pos = new BlockPos(1 + 2 * i, 1, 1);
+            helper.setBlock(pos, ProcessMachines.get("three_phase_separator").block().get());
+            var machine = helper.getBlockEntity(pos, ProcessMachineBlockEntity.class);
+            helper.assertTrue(machine.getInputTankCount() == 1 && machine.getTanks().size() == 4,
+                "Separator must have one fluid input and three fluid outputs");
+            Fluid well = ModFluids.chemical(split.well()), crude = ModFluids.chemical(split.crude());
+            List<MachineTank> in = machine.getTanks().subList(0, 1), out = machine.getTanks().subList(1, 4);
+            in.get(0).fill(well, 1000);
+            EUEnergyStorageImpl energy = (EUEnergyStorageImpl) ((EnergyDisplay) machine).getEnergyStorage();
+            energy.setEnergy(12800);
+            int ticks = 0;
+            while (ticks < 200 && amount(out, crude) == 0) { machine.tick(); ticks++; }
+            helper.assertTrue(ticks == 50 && energy.getEnergyStored() == 0,
+                split.well() + " must take 50 ticks and 12800 EU, took " + ticks + " ticks, " + energy.getEnergyStored() + " EU left");
+            helper.assertTrue(amount(out, crude) == split.oil() && amount(out, gas) == split.gas() && amount(out, water) == split.water(),
+                split.well() + " must split into " + split + ", got " + amount(out, crude) + "/" + amount(out, gas) + "/" + amount(out, water));
+            helper.assertTrue(amount(in, well) == 0, split.well() + " must be used up");
+        }
+        helper.succeed();
     }
 }

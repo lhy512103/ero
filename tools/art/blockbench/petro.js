@@ -4,6 +4,8 @@
 //                 (glowing retort zone, vapour above it), the firebox, and the shale-oil receiver.
 // oil_shale       tileable laminated kerogen shale, dark grey-brown with oily partings.
 // spent_shale     item: a heap of burnt, reddish-tan shale flakes.
+// three_phase_separator  tank-shell front: gas, crude and water in layers behind a sight window,
+//                 the weir into the oil bay, the inlet and three colour-tagged outlets.
 (function () {
     const A = window.IUCEArt, I = window.IUCEItems;
     const { rng, mix, light, dark, STEEL, FRAME, HOT } = A;
@@ -119,6 +121,47 @@
         I.outline(g);
     }
 
+    // ---- three-phase separator
+
+    const CRUDE = [70, 54, 30], WATER = [86, 112, 84], GAS = [196, 190, 164];
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the separator front: left of the weir
+    // gas over two rows of crude over water, right of it the oil bay with its level one row lower;
+    // running, a gas wisp drifts, the oil-water interface ripples, crude spills over the weir and feed
+    // enters on the left. The dial sits under the window, clear of the bottom seam.
+    function separatorFront(g, f, on) {
+        A.vessel(g, 92, [1, 14]);
+        A.recess(g, 2, 3, 13, 8);
+        for (let x = 3; x <= 12; x++) for (let y = 4; y <= 7; y++) {
+            let c = null;
+            if (x === 9 && y >= 5) c = y === 5 ? STEEL[4] : STEEL[2];
+            else if (x > 9) c = y === 6 ? light(CRUDE, 0.22) : y === 7 ? CRUDE : null;
+            else if (x < 9) c = y === 5 ? light(CRUDE, 0.22) : y === 6 ? CRUDE : y === 7 ? WATER : null;
+            g.px(x, y, c || mix(GAS, A.GLASS, 0.45 + (y - 4) * 0.08));
+        }
+        A.pipeH(g, 0, 1, 5);
+        if (on) {
+            g.px(3 + f % 6, 4, light(GAS, 0.15));
+            g.px(10 + (f >> 1) % 3, 4 + (f >> 2), light(GAS, 0.15));
+            for (let x = 3; x <= 8; x++) if ((x + f) % 4 === 0) g.px(x, 7, mix(CRUDE, WATER, 0.5));
+            if (f % 2 === 0) g.px(9, 4, light(CRUDE, 0.22)); else g.px(10, 5, light(CRUDE, 0.4));
+            g.px(3, 5 + f % 3, mix(CRUDE, WATER, 0.5));
+        }
+        A.glare(g, 12, 4);
+        A.gauge(g, 4, 11, on ? 0.55 : 0.1);
+        for (const [x, c] of [[8, light(GAS, 0.1)], [9, light(CRUDE, 0.15)], [10, WATER]]) {
+            g.px(x, 10, STEEL[4]); g.px(x, 11, c); g.px(x, 12, dark(c, 0.35));
+        }
+        A.lamp(g, 12, 11, on);
+    }
+
+    // Writes only the separator's idle front and its 8-frame running strip.
+    function separator() {
+        A.save(A.paint(g => separatorFront(g, 0, false)), 'block/machine/process/three_phase_separator_front.png');
+        A.save(A.paint((g, f) => separatorFront(g, f, true), 8), 'block/machine/process/three_phase_separator_front_active.png', 2);
+        return 'separator: 2 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -126,9 +169,10 @@
         A.save(active, 'block/machine/process/retort_furnace_front_active.png', 2);
         const sh = A.paint(oilShale); A.save(sh, 'block/oil_shale.png');
         const ss = A.paint(spentShale); A.save(ss, 'item/component/spent_shale.png');
-        return 'petro: 4 textures';
+        separator();
+        return 'petro: 6 textures';
     }
 
-    window.IUCEPetro = { retortFront, oilShale, spentShale, all };
+    window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, all };
     return 'petro loaded';
 })();

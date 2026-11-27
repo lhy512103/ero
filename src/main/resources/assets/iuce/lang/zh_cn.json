@@ -661,6 +661,9 @@
   "fluid_type.iuce.heavy_well_fluid": "重质井液",
   "fluid_type.iuce.gassy_well_fluid": "含气井液",
   "fluid_type.iuce.produced_water": "采出水",
+  "fluid_type.iuce.light_crude_oil": "轻质原油",
+  "fluid_type.iuce.heavy_crude_oil": "重质原油",
+  "fluid_type.iuce.associated_gas": "伴生气",
   "block.iuce.process_design_table": "工艺设计台",
   "gui.iuce.design.grade.1": "注塑级",
   "gui.iuce.design.grade.2": "薄膜级",
@@ -869,5 +872,6 @@
   "gui.iuce.multiblock.store_done": "已全部装好",
   "gui.iuce.multiblock.store_missing": "还缺 %s 个",
   "gui.iuce.multiblock.store_ready": "仓内数量足够补齐",
-  "block.iuce.retort_furnace": "干馏炉"
+  "block.iuce.retort_furnace": "干馏炉",
+  "block.iuce.three_phase_separator": "三相分离器"
 }

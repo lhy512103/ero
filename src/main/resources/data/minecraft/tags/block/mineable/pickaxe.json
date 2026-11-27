@@ -185,6 +185,7 @@
     "iuce:gas_output_hatch",
     "iuce:graphite_electrode",
     "iuce:steel_ladder",
-    "iuce:retort_furnace"
+    "iuce:retort_furnace",
+    "iuce:three_phase_separator"
   ]
 }

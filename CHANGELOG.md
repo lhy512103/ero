@@ -214,6 +214,10 @@
 205. Added: Light, heavy and gassy well fluids, one for each reservoir type, and produced water.
 206. Added: Feeding 100 mB of produced water into the Pumpjack per stroke reinjects it, so that stroke takes only half as much from the reservoir.
 207. Added: A Pumpjack page in the guide's Petrochemicals chapter.
+208. Added: An HV Three-Phase Separator that splits 1000 mB of well fluid every 2.5 seconds into crude oil, associated gas and produced water, keeping up with one Pumpjack.
+209. Added: Light crude oil, heavy crude oil and associated gas.
+210. Added: Light and gassy well fluids separate into light crude oil, and heavy well fluid into heavy crude oil with more produced water.
+211. Added: A Three-Phase Separator page in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -425,3 +429,7 @@
 205. 新增：轻质、重质、含气三种井液（分别对应三种油藏）以及采出水。
 206. 新增：每冲程向抽油机送入 100 mB 采出水即可回注，该冲程只扣一半油藏储量。
 207. 新增：指南「石油化工」分类新增抽油机页面。
+208. 新增：HV 三相分离器，每 2.5 秒把 1000 mB 井液分成原油、伴生气和采出水，正好配一台抽油机。
+209. 新增：轻质原油、重质原油和伴生气三种流体。
+210. 新增：轻质和含气井液分离出轻质原油，重质井液分离出重质原油并带出更多采出水。
+211. 新增：指南「石油化工」分类新增三相分离器页面。
