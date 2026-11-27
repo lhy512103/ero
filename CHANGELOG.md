@@ -202,6 +202,7 @@
 193. Added: The multiblock status tab shows a placement bar, a run-history line chart for the last minute and a stored-energy pie chart.
 194. Added: EV insulated cable and EV energy hatch, letting large machines run up to 256 operations in parallel.
 195. Added: Underground oil reservoirs in about one chunk in twelve, and a Seismic Scanner that maps them in a 9×9 chunk area.
+196. Added: Large machines burst a short flare of flame and smoke from their top when they start or stop.
 
 ### 中文
 
@@ -401,3 +402,4 @@
 193. 新增：多方块状态页显示结构放置进度条、最近一分钟运行折线图和储能饼图。
 194. 新增：绝缘超高压导线与 EV 能源仓，大机器最多可并行 256 份。
 195. 新增：约十二分之一的区块地下有油藏，地震勘探仪可显示周围 9×9 区块的油藏分布。
+196. 新增：大机器开工或停工时，顶部会喷出短暂的火炬火焰和烟雾。

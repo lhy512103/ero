@@ -537,6 +537,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             finishScan();
         }
         if (!formed) return;
+        flare(server);
         if (industrial()!=null) { industrialTick(server);syncWorking();return; }
         if (pending.isEmpty()) {
             if (idleTicks++ % 10 == 0) tryStart(server);
@@ -624,10 +625,24 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         }
     }
 
+    /** Flare burst on start-up and shut-down: three seconds of flame at the top of the structure, visual only. */
+    private static final int FLARE_TICKS = 60;
+    private int flareTicks;
+
+    private void flare(ServerLevel server) {
+        if (flareTicks <= 0 || flareTicks-- % 2 != 0) return;
+        BoundingBox box = box();
+        double x = (box.minX() + box.maxX() + 1) / 2.0, y = box.maxY() + 1.2, z = (box.minZ() + box.maxZ() + 1) / 2.0;
+        float fade = flareTicks / (float) FLARE_TICKS;
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 2 + (int) (6 * fade), 0.15, 0.35 * fade + 0.1, 0.15, 0.03);
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, x, y + 1.2, z, 1, 0.2, 0.3, 0.2, 0.01);
+    }
+
     private void syncWorking() {
         boolean working = isWorking();
         if (working != lastSyncedWorking && level != null && !level.isClientSide()) {
             lastSyncedWorking = working;
+            flareTicks = FLARE_TICKS;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
