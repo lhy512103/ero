@@ -14,7 +14,7 @@ items: iuce:seismic_scanner
 
 ## 本章页面
 
-{cards: petro/retort_furnace}
+{cards: petro/pumpjack, petro/retort_furnace}
 
 > [!TIP]
 > 地震勘探仪右键打开以自己为中心 9×9 区块的储量图，最富的区块会闪烁标出。

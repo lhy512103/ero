@@ -85,6 +85,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.CARBIDE_FURNACE_PLANT,
         ModBlockItems.COKE_OVEN_BATTERY,
         ModBlockItems.WASTE_HEAT_POWER_PLANT,
+        ModBlockItems.PUMPJACK,
         ModBlockItems.MAIN_FEED_SEGMENT,
         ModBlockItems.MELTING_SEGMENT,
         ModBlockItems.SIDE_FEED_SEGMENT,

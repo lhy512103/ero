@@ -85,6 +85,25 @@
         for (const x of [5, 9]) { g.rect(x, 2, x, 3, STEEL[3]); g.px(x + 1, 3, STEEL[1]); }
     };
 
+    // pumpjack: the beam nodding on its samson post over the wellhead, crank and counterweight behind,
+    // and the well fluid line under it
+    FRONTS.pumpjack = g => {
+        const ORANGE = [196, 110, 42], OIL = [38, 34, 26];
+        A.casing(g, 89);
+        A.recess(g, 3, 3, 12, 10);
+        g.rect(5, 5, 11, 5, FRAME[1]); g.rect(5, 4, 11, 4, light(FRAME[1], 0.25));
+        g.rect(4, 4, 5, 7, ORANGE); g.rect(4, 4, 4, 7, light(ORANGE, 0.3)); g.px(5, 7, dark(ORANGE, 0.3));
+        g.rect(5, 8, 5, 10, GRAPHITE);
+        g.px(8, 6, STEEL[3]);
+        for (let y = 7; y <= 10; y++) { g.px(8 - (y - 6), y, STEEL[2]); g.px(8 + (y - 6) - 1, y, STEEL[3]); }
+        g.rect(10, 8, 12, 10, dark(ORANGE, 0.25)); g.px(11, 9, STEEL[4]);
+        g.rect(11, 6, 11, 7, STEEL[2]);
+        A.glare(g, 10, 3);
+        A.recess(g, 3, 12, 9, 12, OIL);
+        g.rect(4, 12, 8, 12, light(OIL, 0.2)); g.px(6, 12, light(OIL, 0.45));
+        A.lamp(g, 11, 12, false);
+    };
+
     function write(id) { return A.save(A.paint(FRONTS[id]), 'block/' + id + '.png'); }
     function all() { return Object.keys(FRONTS).map(write); }
 

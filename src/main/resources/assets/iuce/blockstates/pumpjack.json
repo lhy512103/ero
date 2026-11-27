@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "iuce:block/pumpjack",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "iuce:block/pumpjack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "iuce:block/pumpjack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "iuce:block/pumpjack",
+      "y": 270
+    }
+  }
+}

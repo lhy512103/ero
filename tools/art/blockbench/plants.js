@@ -802,6 +802,20 @@
     }
     // Horizontal drum along x or z with flat ends.
     const drum = (name, a, b, r, tex) => sweep(name, [a, b], r, tex, { seg: 20, noTile: true, cap: tex });
+    // Parallelepiped from o along edges a, b and c in any orientation; each face takes its texture
+    // stretched over its own size, up to one tile.
+    function para(s, o, a, b, c, tex) {
+        if (dot(a, cross(b, c)) < 0) [b, c] = [c, b];
+        const [W, H] = TEXTURES[tex];
+        const quad = (q, U, V) => {
+            const la = Math.min(W, Math.hypot(...U)), lb = Math.min(H, Math.hypot(...V));
+            s.face([q, add(q, U), add(add(q, U), V), add(q, V)], tex, [[0, H], [la, H], [la, H - lb], [0, H - lb]]);
+        };
+        quad(o, b, a); quad(add(o, c), a, b);
+        quad(o, c, b); quad(add(o, a), b, c);
+        quad(o, a, c); quad(add(o, b), c, a);
+        return s;
+    }
 
     BUILD.coke_oven_battery = function () {
         const w = 9, X = i => cellX(w, i);
@@ -1043,6 +1057,118 @@
         sweep('generator', [[24, 58, 226], [24, 58, 254]], 9.2, 'blue', { seg: 20, noTile: true, cap: 'cast' });
         box(shape('generator', false), [14, 66.5, 231], [34, 71, 249], 'cabinet');
         for (const x of [4, 12]) sweep('cable', fillet([[x + 8, 52, 254], [x + 8, 52, 262], [x + 8, 16, 262]], 4, 4), 1.8, 'rubber', { seg: 8 });
+    };
+
+    // Pumpjack over the well at the front: the walking beam rocks on the Samson post, driven from the
+    // gearbox cranks through the pitman arms, and the horse head lifts the polished rod on its bridle.
+    // Crank (spin), beam (rocker), pitman (rod), carrier bar (hanger) and the straight bridle wires
+    // (rope) follow one four-bar linkage in the y-z plane: crank shaft K, beam pivot O and tail pin T,
+    // drawn at mid-stroke with the crank pin at acos(12 / 132) from straight up.
+    BUILD.pumpjack = function () {
+        const w = 5;
+        const K = [44, 120], O = [110, 72], T = [110, 120], R = 12, PH = Math.acos(12 / 132), RW = 48.6;
+        const P = [K[0] + R * Math.cos(PH), K[1] + R * Math.sin(PH)];
+        const at = (x, yz) => [x, yz[0], yz[1]];
+        const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+        const fr = shape('frame', false);
+        // Skid; water injection in, controller and well fluid out at the front, maintenance and power behind.
+        skid(w, 0, 1, 0, 1); skid(w, 4, 5, 0, 1); skid(w, 0, 5, 1, 8); skid(w, 0, 1, 8, 9); skid(w, 3, 5, 8, 9);
+        ports(w, 'north', 0, { 0: '.L@R.' });
+        ports(w, 'south', 8, { 0: '.ME..' });
+        // Wellhead: casing head with its flanges and the stuffing box; flow line out, injection line in.
+        tube('wellhead', 8, 24, 4.5, 16, 28, 'pipe', { seg: 16, cap: 'pipe', capEnds: ['end'] });
+        band('wellhead', 8, 24, 4.5, 6, 16, 18, 'frame', 16);
+        band('wellhead', 8, 24, 4.5, 6, 25, 27, 'frame', 16);
+        tube('stuffing_box', 8, 24, 2.6, 28, 38, 'cast', { seg: 12, cap: 'cast', capEnds: ['end'] });
+        sweep('flowline', fillet([[10, 22, 24], [24, 22, 24], [24, 22, 8], [24, 16, 8]], 3, 4), 1.8, 'pipe', { seg: 10 });
+        band('flowline', 24, 8, 1.8, 2.8, 17.5, 19, 'frame', 10);
+        sweep('injection', fillet([[-8, 16, 8], [-8, 21, 8], [-8, 21, 24], [6, 21, 24]], 3, 4), 1.6, 'water', { seg: 10 });
+        // Samson post: two A-frame legs with ties, a rear brace, the bearing deck and pillow blocks.
+        const leg = (side, zf, zt) => [side < 0 ? [-12, 16, zf] : [28, 16, zf], side < 0 ? [1, 102, zt] : [15, 102, zt]];
+        for (const side of [-1, 1]) {
+            const front = leg(side, 60, 69), back = leg(side, 84, 75);
+            strut('samson', front[0], front[1], 1.6); strut('samson', back[0], back[1], 1.6);
+            strut('samson', lerp(front[0], front[1], 0.45), lerp(back[0], back[1], 0.45), 1.1);
+            const x = front[0][0];
+            box(fr, [x - 3, 16, 56], [x + 3, 18, 88], 'frame', ['down']);
+        }
+        for (const [zf, zt] of [[60, 69], [84, 75]]) strut('samson', lerp(leg(-1, zf, zt)[0], leg(-1, zf, zt)[1], 0.5), lerp(leg(1, zf, zt)[0], leg(1, zf, zt)[1], 0.5), 1.1);
+        strut('samson', [8, 102, 78], [8, 16, 98], 1.6);
+        box(fr, [4, 16, 94], [12, 18, 102], 'frame', ['down']);
+        box(fr, [-2, 100, 64], [18, 104, 80], 'frame');
+        for (const x of [-2, 14]) box(shape('bearing', false), [x, 104, 66], [x + 4, 113, 78], 'cast', ['down']);
+        sweep('beam_shaft', [[-3.5, O[0], O[1]], [19.5, O[0], O[1]]], 2, 'pipe', { seg: 12 });
+        // Walking beam: I-section, saddle over the shaft, tail bearing for the equaliser and the horse head,
+        // whose face is an arc about the pivot so the bridle always leaves it straight over the well.
+        within('walking_beam', at(8, O), () => {
+            const b = shape('beam', false);
+            box(b, [3, 112, 40], [13, 114, 126], 'frame', ['north']);
+            box(b, [3, 120, 40], [13, 122, 126], 'frame', ['north']);
+            box(b, [7, 114, 40], [9, 120, 126], 'frame', ['north']);
+            box(b, [3, 107, 68], [13, 112, 76], 'cast');
+            box(b, [3, 107, 116], [13, 112, 124], 'cast');
+            const h = shape('horse_head', false), [W, H] = TEXTURES.orange, ZB = 46, X0 = 1, X1 = 15, N = 13;
+            const arc = [];
+            for (let k = 0; k <= N; k++) { const f = (-30 + 65 * k / N) * Math.PI / 180; arc.push([O[0] + 48 * Math.sin(f), O[1] - 48 * Math.cos(f)]); }
+            const side = (y, z) => [(z - 22) * W / 26, H - (y - 84) * H / 56];
+            for (let k = 0; k < N; k++) {
+                const [y0, z0] = arc[k], [y1, z1] = arc[k + 1], v0 = H - k * H / N, v1 = H - (k + 1) * H / N;
+                h.face([[X1, y0, z0], [X0, y0, z0], [X0, y1, z1], [X1, y1, z1]], 'orange', [[0, v0], [14, v0], [14, v1], [0, v1]]);
+                const q = [[y0, z0], [y0, ZB], [y1, ZB], [y1, z1]];
+                h.face(q.map(([y, z]) => [X0, y, z]), 'orange', q.map(([y, z]) => side(y, z)));
+                const r = [q[0], q[3], q[2], q[1]];
+                h.face(r.map(([y, z]) => [X1, y, z]), 'orange', r.map(([y, z]) => side(y, z)));
+            }
+            const [yb, zb] = arc[0], [yt, zt] = arc[N];
+            h.face([[X0, yt, zt], [X0, yt, ZB], [X1, yt, ZB], [X1, yt, zt]], 'orange', [[0, H], [ZB - zt, H], [ZB - zt, H - 14], [0, H - 14]]);
+            h.face([[X0, yb, zb], [X1, yb, zb], [X1, yb, ZB], [X0, yb, ZB]], 'orange', [[0, H], [14, H], [14, H - (ZB - zb)], [0, H - (ZB - zb)]]);
+            h.face([[X0, yb, ZB], [X1, yb, ZB], [X1, yt, ZB], [X0, yt, ZB]], 'orange', [[0, H], [14, H], [14, 0], [0, 0]]);
+            // The bridle where it lies in the head's groove; it always lies on the same circle.
+            for (const x of [5.5, 10.5]) {
+                const pts = [];
+                for (let k = 0; k <= 12; k++) { const f = (-24 + 57 * k / 12) * Math.PI / 180; pts.push([x, O[0] + RW * Math.sin(f), O[1] - RW * Math.cos(f)]); }
+                sweep('bridle_wrap', pts, 0.5, 'graphite', { seg: 6 });
+            }
+        });
+        // Pitman arms from the crank wrist pins up to the equaliser under the beam tail.
+        within('pitman', at(8, T), () => {
+            for (const x of [-5.5, 21.5]) {
+                strut('pitman', at(x, P), at(x, T), 1.2);
+                sweep('pitman', [at(x - 1.3, P), at(x + 1.3, P)], 2.4, 'cast', { seg: 12 });
+            }
+            drum('equalizer', at(-7, T), at(23, T), 2, 'frame');
+        });
+        // Cranks on the gearbox output shaft: arm plates with the counterweights on the wrist pin side.
+        within('crank', at(8, K), () => {
+            const e = [0, Math.cos(PH), Math.sin(PH)], f = [0, -Math.sin(PH), Math.cos(PH)];
+            const o = (x, de, df) => add(add(at(x, K), mul(e, de)), mul(f, df));
+            for (const [x0, x1, c0, c1, p0, p1] of [[-4, -1, -1, 1.5, -7.5, -4], [17, 20, 14.5, 17, 20, 23.5]]) {
+                para(shape('crank_arm', false), o(x0, -8, -5), [x1 - x0, 0, 0], mul(e, 30), mul(f, 10), 'cast');
+                para(shape('counterweight', false), o(c0, 9, -7), [c1 - c0, 0, 0], mul(e, 12), mul(f, 14), 'orange');
+                sweep('wrist_pin', [at(p0, P), at(p1, P)], 1.2, 'pipe', { seg: 8 });
+            }
+            sweep('crankshaft', [at(-5, K), at(21, K)], 2.5, 'pipe', { seg: 12 });
+        });
+        // Reduction gearbox on its pedestal, bearing caps either side; motor coupled to its back.
+        box(shape('pedestal', false), [1, 16, 104], [15, 20, 134], 'cast', ['down']);
+        box(shape('gearbox', false), [2, 20, 108], [14, 46, 132], 'blue', ['down']);
+        drum('gearbox', [2.5, 46, 120], [13.5, 46, 120], 11, 'blue');
+        for (const [x0, x1] of [[0.5, 2], [14, 15.5]]) sweep('gearbox', [at(x0, K), at(x1, K)], 4, 'cast', { seg: 12 });
+        tube('breather', 8, 120, 1, 57, 61, 'pipe', { seg: 8, cap: 'pipe', capEnds: ['end'] });
+        box(shape('motor_base', false), [3, 16, 133], [13, 23, 144], 'frame', ['down']);
+        sweep('motor', [[8, 30, 131], [8, 30, 135]], 3, 'pipe', { seg: 12 });
+        sweep('motor', [[8, 30, 135], [8, 30, 143]], 5.5, 'blue', { seg: 16, cap: 'cast' });
+        for (const z of [137, 140]) sweep('motor', [[8, 30, z], [8, 30, z + 1]], 6.2, 'frame', { seg: 16 });
+        box(shape('motor', false), [6, 35, 137], [10, 38.5, 141], 'cabinet', ['down']);
+        // Carrier bar with the polished rod clamp, and the straight bridle wires from the head down to it.
+        within('hanger', [8, 56, 24], () => {
+            box(shape('carrier', false), [3, 54, 21], [13, 57, 27], 'frame');
+            box(shape('clamp', false), [6, 57, 22], [10, 60, 26], 'cast', ['down']);
+            tube('polished_rod', 8, 24, 1.2, 20, 66, 'pipe', { seg: 8 });
+        });
+        within('bridle', [8, O[0], O[1] - RW], () => {
+            for (const x of [5.5, 10.5]) tube('bridle', x, O[1] - RW, 0.5, 56, O[0], 'graphite', { seg: 6 });
+        });
     };
 
     BUILD.ore_processing_plant = function () {

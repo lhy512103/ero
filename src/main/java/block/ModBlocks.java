@@ -180,6 +180,7 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> CARBIDE_FURNACE_PLANT = BLOCKS.registerBlock("carbide_furnace_plant", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> COKE_OVEN_BATTERY = BLOCKS.registerBlock("coke_oven_battery", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> WASTE_HEAT_POWER_PLANT = BLOCKS.registerBlock("waste_heat_power_plant", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> PUMPJACK = BLOCKS.registerBlock("pumpjack", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<StructureBlock> MAIN_FEED_SEGMENT = BLOCKS.registerBlock("main_feed_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> MELTING_SEGMENT = BLOCKS.registerBlock("melting_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> SIDE_FEED_SEGMENT = BLOCKS.registerBlock("side_feed_segment", StructureBlock::new, metalBlockProperties());

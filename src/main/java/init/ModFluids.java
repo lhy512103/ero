@@ -111,7 +111,11 @@ public class ModFluids {
         liquid("lactide_mother_liquor", 0xFFAAAB81),
         liquid("pla_melt_injection", 0xFFD8BD9E),
         liquid("pla_melt_film", 0xFFADD7C9),
-        liquid("shale_oil", 0xFF3B2B1C));
+        liquid("shale_oil", 0xFF3B2B1C),
+        liquid("light_well_fluid", 0xFF5C4A2A),
+        liquid("heavy_well_fluid", 0xFF241D14),
+        liquid("gassy_well_fluid", 0xFF6B624C),
+        liquid("produced_water", 0xFF7D8A6E));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

@@ -55,7 +55,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
         Level level = blockEntity.getLevel();
         if (level != null && state.formed && !state.legacy) {
             state.lightCoords = samplePerimeterLight(level, blockEntity.getBlockPos(), state.facing);
-            state.spinAngle = state.working ? (float) (((level.getGameTime() + partialTicks) * 8.0) % 360.0) : 0.0F;
+            state.spinAngle = state.working ? (float) (((level.getGameTime() + partialTicks) * 8.0) % 7200.0) : 0.0F;
         }
     }
 

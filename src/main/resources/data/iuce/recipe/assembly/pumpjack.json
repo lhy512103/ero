@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:pump",
+    "iuce:electric_motor"
+  ],
+  "result": {
+    "id": "iuce:pumpjack",
+    "count": 1
+  }
+}

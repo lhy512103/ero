@@ -1,6 +1,10 @@
 package regression;
 
 import block.ModBlocks;
+import block.PlantControllerBlock;
+import blockentity.EnergyHatchBlockEntity;
+import blockentity.PlantControllerBlockEntity;
+import blockentity.PlantTankEntity;
 import blockentity.EnergyDisplay;
 import energy.EUEnergyStorageImpl;
 import fluid.MachineTank;
@@ -8,22 +12,34 @@ import init.ModFluids;
 import item.ModItems;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachines;
+import multiblock.PlantStructure;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import world.OilReservoirData;
 
+import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Stage 3 N1 oil production: oil shale and the retort furnace. */
+/** Stage 3 N1 oil production: oil shale, the retort furnace and the pumpjack. */
 final class N1Tests {
     private N1Tests() {}
 
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("retort_furnace_shale_oil", N1Tests::retort);
+        tests.put("pumpjack_well_fluid", N1Tests::pumpjack);
     }
 
     /** Four oil shale become three spent shale and 250 mB of shale oil; the machine then idles. */
@@ -55,5 +71,105 @@ final class N1Tests {
         helper.assertTrue(tank.getResource().getFluid().isSame(oil) && tank.getAmount() == 500,
             "Two runs must make 500 mB shale oil, got " + tank.getAmount());
         helper.succeed();
+    }
+
+    /**
+     * Pumpjack. On a chunk without oil it forms (no item hatches needed) and reports no reservoir. On a chunk
+     * with oil it reports starved without power; 20 ticks of 128 EU make one stroke of 400 mB of that reservoir's
+     * well fluid, taking 400 mB from the reservoir; with 100 mB produced water in the input hatch the next stroke
+     * uses the water, still yields 400 mB and takes only 200 mB. Built at y 200 inside chunks picked from the
+     * seed, because the arena's own chunk may hold no oil; the blocks are removed afterwards.
+     */
+    private static void pumpjack(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long seed = level.getSeed();
+        ChunkPos oil = null, dry = null;
+        // row 113 is used by no other test, so its reservoirs are untouched apart from earlier runs of this one
+        for (int x = 0; x < 400 && (oil == null || dry == null); x++) {
+            ChunkPos pos = new ChunkPos(x, 113);
+            if (OilReservoirData.natural(seed, pos) == null) { if (dry == null) dry = pos; }
+            else if (oil == null) oil = pos;
+        }
+        helper.assertTrue(oil != null && dry != null, "Need a chunk with oil and one without in 400 chunks");
+        var data = OilReservoirData.get(level);
+        Fluid well = ModFluids.chemical(switch (data.current(level, oil).type()) {
+            case LIGHT -> "light_well_fluid"; case HEAVY -> "heavy_well_fluid"; case GASSY -> "gassy_well_fluid"; });
+        Fluid water = ModFluids.chemical("produced_water");
+        try {
+            var idle = placePumpjack(level, dry);
+            helper.assertTrue(idle.isFormed(), "Pumpjack must form without item hatches: " + idle.describe().getString());
+            idle.tick();
+            helper.assertTrue(idle.describe().equals(Component.translatable("message.iuce.plant.no_reservoir")),
+                "Pumpjack without oil must say so, got " + idle.describe().getString());
+
+            var machine = placePumpjack(level, oil);
+            helper.assertTrue(machine.isFormed(), "Pumpjack must form: " + machine.describe().getString());
+            var hatches = new EnumMap<PlantStructure.Part, BlockPos>(PlantStructure.Part.class);
+            for (var cell : PlantStructure.cells(machine.getBlockPos(), Direction.NORTH, machine.getBlockState()))
+                hatches.putIfAbsent(cell.part(), cell.pos());
+            var energy = ((EnergyHatchBlockEntity) level.getBlockEntity(hatches.get(PlantStructure.Part.POWER))).storage();
+            var tankIn = ((PlantTankEntity) level.getBlockEntity(hatches.get(PlantStructure.Part.FLUID_IN))).getTanks();
+            var tankOut = ((PlantTankEntity) level.getBlockEntity(hatches.get(PlantStructure.Part.FLUID_OUT))).getTanks();
+            long before = data.current(level, oil).amount();
+
+            machine.tick();
+            helper.assertTrue(machine.describe().equals(Component.translatable("message.iuce.plant.pump_starved")) && !machine.isWorking(),
+                "Unpowered pumpjack must stop, got " + machine.describe().getString());
+
+            energy.setEnergy(20 * 128);
+            for (int t = 0; t < 20; t++) machine.tick();
+            helper.assertTrue(energy.getEnergyStored() == 0, "A stroke must cost 20 x 128 EU, left " + energy.getEnergyStored());
+            helper.assertTrue(amount(tankOut, well) == 400, "A stroke must pump 400 mB well fluid, got " + amount(tankOut, well));
+            helper.assertTrue(data.current(level, oil).amount() == before - 400, "A stroke must take 400 mB from the reservoir");
+            helper.assertTrue(machine.describe().equals(Component.translatable("message.iuce.plant.pumping")) && machine.isWorking(),
+                "Paid pumpjack must report pumping, got " + machine.describe().getString());
+            machine.tick();
+            helper.assertTrue(amount(tankOut, well) == 400 && !machine.isWorking(), "Out of power the pumpjack must not pump");
+
+            tankIn.get(0).fill(water, 100);
+            energy.setEnergy(20 * 128);
+            for (int t = 0; t < 20; t++) machine.tick();
+            helper.assertTrue(amount(tankOut, well) == 800, "Reinjected stroke must still pump 400 mB, total " + amount(tankOut, well));
+            helper.assertTrue(amount(tankIn, water) == 0, "Reinjection must use 100 mB produced water");
+            helper.assertTrue(data.current(level, oil).amount() == before - 600, "Reinjected stroke must take only 200 mB from the reservoir");
+        } finally {
+            removePumpjack(level, dry);
+            removePumpjack(level, oil);
+        }
+        helper.succeed();
+    }
+
+    /** Output: the formed-style pumpjack controller facing north. Read at run time, after the block registry is bound. */
+    private static BlockState pumpjackNorth() {
+        return ModBlocks.PUMPJACK.get().defaultBlockState()
+            .setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, Direction.NORTH);
+    }
+
+    /** Controller spot in a chunk: facing north at x 8, z 2, y 200, so the 5 x 9 x 9 machine stays inside the chunk. */
+    private static BlockPos pumpjackAt(ChunkPos chunk) { return new BlockPos((chunk.x() << 4) + 8, 200, (chunk.z() << 4) + 2); }
+
+    /** Input: a chunk. Output: the formed pumpjack controller built there; the chunk stays force-loaded until removed. */
+    private static PlantControllerBlockEntity placePumpjack(ServerLevel level, ChunkPos chunk) {
+        level.setChunkForced(chunk.x(), chunk.z(), true);
+        level.getChunk(chunk.x(), chunk.z());
+        BlockPos at = pumpjackAt(chunk);
+        level.setBlock(at, pumpjackNorth(), Block.UPDATE_ALL);
+        var machine = (PlantControllerBlockEntity) level.getBlockEntity(at);
+        machine.assembleCreative();
+        return machine;
+    }
+
+    /** Input: a chunk a pumpjack may have been built in, or null. Clears the machine's bounds and releases the chunk. */
+    private static void removePumpjack(ServerLevel level, ChunkPos chunk) {
+        if (chunk == null) return;
+        var box = PlantStructure.bounds(pumpjackAt(chunk), Direction.NORTH, pumpjackNorth());
+        for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setChunkForced(chunk.x(), chunk.z(), false);
+    }
+
+    /** Input: tanks and a fluid. Output: mB of that fluid across the tanks. */
+    private static int amount(List<MachineTank> tanks, Fluid fluid) {
+        return tanks.stream().filter(t -> t.getResource().getFluid().isSame(fluid)).mapToInt(MachineTank::getAmount).sum();
     }
 }

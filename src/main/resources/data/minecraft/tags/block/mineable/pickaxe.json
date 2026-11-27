@@ -163,6 +163,7 @@
     "iuce:carbide_furnace_plant",
     "iuce:coke_oven_battery",
     "iuce:waste_heat_power_plant",
+    "iuce:pumpjack",
     "iuce:main_feed_segment",
     "iuce:melting_segment",
     "iuce:side_feed_segment",

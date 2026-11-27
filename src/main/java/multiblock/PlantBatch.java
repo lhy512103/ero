@@ -20,7 +20,7 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
                          long energy, int time, List<String> segments) {
     private static final Map<String,List<PlantBatch>> CACHE=new HashMap<>();
     public static synchronized List<PlantBatch> all(String plant) {
-        if (plant.equals("waste_heat_power_plant")) return List.of();
+        if (plant.equals("waste_heat_power_plant") || plant.equals("pumpjack")) return List.of();
         return CACHE.computeIfAbsent(plant,key -> {
             try(var stream=PlantBatch.class.getResourceAsStream("/iuce/plants/batches/"+key+".json")) {
                 if(stream==null) throw new IllegalStateException("Missing plant batches "+key);

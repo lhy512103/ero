@@ -210,6 +210,10 @@
 201. Added: An MV Retort Furnace that bakes four oil shale into 250 mB of shale oil and three spent shale, with an animated glowing retort bed and oil receiver.
 202. Added: Four spent shale can be crafted into two gravel.
 203. Added: A Petrochemicals chapter in the guide with an overview and a Retort Furnace page.
+204. Added: A 5×9×9 Pumpjack that uses 128 EU/t and pumps 400 mB of well fluid per second from the oil reservoir under its chunk, with a nodding beam animation.
+205. Added: Light, heavy and gassy well fluids, one for each reservoir type, and produced water.
+206. Added: Feeding 100 mB of produced water into the Pumpjack per stroke reinjects it, so that stroke takes only half as much from the reservoir.
+207. Added: A Pumpjack page in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -417,3 +421,7 @@
 201. 新增：MV 干馏炉，每 4 块油页岩炼出 250 mB 页岩油和 3 份页岩渣，正面有发光的干馏层与油品接收罐动画。
 202. 新增：4 份页岩渣可合成 2 个沙砾。
 203. 新增：指南新增「石油化工」分类，含总览和干馏炉页面。
+204. 新增：5×9×9 抽油机，耗电 128 EU/t，每秒从所在区块的油藏抽出 400 mB 井液，工作时游梁上下点头。
+205. 新增：轻质、重质、含气三种井液（分别对应三种油藏）以及采出水。
+206. 新增：每冲程向抽油机送入 100 mB 采出水即可回注，该冲程只扣一半油藏储量。
+207. 新增：指南「石油化工」分类新增抽油机页面。

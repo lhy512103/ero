@@ -76,6 +76,22 @@ SETTINGS = {
     },
     "bio_ethylene_plant": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "waste_heat_power_plant": {"offset": (0.0, 0.0, 0.0), "tile": True},
+    # One four-bar linkage in blocks: crank shaft, beam pivot and the beam's tail pin, crank pin at rest
+    # at acos(12 / 132) from straight up. The horse head lifts the carrier by its radius times the swing.
+    "pumpjack": {
+        "offset": (0.0, 0.0, 0.0),
+        "tile": True,
+        "spinners": {
+            name: {"axis": "x", "speed": 0.5, "motion": motion, "phase": 84.7841, **extra,
+                   "linkage": {"crank": [0.5, 2.75, 7.5], "radius": 0.75, "rocker": [0.5, 6.875, 4.5], "pin": [0.5, 6.875, 7.5]}}
+            for name, motion, extra in (
+                ("walking_beam", "rocker", {}),
+                ("pitman", "rod", {}),
+                ("hanger", "hanger", {"amplitude": 3.0375}),
+                ("bridle", "rope", {"amplitude": 3.0375, "length": 3.375}),
+            )
+        } | {"crank": {"axis": "x", "speed": 0.5}},
+    },
 }
 
 

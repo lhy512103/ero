@@ -59,8 +59,29 @@ public final class PlantModel {
         }
     }
 
-    /** A group that turns while the machine works, {@code speed} times the base spin about {@code axis}. */
-    public record Spinner(List<Quad> quads, Vector3f pivot, Axis axis, float speed) {}
+    /**
+     * A group that moves while the machine works, driven by {@code speed} times the base spin.
+     * {@code SPIN} turns about {@code axis} through the pivot; {@code SWING} rocks about it by up to
+     * {@code amplitude} degrees; {@code ORBIT} carries the group round a circle of radius
+     * {@code amplitude} blocks about the axis without turning it, like a connecting rod on a crank pin.
+     * {@code phase} offsets the cycle in degrees.
+     */
+    public record Spinner(List<Quad> quads, Vector3f pivot, Axis axis, float speed, Motion motion, float amplitude, float phase,
+                          Linkage linkage, float length) {}
+
+    /**
+     * {@code ROCKER}, {@code ROD} and {@code HANGER} follow a four-bar linkage instead of a fixed curve:
+     * a crank of {@code radius} about {@code crank}, its pin starting at angle {@code phase}, drives a rod
+     * whose top end {@code pin} rides on a rocker turning about {@code rocker}. The rocker group turns about
+     * the rocker pivot, the rod group is carried with its top end and turned to stay on the crank pin, and
+     * the hanger moves along the circle axis by {@code amplitude} times the rocker angle in radians, like
+     * the bridle on a pumpjack's horse head. {@code ROPE} hangs {@code length} blocks down the circle axis
+     * from its pivot and stretches so its lower end follows the hanger while the top stays put.
+     * All points are in blocks, with the rod modelled on both pins.
+     */
+    public record Linkage(Vector3f crank, float radius, Vector3f rocker, Vector3f pin) {}
+
+    public enum Motion { SPIN, SWING, ORBIT, ROCKER, ROD, HANGER, ROPE }
 
     /** Boxes placed together: lit normally, full-bright while working, see-through, and spinning. */
     public record Section(List<Quad> solid, List<Quad> glow, List<Quad> translucent, List<Spinner> spinners) {}
@@ -194,8 +215,22 @@ public final class PlantModel {
                         case "z" -> Axis.ZP;
                         default -> Axis.XP;
                     };
+                    Motion motion = switch (GsonHelper.getAsString(def, "motion", "spin")) {
+                        case "swing" -> Motion.SWING;
+                        case "orbit" -> Motion.ORBIT;
+                        case "rocker" -> Motion.ROCKER;
+                        case "rod" -> Motion.ROD;
+                        case "hanger" -> Motion.HANGER;
+                        case "rope" -> Motion.ROPE;
+                        default -> Motion.SPIN;
+                    };
+                    JsonObject link = GsonHelper.getAsJsonObject(def, "linkage", null);
+                    Linkage linkage = link == null ? null : new Linkage(vec3(link.getAsJsonArray("crank")),
+                        GsonHelper.getAsFloat(link, "radius"), vec3(link.getAsJsonArray("rocker")), vec3(link.getAsJsonArray("pin")));
                     spinners.add(new Spinner(List.copyOf(byPart.get(spin.getKey())), vec3(def.getAsJsonArray("pivot")), axis,
-                        GsonHelper.getAsFloat(def, "speed", 1)));
+                        GsonHelper.getAsFloat(def, "speed", 1), motion,
+                        GsonHelper.getAsFloat(def, "amplitude", 0), GsonHelper.getAsFloat(def, "phase", 0), linkage,
+                        GsonHelper.getAsFloat(def, "length", 0)));
                 }
                 sections.put(entry.getKey(), new Section(
                     List.copyOf(byPart.getOrDefault("static", List.of())),

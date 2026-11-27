@@ -340,9 +340,33 @@ def waste_heat_power_plant():
     return {"base_y": 0, "minimum": 17, "maximum": 17, "repeat_start": 0, "repeat_size": 1, "layers": g.layers()}
 
 
+def pumpjack():
+    g = Grid(5, 9, 9)
+    # Skid: produced water in and well fluid out beside the controller, power and maintenance at the motor end.
+    g.fill(0, 4, 0, 8, 0, 0, "c")
+    g.row(0, 0, "cL@Rc")
+    g.row(0, 8, "cMEcc")
+    # Wellhead under the horse head, flowline across to the well fluid hatch.
+    g.set(2, 1, 1, "p")
+    g.set(3, 1, 1, "r")
+    # Samson post: two legs tied by the saddle beam that carries the walking beam bearing.
+    g.fill(1, 1, 4, 4, 1, 5, "V"); g.fill(3, 3, 4, 4, 1, 5, "V")
+    g.fill(1, 3, 4, 4, 6, 6, "B")
+    # Walking beam on the saddle, horse head over the well.
+    g.fill(2, 2, 2, 7, 7, 7, "A")
+    g.fill(2, 2, 1, 1, 6, 8, "u")
+    # Gearbox on its base, cranks with counterweights either side, pitman arms up to the equaliser.
+    g.fill(2, 2, 7, 7, 1, 3, "C")
+    g.fill(1, 1, 7, 7, 2, 3, "Z"); g.fill(3, 3, 7, 7, 2, 3, "Z")
+    g.fill(1, 1, 7, 7, 4, 6, "V"); g.fill(3, 3, 7, 7, 4, 6, "V")
+    # Prime mover behind the gearbox with its belt guard.
+    g.set(2, 8, 1, "C"); g.set(2, 8, 2, "C")
+    return {"base_y": 0, "minimum": 9, "maximum": 9, "repeat_start": 0, "repeat_size": 1, "layers": g.layers()}
+
+
 BUILD = {"carbide_furnace_plant": carbide_furnace_plant, "ore": ore, "mill": mill, "twin_screw_extruder": twin_screw_extruder,
          "coke_oven_battery": coke_oven_battery, "bio_ethylene_plant": bio_ethylene_plant,
-         "waste_heat_power_plant": waste_heat_power_plant}
+         "waste_heat_power_plant": waste_heat_power_plant, "pumpjack": pumpjack}
 
 
 def count(data):

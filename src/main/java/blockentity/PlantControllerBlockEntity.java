@@ -52,10 +52,13 @@ import java.util.Map;
 public class PlantControllerBlockEntity extends BlockEntity implements machine.utility.UtilitySupplier {
     private String batchId="", stageStatus="";
     private int operations, burnTicks;
+    /** True while the pumpjack runs a paid stroke; drives the nodding beam. Not saved: the next tick sets it again. */
+    private boolean pumping;
     private long batchPaid;
     private final List<BlockPos> fluidIn=new ArrayList<>(),fluidOut=new ArrayList<>(),gasOut=new ArrayList<>(),service=new ArrayList<>();
     private final List<String> screwSegments=new ArrayList<>();
     private String industrial(){return PlantStructure.industrialId(getBlockState());}
+    private boolean isPumpjack(){return getBlockState().is(ModBlocks.PUMPJACK.get());}
     public boolean extensible(){return isMill() || getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get()) || getBlockState().is(ModBlocks.COKE_OVEN_BATTERY.get());}
     public int minimumLength(){return isMill()?9:getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get())?13:17;}
     public int maximumLength(){return isMill()?MILL_MAX:33;}
@@ -108,7 +111,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     }
 
     public boolean isFormed() { return formed || (level != null && level.isClientSide() && getBlockState().getValue(PlantControllerBlock.FORMED)); }
-    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0); }
+    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0 || pumping); }
     public int getProgress() { return progress; }
     public int getParallel() { return parallel; }
     public int getLength() { return length; }
@@ -230,8 +233,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scanParts.clear();
         if (scanFailure == null) {
             if (energyHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_energy_hatch");
-            else if (inputHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
-            else if (outputHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
+            else if (inputHatches.isEmpty() && !isPumpjack()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
+            else if (outputHatches.isEmpty() && !isPumpjack()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
         }
         if(scanFailure==null && screwSegments.contains("side_feed") && (screwSegments.indexOf("melting")<0 || screwSegments.indexOf("side_feed")<screwSegments.indexOf("melting"))) scanFailure=Component.translatable("message.iuce.plant.segment_order");
         if(scanFailure==null && getBlockState().is(ModBlocks.CARBIDE_FURNACE_PLANT.get()) && energyHatches.size()>4) scanFailure=Component.translatable("message.iuce.plant.too_many_hatches");
@@ -569,6 +572,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     private void industrialTick(ServerLevel server) {
         if(getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get())) { generatePower(server);return; }
+        if(isPumpjack()) { pump(server);return; }
         if(batchId.isEmpty() && idleTicks++%10!=0)return;
         var ports=new multiblock.PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),inventories(service),tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
         var recipes=multiblock.PlantBatch.all(industrial());
@@ -597,6 +601,51 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if(batchPaid>=due)progress=Math.min(selected.time(),progress+1);
         stageStatus=batchPaid<due?"message.iuce.plant.starved":"message.iuce.plant.processing";
         if(progress==selected.time() && selected.transfer(ports,operations,true)){batchId="";progress=0;batchPaid=0;stageStatus="";}
+        setChanged();
+    }
+
+    /** Ticks per pumpjack stroke, mB of well fluid per stroke, mB of produced water reinjected per stroke, EU per tick. */
+    private static final int STROKE_TICKS = 20, STROKE_FLUID = 400, REINJECTION = 100;
+    private static final long PUMP_EU = 128;
+
+    /**
+     * One pumpjack tick.
+     * Input: the oil reservoir of the controller's chunk, EU from the energy hatches, produced water in the fluid input hatch.
+     * Output: that reservoir type's well fluid into the fluid output hatch.
+     * Each tick costs 128 EU; after 20 paid ticks a stroke delivers 400 mB. When 100 mB of produced water can be
+     * reinjected the stroke takes only half of that from the reservoir. Stops while the output hatch has no room.
+     */
+    private void pump(ServerLevel server){
+        pumping=false;
+        var chunk=new net.minecraft.world.level.ChunkPos(worldPosition.getX()>>4,worldPosition.getZ()>>4);
+        var data=world.OilReservoirData.get(server);
+        var reservoir=data.current(server,chunk);
+        if(reservoir==null){stageStatus="message.iuce.plant.no_reservoir";return;}
+        var oil=net.neoforged.neoforge.transfer.fluid.FluidResource.of(init.ModFluids.chemical(switch(reservoir.type()){
+            case LIGHT->"light_well_fluid";case HEAVY->"heavy_well_fluid";case GASSY->"gassy_well_fluid";}));
+        var drains=tankPorts(fluidOut);
+        try(var tx=Transaction.openRoot()){
+            int room=STROKE_FLUID;
+            for(var hatch:drains)for(var tank:hatch.getTanks())if(room>0)room-=tank.insert(0,oil,room,tx);
+            if(room>0){stageStatus="message.iuce.plant.blocked";return;}
+        }
+        paid+=drawEnergy(PUMP_EU-paid);
+        if(paid<PUMP_EU){stageStatus="message.iuce.plant.pump_starved";return;}
+        paid=0;pumping=true;stageStatus="message.iuce.plant.pumping";
+        if(++progress<STROKE_TICKS){setChanged();return;}
+        progress=0;
+        var water=net.neoforged.neoforge.transfer.fluid.FluidResource.of(init.ModFluids.chemical("produced_water"));
+        int stored=0;
+        for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks())if(tank.getResource().equals(water))stored+=tank.getAmount();
+        boolean reinjected=stored>=REINJECTION;
+        try(var tx=Transaction.openRoot()){
+            int left=reinjected?REINJECTION:0;
+            for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks())if(left>0)left-=tank.extract(0,water,left,tx);
+            long taken=data.draw(server,chunk,reinjected?STROKE_FLUID/2:STROKE_FLUID);
+            int out=(int)(reinjected?taken*2:taken);
+            for(var hatch:drains)for(var tank:hatch.getTanks())if(out>0)out-=tank.insert(0,oil,out,tx);
+            tx.commit();
+        }
         setChanged();
     }
 
