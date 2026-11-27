@@ -26,6 +26,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.GEOTHERMAL_GENERATOR,
         ModBlockItems.INDUCTION_FURNACE,
         ModBlockItems.TRANSFORMER,
+        ModBlockItems.EV_TRANSFORMER,
         ModBlockItems.CHUTE,
         ModBlockItems.CONVEYOR,
         ModBlockItems.FACTORY_HUB,

@@ -107,15 +107,15 @@ TERMINAL = set(STATION.values()) | {
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
-    "generator", "geothermal_generator", "industrial_workbench", "pump", "transformer", "chute", "conveyor", "factory_hub",
+    "generator", "geothermal_generator", "industrial_workbench", "pump", "transformer", "ev_transformer", "chute", "conveyor", "factory_hub",
     "logistics_port", "silo", "fluid_tank", "configurator",
     "plant_controller", "plant_frame", "plant_drum", "item_input_hatch", "item_output_hatch", "energy_hatch",
-    "energy_hatch_hv", "mill_controller", "repair_bench", "lamp", "converter", "builder", "blueprint_terminal",
+    "energy_hatch_hv", "energy_hatch_ev", "mill_controller", "repair_bench", "lamp", "converter", "builder", "blueprint_terminal",
     "batbox", "cesu", "mfe", "mfsu", "singulary_solar_generator",
     "copper_cable", "tin_cable", "gold_cable", "iron_cable", "glass_cable", "singular_cable",
     "insulated_copper_cable", "insulated_tin_cable", "insulated_gold_cable", "insulated_hv_cable",
     "fission_controller", "fission_controller_front", "reactor_casing", "reactor_casing_back", "reactor_casing_side",
-    "wrench", "cutter", "forge_hammer", "treetap", "electric_wrench", "electric_treetap", "electric_hoe", "guide",
+    "wrench", "cutter", "forge_hammer", "treetap", "electric_wrench", "electric_treetap", "electric_hoe", "guide", "seismic_scanner", "structure_manual",
     "plate_mold", "wire_mold", "rod_mold",
     "ejector_upgrade", "pulling_upgrade", "fluid_ejector_upgrade", "fluid_pulling_upgrade", "energy_storage_upgrade",
     "overclocker_upgrade", "overclocker_upgrade1", "overclocker_upgrade2",
@@ -128,7 +128,7 @@ TERMINAL = set(STATION.values()) | {
 # Obtained from the world rather than from a recipe.
 WORLD_SOURCES = {"rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
 # Registered but intentionally unobtainable / not shown.
-NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source"}
+NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source", "structure_manual"}
 # Process machines that only take fluids away (venting, flaring): no output slot or tank on purpose.
 SINKS = {"vent_stack"}
 # Test-only process machines (tools/content/regression.json): never crafted and never used.

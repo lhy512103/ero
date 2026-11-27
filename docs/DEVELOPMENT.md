@@ -104,6 +104,7 @@ CropRegistry.register(seedItem, new ItemStack(cropItem, 2), 200, 2);
 
 - 机器和储电箱只接受**不高于**自身电压等级的电源；更高等级的电源必须经变压器降压，否则不传输（不会爆炸）。
 - 变压器只接受高于其输出等级的输入，空手右键在 LV / MV / HV / EV 间切换输出；每 tick 吞吐为输出电压的 4 倍，1:1 无损耗。
+- EV 变压器（`EvTransformerBlockEntity`，继承 `TransformerBlockEntity`）只在 HV / EV 间切换输出，每 tick 吞吐为输出电压的 16 倍；其余规则（电击、运行状态、只给同等级储电充电）与普通变压器相同。
 - 变压器只给**同等级**储电箱充电，因此「储电箱 → 变压器 → 储电箱」不会形成循环。
 - 传输顺序见 `EnergyTransferManager.PASSES`：发电机 → 机器 / 变压器 / 储电箱，储电箱 → 机器 / 变压器，变压器 → 机器 / 储电箱。
 - 变压器内有电时每 40 tick 电击一次周围 10 格内处于水中或淋雨的生物（创造模式玩家除外）：伤害 = 电压等级序号（LV 1 … EV 4，取输入侧与输出侧较高者），定身时间 = 20 + 10 × 序号 tick。伤害类型为 `iuce:electric`。

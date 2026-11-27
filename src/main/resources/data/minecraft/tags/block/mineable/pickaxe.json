@@ -28,6 +28,7 @@
     "iuce:machine_casing",
     "iuce:machine_casing_2",
     "iuce:transformer",
+    "iuce:ev_transformer",
     "iuce:industrial_workbench",
     "iuce:generator",
     "iuce:macerator",

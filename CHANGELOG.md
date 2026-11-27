@@ -203,6 +203,8 @@
 194. Added: EV insulated cable and EV energy hatch, letting large machines run up to 256 operations in parallel.
 195. Added: Underground oil reservoirs in about one chunk in twelve, and a Seismic Scanner that maps them in a 9×9 chunk area.
 196. Added: Large machines burst a short flare of flame and smoke from their top when they start or stop.
+197. Added: An EV Transformer that steps IV and EV power down to HV or EV with sixteen times the output voltage per tick.
+198. Changed: Insulated EV cable is now made from insulated gold cable and two rubber, so it no longer shares a recipe with insulated gold cable.
 
 ### 中文
 
@@ -403,3 +405,5 @@
 194. 新增：绝缘超高压导线与 EV 能源仓，大机器最多可并行 256 份。
 195. 新增：约十二分之一的区块地下有油藏，地震勘探仪可显示周围 9×9 区块的油藏分布。
 196. 新增：大机器开工或停工时，顶部会喷出短暂的火炬火焰和烟雾。
+197. 新增：EV 变压器，可把 IV、EV 电源降到 HV 或 EV，每 tick 吞吐为输出电压的 16 倍。
+198. 优化：绝缘超高压导线改用绝缘金导线加两块橡胶合成，不再与绝缘金导线共用同一配方。

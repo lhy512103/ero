@@ -78,6 +78,11 @@ public class ModBlockEntities {
             new BlockEntityType<>(machine.transformer.TransformerBlockEntity::new, false, ModBlocks.TRANSFORMER.get())
         );
 
+    public static final Supplier<BlockEntityType<machine.transformer.EvTransformerBlockEntity>> EV_TRANSFORMER =
+        BLOCK_ENTITIES.register("ev_transformer", () ->
+            new BlockEntityType<>(machine.transformer.EvTransformerBlockEntity::new, false, ModBlocks.EV_TRANSFORMER.get())
+        );
+
     public static final Supplier<BlockEntityType<ChuteBlockEntity>> CHUTE =
         BLOCK_ENTITIES.register("chute", () ->
             new BlockEntityType<>(ChuteBlockEntity::new, false, ModBlocks.CHUTE.get())

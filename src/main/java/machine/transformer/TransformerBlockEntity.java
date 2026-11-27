@@ -79,25 +79,43 @@ public class TransformerBlockEntity extends MachineBlockEntity implements Energy
         @Override public EUVoltage getVoltage() { return getOutputVoltage(); }
     };
 
+    private final EUVoltage[] tiers;
+    private final int amperes;
+    private final String name;
+
     public TransformerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TRANSFORMER.get(), pos, state);
+        this(ModBlockEntities.TRANSFORMER.get(), pos, state, OUTPUT_TIERS, 4, "变压器");
     }
 
-    public EUVoltage getOutputVoltage() { return OUTPUT_TIERS[tierIndex]; }
+    protected TransformerBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state,
+                                     EUVoltage[] tiers, int amperes, String name) {
+        super(type, pos, state);
+        this.tiers = tiers;
+        this.amperes = amperes;
+        this.name = name;
+    }
+
+    public EUVoltage getOutputVoltage() { return tiers[tierIndex]; }
+
+    /** 可选的输出等级 */
+    public EUVoltage[] getOutputTiers() { return tiers.clone(); }
+
+    /** 每 tick 吞吐为输出电压的倍数 */
+    public int getAmperes() { return amperes; }
 
     /** 每 tick 可接收 / 输出的电量上限 */
-    public long getRate() { return getOutputVoltage().getMaxVoltage() * 4; }
+    public long getRate() { return getOutputVoltage().getMaxVoltage() * amperes; }
 
     /** 切换到下一个输出电压等级 */
     public EUVoltage cycleOutput() {
-        tierIndex = (tierIndex + 1) % OUTPUT_TIERS.length;
+        tierIndex = (tierIndex + 1) % tiers.length;
         setChanged();
         return getOutputVoltage();
     }
 
     public void setOutputVoltage(EUVoltage voltage) {
-        for (int i = 0; i < OUTPUT_TIERS.length; i++) {
-            if (OUTPUT_TIERS[i] == voltage) { tierIndex = i; setChanged(); return; }
+        for (int i = 0; i < tiers.length; i++) {
+            if (tiers[i] == voltage) { tierIndex = i; setChanged(); return; }
         }
         throw new IllegalArgumentException("Unsupported transformer output: " + voltage);
     }
@@ -162,7 +180,7 @@ public class TransformerBlockEntity extends MachineBlockEntity implements Energy
         return hit;
     }
 
-    @Override public String getMachineName() { return "变压器"; }
+    @Override public String getMachineName() { return name; }
 
     @Override public EUEnergyStorage getEnergyStorage() { return storage; }
 
@@ -185,6 +203,6 @@ public class TransformerBlockEntity extends MachineBlockEntity implements Energy
         super.loadAdditional(input);
         energy = Math.max(0, input.getLongOr("energy", 0));
         int tier = input.getIntOr("tier", 0);
-        tierIndex = tier >= 0 && tier < OUTPUT_TIERS.length ? tier : 0;
+        tierIndex = tier >= 0 && tier < tiers.length ? tier : 0;
     }
 }

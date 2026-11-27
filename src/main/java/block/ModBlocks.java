@@ -124,6 +124,8 @@ public class ModBlocks {
         InductionFurnaceBlock::new, machineProperties());
     public static final DeferredBlock<TransformerBlock> TRANSFORMER = BLOCKS.registerBlock("transformer",
         TransformerBlock::new, machineProperties());
+    public static final DeferredBlock<EvTransformerBlock> EV_TRANSFORMER = BLOCKS.registerBlock("ev_transformer",
+        EvTransformerBlock::new, machineProperties());
     public static final DeferredBlock<ChuteBlock> CHUTE = BLOCKS.registerBlock("chute",
         ChuteBlock::new, () -> machineProperties().get().destroyTime(2.0f).noOcclusion());
     public static final DeferredBlock<ConveyorBlock> CONVEYOR_II = BLOCKS.registerBlock("conveyor_ii", ConveyorBlock::new, () -> machineProperties().get().noOcclusion());

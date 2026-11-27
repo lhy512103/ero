@@ -1,7 +1,8 @@
 {
   "type": "iuce:standard_crafting",
   "input": [
-    "iuce:gold_cable",
+    "iuce:insulated_gold_cable",
+    "iuce:rubber",
     "iuce:rubber"
   ],
   "result": { "id": "iuce:insulated_ev_cable", "count": 1 }

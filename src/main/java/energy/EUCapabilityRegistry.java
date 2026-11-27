@@ -34,6 +34,7 @@ public final class EUCapabilityRegistry {
 
         // 储能箱
         register(event, ModBlockEntities.TRANSFORMER.get());
+        register(event, ModBlockEntities.EV_TRANSFORMER.get());
         register(event, ModBlockEntities.BATBOX.get());
         register(event, ModBlockEntities.CESU.get());
         register(event, ModBlockEntities.MFE.get());

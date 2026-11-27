@@ -60,6 +60,7 @@ public final class RegressionTests {
         TESTS.put("live_high_tier_energy", RegressionTests::liveHighTier);
         TESTS.put("transformer_storage_rules", RegressionTests::transformerStorage);
         TESTS.put("transformer_wet_shock", RegressionTests::transformerShock);
+        TESTS.put("ev_transformer_step_down", RegressionTests::evTransformer);
         TESTS.put("upgrade_install_and_stacking", RegressionTests::upgrades);
         TESTS.put("multiblock_panels", RegressionTests::multiblockPanels);
         MachineTests.register(TESTS);
@@ -345,6 +346,32 @@ public final class RegressionTests {
             check(helper, energy(sink).getEnergyStored() == 0, "MV transformer output must not charge an LV storage unit");
             long total = energy(source).getEnergyStored() + transformer.getEnergyStorage().getEnergyStored() + energy(batbox).getEnergyStored();
             check(helper, total == 50000, "Transforming must conserve energy exactly, got " + total);
+            helper.succeed();
+        });
+    }
+    /** The EV transformer steps EV down to HV at sixteen times the output voltage and only accepts higher inputs. */
+    private static void evTransformer(GameTestHelper helper) {
+        var source = machine(helper, 1, ModBlocks.MFSU.get());
+        var transformer = (machine.transformer.TransformerBlockEntity) machine(helper, 2, ModBlocks.EV_TRANSFORMER.get());
+        var target = machine(helper, 3, ModBlocks.MFE.get());
+        var other = machine(helper, 5, ModBlocks.MFSU.get());
+        var same = (machine.transformer.TransformerBlockEntity) machine(helper, 6, ModBlocks.EV_TRANSFORMER.get());
+        same.setOutputVoltage(energy.EUVoltage.EV);
+        check(helper, transformer.getOutputVoltage() == energy.EUVoltage.HV, "EV transformer must default to HV output");
+        check(helper, transformer.getRate() == energy.EUVoltage.HV.getMaxVoltage() * 16, "EV transformer must pass sixteen amperes");
+        check(helper, same.getRate() == energy.EUVoltage.EV.getMaxVoltage() * 16, "EV output must pass sixteen amperes");
+        boolean rejected = false;
+        try { same.setOutputVoltage(energy.EUVoltage.LV); } catch (IllegalArgumentException e) { rejected = true; }
+        check(helper, rejected, "EV transformer must not offer LV output");
+        check(helper, same.cycleOutput() == energy.EUVoltage.HV && same.cycleOutput() == energy.EUVoltage.EV, "EV transformer must cycle between HV and EV");
+        energy(source).setEnergy(1000000);
+        energy(other).setEnergy(1000000);
+        helper.runAfterDelay(40, () -> {
+            check(helper, energy(target).getEnergyStored() > 0, "EV transformer must charge an HV storage unit from EV");
+            check(helper, same.getEnergyStorage().getEnergyStored() == 0, "EV storage must not push into an EV-output transformer");
+            long total = energy(source).getEnergyStored() + transformer.getEnergyStorage().getEnergyStored() + energy(target).getEnergyStored();
+            check(helper, total == 1000000, "EV transforming must conserve energy exactly, got " + total);
+            check(helper, helper.getBlockState(new BlockPos(2, 1, 1)).getValue(MachineBlock.RUNNING), "Working EV transformer must show its active state");
             helper.succeed();
         });
     }

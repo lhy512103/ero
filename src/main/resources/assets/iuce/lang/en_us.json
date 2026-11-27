@@ -292,6 +292,7 @@
   "item.iuce.magnet": "Magnet",
   "item.iuce.electrode": "Electrode",
   "block.iuce.transformer": "Transformer",
+  "block.iuce.ev_transformer": "EV Transformer",
   "message.iuce.transformer.output": "Output: %s (%s EU/t), throughput %s EU/t",
   "death.attack.iuce.electric": "%1$s was electrocuted",
   "death.attack.iuce.electric.player": "%1$s was electrocuted whilst fighting %2$s",
