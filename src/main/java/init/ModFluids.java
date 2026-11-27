@@ -121,7 +121,16 @@ public class ModFluids {
         gas("associated_gas", 0xFFC9C2A8),
         gas("methane", 0xFFD4DCE4),
         gas("ethane", 0xFFE0D8C4),
-        gas("propane", 0xFFE8D2A6));
+        gas("propane", 0xFFE8D2A6),
+        liquid("desalted_light_crude", 0xFF5A4630),
+        liquid("desalted_heavy_crude", 0xFF221B14),
+        liquid("hot_light_crude", 0xFF7A4A24),
+        liquid("hot_heavy_crude", 0xFF3A2416),
+        liquid("salty_wastewater", 0xFF8A9A88),
+        gas("refinery_gas", 0xFFD8CFB4),
+        liquid("naphtha", 0xFFE6D28A),
+        liquid("diesel", 0xFFC99A3A),
+        liquid("atmospheric_residue", 0xFF0F0C0A));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

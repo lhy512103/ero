@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "atmospheric_column_small",
+  "time": 100,
+  "energy": 25600,
+  "fluids": [
+    {
+      "fluid": "iuce:hot_light_crude",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:refinery_gas",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:naphtha",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:diesel",
+      "amount": 350
+    },
+    {
+      "fluid": "iuce:atmospheric_residue",
+      "amount": 250
+    }
+  ]
+}

@@ -221,6 +221,12 @@
 212. Added: An HV Gas Processing Unit that splits 1000 mB of associated gas every 5 seconds into 650 mB methane, 200 mB ethane and 150 mB propane.
 213. Added: Methane, ethane and propane gases.
 214. Added: A Gas Processing Unit page in the guide's Petrochemicals chapter.
+215. Added: An HV Desalter that washes 1000 mB of light or heavy crude oil with 50 mB of process water every 2.5 seconds into desalted crude and salty wastewater.
+216. Added: An HV Fired Heater that heats 1000 mB of desalted crude every 2.5 seconds by burning 100 mB of refinery gas, methane or associated gas.
+217. Added: An HV Atmospheric Column (Small) that splits 1000 mB of hot crude every 5 seconds into refinery gas, naphtha, diesel and atmospheric residue.
+218. Added: Light crude yields more naphtha and diesel, while heavy crude turns mostly into atmospheric residue.
+219. Added: Desalted and hot crude oils, salty wastewater, refinery gas, naphtha, diesel and atmospheric residue fluids.
+220. Added: Desalter, Fired Heater and Atmospheric Column (Small) pages in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -439,3 +445,9 @@
 212. 新增：HV 天然气处理装置，每 5 秒把 1000 mB 伴生气分成 650 mB 甲烷、200 mB 乙烷和 150 mB 丙烷。
 213. 新增：甲烷、乙烷和丙烷三种气体。
 214. 新增：指南「石油化工」分类新增天然气处理装置页面。
+215. 新增：HV 电脱盐罐，每 2.5 秒用 50 mB 工艺水洗涤 1000 mB 轻质或重质原油，产出脱盐原油和含盐污水。
+216. 新增：HV 加热炉，每 2.5 秒烧 100 mB 炼厂气、甲烷或伴生气，把 1000 mB 脱盐原油加热成热原油。
+217. 新增：HV 常压塔（小），每 5 秒把 1000 mB 热原油分成炼厂气、石脑油、柴油和常压渣油。
+218. 新增：轻质原油产出更多石脑油和柴油，重质原油大半变成常压渣油。
+219. 新增：脱盐原油、热原油、含盐污水、炼厂气、石脑油、柴油和常压渣油等流体。
+220. 新增：指南「石油化工」分类新增电脱盐罐、加热炉和常压塔（小）页面。

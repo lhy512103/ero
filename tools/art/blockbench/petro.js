@@ -8,9 +8,15 @@
 //                 the weir into the oil bay, the inlet and three colour-tagged outlets.
 // gas_processing_unit  column-shell front: a tray column behind a tall window, the frosted cold box
 //                 and the methane, ethane and propane outlets.
+// desalter        tank-shell front: copper bushings over an electrode grid in the crude, brine below,
+//                 a voltmeter and the desalted-crude and brine outlets.
+// fired_heater    box-casing front: convection tubes under the stack, radiant tubes before the burner
+//                 flames, and the fuel-gas header.
+// atmospheric_column_small  column-shell front: trays over the residue pool behind a narrow window and
+//                 four colour-tagged side draws (refinery gas, naphtha, diesel, residue).
 (function () {
     const A = window.IUCEArt, I = window.IUCEItems;
-    const { rng, mix, light, dark, STEEL, FRAME, HOT } = A;
+    const { rng, mix, light, dark, STEEL, FRAME, HOT, COPPER } = A;
 
     const SHALE = [[34, 30, 28], [52, 46, 40], [72, 64, 56], [96, 86, 74], [124, 112, 96]];
     const OIL = [150, 92, 34];
@@ -203,6 +209,105 @@
         return 'gas unit: 2 textures';
     }
 
+    // ---- N2 refinery: desalter, fired heater, small atmospheric column
+
+    const SALTY = [138, 154, 136], SPARK = [196, 226, 255];
+    const REFGAS = [216, 207, 180], NAPHTHA = [230, 210, 138], DIESEL = [201, 154, 58], RESIDUE = [52, 40, 30];
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the desalter front on the tank shell:
+    // two copper bushings on top feed an electrode grid hanging in the crude behind the sight window,
+    // with brine settling under it; running, sparks jump below the grid and water drops sink. The
+    // voltmeter, the desalted-crude and brine outlet tags and the lamp sit under the window.
+    function desalterFront(g, f, on) {
+        A.vessel(g, 93, [1, 14]);
+        for (const x of [5, 10]) { g.px(x, 0, COPPER[3]); g.px(x, 1, COPPER[2]); g.px(x, 2, COPPER[1]); }
+        A.recess(g, 2, 3, 13, 8);
+        for (let x = 3; x <= 12; x++) for (let y = 4; y <= 7; y++) {
+            let c = y === 4 ? light(CRUDE, 0.22) : y === 7 ? SALTY : CRUDE;
+            if (y === 5 && x % 2 === 1) c = STEEL[3];
+            if (y === 7 && (x + (on ? f : 0)) % 4 === 0) c = mix(CRUDE, SALTY, 0.5);
+            g.px(x, y, c);
+        }
+        A.pipeH(g, 0, 1, 5);
+        if (on) {
+            g.px(3 + (f * 3) % 10, 6, SPARK);
+            if (f % 2) g.px(3 + (f * 7 + 4) % 10, 6, light(SPARK, 0.4));
+            for (let k = 0; k < 3; k++) if ((f + k * 3) % 4 === 0) g.px(4 + k * 3, 6, light(SALTY, 0.25));
+        }
+        A.glare(g, 12, 4);
+        A.gauge(g, 4, 11, on ? 0.7 : 0.05);
+        for (const [x, c] of [[8, light(CRUDE, 0.15)], [10, SALTY]]) {
+            g.px(x, 10, STEEL[4]); g.px(x, 11, c); g.px(x, 12, dark(c, 0.35));
+        }
+        A.lamp(g, 12, 11, on);
+    }
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the fired heater front on the box
+    // casing: the finned convection tubes under the stack at the top, the firebox with three radiant
+    // tubes standing in front of the burner flames, and the fuel-gas header under it; running, the
+    // flames flicker at different heights and the tubes glow.
+    function heaterFront(g, f, on) {
+        A.casing(g, 121);
+        A.recess(g, 4, 1, 11, 3, [40, 36, 34]);
+        for (let x = 5; x <= 10; x++) g.px(x, 2, x % 2 ? STEEL[3] : STEEL[1]);
+        const BACK = [36, 24, 20];
+        A.recess(g, 2, 4, 13, 11, BACK);
+        for (let x = 3; x <= 12; x++) {
+            const h = on ? 2 + (x * 7 + f * 3) % 4 : 0;
+            for (let y = 5; y <= 10; y++) {
+                const d = 10 - y;
+                let c = on ? mix(BACK, HOT[4], 0.6) : BACK;
+                if (d < h) c = HOT[d < 1 ? 0 : d < 2 ? 1 : d < h - 1 ? 2 : 3];
+                g.px(x, y, c);
+            }
+        }
+        for (let x = 3; x <= 12; x++) g.px(x, 5, x % 2 ? STEEL[2] : STEEL[1]);
+        for (const x of [4, 7, 10]) for (let y = 6; y <= 10; y++) {
+            g.px(x, y, on ? mix(STEEL[2], HOT[2], 0.3 + 0.15 * ((y + f) % 2)) : STEEL[2]);
+        }
+        A.pipeH(g, 4, 10, 12);
+        for (const x of [5, 8]) g.px(x, 11, on ? HOT[1] : FRAME[0]);
+        A.lamp(g, 12, 13, on);
+    }
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the small atmospheric column on the
+    // column shell: trays behind a narrow window with the residue pool at the bottom, the lower trays
+    // glowing and vapour rising while running; four side draws on the right, top to bottom refinery
+    // gas, naphtha, diesel and atmospheric residue, each tagged in its colour.
+    function atmColumnFront(g, f, on) {
+        A.columnBase(g);
+        A.recess(g, 2, 2, 7, 13);
+        for (let y = 3; y <= 12; y++) for (let x = 3; x <= 6; x++) {
+            const tray = y % 2 === 0 && y <= 10;
+            const downcomer = x === ((y / 2) % 2 ? 6 : 3);
+            let c = mix(A.GLASS, [70, 86, 96], 0.15 + (12 - y) * 0.03);
+            if (on) c = mix(c, HOT[3], Math.max(0, (y - 6) / 6) * 0.5);
+            if (tray && !downcomer) c = STEEL[3];
+            if (y === 12) c = on && (x + f) % 3 === 0 ? mix(RESIDUE, HOT[3], 0.4) : RESIDUE;
+            g.px(x, y, c);
+        }
+        if (on) for (const [k, y] of [[0, 3], [1, 5], [2, 7], [3, 9], [0, 11]]) {
+            g.px(3 + (f + k * 2 + y) % 4, y, light(REFGAS, 0.3));
+        }
+        A.glare(g, 3, 3);
+        for (const [y, c] of [[2, REFGAS], [5, NAPHTHA], [8, DIESEL], [11, [96, 74, 56]]]) {
+            A.pipeH(g, 8, 10, y);
+            g.rect(11, y, 12, y + 1, c); g.px(11, y, light(c, 0.2)); g.px(12, y + 1, dark(c, 0.35));
+        }
+        A.lamp(g, 9, 13, on);
+        g.rect(0, 0, 0, 15, FRAME[1]); g.rect(15, 0, 15, 15, FRAME[0]);
+    }
+
+    // Writes only the three N2 refinery machines' idle fronts and their 8-frame running strips.
+    function refinery() {
+        for (const [id, draw] of [['desalter', desalterFront], ['fired_heater', heaterFront],
+                                  ['atmospheric_column_small', atmColumnFront]]) {
+            A.save(A.paint(g => draw(g, 0, false)), 'block/machine/process/' + id + '_front.png');
+            A.save(A.paint((g, f) => draw(g, f, true), 8), 'block/machine/process/' + id + '_front_active.png', 2);
+        }
+        return 'refinery: 6 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -212,9 +317,11 @@
         const ss = A.paint(spentShale); A.save(ss, 'item/component/spent_shale.png');
         separator();
         gasUnit();
-        return 'petro: 8 textures';
+        refinery();
+        return 'petro: 14 textures';
     }
 
-    window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit, all };
+    window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit,
+                         desalterFront, heaterFront, atmColumnFront, refinery, all };
     return 'petro loaded';
 })();

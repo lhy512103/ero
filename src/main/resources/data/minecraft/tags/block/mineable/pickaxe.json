@@ -187,6 +187,9 @@
     "iuce:steel_ladder",
     "iuce:retort_furnace",
     "iuce:three_phase_separator",
-    "iuce:gas_processing_unit"
+    "iuce:gas_processing_unit",
+    "iuce:atmospheric_column_small",
+    "iuce:desalter",
+    "iuce:fired_heater"
   ]
 }

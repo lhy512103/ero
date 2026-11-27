@@ -667,6 +667,15 @@
   "fluid_type.iuce.methane": "甲烷",
   "fluid_type.iuce.ethane": "乙烷",
   "fluid_type.iuce.propane": "丙烷",
+  "fluid_type.iuce.desalted_light_crude": "脱盐轻质原油",
+  "fluid_type.iuce.desalted_heavy_crude": "脱盐重质原油",
+  "fluid_type.iuce.hot_light_crude": "热轻质原油",
+  "fluid_type.iuce.hot_heavy_crude": "热重质原油",
+  "fluid_type.iuce.salty_wastewater": "含盐污水",
+  "fluid_type.iuce.refinery_gas": "炼厂气",
+  "fluid_type.iuce.naphtha": "石脑油",
+  "fluid_type.iuce.diesel": "柴油",
+  "fluid_type.iuce.atmospheric_residue": "常压渣油",
   "block.iuce.process_design_table": "工艺设计台",
   "gui.iuce.design.grade.1": "注塑级",
   "gui.iuce.design.grade.2": "薄膜级",
@@ -877,5 +886,8 @@
   "gui.iuce.multiblock.store_ready": "仓内数量足够补齐",
   "block.iuce.retort_furnace": "干馏炉",
   "block.iuce.three_phase_separator": "三相分离器",
-  "block.iuce.gas_processing_unit": "天然气处理装置"
+  "block.iuce.gas_processing_unit": "天然气处理装置",
+  "block.iuce.atmospheric_column_small": "常压塔（小）",
+  "block.iuce.desalter": "电脱盐罐",
+  "block.iuce.fired_heater": "加热炉"
 }

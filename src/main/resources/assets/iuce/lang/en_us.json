@@ -667,6 +667,15 @@
   "fluid_type.iuce.methane": "Methane",
   "fluid_type.iuce.ethane": "Ethane",
   "fluid_type.iuce.propane": "Propane",
+  "fluid_type.iuce.desalted_light_crude": "Desalted Light Crude Oil",
+  "fluid_type.iuce.desalted_heavy_crude": "Desalted Heavy Crude Oil",
+  "fluid_type.iuce.hot_light_crude": "Hot Light Crude Oil",
+  "fluid_type.iuce.hot_heavy_crude": "Hot Heavy Crude Oil",
+  "fluid_type.iuce.salty_wastewater": "Salty Wastewater",
+  "fluid_type.iuce.refinery_gas": "Refinery Gas",
+  "fluid_type.iuce.naphtha": "Naphtha",
+  "fluid_type.iuce.diesel": "Diesel",
+  "fluid_type.iuce.atmospheric_residue": "Atmospheric Residue",
   "block.iuce.process_design_table": "Process Design Table",
   "gui.iuce.design.grade.1": "Injection grade",
   "gui.iuce.design.grade.2": "Film grade",
@@ -877,5 +886,8 @@
   "gui.iuce.multiblock.store_ready": "Enough in the store to finish",
   "block.iuce.retort_furnace": "Retort Furnace",
   "block.iuce.three_phase_separator": "Three-Phase Separator",
-  "block.iuce.gas_processing_unit": "Gas Processing Unit"
+  "block.iuce.gas_processing_unit": "Gas Processing Unit",
+  "block.iuce.atmospheric_column_small": "Atmospheric Column (Small)",
+  "block.iuce.desalter": "Desalter",
+  "block.iuce.fired_heater": "Fired Heater"
 }

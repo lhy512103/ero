@@ -61,6 +61,72 @@
         8000,
         8000
       ]
+    },
+    {
+      "id": "desalter",
+      "name_en": "Desalter",
+      "name_zh": "电脱盐罐",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "fired_heater",
+      "name_en": "Fired Heater",
+      "name_zh": "加热炉",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "atmospheric_column_small",
+      "name_en": "Atmospheric Column (Small)",
+      "name_zh": "常压塔（小）",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000,
+        8000
+      ]
     }
   ]
 }
