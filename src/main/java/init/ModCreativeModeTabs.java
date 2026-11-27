@@ -126,6 +126,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.RUBBER_SAPLING,
         // 工具
         ModItems.GUIDE,
+        ModItems.SEISMIC_SCANNER,
         ModItems.CUTTER,
         ModItems.FORGE_HAMMER,
         ModItems.TREETAP,

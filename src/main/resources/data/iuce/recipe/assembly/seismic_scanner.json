@@ -1,0 +1,9 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    ["", "iuce:advanced_circuit", ""],
+    ["minecraft:iron_ingot", "minecraft:redstone", "minecraft:iron_ingot"],
+    ["", "minecraft:iron_ingot", ""]
+  ],
+  "result": { "id": "iuce:seismic_scanner", "count": 1 }
+}

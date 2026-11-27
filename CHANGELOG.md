@@ -201,6 +201,7 @@
 192. Changed: The parallel count is hidden on machines without parallel processing.
 193. Added: The multiblock status tab shows a placement bar, a run-history line chart for the last minute and a stored-energy pie chart.
 194. Added: EV insulated cable and EV energy hatch, letting large machines run up to 256 operations in parallel.
+195. Added: Underground oil reservoirs in about one chunk in twelve, and a Seismic Scanner that maps them in a 9×9 chunk area.
 
 ### 中文
 
@@ -399,3 +400,4 @@
 192. 优化：没有并行的机器不再显示并行数。
 193. 新增：多方块状态页显示结构放置进度条、最近一分钟运行折线图和储能饼图。
 194. 新增：绝缘超高压导线与 EV 能源仓，大机器最多可并行 256 份。
+195. 新增：约十二分之一的区块地下有油藏，地震勘探仪可显示周围 9×9 区块的油藏分布。
