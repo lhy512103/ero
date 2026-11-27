@@ -106,6 +106,9 @@ public class ModMenus {
                 (machine.workbench.IndustrialWorkbenchBlockEntity) inv.player.level().getBlockEntity(data.readBlockPos()))
         ));
 
+    public static final Supplier<MenuType<item.SeismicMenu>> SEISMIC_SCANNER =
+        MENUS.register("seismic_scanner", () -> IMenuTypeExtension.create(item.SeismicMenu::new));
+
     public static final Supplier<MenuType<block.CrateMenu>> CRATE =
         MENUS.register("crate", () -> new MenuType<>(block.CrateMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 }

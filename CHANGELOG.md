@@ -205,6 +205,7 @@
 196. Added: Large machines burst a short flare of flame and smoke from their top when they start or stop.
 197. Added: An EV Transformer that steps IV and EV power down to HV or EV with sixteen times the output voltage per tick.
 198. Changed: Insulated EV cable is now made from insulated gold cable and two rubber, so it no longer shares a recipe with insulated gold cable.
+199. Changed: The Seismic Scanner now opens a map screen with a 9×9 chunk heat map, your heading, the richest chunk, a legend and per-chunk details on hover.
 
 ### 中文
 
@@ -407,3 +408,4 @@
 196. 新增：大机器开工或停工时，顶部会喷出短暂的火炬火焰和烟雾。
 197. 新增：EV 变压器，可把 IV、EV 电源降到 HV 或 EV，每 tick 吞吐为输出电压的 16 倍。
 198. 优化：绝缘超高压导线改用绝缘金导线加两块橡胶合成，不再与绝缘金导线共用同一配方。
+199. 优化：地震勘探仪改为打开地图界面，显示 9×9 区块油藏热图、玩家朝向、最富区块与图例，鼠标悬停可查看区块详情。

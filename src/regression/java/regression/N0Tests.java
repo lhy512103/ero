@@ -16,6 +16,49 @@ final class N0Tests {
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("ev_energy_hatch_tier", N0Tests::evHatch);
         tests.put("oil_reservoir_draw_and_floor", N0Tests::oil);
+        tests.put("seismic_survey_snapshot", N0Tests::survey);
+    }
+
+    /** The scanner's survey matches the reservoirs, survives the trip to the client, and ranks reserves. */
+    private static void survey(GameTestHelper helper) {
+        var level = helper.getLevel();
+        long seed = level.getSeed();
+        ChunkPos centre = null;
+        for (int x = 600; x < 1000 && centre == null; x++)
+            if (OilReservoirData.natural(seed, new ChunkPos(x, -40)) != null) centre = new ChunkPos(x, -40);
+        helper.assertTrue(centre != null, "No reservoir in 400 chunks");
+        var data = OilReservoirData.get(level);
+        data.draw(level, centre, 1000);
+        var survey = item.SeismicMenu.Survey.scan(level, centre);
+        int n = item.SeismicMenu.Survey.SIZE, r = n / 2, middle = survey.index(r, r);
+        var here = data.current(level, centre);
+        helper.assertTrue(survey.cx() == centre.x() && survey.cz() == centre.z(), "Survey must be centred on the player's chunk");
+        helper.assertTrue(survey.type(middle) == here.type().ordinal() && survey.amount(middle) == here.amount()
+            && survey.floor(middle) == here.floor(), "Survey must report what is left after pumping");
+        int reservoirs = 0;
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+            var expected = data.current(level, new ChunkPos(centre.x() + i - r, centre.z() + j - r));
+            int index = survey.index(i, j);
+            helper.assertTrue((expected == null) == (survey.type(index) < 0), "Survey cell " + i + "," + j + " disagrees with the reservoir map");
+            if (expected != null) reservoirs++;
+        }
+        int best = survey.best();
+        helper.assertTrue(best >= 0, "Survey with " + reservoirs + " reservoirs must name the richest");
+        for (int index = 0; index < n * n; index++)
+            helper.assertTrue(survey.type(index) < 0 || survey.amount(index) <= survey.amount(best), "Richest chunk must hold the largest reserve");
+        var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        survey.write(buf);
+        var copy = item.SeismicMenu.Survey.read(buf);
+        helper.assertTrue(buf.readableBytes() == 0, "Survey must read back everything it wrote");
+        helper.assertTrue(copy.cx() == survey.cx() && copy.cz() == survey.cz()
+            && java.util.Arrays.equals(copy.types(), survey.types())
+            && java.util.Arrays.equals(copy.amounts(), survey.amounts())
+            && java.util.Arrays.equals(copy.floors(), survey.floors()), "Survey must survive the trip to the client");
+        helper.assertTrue(item.SeismicMenu.Survey.tier(100_000, 100_000) == 0, "A reservoir at its floor must show as spent");
+        helper.assertTrue(item.SeismicMenu.Survey.tier(2_500_000, 100_000) == 1
+            && item.SeismicMenu.Survey.tier(5_000_000, 250_000) == 2
+            && item.SeismicMenu.Survey.tier(9_000_000, 450_000) == 3, "Reserve tiers must rise with what is left");
+        helper.succeed();
     }
 
     private static void evHatch(GameTestHelper helper) {
