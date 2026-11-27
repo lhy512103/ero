@@ -105,6 +105,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> CRATE = registerBlockItem(ModBlocks.CRATE);
     public static final DeferredItem<BlockItem> ROCK_SALT_ORE = registerBlockItem(ModBlocks.ROCK_SALT_ORE);
     public static final DeferredItem<BlockItem> LIMESTONE = registerBlockItem(ModBlocks.LIMESTONE);
+    public static final DeferredItem<BlockItem> OIL_SHALE = registerBlockItem(ModBlocks.OIL_SHALE);
     public static final DeferredItem<BlockItem> AIR_COMPRESSOR = registerBlockItem(ModBlocks.AIR_COMPRESSOR);
     public static final DeferredItem<BlockItem> CONVEYOR_II = registerBlockItem(ModBlocks.CONVEYOR_II);
     public static final DeferredItem<BlockItem> LOGISTICS_PORT_II = registerBlockItem(ModBlocks.LOGISTICS_PORT_II);

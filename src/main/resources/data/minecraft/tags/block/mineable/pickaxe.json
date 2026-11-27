@@ -138,6 +138,7 @@
     "iuce:crate",
     "iuce:rock_salt_ore",
     "iuce:limestone",
+    "iuce:oil_shale",
     "iuce:air_compressor",
     "iuce:coagulation_tank",
     "iuce:compounding_extruder",
@@ -182,6 +183,7 @@
     "iuce:tank_shell",
     "iuce:gas_output_hatch",
     "iuce:graphite_electrode",
-    "iuce:steel_ladder"
+    "iuce:steel_ladder",
+    "iuce:retort_furnace"
   ]
 }

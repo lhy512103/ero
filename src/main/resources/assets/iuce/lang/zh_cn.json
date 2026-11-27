@@ -297,6 +297,8 @@
   "death.attack.iuce.electric": "%1$s 触电身亡",
   "death.attack.iuce.electric.player": "%1$s 在与 %2$s 战斗时触电身亡",
   "item.iuce.seismic_scanner": "地震勘探仪",
+  "block.iuce.oil_shale": "油页岩",
+  "item.iuce.spent_shale": "页岩渣",
   "oil.iuce.light": "轻质原油",
   "oil.iuce.heavy": "重质原油",
   "oil.iuce.gassy": "含气原油",
@@ -654,6 +656,7 @@
   "fluid_type.iuce.lactide_mother_liquor": "丙交酯母液",
   "fluid_type.iuce.pla_melt_injection": "聚乳酸熔体·注塑级",
   "fluid_type.iuce.pla_melt_film": "聚乳酸熔体·薄膜级",
+  "fluid_type.iuce.shale_oil": "页岩油",
   "block.iuce.process_design_table": "工艺设计台",
   "gui.iuce.design.grade.1": "注塑级",
   "gui.iuce.design.grade.2": "薄膜级",
@@ -857,5 +860,6 @@
   "gui.iuce.multiblock.store_wrong": "有 %s 个位置放错了方块",
   "gui.iuce.multiblock.store_done": "已全部装好",
   "gui.iuce.multiblock.store_missing": "还缺 %s 个",
-  "gui.iuce.multiblock.store_ready": "仓内数量足够补齐"
+  "gui.iuce.multiblock.store_ready": "仓内数量足够补齐",
+  "block.iuce.retort_furnace": "干馏炉"
 }

@@ -1,0 +1,20 @@
+---
+title: 石油化工总览
+category: petro
+order: 10
+icon: iuce:seismic_scanner
+items: iuce:seismic_scanner
+---
+
+石油化工从找油开始：先用地震勘探仪找到油藏，再用抽油机把井液抽上来，分离成原油和伴生气，最后送去炼油和裂解。
+
+还没找到油藏时，可以先用干馏炉从油页岩里炼出页岩油，把后面的炼油线跑起来。
+
+{flow: iuce:oil_shale -> @iuce:retort_furnace -> iuce:spent_shale}
+
+## 本章页面
+
+{cards: petro/retort_furnace}
+
+> [!TIP]
+> 地震勘探仪右键打开以自己为中心 9×9 区块的储量图，最富的区块会闪烁标出。

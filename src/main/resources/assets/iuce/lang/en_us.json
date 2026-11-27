@@ -297,6 +297,8 @@
   "death.attack.iuce.electric": "%1$s was electrocuted",
   "death.attack.iuce.electric.player": "%1$s was electrocuted whilst fighting %2$s",
   "item.iuce.seismic_scanner": "Seismic Scanner",
+  "block.iuce.oil_shale": "Oil Shale",
+  "item.iuce.spent_shale": "Spent Shale",
   "oil.iuce.light": "Light crude",
   "oil.iuce.heavy": "Heavy crude",
   "oil.iuce.gassy": "Gas-rich crude",
@@ -654,6 +656,7 @@
   "fluid_type.iuce.lactide_mother_liquor": "Lactide Mother Liquor",
   "fluid_type.iuce.pla_melt_injection": "Pla Melt Injection",
   "fluid_type.iuce.pla_melt_film": "Pla Melt Film",
+  "fluid_type.iuce.shale_oil": "Shale Oil",
   "block.iuce.process_design_table": "Process Design Table",
   "gui.iuce.design.grade.1": "Injection grade",
   "gui.iuce.design.grade.2": "Film grade",
@@ -857,5 +860,6 @@
   "gui.iuce.multiblock.store_wrong": "%s wrong blocks in the way",
   "gui.iuce.multiblock.store_done": "All placed",
   "gui.iuce.multiblock.store_missing": "Missing %s",
-  "gui.iuce.multiblock.store_ready": "Enough in the store to finish"
+  "gui.iuce.multiblock.store_ready": "Enough in the store to finish",
+  "block.iuce.retort_furnace": "Retort Furnace"
 }

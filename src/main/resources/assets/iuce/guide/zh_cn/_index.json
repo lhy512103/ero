@@ -8,6 +8,7 @@
     {"id": "machines", "title": "机器", "icon": "iuce:macerator"},
     {"id": "automation", "title": "升级与自动化", "icon": "iuce:overclocker_upgrade"},
     {"id": "advanced", "title": "进阶", "icon": "iuce:advanced_circuit"},
-    {"id": "plastic", "title": "塑料工业", "icon": "iuce:pla_injection_pellet"}
+    {"id": "plastic", "title": "塑料工业", "icon": "iuce:pla_injection_pellet"},
+    {"id": "petro", "title": "石油化工", "icon": "iuce:retort_furnace"}
   ]
 }

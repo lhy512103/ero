@@ -126,7 +126,7 @@ TERMINAL = set(STATION.values()) | {
     "bagasse", "distillers_grains",
 }
 # Obtained from the world rather than from a recipe.
-WORLD_SOURCES = {"rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
+WORLD_SOURCES = {"oil_shale", "rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
 # Registered but intentionally unobtainable / not shown.
 NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source", "structure_manual"}
 # Process machines that only take fluids away (venting, flaring): no output slot or tank on purpose.

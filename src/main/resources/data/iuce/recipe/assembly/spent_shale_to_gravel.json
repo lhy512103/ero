@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:spent_shale",
+    "iuce:spent_shale",
+    "iuce:spent_shale",
+    "iuce:spent_shale"
+  ],
+  "result": {
+    "id": "minecraft:gravel",
+    "count": 2
+  }
+}

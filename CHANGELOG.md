@@ -206,6 +206,10 @@
 197. Added: An EV Transformer that steps IV and EV power down to HV or EV with sixteen times the output voltage per tick.
 198. Changed: Insulated EV cable is now made from insulated gold cable and two rubber, so it no longer shares a recipe with insulated gold cable.
 199. Changed: The Seismic Scanner now opens a map screen with a 9×9 chunk heat map, your heading, the richest chunk, a legend and per-chunk details on hover.
+200. Added: Oil Shale, a layered rock that forms large veins between Y 40 and Y 120 and often crops out on hillsides.
+201. Added: An MV Retort Furnace that bakes four oil shale into 250 mB of shale oil and three spent shale, with an animated glowing retort bed and oil receiver.
+202. Added: Four spent shale can be crafted into two gravel.
+203. Added: A Petrochemicals chapter in the guide with an overview and a Retort Furnace page.
 
 ### 中文
 
@@ -409,3 +413,7 @@
 197. 新增：EV 变压器，可把 IV、EV 电源降到 HV 或 EV，每 tick 吞吐为输出电压的 16 倍。
 198. 优化：绝缘超高压导线改用绝缘金导线加两块橡胶合成，不再与绝缘金导线共用同一配方。
 199. 优化：地震勘探仪改为打开地图界面，显示 9×9 区块油藏热图、玩家朝向、最富区块与图例，鼠标悬停可查看区块详情。
+200. 新增：油页岩，在 Y 40 到 Y 120 之间成大片矿脉，常在山体岩壁上露头。
+201. 新增：MV 干馏炉，每 4 块油页岩炼出 250 mB 页岩油和 3 份页岩渣，正面有发光的干馏层与油品接收罐动画。
+202. 新增：4 份页岩渣可合成 2 个沙砾。
+203. 新增：指南新增「石油化工」分类，含总览和干馏炉页面。
