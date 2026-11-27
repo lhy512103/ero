@@ -76,6 +76,9 @@ SETTINGS = {
     },
     "bio_ethylene_plant": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "waste_heat_power_plant": {"offset": (0.0, 0.0, 0.0), "tile": True},
+    # One model per tower height; the burner window glows while the tower runs.
+    **{"atmospheric_distillation_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
+       for h in (17, 25, 33, 49)},
     # One four-bar linkage in blocks: crank shaft, beam pivot and the beam's tail pin, crank pin at rest
     # at acos(12 / 132) from straight up. The horse head lifts the carrier by its radius times the swing.
     "pumpjack": {

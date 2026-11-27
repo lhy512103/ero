@@ -75,6 +75,7 @@ public final class GuideStructure {
         return PlantModel.get(switch (machine) {
             case "mill_controller" -> PlantModel.ROLLING_MILL;
             case "plant_controller" -> PlantModel.ORE_PLANT;
+            case "atmospheric_distillation_tower" -> machine + "_" + machineLength;
             default -> machine;
         });
     }

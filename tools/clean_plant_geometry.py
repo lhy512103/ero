@@ -93,7 +93,7 @@ def trim(model):
             elem['to'][0] = elem['origin'][0] + 0.95
     groups, _ = collect_groups(model['outliner'], {group['uuid']: group for group in model['groups']})
     # Spinning groups and repeated sections move against the rest, so their faces are never trimmed against it.
-    moving = (set(SETTINGS[model['name']]['spinners']) | {'tail', 'bay', 'stand'}) if model.get('name') in SETTINGS else set()
+    moving = (set(SETTINGS[model['name']].get('spinners', ())) | {'tail', 'bay', 'stand'}) if model.get('name') in SETTINGS else set()
     frames = [tuple(group for group in groups.get(elem['uuid'], []) if group in moving) for elem in elements]
     glass = {int(tex['id']) for tex in model['textures'] if tex['name'].removesuffix('.png') == 'gt_glass_frame'}
     opaque = [not any(face.get('texture') in glass for face in elem['faces'].values()) for elem in elements]

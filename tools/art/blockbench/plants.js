@@ -1403,6 +1403,64 @@
         }
     };
 
+    // Atmospheric distillation tower, one model per tier height over the layout in tools/gen_plant_layouts.py:
+    // the insulated column with a tray band every four blocks and a ring platform every eight, its dished
+    // head with the gas outlet and the overhead line down to the reflux drum, the fired heater with its
+    // stack and transfer line into the column foot, and a side draw down each flank to the fluid outputs.
+    for (const [height, w, r] of [[17, 9, 2], [25, 11, 3], [33, 11, 3], [49, 13, 4]]) BUILD['atmospheric_distillation_tower_' + height] = function () {
+        const c = w >> 1, X = i => cellX(w, i), cz = c * 16 + 8, R = r * 16 + 6, top = (height - 1) * 16;
+        const fr = shape('frame', false);
+        skid(w, 0, c - 1, 0, 1); skid(w, c + 2, w, 0, 1); skid(w, 0, w, 1, w);
+        ports(w, 'north', 0, { 0: ' '.repeat(c - 1) + 'L@E' });
+        tube('column', 8, cz, R, 16, top, 'insul', { seg: 48, cap: false });
+        band('skirt', 8, cz, R - 1, R + 1.5, 16, 26, 'frame', 48);
+        for (let y = 80; y < top - 8; y += 64) band('tray', 8, cz, R - 0.5, R + 1, y, y + 2, 'pipe', 48);
+        sweep('head', [[8, top, cz], [8, top + 14, cz]], d => R * Math.sqrt(Math.max(0, 1 - (d / 14) ** 2)), 'insul',
+            { seg: 48, noTile: true, extra: [4, 8, 11, 13], capEnds: [] });
+        sweep('nozzle', [[8, top + 12, cz], [8, top + 16, cz]], 3.5, 'gas', { seg: 12, noTile: true });
+        sweep('nozzle', [[8, top + 16, cz], [8, top + 18, cz]], 5.5, 'pipe', { seg: 12, noTile: true, cap: 'flange_gas', capEnds: ['end'] });
+        // Ring platforms with railing posts and brackets, and the ladder up the front to the top one.
+        const platforms = [];
+        for (let p = 5; p < height - 3; p += 8) platforms.push(p);
+        for (const p of platforms) {
+            const y = p * 16, RR = R + 28;
+            band('platform', 8, cz, R, R + 30, y + 13, y + 15, 'grating', 48);
+            const ring = [];
+            for (let k = 0; k <= 24; k++) ring.push([8 + Math.cos(k * Math.PI / 12) * RR, y + 27, cz + Math.sin(k * Math.PI / 12) * RR]);
+            rail(ring);
+            for (let k = 0; k < 8; k++) {
+                const a = k * Math.PI / 4 + Math.PI / 8, cs = Math.cos(a), sn = Math.sin(a);
+                strut('post', [8 + cs * RR, y + 15, cz + sn * RR], [8 + cs * RR, y + 27, cz + sn * RR], 0.8);
+                strut('bracket', [8 + cs * R, y - 10, cz + sn * R], [8 + cs * (R + 26), y + 13, cz + sn * (R + 26)], 1.2);
+            }
+        }
+        ladder(X(c), cz - R - 5, 16, platforms[platforms.length - 1] * 16 + 28);
+        // Reflux drum on two supports at the back left, fed by the overhead line from the head.
+        const dx = X(1) + 8, dz = (w - 3) * 16 + 8;
+        drum('reflux', [dx, 40, (w - 4) * 16 + 3], [dx, 40, (w - 1) * 16 - 3], 7, 'vessel');
+        for (const d of [w - 4, w - 2]) hbeam(fr, [dx, 16, d * 16 + 8], [dx, 33, d * 16 + 8], 10);
+        sweep('overhead', fillet([[8 - R * 0.5, top + 8, cz], [dx, top + 8, cz], [dx, 60, cz], [dx, 60, dz], [dx, 46, dz]], 8, 6), 3, 'insul', { seg: 12 });
+        // Fired heater at the back right: brick firebox, burner glow, stack, transfer line into the column foot.
+        const hx0 = X(w - 3), hz0 = (w - 3) * 16;
+        box(shape('heater', false), [hx0, 16, hz0], [X(w - 1), 64, (w - 1) * 16], { all: 'brick', up: 'deck' }, ['down']);
+        for (const [x, z] of [[hx0, hz0], [X(w - 1), hz0], [hx0, (w - 1) * 16], [X(w - 1), (w - 1) * 16]]) hbeam(fr, [x, 16, z], [x, 66, z], 4);
+        box(shape('glow', false), [hx0 + 4, 24, hz0 - 0.5], [hx0 + 12, 30, hz0], 'glow');
+        tube('stack', X(w - 2) + 8, (w - 2) * 16 + 8, 5, 64, 128, 'pipe', { seg: 16, cap: 'cavity', capEnds: ['end'] });
+        band('stack', X(w - 2) + 8, (w - 2) * 16 + 8, 5, 6.5, 124, 128, 'frame', 16);
+        const ax = hx0 + 2, az = hz0 + 2, len = Math.hypot(ax - 8, az - cz), ux = (8 - ax) / len, uz = (cz - az) / len;
+        sweep('transfer', [[ax, 44, az], [8 - ux * (R - 2), 44, cz - uz * (R - 2)]], 3, 'insul', { seg: 12 });
+        // Side draws: a cut leaves the column half way up on each flank and runs down into its fluid output hatch.
+        const mid = (height >> 1) * 16;
+        for (const [i, side, dir] of [[c - r, 'west', -1], [c + r, 'east', 1]]) {
+            const x0 = X(i), xf = side === 'west' ? x0 : x0 + 16;
+            box(shape('port', false), [x0, 16, c * 16], [x0 + 16, 32, c * 16 + 16], { [side]: 'flange_out', up: 'cabinet_top', all: 'cabinet' }, ['down'], { [side]: true });
+            sweep('nozzle', [[xf, 24, cz], [xf + dir * 4, 24, cz]], 3.5, 'pipe', { seg: 12, noTile: true });
+            sweep('nozzle', [[xf + dir * 4, 24, cz], [xf + dir * 6, 24, cz]], 5.5, 'pipe', { seg: 12, noTile: true, cap: 'flange_out', capEnds: ['end'] });
+            sweep('draw', fillet([[8 + dir * (R - 3), mid, cz - 10], [8 + dir * (R + 3), mid, cz - 10], [8 + dir * (R + 3), 40, cz - 10],
+                [8 + dir * (R - 2), 40, cz - 4], [8 + dir * (R - 2), 31, cz - 4]], 4, 4), 2.2, 'pipe', { seg: 10 });
+        }
+    };
+
     function build(name) {
         const fs = A.fs;
         const texDir = MODELS + name + '_textures/';

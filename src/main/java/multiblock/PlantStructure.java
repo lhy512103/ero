@@ -142,13 +142,15 @@ public final class PlantStructure {
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack");
-    /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. */
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower");
+    /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;
         String id = industrialId(state);
         if (id == null) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? "rolling_mill" : "ore_processing_plant";
-        return MODELLED.contains(id) ? id : null;
+        if (!MODELLED.contains(id)) return null;
+        var tier = tier(state);
+        return tier == null ? id : id + "_" + tier.height();
     }
     private static Definition definition(BlockState state) {
         String id=industrialId(state);
