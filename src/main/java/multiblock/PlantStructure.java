@@ -92,8 +92,8 @@ public final class PlantStructure {
             return switch (this) {
                 case SOCKET -> state.is(ModBlocks.PLANT_CASING.get()) || state.is(ModBlocks.ITEM_INPUT_HATCH.get())
                     || state.is(ModBlocks.ITEM_OUTPUT_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH.get())
-                    || state.is(ModBlocks.ENERGY_HATCH_HV.get());
-                case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get());
+                    || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
+                case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
                 case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV,
                      GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK -> state.is(sample(facing).getBlock());
                 case STAIRS_BACK, STAIRS_FRONT, STAIRS_RIGHT, STAIRS_LEFT -> state.is(ModBlocks.STEEL_STAIRS.get())
@@ -116,8 +116,13 @@ public final class PlantStructure {
     }
 
     private record Definition(int base_y, int minimum, int maximum, int repeat_start, int repeat_size,
-                              java.util.Map<String,List<List<String>>> layouts, List<List<String>> layers) {
-        List<List<String>> layersAt(int length) { return layouts == null ? layers : layouts.get(Integer.toString(length)); }
+                              java.util.Map<String,List<List<String>>> layouts, List<List<String>> layers, String axis) {
+        /** True when the structure grows upwards: its length is its height and layers repeat instead of rows. */
+        boolean vertical() { return "y".equals(axis); }
+        List<List<String>> layersAt(int length) {
+            if (vertical()) return layouts == null ? layers : layouts.getOrDefault(Integer.toString(length), layouts.get(Integer.toString(minimum)));
+            return layouts == null ? layers : layouts.get(Integer.toString(length));
+        }
         int sourceDepth(int depth,int length) {
             if (layouts != null || length == minimum || depth < repeat_start) return depth;
             int extra=length-minimum;
@@ -165,6 +170,21 @@ public final class PlantStructure {
         int length=length(state);
         var layers=d.layersAt(length);
         List<Cell> cells=new ArrayList<>();
+        if(d.vertical()) {
+            boolean exact=d.layouts()!=null && d.layouts().containsKey(Integer.toString(length));
+            for(int y=0;y<length;y++) {
+                var layer=layers.get(exact?y:d.sourceDepth(y,length));
+                for(int depth=0;depth<layer.size();depth++) {
+                    String row=layer.get(depth);
+                    for(int x=0;x<row.length();x++) {
+                        char symbol=row.charAt(x);
+                        if(symbol=='.'||symbol=='@') continue;
+                        cells.add(new Cell(at(origin,facing,depth,x-row.length()/2,y+d.base_y()),Part.values()[Part.SYMBOLS.indexOf(symbol)]));
+                    }
+                }
+            }
+            return List.copyOf(cells);
+        }
         for(int y=0;y<layers.size();y++) for(int depth=0;depth<length;depth++) {
             String row=layers.get(y).get(d.sourceDepth(depth,length));
             for(int x=0;x<row.length();x++) {
@@ -178,6 +198,11 @@ public final class PlantStructure {
     }
     public static BoundingBox bounds(BlockPos origin,Direction facing,BlockState state) {
         var d=definition(state);
+        if(d.vertical()) {
+            var base=d.layersAt(d.minimum()).getFirst();
+            int r=base.getFirst().length()/2;
+            return BoundingBox.fromCorners(at(origin,facing,0,-r,d.base_y()),at(origin,facing,base.size()-1,r,d.base_y()+d.maximum()-1));
+        }
         int max=d.maximum()>0?d.maximum():state.is(ModBlocks.MILL_CONTROLLER.get())?17:length(state);
         var layers=d.layersAt(max);
         int radius=layers.getFirst().getFirst().length()/2;

@@ -28,7 +28,7 @@ public class PlantCasingBlock extends Block {
     public static boolean joins(BlockState state) {
         return state.getBlock() instanceof PlantCasingBlock || state.getBlock() instanceof PlantControllerBlock
             || state.is(ModBlocks.ITEM_INPUT_HATCH.get()) || state.is(ModBlocks.ITEM_OUTPUT_HATCH.get())
-            || state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get());
+            || state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
     }
 
     @Override

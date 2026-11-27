@@ -200,6 +200,7 @@
 191. Changed: The multiblock controller screen now uses side tabs like the small machines instead of a separate side panel.
 192. Changed: The parallel count is hidden on machines without parallel processing.
 193. Added: The multiblock status tab shows a placement bar, a run-history line chart for the last minute and a stored-energy pie chart.
+194. Added: EV insulated cable and EV energy hatch, letting large machines run up to 256 operations in parallel.
 
 ### 中文
 
@@ -397,3 +398,4 @@
 191. 优化：多方块控制器界面改用与小机器相同的侧边标签页，不再额外拼接侧面板。
 192. 优化：没有并行的机器不再显示并行数。
 193. 新增：多方块状态页显示结构放置进度条、最近一分钟运行折线图和储能饼图。
+194. 新增：绝缘超高压导线与 EV 能源仓，大机器最多可并行 256 份。

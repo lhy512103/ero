@@ -78,6 +78,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> ITEM_OUTPUT_HATCH = registerBlockItem(ModBlocks.ITEM_OUTPUT_HATCH);
     public static final DeferredItem<BlockItem> ENERGY_HATCH = registerBlockItem(ModBlocks.ENERGY_HATCH);
     public static final DeferredItem<BlockItem> ENERGY_HATCH_HV = registerBlockItem(ModBlocks.ENERGY_HATCH_HV);
+    public static final DeferredItem<BlockItem> ENERGY_HATCH_EV = registerBlockItem(ModBlocks.ENERGY_HATCH_EV);
     public static final DeferredItem<BlockItem> MILL_CONTROLLER = registerControllerItem("mill_controller", ModBlocks.MILL_CONTROLLER);
     public static final DeferredItem<BlockItem> REPAIR_BENCH = registerBlockItem(ModBlocks.REPAIR_BENCH);
     public static final DeferredItem<BlockItem> PROCESS_DESIGN_TABLE = registerBlockItem(ModBlocks.PROCESS_DESIGN_TABLE);
@@ -161,6 +162,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INSULATED_TIN_CABLE = registerBlockItem(ModBlocks.INSULATED_TIN_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_GOLD_CABLE = registerBlockItem(ModBlocks.INSULATED_GOLD_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_HV_CABLE = registerBlockItem(ModBlocks.INSULATED_HV_CABLE);
+    public static final DeferredItem<BlockItem> INSULATED_EV_CABLE = registerBlockItem(ModBlocks.INSULATED_EV_CABLE);
 
     // 橡胶树 (Rubber Tree)
     public static final DeferredItem<BlockItem> RUBBER_WOOD = registerBlockItem(ModBlocks.RUBBER_WOOD);

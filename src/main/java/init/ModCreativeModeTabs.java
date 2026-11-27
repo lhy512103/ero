@@ -51,6 +51,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.ITEM_OUTPUT_HATCH,
         ModBlockItems.ENERGY_HATCH,
         ModBlockItems.ENERGY_HATCH_HV,
+        ModBlockItems.ENERGY_HATCH_EV,
         ModBlockItems.MILL_CONTROLLER,
         ModBlockItems.REPAIR_BENCH, ModBlockItems.PROCESS_DESIGN_TABLE,
         ModBlockItems.LAMP,
@@ -118,6 +119,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.INSULATED_TIN_CABLE,
         ModBlockItems.INSULATED_GOLD_CABLE,
         ModBlockItems.INSULATED_HV_CABLE,
+        ModBlockItems.INSULATED_EV_CABLE,
         // 橡胶树
         ModBlockItems.RUBBER_WOOD,
         ModBlockItems.RUBBER_LEAVES,

@@ -65,14 +65,19 @@
     }
 
     // ---- energy: copper terminals on insulators, an HV stripe on the high-voltage hatch
-    function energyHatch(t, seed, hv) {
+    const EV = [150, 156, 170];
+    function energyHatch(t, seed, hv, ev) {
         A.casing(t, seed);
         A.recess(t, 3, 3, 12, 10, FRAME[1]);
         for (const x0 of [4, 9]) {
             t.rect(x0, 6, x0 + 2, 9, [220, 214, 196]); t.rect(x0, 9, x0 + 2, 9, [170, 164, 148]);
             t.rect(x0, 4, x0 + 2, 5, COPPER[2]); t.px(x0, 4, COPPER[3]); t.rect(x0 + 2, 4, x0 + 2, 5, COPPER[0]);
         }
-        if (hv) for (let x = 2; x <= 13; x++) t.px(x, 12, (x >> 1) % 2 ? HV : FRAME[0]);
+        if (ev) {
+            for (let x = 2; x <= 13; x++) { t.px(x, 12, (x >> 1) % 2 ? HAZARD : FRAME[0]); t.px(x, 13, (x >> 1) % 2 ? FRAME[0] : HAZARD); }
+            for (const x0 of [4, 9]) { t.px(x0 + 1, 7, EV); t.px(x0 + 1, 8, dark(EV, 0.3)); }
+            t.px(7, 5, light(HV, 0.2)); t.px(8, 5, HV);
+        } else if (hv) for (let x = 2; x <= 13; x++) t.px(x, 12, (x >> 1) % 2 ? HV : FRAME[0]);
         else icon(t, BOLT, 6, 11, HAZARD);
     }
 
@@ -114,6 +119,7 @@
         }),
         energy_hatch: () => paint(t => energyHatch(t, 38, false)),
         energy_hatch_hv: () => paint(t => energyHatch(t, 39, true)),
+        energy_hatch_ev: () => paint(t => energyHatch(t, 47, true, true)),
 
         // ---- fluid and gas hatches: a bolted pipe flange
         fluid_input_hatch: () => paint(t => {

@@ -119,7 +119,7 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH =
         BLOCK_ENTITIES.register("energy_hatch", () ->
-            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.GENERATION_HATCH.get())
+            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.GENERATION_HATCH.get())
         );
 
     public static final Supplier<BlockEntityType<RepairBenchBlockEntity>> REPAIR_BENCH =
@@ -287,6 +287,11 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<CableBlockEntity>> INSULATED_HV_CABLE =
         BLOCK_ENTITIES.register("insulated_hv_cable", () ->
             new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_HV_CABLE.get())
+        );
+
+    public static final Supplier<BlockEntityType<CableBlockEntity>> INSULATED_EV_CABLE =
+        BLOCK_ENTITIES.register("insulated_ev_cable", () ->
+            new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_EV_CABLE.get())
         );
 
     // 裂变反应堆控制器 (Fission Controller)
