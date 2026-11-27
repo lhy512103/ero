@@ -664,6 +664,9 @@
   "fluid_type.iuce.light_crude_oil": "轻质原油",
   "fluid_type.iuce.heavy_crude_oil": "重质原油",
   "fluid_type.iuce.associated_gas": "伴生气",
+  "fluid_type.iuce.methane": "甲烷",
+  "fluid_type.iuce.ethane": "乙烷",
+  "fluid_type.iuce.propane": "丙烷",
   "block.iuce.process_design_table": "工艺设计台",
   "gui.iuce.design.grade.1": "注塑级",
   "gui.iuce.design.grade.2": "薄膜级",
@@ -873,5 +876,6 @@
   "gui.iuce.multiblock.store_missing": "还缺 %s 个",
   "gui.iuce.multiblock.store_ready": "仓内数量足够补齐",
   "block.iuce.retort_furnace": "干馏炉",
-  "block.iuce.three_phase_separator": "三相分离器"
+  "block.iuce.three_phase_separator": "三相分离器",
+  "block.iuce.gas_processing_unit": "天然气处理装置"
 }

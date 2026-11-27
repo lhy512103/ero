@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Stage 3 N1 oil production: oil shale, the retort furnace, the pumpjack and the three-phase separator. */
+/** Stage 3 N1 oil production: oil shale, the retort furnace, the pumpjack, the three-phase separator and the gas processing unit. */
 final class N1Tests {
     private N1Tests() {}
 
@@ -41,6 +41,7 @@ final class N1Tests {
         tests.put("retort_furnace_shale_oil", N1Tests::retort);
         tests.put("pumpjack_well_fluid", N1Tests::pumpjack);
         tests.put("three_phase_separator_split", N1Tests::separator);
+        tests.put("gas_processing_unit_split", N1Tests::gasUnit);
     }
 
     /** Four oil shale become three spent shale and 250 mB of shale oil; the machine then idles. */
@@ -208,6 +209,38 @@ final class N1Tests {
                 split.well() + " must split into " + split + ", got " + amount(out, crude) + "/" + amount(out, gas) + "/" + amount(out, water));
             helper.assertTrue(amount(in, well) == 0, split.well() + " must be used up");
         }
+        helper.succeed();
+    }
+
+    /**
+     * Gas processing unit. Input: 1000 mB associated gas and a buffer refilled to 16000 EU before every tick
+     * (the recipe's 25600 EU exceeds the buffer). Output: after exactly 100 ticks and 25600 EU spent in total,
+     * 650 mB methane, 200 mB ethane and 150 mB propane in the three output tanks, with the associated gas used up.
+     */
+    private static void gasUnit(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ProcessMachines.get("gas_processing_unit").block().get());
+        var machine = helper.getBlockEntity(pos, ProcessMachineBlockEntity.class);
+        helper.assertTrue(machine.getInputTankCount() == 1 && machine.getTanks().size() == 4,
+            "Gas unit must have one fluid input and three fluid outputs");
+        Fluid gas = ModFluids.chemical("associated_gas");
+        Fluid methane = ModFluids.chemical("methane"), ethane = ModFluids.chemical("ethane"), propane = ModFluids.chemical("propane");
+        List<MachineTank> in = machine.getTanks().subList(0, 1), out = machine.getTanks().subList(1, 4);
+        in.get(0).fill(gas, 1000);
+        EUEnergyStorageImpl energy = (EUEnergyStorageImpl) ((EnergyDisplay) machine).getEnergyStorage();
+        long full = energy.getMaxEnergyStored(), spent = 0;
+        int ticks = 0;
+        while (ticks < 300 && amount(out, methane) == 0) {
+            energy.setEnergy(full);
+            machine.tick();
+            spent += full - energy.getEnergyStored();
+            ticks++;
+        }
+        helper.assertTrue(ticks == 100 && spent == 25600,
+            "Gas unit must take 100 ticks and 25600 EU, took " + ticks + " ticks, " + spent + " EU");
+        helper.assertTrue(amount(out, methane) == 650 && amount(out, ethane) == 200 && amount(out, propane) == 150,
+            "Gas unit must split into 650/200/150, got " + amount(out, methane) + "/" + amount(out, ethane) + "/" + amount(out, propane));
+        helper.assertTrue(amount(in, gas) == 0, "Associated gas must be used up");
         helper.succeed();
     }
 }

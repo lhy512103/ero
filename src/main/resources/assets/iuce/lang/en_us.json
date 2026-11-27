@@ -664,6 +664,9 @@
   "fluid_type.iuce.light_crude_oil": "Light Crude Oil",
   "fluid_type.iuce.heavy_crude_oil": "Heavy Crude Oil",
   "fluid_type.iuce.associated_gas": "Associated Gas",
+  "fluid_type.iuce.methane": "Methane",
+  "fluid_type.iuce.ethane": "Ethane",
+  "fluid_type.iuce.propane": "Propane",
   "block.iuce.process_design_table": "Process Design Table",
   "gui.iuce.design.grade.1": "Injection grade",
   "gui.iuce.design.grade.2": "Film grade",
@@ -873,5 +876,6 @@
   "gui.iuce.multiblock.store_missing": "Missing %s",
   "gui.iuce.multiblock.store_ready": "Enough in the store to finish",
   "block.iuce.retort_furnace": "Retort Furnace",
-  "block.iuce.three_phase_separator": "Three-Phase Separator"
+  "block.iuce.three_phase_separator": "Three-Phase Separator",
+  "block.iuce.gas_processing_unit": "Gas Processing Unit"
 }

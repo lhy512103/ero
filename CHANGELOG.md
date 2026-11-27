@@ -218,6 +218,9 @@
 209. Added: Light crude oil, heavy crude oil and associated gas.
 210. Added: Light and gassy well fluids separate into light crude oil, and heavy well fluid into heavy crude oil with more produced water.
 211. Added: A Three-Phase Separator page in the guide's Petrochemicals chapter.
+212. Added: An HV Gas Processing Unit that splits 1000 mB of associated gas every 5 seconds into 650 mB methane, 200 mB ethane and 150 mB propane.
+213. Added: Methane, ethane and propane gases.
+214. Added: A Gas Processing Unit page in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -433,3 +436,6 @@
 209. 新增：轻质原油、重质原油和伴生气三种流体。
 210. 新增：轻质和含气井液分离出轻质原油，重质井液分离出重质原油并带出更多采出水。
 211. 新增：指南「石油化工」分类新增三相分离器页面。
+212. 新增：HV 天然气处理装置，每 5 秒把 1000 mB 伴生气分成 650 mB 甲烷、200 mB 乙烷和 150 mB 丙烷。
+213. 新增：甲烷、乙烷和丙烷三种气体。
+214. 新增：指南「石油化工」分类新增天然气处理装置页面。

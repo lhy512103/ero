@@ -6,6 +6,8 @@
 // spent_shale     item: a heap of burnt, reddish-tan shale flakes.
 // three_phase_separator  tank-shell front: gas, crude and water in layers behind a sight window,
 //                 the weir into the oil bay, the inlet and three colour-tagged outlets.
+// gas_processing_unit  column-shell front: a tray column behind a tall window, the frosted cold box
+//                 and the methane, ethane and propane outlets.
 (function () {
     const A = window.IUCEArt, I = window.IUCEItems;
     const { rng, mix, light, dark, STEEL, FRAME, HOT } = A;
@@ -162,6 +164,45 @@
         return 'separator: 2 textures';
     }
 
+    // ---- gas processing unit
+
+    const METHANE = [150, 188, 214], ETHANE = [206, 196, 150], PROPANE = [226, 166, 82], FROST = [176, 214, 232];
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the gas unit front on the column shell:
+    // a tray column behind a tall window on the left, gas bubbling up between its trays while running;
+    // the frosted cold box on the right fed from the column top, sparkling while running; and the
+    // methane, ethane and propane outlets tagged in their colours under it.
+    function gasUnitFront(g, f, on) {
+        A.columnBase(g);
+        A.recess(g, 2, 2, 7, 13);
+        for (let y = 3; y <= 12; y++) for (let x = 3; x <= 6; x++) {
+            const tray = y % 3 === 1;
+            const downcomer = x === (((y - 4) / 3) % 2 === 0 ? 6 : 3);
+            g.px(x, y, tray && !downcomer ? STEEL[3] : mix(A.GLASS, [70, 86, 96], 0.15 + (12 - y) * 0.03));
+        }
+        if (on) for (const [k, top] of [[0, 3], [1, 5], [2, 8], [3, 11]]) {
+            const span = top === 3 ? 1 : 2;
+            g.px(3 + (f + k * 2) % 4, top + span - 1 - ((f >> 1) + k) % span, light(METHANE, 0.4));
+        }
+        A.glare(g, 3, 3);
+        A.pipeH(g, 8, 8, 3);
+        A.recess(g, 9, 2, 13, 7, dark(FROST, 0.5));
+        for (let y = 3; y <= 6; y++) for (let x = 10; x <= 12; x++) g.px(x, y, dark(FROST, (x + y) % 2 ? 0.3 : 0.5));
+        if (on) g.px(10 + f % 3, 3 + (f >> 1) % 4, light(FROST, 0.3));
+        for (const [x, c] of [[9, METHANE], [11, ETHANE], [13, PROPANE]]) {
+            g.px(x, 9, STEEL[4]); g.px(x, 10, c); g.px(x, 11, dark(c, 0.35));
+        }
+        A.lamp(g, 10, 13, on);
+        g.rect(0, 0, 0, 15, FRAME[1]); g.rect(15, 0, 15, 15, FRAME[0]);
+    }
+
+    // Writes only the gas unit's idle front and its 8-frame running strip.
+    function gasUnit() {
+        A.save(A.paint(g => gasUnitFront(g, 0, false)), 'block/machine/process/gas_processing_unit_front.png');
+        A.save(A.paint((g, f) => gasUnitFront(g, f, true), 8), 'block/machine/process/gas_processing_unit_front_active.png', 2);
+        return 'gas unit: 2 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -170,9 +211,10 @@
         const sh = A.paint(oilShale); A.save(sh, 'block/oil_shale.png');
         const ss = A.paint(spentShale); A.save(ss, 'item/component/spent_shale.png');
         separator();
-        return 'petro: 6 textures';
+        gasUnit();
+        return 'petro: 8 textures';
     }
 
-    window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, all };
+    window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit, all };
     return 'petro loaded';
 })();

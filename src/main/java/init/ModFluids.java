@@ -118,7 +118,10 @@ public class ModFluids {
         liquid("produced_water", 0xFF7D8A6E),
         liquid("light_crude_oil", 0xFF4A3A22),
         liquid("heavy_crude_oil", 0xFF17130E),
-        gas("associated_gas", 0xFFC9C2A8));
+        gas("associated_gas", 0xFFC9C2A8),
+        gas("methane", 0xFFD4DCE4),
+        gas("ethane", 0xFFE0D8C4),
+        gas("propane", 0xFFE8D2A6));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

@@ -24,6 +24,7 @@
     "filter_press",
     "flash_tank",
     "gas_compressor",
+    "gas_processing_unit",
     "haul_off_cutter",
     "hcl_furnace",
     "high_speed_mixer",
