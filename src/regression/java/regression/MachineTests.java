@@ -1255,7 +1255,7 @@ final class MachineTests {
             && multiblock.PlantStructure.cells(BlockPos.ZERO, net.minecraft.core.Direction.NORTH,
                 millState.setValue(block.PlantControllerBlock.LENGTH, 11)).size() == 193,
             "The blueprint's chosen length must decide the shape of the shell");
-        check(helper, controller.summary() != null && controller.missing().size() == 158, "A 9-long mill with three hatches lacks 158 casing blocks");
+        check(helper, controller.describe() != null && controller.missing().size() == 158, "A 9-long mill with three hatches lacks 158 casing blocks");
 
         helper.setBlock(new BlockPos(1, 1, 2), ModBlocks.BUILDER.get());
         var machine = helper.getBlockEntity(new BlockPos(1, 1, 2), blockentity.BuilderBlockEntity.class);
