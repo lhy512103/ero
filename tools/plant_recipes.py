@@ -10,6 +10,12 @@ def compile_plants(root):
     for plant, routes in json.loads((root / "tools/content/plants.json").read_text(encoding="utf8")).items():
         batches = []
         for name, definition in routes.items():
+            if "steps" not in definition:
+                # A batch written out directly, for a plant whose run no small machine makes; it runs only at its height.
+                batches.append(dict(id=name, inputs={}, outputs={}, fluids=definition["fluids"], products=definition["products"],
+                                    tools={}, energy=definition["energy"], time=definition["time"], segments=[],
+                                    height=definition["height"]))
+                continue
             items, fluids, tools = Counter(), Counter(), {}
             energy = duration = 0
             for step, count in definition["steps"]:

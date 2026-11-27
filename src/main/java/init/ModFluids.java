@@ -130,6 +130,8 @@ public class ModFluids {
         gas("refinery_gas", 0xFFD8CFB4),
         liquid("naphtha", 0xFFE6D28A),
         liquid("diesel", 0xFFC99A3A),
+        liquid("kerosene", 0xFFD9C27A),
+        liquid("heavy_gas_oil", 0xFF8A5A24),
         liquid("atmospheric_residue", 0xFF0F0C0A),
         liquid("vacuum_gas_oil", 0xFFB07A2E),
         liquid("vacuum_residue", 0xFF0A0806),

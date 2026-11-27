@@ -776,13 +776,13 @@ final class GuideBlocks {
                 boolean less = length > range[0], more = length < range[1];
                 boolean lh = GuideStyle.button(c.g, lx, ly, 12, 12, c.mouseX, c.mouseY, less);
                 GuideStyle.triangle(c.g, lx + 4, ly + 3, 1, lh ? GuideStyle.ACCENT : less ? GuideStyle.TEXT : GuideStyle.PANEL_LO);
-                c.actionZone(lx, ly, 12, 12, () -> { length = Math.max(range[0], length - range[3]); shownLayers = -1; }, null);
+                c.actionZone(lx, ly, 12, 12, () -> { length = GuideStructure.step(name, length, -1); shownLayers = -1; }, null);
                 String lenLabel = I18n.get("guide.iuce.structure.length", length);
                 int lenW = c.font.width(lenLabel) + 6;
                 GuideStyle.text(c.g, c.font, lenLabel, lx + 15, ly + 2, GuideStyle.TEXT);
                 boolean mh = GuideStyle.button(c.g, lx + 14 + lenW, ly, 12, 12, c.mouseX, c.mouseY, more);
                 GuideStyle.triangle(c.g, lx + 18 + lenW, ly + 3, 0, mh ? GuideStyle.ACCENT : more ? GuideStyle.TEXT : GuideStyle.PANEL_LO);
-                c.actionZone(lx + 14 + lenW, ly, 12, 12, () -> { length = Math.min(range[1], length + range[3]); shownLayers = -1; }, null);
+                c.actionZone(lx + 14 + lenW, ly, 12, 12, () -> { length = GuideStructure.step(name, length, 1); shownLayers = -1; }, null);
             }
             String dimensions = structure.sizeX + " × " + structure.sizeY + " × " + structure.sizeZ;
             GuideStyle.text(c.g, c.font, dimensions, x + width - 6 - c.font.width(dimensions), ly + 2, GuideStyle.MUTED);

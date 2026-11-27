@@ -14,9 +14,11 @@ items: iuce:seismic_scanner
 
 原油的炼制先后经过电脱盐罐、加热炉和常压塔，分成炼厂气、石脑油、柴油和常压渣油。常压渣油再进减压塔分出蜡油和减压渣油，减压渣油送去延迟焦化，蜡油在炭黑反应炉里做成炭黑。多出来的燃料气可以送进燃气发电机发电。
 
+原油多了以后，可以建一座常压蒸馏塔，一次做完脱盐、加热和分馏；塔建得越高，分出的馏分越多。
+
 ## 本章页面
 
-{cards: petro/pumpjack, petro/three_phase_separator, petro/gas_processing_unit, petro/desalter, petro/fired_heater, petro/atmospheric_column_small, petro/vacuum_column, petro/delayed_coker, petro/carbon_black_reactor, petro/gas_power_plant, petro/retort_furnace}
+{cards: petro/pumpjack, petro/three_phase_separator, petro/gas_processing_unit, petro/desalter, petro/fired_heater, petro/atmospheric_column_small, petro/atmospheric_distillation_tower, petro/vacuum_column, petro/delayed_coker, petro/carbon_black_reactor, petro/gas_power_plant, petro/retort_furnace}
 
 > [!TIP]
 > 地震勘探仪右键打开以自己为中心 9×9 区块的储量图，最富的区块会闪烁标出。

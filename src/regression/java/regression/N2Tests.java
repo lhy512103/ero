@@ -1,7 +1,11 @@
 package regression;
 
 import block.ModBlocks;
+import block.PlantControllerBlock;
 import blockentity.EnergyDisplay;
+import blockentity.EnergyHatchBlockEntity;
+import blockentity.PlantControllerBlockEntity;
+import blockentity.PlantTankEntity;
 import energy.EUEnergyStorageImpl;
 import fluid.MachineTank;
 import init.ModFluids;
@@ -9,17 +13,21 @@ import item.ModItems;
 import machine.gas_power_plant.GasPowerPlantBlockEntity;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachines;
+import multiblock.PlantStructure;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Stage 3 N2 crude distillation and residue upgrading: desalter, fired heater, small atmospheric column, vacuum column, delayed coker, carbon black reactor and gas power plant. */
+/** Stage 3 N2 crude distillation and residue upgrading: desalter, fired heater, small atmospheric column, vacuum column, delayed coker, carbon black reactor, gas power plant and atmospheric distillation tower. */
 final class N2Tests {
     private N2Tests() {}
 
@@ -31,7 +39,19 @@ final class N2Tests {
         tests.put("delayed_coker_coking", N2Tests::coker);
         tests.put("carbon_black_reactor_black", N2Tests::carbonBlack);
         tests.put("gas_power_plant_burns", N2Tests::gasPower);
+        for (int height : TOWER_PARALLEL.keySet()) tests.put("atmospheric_distillation_tower_" + height, helper -> tower(helper, height));
     }
+
+    /** Light crude cuts of each tower height in mB per 1000 mB of crude, salty wastewater included. */
+    private static final Map<Integer, Map<String, Integer>> TOWER_CUTS = Map.of(
+        17, Map.of("refinery_gas", 100, "naphtha", 300, "atmospheric_residue", 600, "salty_wastewater", 50),
+        25, Map.of("refinery_gas", 100, "naphtha", 300, "diesel", 350, "atmospheric_residue", 250, "salty_wastewater", 50),
+        33, Map.of("refinery_gas", 100, "naphtha", 250, "kerosene", 150, "diesel", 250, "atmospheric_residue", 250,
+            "salty_wastewater", 50),
+        49, Map.of("refinery_gas", 100, "naphtha", 250, "kerosene", 150, "diesel", 200, "heavy_gas_oil", 100,
+            "atmospheric_residue", 200, "salty_wastewater", 50));
+    /** Most batches a tower of each height runs at once with EV energy hatches. */
+    private static final Map<Integer, Integer> TOWER_PARALLEL = Map.of(17, 32, 25, 64, 33, 128, 49, 256);
 
     /** A chemical fluid id and an amount in mB. */
     private record Amount(String fluid, int mb) {}
@@ -196,6 +216,63 @@ final class N2Tests {
         full.getTank().fill(ModFluids.chemical("methane"), 1000);
         for (int t = 0; t < 20; t++) full.tick();
         helper.assertTrue(full.getTank().getAmount() == 1000 && !full.isRunning(), "a full gas power plant must not burn gas");
+        helper.succeed();
+    }
+
+    /** Input: plant tank hatches. Output: all their tanks. */
+    private static List<MachineTank> tanks(List<PlantTankEntity> hatches) {
+        return hatches.stream().flatMap(h -> h.getTanks().stream()).toList();
+    }
+
+    /**
+     * Atmospheric distillation tower. Input: a tier height, EV energy hatches, 3000 mB light crude oil and 150 mB
+     * process water. Output: the tower forms with that tier's parallel, runs all three batches at once and gives three
+     * times that height's light crude cuts and nothing else, refinery gas through the gas hatch, with the feed used
+     * up; 41 is no tower height and 49 is.
+     */
+    private static void tower(GameTestHelper helper, int height) {
+        BlockPos at = new BlockPos(7, 24, 1);   // above the arena roof, like the other full-size plants
+        helper.setBlock(at, ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get().defaultBlockState()
+            .setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, Direction.NORTH)
+            .setValue(PlantControllerBlock.LENGTH, height));
+        var tower = helper.getBlockEntity(at, PlantControllerBlockEntity.class);
+        var level = helper.getLevel();
+        Direction facing = tower.getBlockState().getValue(PlantControllerBlock.FACING);
+        var cells = PlantStructure.cells(tower.getBlockPos(), facing, tower.getBlockState());
+        for (var cell : cells) if (cell.part() == PlantStructure.Part.POWER) level.setBlock(cell.pos(),
+            ModBlocks.ENERGY_HATCH_EV.get().withPropertiesOf(PlantStructure.Part.POWER.sample(facing)), Block.UPDATE_ALL);
+        tower.assembleCreative();
+        helper.assertTrue(tower.isFormed() && tower.getParallel() == TOWER_PARALLEL.get(height),
+            "tower " + height + " must form with parallel " + TOWER_PARALLEL.get(height) + ": " + tower.describe().getString()
+                + ", parallel " + tower.getParallel());
+        List<PlantTankEntity> in = new ArrayList<>(), out = new ArrayList<>(), gas = new ArrayList<>();
+        List<EnergyHatchBlockEntity> power = new ArrayList<>();
+        for (var cell : cells) {
+            var entity = level.getBlockEntity(cell.pos());
+            switch (cell.part()) {
+                case FLUID_IN -> in.add((PlantTankEntity) entity);
+                case FLUID_OUT -> out.add((PlantTankEntity) entity);
+                case GAS_OUT -> gas.add((PlantTankEntity) entity);
+                case POWER -> power.add((EnergyHatchBlockEntity) entity);
+                default -> {}
+            }
+        }
+        in.getFirst().getTanks().get(0).fill(ModFluids.chemical("light_crude_oil"), 3000);
+        in.getFirst().getTanks().get(1).fill(ModFluids.chemical("process_water"), 150);
+        Fluid residue = ModFluids.chemical("atmospheric_residue");
+        for (int t = 0; t < 300 && amount(tanks(out), residue) == 0; t++) {
+            for (var hatch : power) hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
+            tower.tick();
+        }
+        var cuts = TOWER_CUTS.get(height);
+        for (var cut : cuts.entrySet()) {
+            int got = amount(tanks(cut.getKey().equals("refinery_gas") ? gas : out), ModFluids.chemical(cut.getKey()));
+            helper.assertTrue(got == 3 * cut.getValue(), "tower " + height + " must yield " + 3 * cut.getValue() + " mB " + cut.getKey() + ", got " + got);
+        }
+        helper.assertTrue(tanks(out).stream().filter(t -> t.getAmount() > 0).count() == cuts.size() - 1,
+            "tower " + height + " must yield only its own cuts");
+        helper.assertTrue(tanks(in).stream().allMatch(t -> t.getAmount() == 0), "tower " + height + " must use up its feed");
+        helper.assertTrue(!tower.buildable(41) && tower.buildable(49), "towers are 17, 25, 33 or 49 tall");
         helper.succeed();
     }
 }

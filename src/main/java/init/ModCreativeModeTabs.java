@@ -87,6 +87,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.COKE_OVEN_BATTERY,
         ModBlockItems.WASTE_HEAT_POWER_PLANT,
         ModBlockItems.PUMPJACK,
+        ModBlockItems.ATMOSPHERIC_DISTILLATION_TOWER,
         ModBlockItems.MAIN_FEED_SEGMENT,
         ModBlockItems.MELTING_SEGMENT,
         ModBlockItems.SIDE_FEED_SEGMENT,

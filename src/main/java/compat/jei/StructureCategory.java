@@ -49,7 +49,7 @@ final class StructureCategory extends AbstractRecipeCategory<StructureCategory.P
 
     static final IRecipeType<Page> TYPE = IRecipeType.create(Identifier.parse("iuce:structure"), Page.class);
     static final List<String> NAMES = List.of("ore_plant", "rolling_mill", "twin_screw_extruder", "bio_ethylene_plant",
-        "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "pumpjack");
+        "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower");
 
     private static final int PAD = RecipePage.PAD, WIDTH = 178, VIEW_W = WIDTH - 2 * PAD, VIEW_H = 112;
     private static final int TOP = PAD, BAR_Y = TOP + VIEW_H + 3, BAR_H = 12, PER_ROW = 7;
@@ -89,7 +89,7 @@ final class StructureCategory extends AbstractRecipeCategory<StructureCategory.P
             }
             // the default length first, then every other length the machine can be built at
             pages.add(new Page(name, range[2]));
-            for (int l = range[0]; l <= range[1]; l += range[3]) if (l != range[2]) pages.add(new Page(name, l));
+            for (int l = range[0]; l <= range[1]; l += range[3]) if (l != range[2] && GuideStructure.buildable(name, l)) pages.add(new Page(name, l));
         }
         return pages;
     }

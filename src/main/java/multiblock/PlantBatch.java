@@ -15,9 +15,10 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.*;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
+/** One run of an integrated plant. {@code height} is the only tower height it runs at, or 0 for every length. */
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
                          Map<String,Integer> fluids, Map<String,Integer> products, Map<String,Integer> tools,
-                         long energy, int time, List<String> segments) {
+                         long energy, int time, List<String> segments, int height) {
     private static final Map<String,List<PlantBatch>> CACHE=new HashMap<>();
     public static synchronized List<PlantBatch> all(String plant) {
         if (plant.equals("waste_heat_power_plant") || plant.equals("pumpjack")) return List.of();

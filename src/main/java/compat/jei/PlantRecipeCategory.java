@@ -41,7 +41,8 @@ import java.util.Map;
  * </p>
  */
 final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
-    static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant");
+    static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant",
+        "atmospheric_distillation_tower");
     static final Map<String, IRecipeType<PlantBatch>> TYPES = new LinkedHashMap<>();
     static { for (String name : PLANTS) TYPES.put(name, IRecipeType.create(Identifier.parse("iuce:" + name), PlantBatch.class)); }
 
@@ -73,7 +74,7 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     static List<PlantBatch> recipes(String name) {
         if (name.equals("waste_heat_power_plant"))
-            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of()));
+            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0));
         return PlantBatch.all(name);
     }
 
@@ -231,6 +232,7 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
             tooltip.add(Component.translatable("jei.iuce.plant.steam", STEAM).withStyle(ChatFormatting.GRAY));
         } else if (RecipePage.over(mouseX, mouseY, page.arrowX, page.arrowY, ARROW_W, ARROW_H)) {
             tooltip.add(RecipePage.time(batch.time()));
+            if (batch.height() > 0) tooltip.add(Component.translatable("jei.iuce.plant.height", batch.height()).withStyle(ChatFormatting.GRAY));
         }
     }
 }

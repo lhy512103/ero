@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:desalter",
+    "iuce:fired_heater",
+    "iuce:atmospheric_column_small",
+    "iuce:insulated_ev_cable"
+  ],
+  "result": {
+    "id": "iuce:atmospheric_distillation_tower",
+    "count": 1
+  }
+}

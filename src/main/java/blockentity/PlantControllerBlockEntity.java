@@ -59,11 +59,16 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private final List<String> screwSegments=new ArrayList<>();
     private String industrial(){return PlantStructure.industrialId(getBlockState());}
     private boolean isPumpjack(){return getBlockState().is(ModBlocks.PUMPJACK.get());}
-    public boolean extensible(){return isMill() || getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get()) || getBlockState().is(ModBlocks.COKE_OVEN_BATTERY.get());}
+    private boolean isTower(){return getBlockState().is(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get());}
+    /** True for plants that only take and give fluids, so they need no item hatches. */
+    private boolean fluidOnly(){return isPumpjack() || isTower();}
+    public boolean extensible(){return isMill() || getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get()) || getBlockState().is(ModBlocks.COKE_OVEN_BATTERY.get()) || isTower();}
     public int minimumLength(){return isMill()?9:getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get())?13:17;}
-    public int maximumLength(){return isMill()?MILL_MAX:33;}
-    /** Length step of the size control: one block for the mill, one section of four for the others. */
-    public int lengthStep(){return isMill()?1:4;}
+    public int maximumLength(){return isMill()?MILL_MAX:isTower()?49:33;}
+    /** Length step of the size control: one block for the mill, eight for the tower (skipping heights it has no tier at), four for the others. */
+    public int lengthStep(){return isMill()?1:isTower()?8:4;}
+    /** Input: a length. Output: whether this plant can be built at it. */
+    public boolean buildable(int length){return PlantStructure.buildable(getBlockState(), length);}
     /** Above this many stored blocks the controller can only be broken while sneaking. */
     public static final int STORAGE_WARNING = 1000;
     private final multiblock.MaterialStorage materials = new multiblock.MaterialStorage(this::setChanged);
@@ -233,8 +238,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scanParts.clear();
         if (scanFailure == null) {
             if (energyHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_energy_hatch");
-            else if (inputHatches.isEmpty() && !isPumpjack()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
-            else if (outputHatches.isEmpty() && !isPumpjack()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
+            else if (inputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
+            else if (outputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
         }
         if(scanFailure==null && screwSegments.contains("side_feed") && (screwSegments.indexOf("melting")<0 || screwSegments.indexOf("side_feed")<screwSegments.indexOf("melting"))) scanFailure=Component.translatable("message.iuce.plant.segment_order");
         if(scanFailure==null && getBlockState().is(ModBlocks.CARBIDE_FURNACE_PLANT.get()) && energyHatches.size()>4) scanFailure=Component.translatable("message.iuce.plant.too_many_hatches");
@@ -248,7 +253,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             // a longer mill runs more at once: up to twice as many at full length
             double stretch = isMill() ? 1 + (length - MILL_MIN) / (double) (MILL_MAX - MILL_MIN) : 1;
             if(industrial()!=null && extensible()) stretch=Math.min(4,1+(length-minimumLength())/4);
-            parallel = (int) (tier * stretch);
+            // a tower runs as many at once as its height allows, never more than its hatches do
+            var height = PlantStructure.tier(getBlockState());
+            parallel = height != null ? Math.min(tier, height.parallel()) : (int) (tier * stretch);
         } else {
             problem = scanFailure;
         }
@@ -509,7 +516,12 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public void stepLength(int steps) {
         if (!extensible()) return;
         int current = targetLength(getBlockState());
-        int next = Math.clamp(current + steps * lengthStep(), minimumLength(), maximumLength());
+        int next = current;
+        for (int i = 0; i < Math.abs(steps); i++) {
+            do next += Integer.signum(steps) * lengthStep();
+            while (next > minimumLength() && next < maximumLength() && !buildable(next));
+        }
+        next = Math.clamp(next, minimumLength(), maximumLength());
         if (next != current) resize(next);
     }
 
@@ -580,6 +592,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if(batchId.isEmpty()){
             stageStatus="";
             for(var recipe:recipes){
+                if(recipe.height()!=0 && recipe.height()!=length)continue;
                 if(!recipe.transfer(ports,1,false))continue;
                 if(!screwSegments.containsAll(recipe.segments())){stageStatus="message.iuce.plant.missing_segments";continue;}
                 int low=1,high=parallel;

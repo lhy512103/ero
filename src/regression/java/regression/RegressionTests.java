@@ -84,7 +84,9 @@ public final class RegressionTests {
         });
     }
     /** Tests that build a full-size multiblock and need a 24x12x24 arena. */
-    private static final java.util.Set<String> LARGE = java.util.Set.of("open_industrial_multiblocks", "m2_pla_line", "m4_pvc", "m7_drip", "stress_logistics_2000");
+    private static final java.util.Set<String> LARGE = java.util.Set.of("open_industrial_multiblocks", "m2_pla_line", "m4_pvc", "m7_drip", "stress_logistics_2000",
+        "atmospheric_distillation_tower_17", "atmospheric_distillation_tower_25", "atmospheric_distillation_tower_33",
+        "atmospheric_distillation_tower_49");
     private static Identifier id(String name) { return Identifier.fromNamespaceAndPath("iuce", name); }
     private static void check(GameTestHelper helper, boolean value, String message) { helper.assertTrue(value, message); }
     private static MachineBlockEntity machine(GameTestHelper helper, int x, Block block) {

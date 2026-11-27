@@ -221,5 +221,139 @@
         ]
       ]
     }
+  },
+  "atmospheric_distillation_tower": {
+    "light_crude_oil_17": {
+      "height": 17,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 300,
+        "iuce:atmospheric_residue": 600,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_17": {
+      "height": 17,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 150,
+        "iuce:atmospheric_residue": 800,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_25": {
+      "height": 25,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 300,
+        "iuce:diesel": 350,
+        "iuce:atmospheric_residue": 250,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_25": {
+      "height": 25,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 150,
+        "iuce:diesel": 250,
+        "iuce:atmospheric_residue": 550,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_33": {
+      "height": 33,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 250,
+        "iuce:kerosene": 150,
+        "iuce:diesel": 250,
+        "iuce:atmospheric_residue": 250,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_33": {
+      "height": 33,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 120,
+        "iuce:kerosene": 80,
+        "iuce:diesel": 200,
+        "iuce:atmospheric_residue": 550,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_49": {
+      "height": 49,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 250,
+        "iuce:kerosene": 150,
+        "iuce:diesel": 200,
+        "iuce:heavy_gas_oil": 100,
+        "iuce:atmospheric_residue": 200,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_49": {
+      "height": 49,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 120,
+        "iuce:kerosene": 80,
+        "iuce:diesel": 150,
+        "iuce:heavy_gas_oil": 100,
+        "iuce:atmospheric_residue": 500,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    }
   }
 }

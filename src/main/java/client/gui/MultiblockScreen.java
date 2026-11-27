@@ -282,7 +282,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int tx = bx + 18, tw = bw - 36;
         inset(g, tx, y + 6, tw, 4, SCREEN);
         int steps = Math.max(1, (max - min) / plant.lengthStep());
-        for (int s = 0; s <= steps; s++) g.fill(tx + tw * s / steps, y + 3, tx + tw * s / steps + 1, y + 13, 0xFF707070);
+        for (int s = 0; s <= steps; s++) if (plant.buildable(min + s * plant.lengthStep())) g.fill(tx + tw * s / steps, y + 3, tx + tw * s / steps + 1, y + 13, 0xFF707070);
         int knob = tx + (max > min ? tw * (len - min) / (max - min) : 0);
         raised(g, knob - 3, y + 1, 7, 14, 0xFFE0E0E0, LIGHT, SHADE);
         hit(tx - leftPos, y - topPos, tw, 16, List.of(Component.translatable("gui.iuce.multiblock.length_range", min, max)));

@@ -236,6 +236,9 @@
 227. Added: An HV Gas Power Plant that burns 2 mB of any flammable gas per tick into 256 EU/t, 128000 EU per 1000 mB.
 228. Added: Methane, associated gas and refinery gas now burn in boilers and flare at vent stacks like other fuel gases.
 229. Added: A Gas Power Plant page in the guide's Petrochemicals chapter and a Gas Power Plant section on the Generators page.
+230. Added: An EV Atmospheric Distillation Tower multiblock, built 17, 25, 33 or 49 blocks tall, that desalts and distils crude oil into 3 to 6 cuts with up to 256 batches at once.
+231. Added: Kerosene and heavy gas oil fluids, and a Vacuum Column recipe that splits heavy gas oil into vacuum gas oil and vacuum residue.
+232. Added: An Atmospheric Distillation Tower page in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -469,3 +472,6 @@
 227. 新增：HV 燃气发电机，每 tick 烧 2 mB 可燃气体发 256 EU，每 1000 mB 发 128000 EU。
 228. 新增：甲烷、伴生气和炼厂气现在和其他燃料气一样，可以在锅炉里燃烧，在排放塔点火炬。
 229. 新增：指南「石油化工」分类新增燃气发电机页面，「发电机」页面新增燃气发电机一节。
+230. 新增：EV 常压蒸馏塔多方块，塔高可建 17、25、33 或 49 格，直接把原油脱盐分馏成 3 到 6 路馏分，最多 256 批并行。
+231. 新增：煤油和重柴油两种流体，减压塔新增把重柴油分成蜡油和减压渣油的配方。
+232. 新增：指南「石油化工」分类新增常压蒸馏塔页面。

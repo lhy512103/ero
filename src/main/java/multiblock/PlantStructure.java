@@ -108,6 +108,9 @@ public final class PlantStructure {
 
     public record Cell(BlockPos pos, Part part) {}
 
+    /** One height a structure growing upwards can be built at: the cuts it draws and the most batches it runs at once. */
+    public record Tier(int height, int cuts, int parallel) {}
+
     private PlantStructure() {}
 
     public static BlockPos at(BlockPos origin, Direction facing, int depth, int across, int up) {
@@ -116,7 +119,8 @@ public final class PlantStructure {
     }
 
     private record Definition(int base_y, int minimum, int maximum, int repeat_start, int repeat_size,
-                              java.util.Map<String,List<List<String>>> layouts, List<List<String>> layers, String axis) {
+                              java.util.Map<String,List<List<String>>> layouts, List<List<String>> layers, String axis,
+                              List<Tier> tiers) {
         /** True when the structure grows upwards: its length is its height and layers repeat instead of rows. */
         boolean vertical() { return "y".equals(axis); }
         List<List<String>> layersAt(int length) {
@@ -133,7 +137,7 @@ public final class PlantStructure {
     public static String industrialId(BlockState state) {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
-            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack" -> id;
+            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower" -> id;
             default -> null;
         };
     }
@@ -164,6 +168,18 @@ public final class PlantStructure {
         if(d.layouts()!=null && d.maximum()==0) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? Math.clamp(state.getValue(PlantControllerBlock.LENGTH),9,17)
             : state.getValue(PlantControllerBlock.LEGACY)?5:ORE_LENGTH;
         return Math.clamp(state.getValue(PlantControllerBlock.LENGTH),d.minimum(),d.maximum());
+    }
+    /** Input: a controller. Output: the tier of its height, or null when its structure has no tiers. */
+    public static Tier tier(BlockState state) {
+        var tiers = definition(state).tiers();
+        if (tiers == null) return null;
+        int length = length(state);
+        return tiers.stream().filter(t -> t.height() == length).findFirst().orElse(null);
+    }
+    /** Input: a controller and a length. Output: whether its structure can be built at that length. */
+    public static boolean buildable(BlockState state, int length) {
+        var tiers = definition(state).tiers();
+        return tiers == null || tiers.stream().anyMatch(t -> t.height() == length);
     }
     public static List<Cell> cells(BlockPos origin,Direction facing,BlockState state) {
         Definition d=definition(state);
@@ -199,7 +215,7 @@ public final class PlantStructure {
     public static BoundingBox bounds(BlockPos origin,Direction facing,BlockState state) {
         var d=definition(state);
         if(d.vertical()) {
-            var base=d.layersAt(d.minimum()).getFirst();
+            var base=d.layersAt(d.maximum()).getFirst();
             int r=base.getFirst().length()/2;
             return BoundingBox.fromCorners(at(origin,facing,0,-r,d.base_y()),at(origin,facing,base.size()-1,r,d.base_y()+d.maximum()-1));
         }

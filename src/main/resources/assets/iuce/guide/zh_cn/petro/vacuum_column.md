@@ -27,6 +27,8 @@ items: iuce:vacuum_column
 - 蜡油送进[炭黑反应炉](petro/carbon_black_reactor)做炭黑。
 - 减压渣油送进[延迟焦化](petro/delayed_coker)。
 
+[常压蒸馏塔](petro/atmospheric_distillation_tower)分出的重柴油也能送进减压塔，每 1000 mB 分出 700 mB 蜡油和 300 mB 减压渣油。
+
 > [!TIP]
 > 一台减压塔每秒处理 200 mB 常压渣油，能吃下四台常压塔处理轻质原油时的渣油，处理重质原油时大约只够两台。
 

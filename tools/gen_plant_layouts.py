@@ -364,9 +364,49 @@ def pumpjack():
     return {"base_y": 0, "minimum": 9, "maximum": 9, "repeat_start": 0, "repeat_size": 1, "layers": g.layers()}
 
 
+# Per tower tier: height, footprint width, shell radius in blocks, cuts it draws, most batches at once.
+TOWER_TIERS = ((17, 9, 2, 3, 32), (25, 11, 3, 4, 64), (33, 11, 3, 5, 128), (49, 13, 4, 6, 256))
+
+
+def atmospheric_distillation_tower():
+    """One layout per tier height; the structure grows upwards (axis y), so each layout is a list of layers."""
+    layouts = {}
+    for height, w, r, _, _ in TOWER_TIERS:
+        g = Grid(w, w, height)
+        c = w // 2
+        cx, cz = g.x(c), g.z(c)
+        shell = r * 16 + 8
+        # Deck: checker plate; crude and process water in, controller and power on the front row.
+        g.fill(0, w - 1, 0, w - 1, 0, 0, "c")
+        g.row(0, 0, " " * (c - 1) + "L@E")
+        # Column: hollow shell up to the head, the head, and the overhead gas hatch on top.
+        g.ring(cx, cz, shell - 16, shell, 1, height - 3, "u")
+        g.ring(cx, cz, 0, shell, height - 2, height - 2, "u")
+        g.ring(cx, cz, 0, shell - 16, height - 1, height - 1, "u")
+        g.set(c, c, height - 1, "Q")
+        # Ring platforms every eight blocks: a grating walkway two wide, handrail on its outer half.
+        platforms = list(range(5, height - 3, 8))
+        for y in platforms:
+            g.ring(cx, cz, shell, shell + 32, y, y, "g")
+            g.ring(cx, cz, shell + 16, shell + 32, y + 1, y + 1, "f")
+        # Ladder up the front of the shell to the top platform.
+        g.fill(c, c, c - r - 1, c - r - 1, 1, platforms[-1], "m")
+        # Reflux drum on two supports at the back left, fired heater with its stack at the back right.
+        g.set(1, w - 4, 1, "V"); g.set(1, w - 2, 1, "V")
+        g.fill(1, 1, w - 4, w - 2, 2, 2, "Y")
+        g.fill(w - 3, w - 2, w - 3, w - 2, 1, 3, "k")
+        g.fill(w - 2, w - 2, w - 2, w - 2, 4, 7, "p")
+        # Side draws: the liquid cuts leave through two fluid output hatches low on either side of the shell.
+        g.set(c - r, c, 1, "R"); g.set(c + r, c, 1, "R")
+        layouts[str(height)] = g.layers()
+    return {"base_y": 0, "minimum": 17, "maximum": 49, "repeat_start": 0, "repeat_size": 1, "axis": "y",
+            "tiers": [{"height": h, "cuts": n, "parallel": p} for h, _, _, n, p in TOWER_TIERS], "layouts": layouts}
+
+
 BUILD = {"carbide_furnace_plant": carbide_furnace_plant, "ore": ore, "mill": mill, "twin_screw_extruder": twin_screw_extruder,
          "coke_oven_battery": coke_oven_battery, "bio_ethylene_plant": bio_ethylene_plant,
-         "waste_heat_power_plant": waste_heat_power_plant, "pumpjack": pumpjack}
+         "waste_heat_power_plant": waste_heat_power_plant, "pumpjack": pumpjack,
+         "atmospheric_distillation_tower": atmospheric_distillation_tower}
 
 
 def count(data):
