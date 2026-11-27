@@ -299,6 +299,8 @@
   "item.iuce.seismic_scanner": "Seismic Scanner",
   "block.iuce.oil_shale": "Oil Shale",
   "item.iuce.spent_shale": "Spent Shale",
+  "item.iuce.petroleum_coke": "Petroleum Coke",
+  "item.iuce.carbon_black": "Carbon Black",
   "oil.iuce.light": "Light crude",
   "oil.iuce.heavy": "Heavy crude",
   "oil.iuce.gassy": "Gas-rich crude",
@@ -676,6 +678,10 @@
   "fluid_type.iuce.naphtha": "Naphtha",
   "fluid_type.iuce.diesel": "Diesel",
   "fluid_type.iuce.atmospheric_residue": "Atmospheric Residue",
+  "fluid_type.iuce.vacuum_gas_oil": "Vacuum Gas Oil",
+  "fluid_type.iuce.vacuum_residue": "Vacuum Residue",
+  "fluid_type.iuce.asphalt": "Petroleum Asphalt",
+  "fluid_type.iuce.coker_gas": "Coker Gas",
   "block.iuce.process_design_table": "Process Design Table",
   "gui.iuce.design.grade.1": "Injection grade",
   "gui.iuce.design.grade.2": "Film grade",
@@ -889,5 +895,8 @@
   "block.iuce.gas_processing_unit": "Gas Processing Unit",
   "block.iuce.atmospheric_column_small": "Atmospheric Column (Small)",
   "block.iuce.desalter": "Desalter",
-  "block.iuce.fired_heater": "Fired Heater"
+  "block.iuce.fired_heater": "Fired Heater",
+  "block.iuce.carbon_black_reactor": "Carbon Black Reactor",
+  "block.iuce.delayed_coker": "Delayed Coker",
+  "block.iuce.vacuum_column": "Vacuum Column"
 }

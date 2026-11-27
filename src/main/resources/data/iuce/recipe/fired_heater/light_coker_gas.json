@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "fired_heater",
+  "time": 50,
+  "energy": 6400,
+  "fluids": [
+    {
+      "fluid": "iuce:desalted_light_crude",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:coker_gas",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hot_light_crude",
+      "amount": 1000
+    }
+  ]
+}

@@ -212,6 +212,8 @@ public class ModCreativeModeTabs {
         ModItems.ROCK_SALT,
         ModItems.COKE,
         ModItems.SPENT_SHALE,
+        ModItems.PETROLEUM_COKE,
+        ModItems.CARBON_BLACK,
         ModItems.COKE_DUST,
         ModItems.NAPHTHALENE,
         ModItems.PITCH,

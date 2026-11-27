@@ -6,7 +6,7 @@ icon: iuce:rubber_mixer
 items: iuce:rubber_mixer
 ---
 
-把橡胶、硫磺和焦粉密炼成混炼胶。
+把橡胶、硫磺和焦粉或炭黑密炼成混炼胶。
 
 ## 规格
 
@@ -21,7 +21,7 @@ items: iuce:rubber_mixer
 
 ## 上下游
 
-- 原料来自：[洗涤塔](plastic/scrubber)、[烟熏房](plastic/smokehouse)
+- 原料来自：[洗涤塔](plastic/scrubber)、[烟熏房](plastic/smokehouse)、[炭黑反应炉](petro/carbon_black_reactor)
 - 产物送往：[硫化机](plastic/vulcanizer)
 
 ## 合成

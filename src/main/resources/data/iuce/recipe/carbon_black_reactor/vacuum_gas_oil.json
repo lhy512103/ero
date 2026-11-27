@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "carbon_black_reactor",
+  "time": 100,
+  "energy": 12800,
+  "fluids": [
+    {
+      "fluid": "iuce:vacuum_gas_oil",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:carbon_black",
+      "count": 2
+    }
+  ]
+}

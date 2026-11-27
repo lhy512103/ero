@@ -190,6 +190,9 @@
     "iuce:gas_processing_unit",
     "iuce:atmospheric_column_small",
     "iuce:desalter",
-    "iuce:fired_heater"
+    "iuce:fired_heater",
+    "iuce:carbon_black_reactor",
+    "iuce:delayed_coker",
+    "iuce:vacuum_column"
   ]
 }

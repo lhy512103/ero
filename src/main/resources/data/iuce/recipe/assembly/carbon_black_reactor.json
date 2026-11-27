@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:furnace_shell",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:heating_coil",
+      "iuce:machine_casing",
+      "iuce:heating_coil"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:carbon_black_reactor",
+    "count": 1
+  }
+}

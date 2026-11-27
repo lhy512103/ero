@@ -14,6 +14,10 @@
 //                 flames, and the fuel-gas header.
 // atmospheric_column_small  column-shell front: trays over the residue pool behind a narrow window and
 //                 four colour-tagged side draws (refinery gas, naphtha, diesel, residue).
+// vacuum_column   column-shell front: packed beds over the residue pool, the steam ejector and vacuum gauge.
+// delayed_coker   column-shell front: the coke drum filling, coker-gas and asphalt draws, the coke chute.
+// carbon_black_reactor  box-casing front: burner and smoke in the reactor tube, the bag-filter hopper.
+// petroleum_coke, carbon_black  item icons.
 (function () {
     const A = window.IUCEArt, I = window.IUCEItems;
     const { rng, mix, light, dark, STEEL, FRAME, HOT, COPPER } = A;
@@ -308,6 +312,117 @@
         return 'refinery: 6 textures';
     }
 
+    // ---- N2 residue upgrading: vacuum column, delayed coker, carbon black reactor
+
+    const VGO = [176, 122, 46], VRES = [26, 20, 16], ASPHALT = [64, 60, 56], COKER_GAS = [191, 180, 154];
+    const PETCOKE = [70, 68, 66], CBLACK = [24, 24, 26];
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the vacuum column front on the column
+    // shell: two beds of structured packing behind the window over the vacuum residue pool; running, gas
+    // oil trickles down the packing, vapour rises and the bottom glows. The steam ejector and its vacuum
+    // gauge sit top right (needle near zero while running), the gas-oil and residue tags under them.
+    function vacuumFront(g, f, on) {
+        A.columnBase(g);
+        A.recess(g, 2, 2, 8, 13);
+        for (let y = 3; y <= 12; y++) for (let x = 3; x <= 7; x++) {
+            const bed = (y >= 4 && y <= 6) || (y >= 8 && y <= 10);
+            let c = mix(A.GLASS, [70, 86, 96], 0.12 + (12 - y) * 0.03);
+            if (bed) c = (x + y) % 2 ? STEEL[2] : STEEL[1];
+            if (on && bed && (x + y * 2 + f) % 5 === 0) c = light(VGO, 0.1);
+            if (on && y === 11) c = mix(c, HOT[3], 0.3);
+            if (y === 12) c = on && (x + f) % 3 === 0 ? mix(VRES, HOT[3], 0.45) : VRES;
+            g.px(x, y, c);
+        }
+        if (on) { g.px(3 + (f * 2) % 5, 7, [200, 190, 160]); g.px(3 + (f * 3 + 2) % 5, 3, [170, 164, 140]); }
+        A.glare(g, 3, 3);
+        A.pipeH(g, 9, 11, 2);
+        g.rect(12, 1, 13, 4, STEEL[3]); g.px(12, 1, STEEL[4]); g.px(13, 4, FRAME[0]);
+        A.gauge(g, 11, 7, on ? 0.1 : 0.9);
+        for (const [x, c] of [[10, VGO], [12, [70, 56, 44]]]) {
+            g.px(x, 10, STEEL[4]); g.px(x, 11, c); g.px(x, 12, dark(c, 0.35));
+        }
+        A.lamp(g, 12, 13, on);
+        g.rect(0, 0, 0, 15, FRAME[1]); g.rect(15, 0, 15, 15, FRAME[0]);
+    }
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the delayed coker front on the column
+    // shell: the coke drum behind a tall window, its coke bed growing one row every other frame under a
+    // glowing residue foam while running; on the right the coker-gas and asphalt draws with their tags
+    // and the petroleum-coke chute at the bottom.
+    function cokerFront(g, f, on) {
+        A.columnBase(g);
+        A.recess(g, 2, 1, 8, 13);
+        const top = on ? 10 - (f >> 1) : 9;
+        for (let y = 2; y <= 12; y++) for (let x = 3; x <= 7; x++) {
+            let c = mix(A.GLASS, [70, 86, 96], 0.12 + (12 - y) * 0.03);
+            if (y > top) c = (x * 5 + y * 3) % 4 === 0 ? dark(PETCOKE, 0.3) : (x + y) % 3 === 0 ? light(PETCOKE, 0.15) : PETCOKE;
+            else if (y === top) c = on ? mix(VRES, HOT[2], 0.45 + 0.2 * ((x + f) % 2)) : VRES;
+            g.px(x, y, c);
+        }
+        if (on) { g.px(3 + (f * 3) % 5, top - 1 - (f % 2), [190, 180, 150]); g.px(3 + (f + 2) % 5, 2 + (f >> 2), [160, 154, 132]); }
+        A.glare(g, 3, 2);
+        for (const [y, c] of [[2, COKER_GAS], [6, ASPHALT]]) {
+            A.pipeH(g, 9, 10, y);
+            g.rect(11, y, 12, y + 1, c); g.px(11, y, light(c, 0.2)); g.px(12, y + 1, dark(c, 0.35));
+        }
+        A.recess(g, 9, 10, 13, 12, [30, 28, 26]);
+        for (let x = 10; x <= 12; x++) g.px(x, 11, (x + (on ? f : 0)) % 2 ? PETCOKE : light(PETCOKE, 0.25));
+        A.lamp(g, 12, 13, on);
+        g.rect(0, 0, 0, 15, FRAME[1]); g.rect(15, 0, 15, 15, FRAME[0]);
+    }
+
+    // Input: frame f (0..7) and whether the machine runs. Draws the carbon black reactor front on the box
+    // casing: the gas-oil feed over a horizontal reactor tube, the burner flame on its left and black smoke
+    // streaming right while running, and the bag-filter hopper under it holding carbon black.
+    function carbonBlackFront(g, f, on) {
+        A.casing(g, 122);
+        A.pipeH(g, 4, 9, 1);
+        g.px(10, 1, VGO); g.px(10, 2, dark(VGO, 0.35));
+        const BACK = [30, 26, 24];
+        A.recess(g, 1, 3, 14, 7, BACK);
+        for (let x = 2; x <= 13; x++) for (let y = 4; y <= 6; y++) {
+            let c = x <= 3 ? [56, 40, 34] : [40, 38, 38];
+            if (on) {
+                if (x <= 4) c = HOT[Math.min(4, (x + y + f) % 3 + (x === 2 ? 0 : 1))];
+                else c = ((x * 2 + y * 5 - f * 2) % 7 + 7) % 7 < 3 ? CBLACK : [62, 58, 56];
+            }
+            g.px(x, y, c);
+        }
+        A.recess(g, 4, 9, 11, 12, [40, 40, 42]);
+        for (let x = 5; x <= 10; x++) for (let y = 10; y <= 11; y++) {
+            g.px(x, y, y === 10 && (x + (on ? f : 0)) % 3 === 0 ? [60, 60, 64] : CBLACK);
+        }
+        g.rect(7, 13, 8, 13, STEEL[1]);
+        A.lamp(g, 12, 13, on);
+    }
+
+    // Petroleum coke item: dark glossy lumps.
+    function petroleumCoke(g) {
+        const c = [62, 60, 60];
+        I.lump(g, 5, 10, 4, 3.4, c, 31, { facets: 6, porous: 0.08, gloss: true });
+        I.lump(g, 10.5, 9.5, 4.2, 3.8, c, 32, { facets: 6, porous: 0.08, gloss: true });
+        I.lump(g, 8, 5.5, 3.4, 3, c, 33, { facets: 6, porous: 0.08, gloss: true });
+        I.outline(g);
+    }
+
+    // Carbon black item: a heap of very fine sooty powder.
+    function carbonBlack(g) {
+        I.pile(g, 37, [40, 40, 44], [[[18, 18, 20], 0.2], [[78, 78, 84], 0.05]], { height: 6, grain: 0.06 });
+        I.outline(g, 0.55);
+    }
+
+    // Writes only the three N2 residue machines' idle fronts and running strips and the two item icons.
+    function residue() {
+        for (const [id, draw] of [['vacuum_column', vacuumFront], ['delayed_coker', cokerFront],
+                                  ['carbon_black_reactor', carbonBlackFront]]) {
+            A.save(A.paint(g => draw(g, 0, false)), 'block/machine/process/' + id + '_front.png');
+            A.save(A.paint((g, f) => draw(g, f, true), 8), 'block/machine/process/' + id + '_front_active.png', 2);
+        }
+        A.save(A.paint(petroleumCoke), 'item/component/petroleum_coke.png');
+        A.save(A.paint(carbonBlack), 'item/component/carbon_black.png');
+        return 'residue: 8 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -318,10 +433,12 @@
         separator();
         gasUnit();
         refinery();
-        return 'petro: 14 textures';
+        residue();
+        return 'petro: 22 textures';
     }
 
     window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit,
-                         desalterFront, heaterFront, atmColumnFront, refinery, all };
+                         desalterFront, heaterFront, atmColumnFront, refinery,
+                         vacuumFront, cokerFront, carbonBlackFront, petroleumCoke, carbonBlack, residue, all };
     return 'petro loaded';
 })();

@@ -227,6 +227,12 @@
 218. Added: Light crude yields more naphtha and diesel, while heavy crude turns mostly into atmospheric residue.
 219. Added: Desalted and hot crude oils, salty wastewater, refinery gas, naphtha, diesel and atmospheric residue fluids.
 220. Added: Desalter, Fired Heater and Atmospheric Column (Small) pages in the guide's Petrochemicals chapter.
+221. Added: An HV Vacuum Column that splits 1000 mB of atmospheric residue every 5 seconds into vacuum gas oil and vacuum residue.
+222. Added: An HV Delayed Coker that turns 1000 mB of vacuum residue every 10 seconds into petroleum coke, petroleum asphalt and coker gas.
+223. Added: An HV Carbon Black Reactor that turns 250 mB of vacuum gas oil every 5 seconds into 2 carbon black.
+224. Added: The Fired Heater can also burn coker gas, and petroleum coke burns in furnaces like coke.
+225. Added: The Rubber Mixer can mix 4 rubber, 1 sulfur and 1 carbon black into 6 rubber compound.
+226. Added: Vacuum Column, Delayed Coker and Carbon Black Reactor pages in the guide's Petrochemicals chapter.
 
 ### 中文
 
@@ -451,3 +457,9 @@
 218. 新增：轻质原油产出更多石脑油和柴油，重质原油大半变成常压渣油。
 219. 新增：脱盐原油、热原油、含盐污水、炼厂气、石脑油、柴油和常压渣油等流体。
 220. 新增：指南「石油化工」分类新增电脱盐罐、加热炉和常压塔（小）页面。
+221. 新增：HV 减压塔，每 5 秒把 1000 mB 常压渣油分成蜡油和减压渣油。
+222. 新增：HV 延迟焦化，每 10 秒把 1000 mB 减压渣油转化为石油焦、石油沥青和焦化气。
+223. 新增：HV 炭黑反应炉，每 5 秒把 250 mB 蜡油转化为 2 个炭黑。
+224. 新增：加热炉可以烧焦化气，石油焦可以像焦炭一样放进熔炉当燃料。
+225. 新增：密炼机可以用 4 个橡胶、1 个硫磺和 1 个炭黑密炼出 6 个混炼胶。
+226. 新增：指南「石油化工」分类新增减压塔、延迟焦化和炭黑反应炉页面。

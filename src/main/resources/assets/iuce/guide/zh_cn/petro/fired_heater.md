@@ -20,12 +20,12 @@ items: iuce:fired_heater
 
 {recipes: fired_heater}
 
-每 1000 mB 脱盐原油烧 100 mB 燃料气，产出 1000 mB 热原油。炼厂气、甲烷和伴生气都可以当燃料。
+每 1000 mB 脱盐原油烧 100 mB 燃料气，产出 1000 mB 热原油。炼厂气、甲烷、伴生气和焦化气都可以当燃料。
 
 ## 燃料怎么接
 
 - 常压塔自己分出的炼厂气就能烧：一台常压塔每处理 1000 mB 热轻质原油分出 100 mB 炼厂气，正好够加热下一批 1000 mB。
-- 重质原油分出的炼厂气只有一半，不够的部分可以补[天然气处理装置](petro/gas_processing_unit)的甲烷，或直接烧[三相分离器](petro/three_phase_separator)分出的伴生气。
+- 重质原油分出的炼厂气只有一半，不够的部分可以补[天然气处理装置](petro/gas_processing_unit)的甲烷，或直接烧[三相分离器](petro/three_phase_separator)分出的伴生气，也可以烧[延迟焦化](petro/delayed_coker)产出的焦化气。
 
 > [!TIP]
 > 本机每秒处理 400 mB，一台常压塔每秒只能处理 200 mB，所以一台加热炉要配两台常压塔。

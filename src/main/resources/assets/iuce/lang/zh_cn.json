@@ -299,6 +299,8 @@
   "item.iuce.seismic_scanner": "地震勘探仪",
   "block.iuce.oil_shale": "油页岩",
   "item.iuce.spent_shale": "页岩渣",
+  "item.iuce.petroleum_coke": "石油焦",
+  "item.iuce.carbon_black": "炭黑",
   "oil.iuce.light": "轻质原油",
   "oil.iuce.heavy": "重质原油",
   "oil.iuce.gassy": "含气原油",
@@ -676,6 +678,10 @@
   "fluid_type.iuce.naphtha": "石脑油",
   "fluid_type.iuce.diesel": "柴油",
   "fluid_type.iuce.atmospheric_residue": "常压渣油",
+  "fluid_type.iuce.vacuum_gas_oil": "蜡油",
+  "fluid_type.iuce.vacuum_residue": "减压渣油",
+  "fluid_type.iuce.asphalt": "石油沥青",
+  "fluid_type.iuce.coker_gas": "焦化气",
   "block.iuce.process_design_table": "工艺设计台",
   "gui.iuce.design.grade.1": "注塑级",
   "gui.iuce.design.grade.2": "薄膜级",
@@ -889,5 +895,8 @@
   "block.iuce.gas_processing_unit": "天然气处理装置",
   "block.iuce.atmospheric_column_small": "常压塔（小）",
   "block.iuce.desalter": "电脱盐罐",
-  "block.iuce.fired_heater": "加热炉"
+  "block.iuce.fired_heater": "加热炉",
+  "block.iuce.carbon_black_reactor": "炭黑反应炉",
+  "block.iuce.delayed_coker": "延迟焦化",
+  "block.iuce.vacuum_column": "减压塔"
 }

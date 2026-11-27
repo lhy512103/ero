@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "delayed_coker",
+  "time": 200,
+  "energy": 51200,
+  "fluids": [
+    {
+      "fluid": "iuce:vacuum_residue",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:petroleum_coke",
+      "count": 4
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:asphalt",
+      "amount": 250
+    },
+    {
+      "fluid": "iuce:coker_gas",
+      "amount": 200
+    }
+  ]
+}

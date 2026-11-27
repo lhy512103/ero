@@ -186,6 +186,8 @@ public class ModItems {
     public static final DeferredItem<Item> ROCK_SALT = registerSimpleItem("rock_salt");
     public static final DeferredItem<Item> COKE = registerSimpleItem("coke");
     public static final DeferredItem<Item> SPENT_SHALE = registerSimpleItem("spent_shale");
+    public static final DeferredItem<Item> PETROLEUM_COKE = registerSimpleItem("petroleum_coke");
+    public static final DeferredItem<Item> CARBON_BLACK = registerSimpleItem("carbon_black");
     public static final DeferredItem<Item> COKE_DUST = registerSimpleItem("coke_dust");
     public static final DeferredItem<Item> NAPHTHALENE = registerSimpleItem("naphthalene");
     public static final DeferredItem<Item> PITCH = registerSimpleItem("pitch");

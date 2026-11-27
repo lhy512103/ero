@@ -124,7 +124,7 @@ TERMINAL = set(STATION.values()) | {
     "rubber_sapling", "machine_casing_2", "logo", "coolant",
     # stage 2 utilities: suppliers, their pipes, and by-products that end as boiler fuel or compost
     "boiler", "cooling_tower", "creative_utility_source", "steam_pipe", "cooling_water_pipe", "air_pipe",
-    "bagasse", "distillers_grains",
+    "bagasse", "distillers_grains", "petroleum_coke",
 }
 # Obtained from the world rather than from a recipe.
 WORLD_SOURCES = {"oil_shale", "rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
