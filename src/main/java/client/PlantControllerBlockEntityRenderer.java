@@ -4,6 +4,7 @@ import block.PlantControllerBlock;
 import blockentity.PlantControllerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import org.joml.Quaternionf;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -106,11 +108,29 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     @Override
     public AABB getRenderBoundingBox(PlantControllerBlockEntity blockEntity) {
         BoundingBox box = blockEntity.box();
-        // Formed models may rise well above the block layout (stacks, electrode columns).
+        double minX = box.minX() - 1.0, minY = box.minY(), minZ = box.minZ() - 1.0;
+        double maxX = box.maxX() + 2.0, maxY = box.maxY() + 5.0, maxZ = box.maxZ() + 2.0;
+        // Formed models may overhang the block footprint on any side (platforms, drums, side draws) and
+        // rise well above it (stacks, electrode columns); widen the box to the model's own mesh bounds,
+        // rotated the same way submit() turns the model, so the frustum never clips real geometry away.
         String name = multiblock.PlantStructure.formedModel(blockEntity.getBlockState());
         PlantModel model = name == null ? null : PlantModel.get(name);
-        double top = Math.max(box.maxY() + 5.0, model == null ? 0 : blockEntity.getBlockPos().getY() + model.max.y + 1.0);
-        return new AABB(box.minX() - 1.0, box.minY(), box.minZ() - 1.0, box.maxX() + 2.0, top, box.maxZ() + 2.0);
+        if (model != null) {
+            BlockPos origin = blockEntity.getBlockPos();
+            float angle = facingAngle(blockEntity.getBlockState().getValue(PlantControllerBlock.FACING));
+            Quaternionf rot = Axis.YP.rotationDegrees(angle);
+            for (float dx : new float[]{model.min.x, model.max.x}) {
+                for (float dz : new float[]{model.min.z, model.max.z}) {
+                    Vector3f corner = new Vector3f(dx - 0.5F, 0, dz - 0.5F).rotate(rot);
+                    double wx = origin.getX() + corner.x + 0.5, wz = origin.getZ() + corner.z + 0.5;
+                    minX = Math.min(minX, wx); maxX = Math.max(maxX, wx);
+                    minZ = Math.min(minZ, wz); maxZ = Math.max(maxZ, wz);
+                }
+            }
+            minY = Math.min(minY, origin.getY() + model.min.y);
+            maxY = Math.max(maxY, origin.getY() + model.max.y + 1.0);
+        }
+        return new AABB(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
     @Override
