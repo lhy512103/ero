@@ -240,6 +240,7 @@
 231. Added: Kerosene and heavy gas oil fluids, and a Vacuum Column recipe that splits heavy gas oil into vacuum gas oil and vacuum residue.
 232. Added: An Atmospheric Distillation Tower page in the guide's Petrochemicals chapter.
 233. Added: A formed Atmospheric Distillation Tower now shows an assembled 3D model, with its own column, platforms and heater at each tower height.
+234. Added: Twenty-five petrochemical fluids for the upcoming ethylene cracking line: a separate cracked gas and four fractionation-bottoms cut per feedstock (naphtha, ethane, propane), plus the shared downstream cuts propylene, mixed butanes, pyrolysis gasoline, pyrolysis fuel oil, butadiene, raffinate butanes, benzene, toluene, xylene and styrene.
 
 ### 中文
 
@@ -477,3 +478,4 @@
 231. 新增：煤油和重柴油两种流体，减压塔新增把重柴油分成蜡油和减压渣油的配方。
 232. 新增：指南「石油化工」分类新增常压蒸馏塔页面。
 233. 新增：常压蒸馏塔成型后显示整机 3D 模型，每种塔高各有一套塔身、平台和加热炉。
+234. 新增：乘烯裂解产线即将用到的 25 种新流体：石脑油、乙烷、丙烷三种原料各自的裂解气和四段精馏釜液，加上共用的丙烯、混合碳四、裂解汽油、裂解燃料油、丁二烯、抽余碳四、苯、甲苯、二甲苯和苯乙烯。

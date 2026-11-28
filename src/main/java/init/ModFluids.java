@@ -136,7 +136,32 @@ public class ModFluids {
         liquid("vacuum_gas_oil", 0xFFB07A2E),
         liquid("vacuum_residue", 0xFF0A0806),
         liquid("asphalt", 0xFF1C1A18),
-        gas("coker_gas", 0xFFBFB49A));
+        gas("coker_gas", 0xFFBFB49A),
+        gas("naphtha_cracked_gas", 0xFFCFC8A0),
+        gas("ethane_cracked_gas", 0xFFC8B088),
+        gas("propane_cracked_gas", 0xFFD0C492),
+        gas("naphtha_demethanizer_bottoms", 0xFFD8E0A8),
+        gas("ethane_demethanizer_bottoms", 0xFFCCD89C),
+        gas("propane_demethanizer_bottoms", 0xFFD6DE9E),
+        gas("naphtha_deethanizer_bottoms", 0xFFE2CB96),
+        gas("ethane_deethanizer_bottoms", 0xFFD8C186),
+        gas("propane_deethanizer_bottoms", 0xFFDECB8E),
+        gas("naphtha_depropanizer_bottoms", 0xFFE6B87E),
+        gas("ethane_depropanizer_bottoms", 0xFFDCAE70),
+        gas("propane_depropanizer_bottoms", 0xFFE2B476),
+        gas("naphtha_debutanizer_bottoms", 0xFFDCA868),
+        gas("ethane_debutanizer_bottoms", 0xFFD29E5C),
+        gas("propane_debutanizer_bottoms", 0xFFD8A464),
+        gas("propylene", 0xFFCFE0A0),
+        gas("mixed_c4", 0xFFD9C48A),
+        liquid("pyrolysis_gasoline", 0xFFB8862E),
+        liquid("pyrolysis_fuel_oil", 0xFF2A1C10),
+        gas("butadiene", 0xFFCBC0CC),
+        gas("raffinate_c4", 0xFFC7BBA0),
+        liquid("benzene", 0xFFE9E4C0),
+        liquid("toluene", 0xFFE3DCAE),
+        liquid("xylene", 0xFFDCE0AE),
+        liquid("styrene", 0xFFE0C98A));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();
