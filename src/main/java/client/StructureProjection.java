@@ -133,7 +133,7 @@ public final class StructureProjection {
         Map<BlockPos, BlockState> expectedMap = new java.util.HashMap<>();
         for (PlantStructure.Cell cell : cells) {
             BlockState there = level.isLoaded(cell.pos()) ? level.getBlockState(cell.pos()) : null;
-            expectedMap.put(cell.pos(), there != null && cell.part().accepts(there, facing) ? there : cell.part().sample(facing));
+            expectedMap.put(cell.pos(), there != null && cell.part().accepts(there, facing) ? there : cell.sample(facing));
         }
         expectedMap.put(pos, state);
 
@@ -143,7 +143,7 @@ public final class StructureProjection {
             if (cell.part().accepts(there, facing)) continue;
             boolean wrong = !there.canBeReplaced();
             boolean casing = cell.part().canFillWithCasing();
-            BlockState expected = cell.part().sample(facing);
+            BlockState expected = cell.sample(facing);
             if (expected.getBlock() instanceof block.ConnectedStructureBlock csb) expected = csb.joinedInLayout(expected, cell.pos(), expectedMap);
             else if (expected.getBlock() instanceof block.PlantDrumBlock drum) expected = drum.joinedInLayout(expected, cell.pos(), expectedMap);
             else if (expected.getBlock() instanceof block.PlantFrameBlock frame) expected = frame.joinedInLayout(expected, cell.pos(), expectedMap);

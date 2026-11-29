@@ -1,7 +1,11 @@
 package multiblock;
 
+import block.EnergyHatchBlock;
+import block.HatchBlock;
+import block.MachineBlock;
 import block.ModBlocks;
 import block.PlantControllerBlock;
+import block.PlantTankBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -106,7 +110,15 @@ public final class PlantStructure {
         }
     }
 
-    public record Cell(BlockPos pos, Part part) {}
+    public record Cell(BlockPos pos, Part part, Direction portFacing) {
+        public BlockState sample(Direction facing) {
+            BlockState state = part.sample(facing);
+            if (state.getBlock() instanceof PlantTankBlock) return state.setValue(PlantTankBlock.FACING, portFacing);
+            if (state.getBlock() instanceof HatchBlock) return state.setValue(HatchBlock.FACING, portFacing);
+            if (state.getBlock() instanceof EnergyHatchBlock) return state.setValue(MachineBlock.FACING, portFacing);
+            return state;
+        }
+    }
 
     /** One height a structure growing upwards can be built at: the cuts it draws and the most batches it runs at once. */
     public record Tier(int height, int cuts, int parallel) {}
@@ -188,6 +200,7 @@ public final class PlantStructure {
         int length=length(state);
         var layers=d.layersAt(length);
         List<Cell> cells=new ArrayList<>();
+        boolean atmosphericTower = state.is(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get());
         if(d.vertical()) {
             boolean exact=d.layouts()!=null && d.layouts().containsKey(Integer.toString(length));
             for(int y=0;y<length;y++) {
@@ -197,7 +210,14 @@ public final class PlantStructure {
                     for(int x=0;x<row.length();x++) {
                         char symbol=row.charAt(x);
                         if(symbol=='.'||symbol=='@') continue;
-                        cells.add(new Cell(at(origin,facing,depth,x-row.length()/2,y+d.base_y()),Part.values()[Part.SYMBOLS.indexOf(symbol)]));
+                        Part part = Part.values()[Part.SYMBOLS.indexOf(symbol)];
+                        int across = x - row.length() / 2;
+                        Direction outward = depth == layer.size() - 1 ? facing.getOpposite() : facing;
+                        if (atmosphericTower && part == Part.GAS_OUT) outward = Direction.UP;
+                        if (atmosphericTower && part == Part.FLUID_OUT) {
+                            outward = across < 0 ? facing.getCounterClockWise() : facing.getClockWise();
+                        }
+                        cells.add(new Cell(at(origin, facing, depth, across, y + d.base_y()), part, outward));
                     }
                 }
             }
@@ -209,7 +229,8 @@ public final class PlantStructure {
                 char symbol=row.charAt(x);
                 if(symbol=='.'||symbol=='@') continue;
                 Part part=Part.values()[Part.SYMBOLS.indexOf(symbol)];
-                cells.add(new Cell(at(origin,facing,depth,x-row.length()/2,y+d.base_y()),part));
+                Direction outward = depth == length - 1 ? facing.getOpposite() : facing;
+                cells.add(new Cell(at(origin, facing, depth, x - row.length() / 2, y + d.base_y()), part, outward));
             }
         }
         return List.copyOf(cells);

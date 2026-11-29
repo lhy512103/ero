@@ -315,7 +315,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (!level.isLoaded(pos)) continue;
             BlockState existing = level.getBlockState(pos);
             if (cell.part().accepts(existing, facing) || !existing.canBeReplaced()) continue;
-            level.setBlock(pos, cell.part().sample(facing), Block.UPDATE_ALL);
+            level.setBlock(pos, cell.sample(facing), Block.UPDATE_ALL);
             placed++;
         }
         // Update connected edges/joints after all parts and hatches are in place
@@ -417,7 +417,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (!level.isLoaded(pos)) continue;
             BlockState existing = level.getBlockState(pos);
             if (cell.part().accepts(existing, facing) || !existing.canBeReplaced()) continue;
-            BlockState part = cell.part().sample(facing);
+            BlockState part = cell.sample(facing);
             var item = part.getBlock().asItem();
             if (!free && store.take(item, 1) == 0 && !takeFromInventory(player, item)) { missing++; continue; }
             level.setBlock(pos, part, Block.UPDATE_ALL);

@@ -1,12 +1,8 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/orientable",
   "textures": {
-    "particle": "iuce:block/machine/plant/output_hatch",
-    "down": "iuce:block/machine/plant/hatch_top",
-    "up": "iuce:block/machine/plant/hatch_top",
-    "north": "iuce:block/machine/plant/output_hatch",
-    "south": "iuce:block/machine/plant/output_hatch",
-    "west": "iuce:block/machine/plant/output_hatch",
-    "east": "iuce:block/machine/plant/output_hatch"
+    "front": "iuce:block/machine/plant/output_hatch",
+    "side": "iuce:block/machine/plant/hatch_side",
+    "top": "iuce:block/machine/plant/hatch_top"
   }
 }

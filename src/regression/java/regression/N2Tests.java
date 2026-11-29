@@ -2,6 +2,7 @@ package regression;
 
 import block.ModBlocks;
 import block.PlantControllerBlock;
+import block.PlantTankBlock;
 import blockentity.EnergyDisplay;
 import blockentity.EnergyHatchBlockEntity;
 import blockentity.PlantControllerBlockEntity;
@@ -231,16 +232,17 @@ final class N2Tests {
      * up; 41 is no tower height and 49 is.
      */
     private static void tower(GameTestHelper helper, int height) {
-        BlockPos at = new BlockPos(7, 24, 1);   // above the arena roof, like the other full-size plants
+        BlockPos at = new BlockPos(12, 24, 12); // above the arena roof, with room to build in every direction
+        Direction selectedFacing = Direction.from2DDataValue(List.of(17, 25, 33, 49).indexOf(height));
         helper.setBlock(at, ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get().defaultBlockState()
-            .setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, Direction.NORTH)
+            .setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, selectedFacing)
             .setValue(PlantControllerBlock.LENGTH, height));
         var tower = helper.getBlockEntity(at, PlantControllerBlockEntity.class);
         var level = helper.getLevel();
         Direction facing = tower.getBlockState().getValue(PlantControllerBlock.FACING);
         var cells = PlantStructure.cells(tower.getBlockPos(), facing, tower.getBlockState());
         for (var cell : cells) if (cell.part() == PlantStructure.Part.POWER) level.setBlock(cell.pos(),
-            ModBlocks.ENERGY_HATCH_EV.get().withPropertiesOf(PlantStructure.Part.POWER.sample(facing)), Block.UPDATE_ALL);
+            ModBlocks.ENERGY_HATCH_EV.get().withPropertiesOf(cell.sample(facing)), Block.UPDATE_ALL);
         tower.assembleCreative();
         helper.assertTrue(tower.isFormed() && tower.getParallel() == TOWER_PARALLEL.get(height),
             "tower " + height + " must form with parallel " + TOWER_PARALLEL.get(height) + ": " + tower.describe().getString()
@@ -250,9 +252,20 @@ final class N2Tests {
         for (var cell : cells) {
             var entity = level.getBlockEntity(cell.pos());
             switch (cell.part()) {
-                case FLUID_IN -> in.add((PlantTankEntity) entity);
-                case FLUID_OUT -> out.add((PlantTankEntity) entity);
-                case GAS_OUT -> gas.add((PlantTankEntity) entity);
+                case FLUID_IN -> {
+                    assertPortFacing(helper, cell, facing);
+                    in.add((PlantTankEntity) entity);
+                }
+                case FLUID_OUT -> {
+                    int across = (cell.pos().getX() - tower.getBlockPos().getX()) * facing.getClockWise().getStepX()
+                        + (cell.pos().getZ() - tower.getBlockPos().getZ()) * facing.getClockWise().getStepZ();
+                    assertPortFacing(helper, cell, across < 0 ? facing.getCounterClockWise() : facing.getClockWise());
+                    out.add((PlantTankEntity) entity);
+                }
+                case GAS_OUT -> {
+                    assertPortFacing(helper, cell, Direction.UP);
+                    gas.add((PlantTankEntity) entity);
+                }
                 case POWER -> power.add((EnergyHatchBlockEntity) entity);
                 default -> {}
             }
@@ -274,5 +287,11 @@ final class N2Tests {
         helper.assertTrue(tanks(in).stream().allMatch(t -> t.getAmount() == 0), "tower " + height + " must use up its feed");
         helper.assertTrue(!tower.buildable(41) && tower.buildable(49), "towers are 17, 25, 33 or 49 tall");
         helper.succeed();
+    }
+
+    private static void assertPortFacing(GameTestHelper helper, PlantStructure.Cell cell, Direction expected) {
+        var state = helper.getLevel().getBlockState(cell.pos());
+        helper.assertTrue(state.getValue(PlantTankBlock.FORMED) && state.getValue(PlantTankBlock.FACING) == expected,
+            cell.part() + " should face " + expected + " when formed");
     }
 }

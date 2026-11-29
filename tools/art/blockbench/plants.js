@@ -582,15 +582,11 @@
         box(svc, [3, 32.5, -0.5], [13, 34, 2], 'cabinet');
         box(svc, [-15, 33, 1.4], [-1, 37, 2], { north: 'tag_fluid_in', all: 'pipe' }, null, { north: true });
         box(svc, [17, 33, 1.4], [31, 37, 2], { north: 'tag_fluid_out', all: 'pipe' }, null, { north: true });
-        // Fluid nozzles: round pipe stubs with a bolted flange, blue water in, yellow gas out.
-        sweep('nozzle', [[-8, 27, 2], [-8, 27, -5]], 3, 'water', { seg: 16, noTile: true });
-        sweep('nozzle', [[-8, 27, -5], [-8, 27, -7]], 5, 'pipe', { seg: 16, noTile: true, cap: 'flange_in', capEnds: ['end'] });
-        sweep('nozzle', [[24, 27, 2], [24, 27, -5]], 3, 'gas', { seg: 16, noTile: true });
-        sweep('nozzle', [[24, 27, -5], [24, 27, -7]], 5, 'pipe', { seg: 16, noTile: true, cap: 'flange_out', capEnds: ['end'] });
-        // Handwheel valve on the water line.
-        sweep('valve', fillet([[-8, 31, -2.5], [-12, 31, -2.5], [-12, 35, -2.5], [-4, 35, -2.5], [-4, 31, -2.5], [-8, 31, -2.5]], 2, 5), 0.6, 'water', { seg: 6 });
-        tube('valve', -8, -2.5, 0.8, 30, 31, 'pipe', { seg: 6 });
-        box(front, [30, 28, -1], [33, 31, 2], { north: 'gauge', all: 'pipe' }, null, { north: true });
+        // Faces are on the hatch block boundary so a pipe in the next cell meets the flange.
+        box(shape('flush_port', false), [-16, 16, 0], [0, 32, 2],
+            { north: 'flange_in', all: 'cabinet' }, ['south'], { north: true });
+        box(shape('flush_port', false), [16, 16, 0], [32, 32, 2],
+            { north: 'flange_out', all: 'cabinet' }, ['south'], { north: true });
 
         // ---- Furnace: brick foot, welded shell with stiffener bands and a cooling-water ring,
         // conical hood and round roof lid.
@@ -757,24 +753,19 @@
     // cell i of a plant w cells wide spans x cellX(w, i) .. +16, depth d spans z d*16 .. +16.
     const cellX = (w, i) => (i - (w >> 1)) * 16;
     const PORT_FACE = { I: 'item_in', O: 'item_out', L: 'flange_in', R: 'flange_out', Q: 'flange_gas', M: 'maint', '@': 'panel', S: 'socket', H: 'socket', E: 'socket', J: 'socket' };
-    const NOZZLE = { L: 'water', R: 'pipe', Q: 'gas' };
         // Hatch boxes on one face of row d; rows maps a layer to its row text, as in the layout.
         // Internal vertical faces between adjacent ports in the same row are skipped so they merge without Z-fighting!
         function ports(w, side, d, rows, baseY) {
-            const dir = side === 'north' ? -1 : 1;
             for (const layer in rows) {
                 const line = [...rows[layer]];
                 line.forEach((ch, i) => {
                     const face = PORT_FACE[ch];
                     if (!face) return;
-                    const x0 = cellX(w, i), y0 = layer * 16 + (baseY || 0), z0 = d * 16, zf = side === 'north' ? z0 : z0 + 16;
+                    const x0 = cellX(w, i), y0 = layer * 16 + (baseY || 0), z0 = d * 16;
                     const skip = ['down'];
                     if (i > 0 && PORT_FACE[line[i - 1]]) skip.push('west');
                     if (i + 1 < line.length && PORT_FACE[line[i + 1]]) skip.push('east');
                     box(shape('port', false), [x0, y0, z0], [x0 + 16, y0 + 16, z0 + 16], { [side]: face, up: 'cabinet_top', all: 'cabinet' }, skip, { [side]: true });
-                    if (!NOZZLE[ch]) return;
-                    sweep('nozzle', [[x0 + 8, y0 + 8, zf], [x0 + 8, y0 + 8, zf + dir * 4]], 3.5, NOZZLE[ch], { seg: 12, noTile: true });
-                    sweep('nozzle', [[x0 + 8, y0 + 8, zf + dir * 4], [x0 + 8, y0 + 8, zf + dir * 6]], 5.5, 'pipe', { seg: 12, noTile: true, cap: face, capEnds: ['end'] });
                 });
             }
         }
@@ -1417,8 +1408,8 @@
         for (let y = 80; y < top - 8; y += 64) band('tray', 8, cz, R - 0.5, R + 1, y, y + 2, 'pipe', 48);
         sweep('head', [[8, top, cz], [8, top + 14, cz]], d => R * Math.sqrt(Math.max(0, 1 - (d / 14) ** 2)), 'insul',
             { seg: 48, noTile: true, extra: [4, 8, 11, 13], capEnds: [] });
-        sweep('nozzle', [[8, top + 12, cz], [8, top + 16, cz]], 3.5, 'gas', { seg: 12, noTile: true });
-        sweep('nozzle', [[8, top + 16, cz], [8, top + 18, cz]], 5.5, 'pipe', { seg: 12, noTile: true, cap: 'flange_gas', capEnds: ['end'] });
+        box(shape('flush_port', false), [0, top + 12, cz - 8], [16, top + 16, cz + 8],
+            { up: 'flange_gas', all: 'cabinet' }, ['down'], { up: true });
         // Ring platforms with railing posts and brackets, and the ladder up the front to the top one.
         const platforms = [];
         for (let p = 5; p < height - 3; p += 8) platforms.push(p);
@@ -1452,10 +1443,8 @@
         // Side draws: a cut leaves the column half way up on each flank and runs down into its fluid output hatch.
         const mid = (height >> 1) * 16;
         for (const [i, side, dir] of [[c - r, 'west', -1], [c + r, 'east', 1]]) {
-            const x0 = X(i), xf = side === 'west' ? x0 : x0 + 16;
+            const x0 = X(i);
             box(shape('port', false), [x0, 16, c * 16], [x0 + 16, 32, c * 16 + 16], { [side]: 'flange_out', up: 'cabinet_top', all: 'cabinet' }, ['down'], { [side]: true });
-            sweep('nozzle', [[xf, 24, cz], [xf + dir * 4, 24, cz]], 3.5, 'pipe', { seg: 12, noTile: true });
-            sweep('nozzle', [[xf + dir * 4, 24, cz], [xf + dir * 6, 24, cz]], 5.5, 'pipe', { seg: 12, noTile: true, cap: 'flange_out', capEnds: ['end'] });
             sweep('draw', fillet([[8 + dir * (R - 3), mid, cz - 10], [8 + dir * (R + 3), mid, cz - 10], [8 + dir * (R + 3), 40, cz - 10],
                 [8 + dir * (R - 2), 40, cz - 4], [8 + dir * (R - 2), 31, cz - 4]], 4, 4), 2.2, 'pipe', { seg: 10 });
         }

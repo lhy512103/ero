@@ -230,7 +230,7 @@ public final class GuideStructure {
         Map<BlockPos, BlockState> placed = new LinkedHashMap<>();
         placed.put(offset, state);
         for (PlantStructure.Cell cell : layout) {
-            placed.put(cell.pos().offset(offset), cell.part().sample(facing));
+            placed.put(cell.pos().offset(offset), cell.sample(facing));
         }
         List<Cell> cells = new ArrayList<>();
         for (var entry : placed.entrySet()) {

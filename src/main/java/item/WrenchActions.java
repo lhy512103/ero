@@ -21,10 +21,12 @@ public final class WrenchActions {
         var pos = context.getClickedPos();
         var state = level.getBlockState(pos);
         var entity = level.getBlockEntity(pos);
+        boolean plantTank = state.getBlock() instanceof block.PlantTankBlock;
+        if (plantTank && (player == null || player.isShiftKeyDown())) return InteractionResult.PASS;
         boolean logistics = state.getBlock() instanceof block.ConveyorBlock || state.getBlock() instanceof block.ChuteBlock
             || state.getBlock() instanceof block.PneumaticPipeBlock || state.getBlock() instanceof block.LogisticsPortBlock
             || state.getBlock() instanceof block.StorageBlock || state.getBlock() instanceof block.PlantControllerBlock
-            || state.getBlock() instanceof block.HatchBlock || state.is(block.ModBlocks.PLANT_CASING.get());
+            || state.getBlock() instanceof block.HatchBlock || state.is(block.ModBlocks.PLANT_CASING.get()) || plantTank;
         if (!(entity instanceof MachineBlockEntity) && !(entity instanceof CableBlockEntity) && !logistics) return InteractionResult.PASS;
         if (player == null || !level.mayInteract(player, pos)
                 || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
