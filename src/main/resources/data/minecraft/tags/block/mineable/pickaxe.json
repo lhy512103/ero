@@ -196,6 +196,17 @@
     "iuce:carbon_black_reactor",
     "iuce:delayed_coker",
     "iuce:vacuum_column",
-    "iuce:cracking_furnace"
+    "iuce:cracking_furnace",
+    "iuce:aromatics_unit",
+    "iuce:butadiene_extractor",
+    "iuce:caustic_drying_tower",
+    "iuce:cracked_gas_compressor",
+    "iuce:cracker_cold_box",
+    "iuce:debutanizer",
+    "iuce:deethanizer",
+    "iuce:demethanizer",
+    "iuce:depropanizer",
+    "iuce:quench_boiler",
+    "iuce:styrene_unit"
   ]
 }

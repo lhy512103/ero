@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "butadiene_extractor",
+  "time": 100,
+  "energy": 12800,
+  "fluids": [
+    {
+      "fluid": "iuce:mixed_c4",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:butadiene",
+      "amount": 45
+    },
+    {
+      "fluid": "iuce:raffinate_c4",
+      "amount": 55
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "demethanizer",
+  "time": 80,
+  "energy": 15360,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_chilled_cracked_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_demethanizer_bottoms",
+      "amount": 680
+    },
+    {
+      "fluid": "iuce:methane",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 20
+    }
+  ]
+}

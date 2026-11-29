@@ -203,6 +203,240 @@
         8000
       ],
       "fluids_out": []
+    },
+    {
+      "id": "quench_boiler",
+      "name_en": "Quench Boiler",
+      "name_zh": "急冷锅炉",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "cracked_gas_compressor",
+      "name_en": "Cracked Gas Compressor",
+      "name_zh": "裂解气压缩机",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "caustic_drying_tower",
+      "name_en": "Caustic Wash and Drying Tower",
+      "name_zh": "碱洗干燥塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 60,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "cracker_cold_box",
+      "name_en": "Cracker Cold Box",
+      "name_zh": "裂解冷箱",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "demethanizer",
+      "name_en": "Demethanizer",
+      "name_zh": "脱甲烷塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "deethanizer",
+      "name_en": "Ethylene Fractionation Tower",
+      "name_zh": "脱乙烷／乙烯精馏塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "depropanizer",
+      "name_en": "Propylene Fractionation Tower",
+      "name_zh": "脱丙烷／丙烯精馏塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "debutanizer",
+      "name_en": "Debutanizer",
+      "name_zh": "脱丁烷塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "butadiene_extractor",
+      "name_en": "Butadiene Extractor",
+      "name_zh": "丁二烯抽提塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "aromatics_unit",
+      "name_en": "Aromatics Unit",
+      "name_zh": "芳烃装置",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "styrene_unit",
+      "name_en": "Styrene Unit",
+      "name_zh": "苯乙烯装置",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
     }
   ]
 }

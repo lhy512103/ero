@@ -16,11 +16,15 @@ items: iuce:seismic_scanner
 
 原油多了以后，可以建一座常压蒸馏塔，一次做完脱盐、加热和分馏；塔建得越高，分出的馏分越多。
 
-常压蒸馏产出的石脑油，以及天然气处理产出的乙烷或丙烷，可以送入蒸汽裂解炉，各自制成一种裂解气。
+常压蒸馏产出的石脑油，以及天然气处理产出的乙烷或丙烷，可以送入蒸汽裂解炉。裂解气经过急冷、压缩、碱洗干燥和深冷，再依次分出甲烷、氢气、乙烯、丙烯和混合碳四。脱丁烷塔将重馏分再分为裂解汽油和燃料油。
 
 ## 本章页面
 
 {cards: petro/pumpjack, petro/three_phase_separator, petro/gas_processing_unit, petro/desalter, petro/fired_heater, petro/atmospheric_column_small, petro/atmospheric_distillation_tower, petro/vacuum_column, petro/delayed_coker, petro/carbon_black_reactor, petro/gas_power_plant, petro/retort_furnace, petro/cracking_furnace}
+
+## 裂解与分馏
+
+{cards: petro/quench_boiler, petro/cracked_gas_compressor, petro/caustic_drying_tower, petro/cracker_cold_box, petro/demethanizer, petro/deethanizer, petro/depropanizer, petro/debutanizer, petro/butadiene_extractor, petro/aromatics_unit, petro/styrene_unit}
 
 > [!TIP]
 > 地震勘探仪右键打开以自己为中心 9×9 区块的储量图，最富的区块会闪烁标出。

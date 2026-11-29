@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:tank_shell",
+      "iuce:activated_alumina",
+      "iuce:tank_shell"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:scrubber",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:caustic_drying_tower",
+    "count": 1
+  }
+}

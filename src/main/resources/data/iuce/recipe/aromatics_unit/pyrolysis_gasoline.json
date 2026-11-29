@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "aromatics_unit",
+  "time": 120,
+  "energy": 23040,
+  "fluids": [
+    {
+      "fluid": "iuce:pyrolysis_gasoline",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 10
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:benzene",
+      "amount": 45
+    },
+    {
+      "fluid": "iuce:toluene",
+      "amount": 35
+    },
+    {
+      "fluid": "iuce:xylene",
+      "amount": 20
+    }
+  ]
+}

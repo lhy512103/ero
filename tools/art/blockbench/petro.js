@@ -481,6 +481,66 @@
         return 'cracking furnace: 2 textures';
     }
 
+    const SEPARATION_FRONTS = [
+        ['quench_boiler', 'spray', [113, 174, 194], 150],
+        ['cracked_gas_compressor', 'rotor', [202, 173, 109], 151],
+        ['caustic_drying_tower', 'wash', [140, 184, 127], 152],
+        ['cracker_cold_box', 'plates', [121, 193, 222], 153],
+        ['demethanizer', 'trays', [131, 192, 219], 154],
+        ['deethanizer', 'trays', [183, 199, 131], 155],
+        ['depropanizer', 'trays', [226, 191, 111], 156],
+        ['debutanizer', 'trays', [186, 130, 81], 157],
+        ['butadiene_extractor', 'trays', [184, 144, 202], 158],
+        ['aromatics_unit', 'trays', [206, 131, 105], 159],
+        ['styrene_unit', 'beds', [214, 140, 101], 160],
+    ];
+    function separationFront(g, kind, color, seed, frame, active) {
+        A.casing(g, seed);
+        const wall = [39, 45, 50], trim = dark(color, 0.42);
+        A.pipeH(g, 2, 12, 2);
+        g.px(2, 2, color); g.px(12, 2, light(color, 0.22));
+        if (kind === 'trays' || kind === 'wash') {
+            A.recess(g, 4, 4, 10, 12, wall);
+            g.rect(3, 4, 4, 4, color); g.rect(10, 4, 11, 4, trim);
+            for (let y = 6; y < 12; y += 2) {
+                const start = y % 4 ? 6 : 5;
+                g.rect(start, y, start + 3, y, trim);
+                if (active) g.px(5 + ((frame + y) % 5), y - 1, color);
+            }
+            if (kind === 'wash') g.rect(5, 5, 9, 5, light(color, 0.22));
+            A.pipeV(g, 11, 6, 11);
+            g.px(12, 7, color); g.px(12, 10, trim);
+        } else if (kind === 'rotor') {
+            A.roundWindow(g, 7, 8, 4.7, A.blades(4, active ? frame * 11.25 : 0, color, wall));
+            g.rect(12, 6, 13, 9, trim);
+            g.px(12, active ? 6 + frame % 4 : 9, color);
+        } else {
+            A.recess(g, 2, 4, 13, 12, wall);
+            for (let x = 4; x < 13; x += 2) {
+                if (kind === 'spray') {
+                    g.px(x, 6, color);
+                    g.px(x + 1, active ? 7 + (x + frame) % 4 : 10, active ? color : trim);
+                } else if (kind === 'plates') {
+                    g.rect(x, 5, x, 11, trim);
+                    if (active) g.px(x, 5 + (frame + x) % 7, color);
+                } else {
+                    g.rect(x, 6, x, 10, trim);
+                    g.px(x, active ? 6 + (frame + x) % 5 : 6, color);
+                }
+            }
+        }
+        g.rect(3, 13, 9, 13, trim); g.px(3, 13, color);
+        A.lamp(g, 12, 13, active);
+    }
+    function crackerSeparation() {
+        for (const [id, kind, color, seed] of SEPARATION_FRONTS) {
+            const path = 'block/machine/process/' + id + '_front';
+            A.save(A.paint(g => separationFront(g, kind, color, seed, 0, false)), path + '.png');
+            A.save(A.paint((g, frame) => separationFront(g, kind, color, seed, frame, true), 8), path + '_active.png', 3);
+        }
+        return 'cracker separation: 22 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -494,12 +554,13 @@
         residue();
         gasPower();
         crackingFurnace();
-        return 'petro: 26 textures';
+        crackerSeparation();
+        return 'petro textures';
     }
 
     window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit,
                          desalterFront, heaterFront, atmColumnFront, refinery,
                          vacuumFront, cokerFront, carbonBlackFront, petroleumCoke, carbonBlack, residue,
-                         gasPowerFront, gasPower, crackingFurnace, all };
+                         gasPowerFront, gasPower, crackingFurnace, crackerSeparation, all };
     return 'petro loaded';
 })();

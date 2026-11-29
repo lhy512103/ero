@@ -6,16 +6,16 @@ icon: iuce:gas_power_plant
 items: iuce:gas_power_plant
 ---
 
-烧可燃气体发电，把炼油线多出来的炼厂气、甲烷、伴生气和焦化气变成 EU。
+用炼油和裂解的燃料副产物发电。
 
 ## 规格
 
 - 电压：HV 输出，内部缓存 16000 EU
 - 物品：无物品槽
-- 流体：输入 1 槽（8000 mB），只接受可燃气体
-- 发电：256 EU/t，每 tick 烧 2 mB 气体
+- 流体：输入 1 槽（8000 mB），接受可燃气体和裂解燃料油
+- 发电：256 EU/t，每 tick 烧 2 mB 燃料
 
-每 1000 mB 气体发 128000 EU，能烧 25 秒。各种可燃气体发的电一样多。
+每 1000 mB 燃料发 128000 EU，能烧 25 秒。
 
 ## 能烧什么
 
@@ -23,6 +23,8 @@ items: iuce:gas_power_plant
 - [天然气处理装置](petro/gas_processing_unit)分出的甲烷
 - [常压塔（小）](petro/atmospheric_column_small)分出的炼厂气
 - [延迟焦化](petro/delayed_coker)产出的焦化气
+- [丁二烯抽提塔](petro/butadiene_extractor)产出的抽余碳四
+- [脱丁烷塔](petro/debutanizer)产出的裂解燃料油
 
 乙烯、氢气等其他可燃气体也能烧，但它们是后面化工的原料，拿来发电不划算。
 

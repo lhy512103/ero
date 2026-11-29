@@ -20,9 +20,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import network.performance.MachinePriority;
 
 /**
- * Gas power plant. Input: any gas on the flammable tag, piped into its 8000 mB tank. Output: 256 EU/t on HV
- * for every 2 mB burnt, i.e. 128000 EU per 1000 mB. It burns nothing while its 16000 EU buffer has no room
- * for a tick's output. It has no screen: gas comes in through pipes and EU leaves through cables.
+ * Burns 2 mB of turbine fuel from its 8000 mB tank per tick to generate 256 EU on HV.
+ * It waits if its 16000 EU buffer has no room for the next tick's output.
  */
 public class GasPowerPlantBlockEntity extends MachineBlockEntity implements EnergyDisplay, FluidProvider {
 
@@ -35,7 +34,7 @@ public class GasPowerPlantBlockEntity extends MachineBlockEntity implements Ener
 
     private final EUEnergyStorageImpl energyStorage = new EUEnergyStorageImpl(BUFFER, EUVoltage.HV);
     private final MachineTank tank = new MachineTank(TANK_CAPACITY,
-        resource -> resource.getFluid().is(FluidTags.FLAMMABLE_GASES), this::setChanged);
+        resource -> resource.getFluid().is(FluidTags.TURBINE_FUELS), this::setChanged);
     /** Ticks since the last burn, capped at {@link #LINGER}. */
     private int idle = LINGER;
 
@@ -67,7 +66,7 @@ public class GasPowerPlantBlockEntity extends MachineBlockEntity implements Ener
 
     @Override public MachineTank getTank() { return tank; }
 
-    /** Output: the gas in the tank, or methane when it is empty, for the amount-based transfers. */
+    /** Output: the fuel in the tank, or methane when it is empty, for amount-based transfers. */
     @Override public Fluid getTankFluid() { return tank.isEmpty() ? ModFluids.chemical("methane") : tank.getResource().getFluid(); }
 
     @Override public EUEnergyStorage getEnergyStorage() { return energyStorage; }

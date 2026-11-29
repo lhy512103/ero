@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "debutanizer",
+  "time": 80,
+  "energy": 10240,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_depropanizer_bottoms",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_debutanizer_bottoms",
+      "amount": 70
+    },
+    {
+      "fluid": "iuce:mixed_c4",
+      "amount": 30
+    }
+  ]
+}

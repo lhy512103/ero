@@ -207,6 +207,10 @@ for code, field in (("zh_cn", "name_zh"), ("en_us", "name_en")):
     if changed:
         write(lang_path, lang)
 
+from cracker_recipes import recipes as cracker_recipes
+for name, recipe in cracker_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
 from plant_recipes import compile_plants
 for plant, batches in compile_plants(ROOT).items():
     write(MAIN + "iuce/plants/batches/" + plant + ".json", batches)

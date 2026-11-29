@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "styrene_unit",
+  "time": 120,
+  "energy": 23040,
+  "fluids": [
+    {
+      "fluid": "iuce:benzene",
+      "amount": 45
+    },
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 55
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:styrene",
+      "amount": 100
+    }
+  ]
+}

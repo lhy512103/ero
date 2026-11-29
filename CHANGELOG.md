@@ -245,6 +245,8 @@
 236. Added: An HV Steam Cracking Furnace with animated controls and separate cracked gas outputs for naphtha, ethane, and propane.
 237. Fixed: Multiblock hatches face the right way when placed and formed fluid and gas connections sit flush with the casing.
 238. Fixed: Formed multiblock models stay visible when their controller is outside the camera view.
+239. Added: Eleven animated machines separate all three cracked gases and make butadiene, aromatics, and styrene.
+240. Added: Power plants can use cracked fuel oil, raffinate gas, and recovered high-pressure steam.
 
 ### 中文
 
@@ -487,3 +489,5 @@
 236. 新增：带动态工艺界面的 HV 蒸汽裂解炉，分别产出石脑油、乙烷与丙烷裂解气。
 237. 修复：多方块仓口可按朝向放置，流体和气体仓的成型接管口与外壳齐平。
 238. 修复：控制器离开视野时，成型的多方块整机仍能正常显示。
+239. 新增：十一台带动态工艺界面的机器，可处理三路裂解气并生产丁二烯、芳烃和苯乙烯。
+240. 新增：裂解燃料油、抽余碳四和回收的高压蒸汽可用于发电。

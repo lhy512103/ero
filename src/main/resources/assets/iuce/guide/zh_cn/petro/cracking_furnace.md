@@ -6,7 +6,7 @@ icon: iuce:cracking_furnace
 items: iuce:cracking_furnace
 ---
 
-把石脑油、乙烷或丙烷送入裂解炉。每种原料对应一种裂解气，三路裂解气可以各自收集。
+把石脑油、乙烷或丙烷送入裂解炉。每种原料对应一种裂解气，出炉后送入[急冷锅炉](petro/quench_boiler)。
 
 ## 进料
 

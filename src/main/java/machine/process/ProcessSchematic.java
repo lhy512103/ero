@@ -64,11 +64,20 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     private static ProcessSchematic column(String id, int out, int fluidsIn, int fluidsOut) {
         List<Pos> outputs = new ArrayList<>();
         for (int i = 0; i < out; i++) outputs.add(new Pos(98 + 19 * i, 37));
+        return new ProcessSchematic(id, 8, List.of(), List.copyOf(outputs), null, null,
+            processDrums(fluidsIn, fluidsOut), new Pos(70, 22), 20, 47, Mode.UP, 4, false);
+    }
+
+    private static List<Box> processDrums(int fluidsIn, int fluidsOut) {
         List<Box> tanks = new ArrayList<>();
         for (int i = 0; i < fluidsIn; i++) tanks.add(new Box(19 + 15 * i, 24, 12, 46));
         for (int i = 0; i < fluidsOut; i++) tanks.add(new Box(151 - 15 * (fluidsOut - 1 - i), 24, 12, 46));
-        return new ProcessSchematic(id, 8, List.of(), List.copyOf(outputs), null, null,
-            List.copyOf(tanks), new Pos(70, 22), 20, 47, Mode.UP, 4, false);
+        return List.copyOf(tanks);
+    }
+
+    private static ProcessSchematic crackerEquipment(String id, int fluidsIn, int fluidsOut) {
+        return new ProcessSchematic(id, 8, List.of(), List.of(), null, null, processDrums(fluidsIn, fluidsOut),
+            new Pos(62, 28), 52, 35, Mode.RIGHT, 6, false);
     }
 
     /**
@@ -123,6 +132,17 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     }
 
     private static final Map<String, ProcessSchematic> ALL = index(List.of(
+        crackerEquipment("quench_boiler", 2, 2),
+        crackerEquipment("cracked_gas_compressor", 1, 1),
+        column("caustic_drying_tower", 0, 2, 2),
+        crackerEquipment("cracker_cold_box", 1, 1),
+        column("demethanizer", 0, 1, 3),
+        column("deethanizer", 0, 1, 2),
+        column("depropanizer", 0, 1, 2),
+        column("debutanizer", 0, 1, 2),
+        column("butadiene_extractor", 0, 1, 2),
+        column("aromatics_unit", 0, 2, 3),
+        crackerEquipment("styrene_unit", 2, 1),
         new ProcessSchematic("cracking_furnace", 8, List.of(), List.of(), null, null,
             List.of(new Box(19, 24, 12, 46), new Box(34, 24, 12, 46), new Box(149, 24, 12, 46)),
             new Pos(65, 37), 52, 28, Mode.RIGHT, 6, false),

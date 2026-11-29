@@ -161,7 +161,20 @@ public class ModFluids {
         liquid("benzene", 0xFFE9E4C0),
         liquid("toluene", 0xFFE3DCAE),
         liquid("xylene", 0xFFDCE0AE),
-        liquid("styrene", 0xFFE0C98A));
+        liquid("styrene", 0xFFE0C98A),
+        gas("naphtha_quenched_cracked_gas", 0xFFC2CFBB),
+        gas("ethane_quenched_cracked_gas", 0xFFC1BDA9),
+        gas("propane_quenched_cracked_gas", 0xFFC7C6AB),
+        gas("naphtha_compressed_cracked_gas", 0xFFABB9A0),
+        gas("ethane_compressed_cracked_gas", 0xFFB9AA8B),
+        gas("propane_compressed_cracked_gas", 0xFFBDBC91),
+        gas("naphtha_washed_cracked_gas", 0xFFBEDBB2),
+        gas("ethane_washed_cracked_gas", 0xFFC3CCAB),
+        gas("propane_washed_cracked_gas", 0xFFC5D0A5),
+        gas("naphtha_chilled_cracked_gas", 0xFFC8DEDB),
+        gas("ethane_chilled_cracked_gas", 0xFFCCD5D1),
+        gas("propane_chilled_cracked_gas", 0xFFC6D5C7),
+        gas("high_pressure_steam", 0xFFE1EBF1));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "quench_boiler",
+  "time": 50,
+  "energy": 6400,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_cracked_gas",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_quenched_cracked_gas",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 250
+    }
+  ]
+}

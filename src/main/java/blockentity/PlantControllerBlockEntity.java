@@ -667,8 +667,12 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if(idleTicks++%10!=0)return;
             try(var tx=Transaction.openRoot()){
                 for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks()){
-                    var gas=tank.getResource();
-                    if(burnTicks==0 && !gas.isEmpty() && gas.getFluid().is(fluid.FluidTags.FLAMMABLE_GASES) && tank.getAmount()>=250 && tank.extract(0,gas,250,tx)==250)burnTicks=100;
+                    var fuel = tank.getResource();
+                    if (burnTicks > 0 || fuel.isEmpty() || tank.getAmount() < 250) continue;
+                    var fluidType = fuel.getFluid();
+                    int duration = fluidType.is(fluid.FluidTags.TURBINE_FUELS) ? 100
+                        : fluidType.is(fluid.FluidTags.TURBINE_STEAM) ? 50 : 0;
+                    if (duration > 0 && tank.extract(0, fuel, 250, tx) == 250) burnTicks = duration;
                 }
                 for(var inv:inventories(inputHatches))for(int i=0;i<inv.size() && burnTicks==0;i++){
                     var fuel=inv.getResource(i);

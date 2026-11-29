@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "cracker_cold_box",
+  "time": 80,
+  "energy": 15360,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_washed_cracked_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_chilled_cracked_gas",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

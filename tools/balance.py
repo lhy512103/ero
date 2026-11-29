@@ -247,8 +247,8 @@ consumed = {ref for recipe in recipes.values() for ref in recipe["in"]}
 for ref in list(consumed):
     if ref.startswith("#"):
         consumed |= tag_values.get(ref[1:], set())
-# Vented and flared fluids have a sink outside the recipes; gas flaring and venting are player moves.
-SINKS = {"iuce:ventable", "iuce:flammable_gases"}
+# Venting, fuel burning and steam generation also consume fluids outside the recipes.
+SINKS = {"iuce:ventable", "iuce:flammable_gases", "iuce:turbine_fuels", "iuce:turbine_steam"}
 for ref, names in sorted(produced.items()):
     if ref in consumed or any(ref in tag_values.get(tag, ()) for tag in SINKS):
         continue
