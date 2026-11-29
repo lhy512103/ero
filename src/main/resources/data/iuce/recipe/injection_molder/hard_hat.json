@@ -1,0 +1,31 @@
+{
+  "type": "iuce:process",
+  "machine": "injection_molder",
+  "time": 130,
+  "energy": 12480,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "air",
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:pp_impact_pellet",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:hard_hat",
+      "count": 1
+    },
+    {
+      "id": "iuce:sprue",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:helmet_mold"
+  }
+}

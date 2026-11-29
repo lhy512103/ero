@@ -108,6 +108,7 @@
         ['bulk_bag', 'bale', 'E3CA96'],
         ['stretch_wrap', 'film', 'ACBBDA'],
         ['pvc_profile', 'sheet', 'ABBCCC'],
+        ['helmet_mold', 'die', 'A7ABB7'],
     ];
 
     const PANELS = [

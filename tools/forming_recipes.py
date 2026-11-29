@@ -62,3 +62,6 @@ def recipes():
     yield batch("xlpe_crosslinker", "ev_cable", 120, 480,
                 inputs=(("insulated_gold_cable", 4), ("xlpe_insulation", 8)),
                 outputs=(("insulated_ev_cable", 4),), utilities=COOLING)
+    yield batch("injection_molder", "hard_hat", 130, 96,
+                inputs=(("pp_impact_pellet", 4),), outputs=(("hard_hat", 1), ("sprue", 1)),
+                catalyst="helmet_mold", utilities=("air", "cooling_water"))

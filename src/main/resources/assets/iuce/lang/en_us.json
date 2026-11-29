@@ -1154,5 +1154,8 @@
   "item.iuce.packaging_film": "Packaging Film",
   "item.iuce.bulk_bag": "Bulk Bag",
   "item.iuce.stretch_wrap": "Stretch Wrap",
-  "item.iuce.pvc_profile": "PVC Profile"
+  "item.iuce.pvc_profile": "PVC Profile",
+  "item.iuce.hard_hat": "Hard Hat",
+  "item.iuce.raincoat": "Raincoat",
+  "item.iuce.helmet_mold": "Helmet Mold"
 }

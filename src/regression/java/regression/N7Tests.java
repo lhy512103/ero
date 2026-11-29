@@ -22,6 +22,7 @@ final class N7Tests {
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("n7_blow_film_tiers", N7Tests::filmTower);
         tests.put("n7_extrusion_and_injection", N7Tests::formingPlants);
+        tests.put("n8_hard_hat", N7Tests::hardHat);
     }
 
     private static PlantControllerBlockEntity assemble(GameTestHelper helper, BlockPos pos,
@@ -79,6 +80,21 @@ final class N7Tests {
         var line = assemble(helper, new BlockPos(12, 167, 4), ModBlocks.EXTRUSION_LINE.get(), 65, Direction.NORTH);
         helper.assertTrue(line.minimumLength() == 17 && line.maximumLength() == 65, "Extrusion line must extend to 65");
         assemble(helper, new BlockPos(24, 167, 4), ModBlocks.INJECTION_ISLAND.get(), 9, Direction.SOUTH);
+        helper.succeed();
+    }
+
+    private static void hardHat(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var wearer = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(2, 2, 2));
+        var helmet = new net.minecraft.world.item.ItemStack(ModItems.HARD_HAT.get());
+        var head = net.minecraft.world.entity.EquipmentSlot.HEAD;
+        wearer.setItemSlot(head, helmet);
+        float health = wearer.getHealth();
+        wearer.hurtServer(level, level.damageSources().source(net.minecraft.world.damagesource.DamageTypes.FALLING_BLOCK), 4);
+        helper.assertTrue(wearer.getHealth() == health && helmet.getDamageValue() == 1,
+            "The hard hat must absorb an impact and spend one durability point");
+        wearer.hurtServer(level, level.damageSources().generic(), 4);
+        helper.assertTrue(wearer.getHealth() < health, "The hard hat must allow ordinary damage");
         helper.succeed();
     }
 

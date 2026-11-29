@@ -255,6 +255,7 @@
 246. Added: Integrated polymer and chlor-alkali plants use route cards and a 30-second changeover.
 247. Added: New forming machines produce plastic packaging, reinforced rubber belts, asphalt and XLPE-insulated cables.
 248. Added: Large forming plants make blown film, extruded profiles and injection-molded parts.
+249. Added: Wearable raincoats and hard hats provide factory workwear, with hard hats absorbing falling-block impacts.
 
 ### 中文
 
@@ -507,3 +508,4 @@
 246. 新增：聚烯烃与氯碱联合装置支持工艺卡切换，换线需空载 30 秒。
 247. 新增：成型设备可生产塑料包装、增强橡胶输送带、沥青路面与交联聚乙烯绝缘导线。
 248. 新增：可扩建的大型成型线生产吹塑膜、挤出型材和注塑件。
+249. 新增：可穿戴雨衣与安全帽，安全帽能抵挡坠落方块的冲击。

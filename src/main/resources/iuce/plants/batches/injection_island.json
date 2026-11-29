@@ -1,5 +1,27 @@
 [
   {
+    "id": "hard_hat",
+    "inputs": {
+      "iuce:pp_impact_pellet": 4
+    },
+    "outputs": {
+      "iuce:hard_hat": 1,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:helmet_mold": 0
+    },
+    "energy": 6240,
+    "time": 130,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
     "id": "crate",
     "inputs": {
       "#iuce:grade/injection": 6

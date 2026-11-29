@@ -51,7 +51,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
         "missing_input", "missing_utility", "missing_segment", "output_full", "tank_full", "needs_drying");
     public static final List<String> MOLDS = List.of("crate", "pail", "pail_lid", "brick", "fitting", "housing", "emitter", "lamp_shade",
         "pipe_die", "film_die", "coating_die", "belt_mold", "seal_mold",
-        "sheet_die", "tank_mold", "package_mold", "tray_mold", "tire_mold");
+        "sheet_die", "tank_mold", "package_mold", "tray_mold", "tire_mold", "helmet_mold");
     public static String toolItem(int selection) {
         String tool = MOLDS.get(selection);
         return selection < 8 ? tool + "_mold" : tool;

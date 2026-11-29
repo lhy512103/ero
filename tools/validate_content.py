@@ -95,6 +95,7 @@ TERMINAL = set(STATION.values()) | {
     "polyolefin_complex", "chlor_alkali_vcm_complex",
     "blown_film_tower", "extrusion_line", "injection_island",
     "greenhouse_film", "packaging_film", "bulk_bag", "stretch_wrap", "pvc_profile",
+    "hard_hat", "raincoat",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",

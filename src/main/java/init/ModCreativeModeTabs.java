@@ -344,6 +344,9 @@ public class ModCreativeModeTabs {
         ModItems.PACKAGE_MOLD,
         ModItems.TRAY_MOLD,
         ModItems.TIRE_MOLD,
+        ModItems.HELMET_MOLD,
+        ModItems.HARD_HAT,
+        ModItems.RAINCOAT,
         ModItems.ACTIVATED_ALUMINA, ModItems.SPENT_CATALYST, ModItems.LACTIDE, ModItems.TIN_CATALYST,
         ModItems.PLA_INJECTION_PELLET, ModItems.PLA_FILM_PELLET, ModItems.PROCESS_CARD
     );

@@ -506,6 +506,18 @@
     }
   },
   "injection_island": {
+    "hard_hat": {
+      "steps": [
+        [
+          "injection_molder/hard_hat",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
     "crate": {
       "steps": [
         [
