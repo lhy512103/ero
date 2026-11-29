@@ -277,13 +277,13 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             storageGauge(g, 0, 13, 64, 119, LAMP_CYAN, name, "gui.iuce.bulk_storage.items");
         } else {
             for (int i = 0; i < logistics.BulkStorage.TANK_COUNT; i++) {
-                int x = 13 + 76 * (i % 2), y = 41 + 25 * (i / 2);
+                int x = 13 + 76 * (i % 2), y = 40 + 30 * (i / 2);
                 var fluid = BuiltInRegistries.FLUID.byId(menu.storageResource(i));
                 var name = menu.storageAmount(i) == 0 ? Component.translatable("message.iuce.tank.empty")
                     : fluid.getFluidType().getDescription();
                 text(g, Component.translatable(i < 2 ? "gui.iuce.bulk_storage.gas" : "gui.iuce.bulk_storage.liquid", i % 2 + 1),
                     x, y, TEXT);
-                storageGauge(g, i, x, y + 12, 68, i < 2 ? LAMP_AMBER : LAMP_CYAN, name, "gui.iuce.bulk_storage.fluid");
+                storageGauge(g, i, x, y + 10, 68, i < 2 ? LAMP_AMBER : LAMP_CYAN, name, "gui.iuce.bulk_storage.fluid");
             }
         }
     }

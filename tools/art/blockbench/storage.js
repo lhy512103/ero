@@ -38,7 +38,7 @@
             } else {
                 g.rect(5, 18, 154, 18, edge);
                 g.rect(77, 19, 78, 73, dark);
-                g.rect(5, 44, 153, 44, steel);
+                g.rect(5, 48, 153, 48, steel);
             }
             save(g, 'gui/machine/schematic/' + name + '.png');
         }

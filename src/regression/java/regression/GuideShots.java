@@ -284,6 +284,15 @@ public final class GuideShots {
                     if (level.getBlockEntity(origin.west()) instanceof blockentity.EnergyHatchBlockEntity hatch) {
                         hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
                     }
+                } else if (plant.bulkStorage() != null) {
+                    var storage = plant.bulkStorage();
+                    if (storage.silo() != null) {
+                        storage.silo().set(net.neoforged.neoforge.transfer.item.ItemResource.of(net.minecraft.world.item.Items.IRON_INGOT), 614_400_000);
+                    } else {
+                        storage.tanks().get(0).fill(init.ModFluids.chemical("nitrogen"), 86_000_000);
+                        storage.tanks().get(1).fill(init.ModFluids.chemical("hydrogen"), 12_000_000);
+                        storage.tanks().get(2).fill(init.ModFluids.chemical("hexane"), 193_000_000);
+                    }
                 }
                 multiblock.MultiblockMenu.open(player, plant);
             });
