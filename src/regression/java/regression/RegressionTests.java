@@ -77,6 +77,7 @@ public final class RegressionTests {
         N7Tests.register(TESTS);
         N9StorageTests.register(TESTS);
         TESTS.put("n10_packing_crate", PackingCrateTest::run);
+        TESTS.put("n10_clock_tower", ClockTowerTest::run);
     }
     public static void register(IEventBus bus) {
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");
@@ -94,7 +95,7 @@ public final class RegressionTests {
         "atmospheric_distillation_tower_17", "atmospheric_distillation_tower_25", "atmospheric_distillation_tower_33",
         "atmospheric_distillation_tower_49", "ethylene_cracker_game_day", "n4_ldpe_routes",
         "n5_styrenics", "n5_synthetic_rubber", "n6_vcm_chloride_loop", "n6_polyolefin_changeover", "n6_vcm_complex",
-        "n9_silo_17", "n9_silo_33", "n9_silo_49", "n9_silo_65", "n9_tank_farm");
+        "n9_silo_17", "n9_silo_33", "n9_silo_49", "n9_silo_65", "n9_tank_farm", "n10_clock_tower");
     private static Identifier id(String name) { return Identifier.fromNamespaceAndPath("iuce", name); }
     private static void check(GameTestHelper helper, boolean value, String message) { helper.assertTrue(value, message); }
     private static MachineBlockEntity machine(GameTestHelper helper, int x, Block block) {

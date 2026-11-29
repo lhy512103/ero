@@ -24,8 +24,10 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
-    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER }
+    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT }
+    public static final int ROLL_X = 145, ROLL_Y = 61;
+    public static final int CLOCK_START_DOWN = 10, CLOCK_START_UP = 11, CLOCK_END_DOWN = 12, CLOCK_END_UP = 13, CLOCK_MELODY = 14;
 
     private final Kind kind;
     private final BlockEntity target;
@@ -37,6 +39,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot parallel = DataSlot.standalone();
     private final DataSlot length = DataSlot.standalone();
     private final DataSlot changeover = DataSlot.standalone();
+    private final DataSlot clockMinute = DataSlot.standalone(), shiftStart = DataSlot.standalone(), shiftEnd = DataSlot.standalone();
     // Data slots travel as 16-bit values, so EU readings are split into two halves.
     private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
     private final DataSlot capacityLow = DataSlot.standalone(), capacityHigh = DataSlot.standalone();
@@ -84,7 +87,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
 
     private static Kind kindOf(BlockEntity target) {
         return switch (target) {
-            case PlantControllerBlockEntity plant -> plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL : Kind.PLANT;
+            case PlantControllerBlockEntity plant -> plant.clock() != null ? Kind.CLOCK
+                : plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL : Kind.PLANT;
             case HatchBlockEntity hatch -> hatch.isOutput() ? Kind.OUTPUT : Kind.INPUT;
             case EnergyHatchBlockEntity ignored -> Kind.ENERGY;
             default -> throw new IllegalArgumentException("Not a multiblock terminal: " + target);
@@ -117,6 +121,14 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             addSlot(new MoldSlot(mold, mold::set, 0, MOLD_X, MOLD_Y) {
                 @Override public boolean isActive() { return target != null || machineShown; }
             });
+        } else if (kind == Kind.CLOCK) {
+            var roll = target instanceof PlantControllerBlockEntity plant ? plant.clock().roll() : new ItemStacksResourceHandler(1);
+            addSlot(new ResourceHandlerSlot(roll, roll::set, 0, ROLL_X, ROLL_Y) {
+                @Override public boolean isActive() { return target != null || machineShown; }
+                @Override public boolean mayPlace(ItemStack stack) {
+                    return stack.is(item.ModItems.MUSIC_ROLL.get()) && super.mayPlace(stack);
+                }
+            });
         }
         storeStart = slots.size();
         if (isController(kind)) {
@@ -143,6 +155,11 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             addDataSlot(wrong[i] = DataSlot.standalone());
         }
         addDataSlot(changeover);
+        if (kind == Kind.CLOCK) {
+            addDataSlot(clockMinute);
+            addDataSlot(shiftStart);
+            addDataSlot(shiftEnd);
+        }
         if (kind == Kind.STORAGE) {
             for (int i = 0; i < storageReadings.length; i++) {
                 var reading = storageReadings[i] = new DataSlot[5];
@@ -152,7 +169,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
         updateReadings();
     }
 
-    public static boolean isController(Kind kind) { return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE; }
+    public static boolean isController(Kind kind) { return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE || kind == Kind.CLOCK; }
     public static int height(Kind kind) { return isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT; }
     public static int inventoryY(Kind kind) { return height(kind) - 82; }
 
@@ -161,6 +178,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             Status current;
             if (plant.isScanning()) current = Status.CHECKING;
             else if (!plant.isFormed()) current = Status.INCOMPLETE;
+            else if (plant.clock() != null) current = plant.clock().powered() ? Status.RUNNING : Status.LOW_POWER;
+            else if (plant.shiftPaused()) current = Status.OFF_SHIFT;
             else if (plant.isWaitingForRoute()) current = Status.NO_ROUTE;
             else if (plant.changeoverTicks() > 0) current = Status.CHANGEOVER;
             else if (plant.isWaitingForUtilities()) current = Status.NO_UTILITY;
@@ -174,6 +193,11 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             long[] energy = plant.hatchEnergy();
             setEnergy(energy[0], energy[1]);
             if (kind == Kind.STORAGE && plant.bulkStorage() != null) updateStorage(plant.bulkStorage());
+            if (kind == Kind.CLOCK && plant.getLevel() instanceof net.minecraft.server.level.ServerLevel server) {
+                clockMinute.set(ClockTowerSchedule.minute(server.getOverworldClockTime()));
+                shiftStart.set(plant.clock().start());
+                shiftEnd.set(plant.clock().end());
+            }
             var store = plant.materials();
             kindCount.set(Math.min(KINDS, store.size()));
             int i = 0;
@@ -242,6 +266,13 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int button) {
         if (!(target instanceof PlantControllerBlockEntity plant) || !(player instanceof ServerPlayer server)) return false;
+        if (button >= CLOCK_START_DOWN && button <= CLOCK_MELODY) {
+            var clock = plant.clock();
+            if (clock == null || !stillValid(player)) return false;
+            if (button == CLOCK_MELODY) clock.nextMelody();
+            else clock.adjust(button <= CLOCK_START_UP, button == CLOCK_START_UP || button == CLOCK_END_UP ? 1 : -1);
+            return true;
+        }
         switch (button) {
             case BUILD -> {
                 int[] r = plant.build(player);
@@ -281,6 +312,9 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public int length() { return length.get(); }
     public int energy() { return energyHigh.get() << 16 | energyLow.get() & 0xFFFF; }
     public int capacity() { return capacityHigh.get() << 16 | capacityLow.get() & 0xFFFF; }
+    public int clockMinute() { return clockMinute.get(); }
+    public int shiftStart() { return shiftStart.get(); }
+    public int shiftEnd() { return shiftEnd.get(); }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
@@ -293,8 +327,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
         } else {
             if (isController(kind) && moveItemStackTo(moving, storeStart, machineSlots, false)) {
                 // went into the material store
-            } else if (kind == Kind.INPUT || kind == Kind.MILL) {
-                if (!moveItemStackTo(moving, 0, machineSlots, false)) return ItemStack.EMPTY;
+            } else if (kind == Kind.INPUT || kind == Kind.MILL || kind == Kind.CLOCK) {
+                if (!moveItemStackTo(moving, 0, storeStart, false)) return ItemStack.EMPTY;
             } else {
                 int hotbar = slots.size() - 9;
                 if (!(index < hotbar ? moveItemStackTo(moving, hotbar, slots.size(), false)

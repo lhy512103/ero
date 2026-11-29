@@ -66,7 +66,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL, STORAGE -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE, CLOCK -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
@@ -77,7 +77,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int lamp, color;
         switch (status) {
             case RUNNING -> { lamp = LAMP_GREEN; color = GREEN; }
-            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER -> { lamp = LAMP_AMBER; color = AMBER; }
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT -> { lamp = LAMP_AMBER; color = AMBER; }
             case INCOMPLETE, BLOCKED -> { lamp = LAMP_RED; color = RED; }
             default -> { lamp = LAMP_CYAN; color = CYAN; }
         }
@@ -173,7 +173,11 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             raised(g, x, y, TAB_W, TAB_H, TAB_OFF, TAB_OFF_LIGHT, TAB_OFF_SHADE);
         }
         ItemStack icon = new ItemStack(switch (tabPage(index)) {
-            case MACHINE -> menu.kind() == Kind.MILL ? Items.PISTON : Items.BLAST_FURNACE;
+            case MACHINE -> switch (menu.kind()) {
+                case MILL -> Items.PISTON;
+                case CLOCK -> Items.CLOCK;
+                default -> Items.BLAST_FURNACE;
+            };
             case STATUS_TAB -> Items.CLOCK;
             case MATERIALS -> Items.CHEST;
             default -> Items.IRON_PICKAXE;
@@ -192,7 +196,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         PlantControllerBlockEntity plant = controller();
         if (tab == MACHINE) {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
-            if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
+            if (menu.kind() == Kind.CLOCK) clock(g, mouseX, mouseY);
+            else if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
             else controller(g, id != null && (SCHEMATICS.contains(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
             return;
         }
@@ -201,6 +206,60 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             case STATUS_TAB -> status(g, plant);
             case MATERIALS -> materials(g, plant);
             default -> build(g, plant, mouseX, mouseY);
+        }
+    }
+
+    private void clock(GuiGraphicsExtractor g, int mx, int my) {
+        int x = leftPos, y = topPos, minute = menu.clockMinute(), hour = minute / 60;
+        boolean powered = menu.status() == MultiblockMenu.Status.RUNNING;
+        boolean active = multiblock.ClockTowerSchedule.onShift(menu.shiftStart(), menu.shiftEnd(), hour);
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("astronomical_clock_tower"), x + 8, y + 20, 0, 0, 160, 78, 160, 78);
+        clockHand(g, x + 34, y + 50, minute / 720.0, 10, AMBER);
+        clockHand(g, x + 34, y + 50, minute / 60.0, 15, CYAN);
+        g.fill(x + 33, y + 49, x + 36, y + 52, TEXT);
+        centered(g, clockTime(minute), 10, 48, 72, TEXT);
+        var label = Component.translatable(powered ? (active ? "gui.iuce.clock.on_shift" : "gui.iuce.clock.off_shift")
+            : "gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(g, label, 65, 26, powered && active ? GREEN : AMBER);
+        hit(65, 24, 94, 11, List.of(Component.translatable("gui.iuce.clock.power", menu.energy(), menu.capacity())));
+
+        clockSetting(g, 43, menu.shiftStart(), "start", MultiblockMenu.CLOCK_START_DOWN, mx, my);
+        clockSetting(g, 63, menu.shiftEnd(), "end", MultiblockMenu.CLOCK_END_DOWN, mx, my);
+        slotFrame(g, x + MultiblockMenu.ROLL_X, y + MultiblockMenu.ROLL_Y);
+        var roll = menu.getSlot(0).getItem();
+        boolean hasRoll = !roll.isEmpty();
+        var melody = Component.translatable("gui.iuce.clock.melody." + multiblock.ClockTowerSchedule.melody(roll));
+        button(g, x + 142, y + 42, 22, Component.literal("♫"), hasRoll, mx, my, () -> send(MultiblockMenu.CLOCK_MELODY));
+        hit(142, 42, 22, 16, List.of(melody, Component.translatable("gui.iuce.clock.melody_hint")));
+        hit(144, 60, 18, 18, List.of(Component.translatable("item.iuce.music_roll"), melody));
+
+        for (int h = 0; h < 24; h++) {
+            int col = x + 16 + h * 6;
+            boolean scheduled = multiblock.ClockTowerSchedule.onShift(menu.shiftStart(), menu.shiftEnd(), h);
+            g.fill(col, y + 88, col + 5, y + 93, scheduled ? LAMP_CYAN : 0xFF31454B);
+        }
+        int cursor = x + 16 + minute / 10;
+        g.fill(cursor, y + 85, cursor + 1, y + 96, powered ? AMBER : TEXT);
+        hit(16, 86, 144, 10, List.of(Component.translatable("gui.iuce.clock.range", multiblock.ClockTowerSchedule.RADIUS)));
+    }
+
+    private void clockSetting(GuiGraphicsExtractor g, int row, int hour, String name, int button, int mx, int my) {
+        button(g, leftPos + 62, topPos + row, 13, Component.literal("−"), false, mx, my, () -> send(button));
+        centered(g, clockTime(hour * 60), 75, 29, row + 4, TEXT);
+        button(g, leftPos + 104, topPos + row, 13, Component.literal("+"), false, mx, my, () -> send(button + 1));
+        text(g, Component.translatable("gui.iuce.clock." + name), 119, row + 4, DIM);
+    }
+
+    private static Component clockTime(int minute) {
+        return Component.literal(String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60));
+    }
+
+    private static void clockHand(GuiGraphicsExtractor g, int x, int y, double turns, int length, int color) {
+        double angle = turns * 2 * Math.PI;
+        double dx = Math.sin(angle), dy = -Math.cos(angle);
+        for (int i = 1; i <= length; i++) {
+            int a = x + (int) Math.round(dx * i), b = y + (int) Math.round(dy * i);
+            g.fill(a, b, a + 1, b + 1, color);
         }
     }
 

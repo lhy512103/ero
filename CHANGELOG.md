@@ -262,6 +262,7 @@
 253. Added: Daily orders award factory points and return waste packaging on plastic orders.
 254. Added: Expandable silo towers hold bulk items, and tank farms store gases and liquids in four vessels.
 255. Added: Packing crates move the contents of a chest or barrel and preserve each inventory slot when placed.
+256. Added: The astronomical clock tower schedules factory shifts, sends redstone signals, and plays hourly chimes.
 
 ### 中文
 
@@ -521,3 +522,4 @@
 253. 新增：每日订单奖励工厂点数，塑料订单交付后退回废旧包装。
 254. 新增：可扩建筒仓塔存放大宗物品，罐区通过四个罐位存放气体和液体。
 255. 新增：打包箱可搬运单个箱子或木桶的库存，放置后保留原有格位。
+256. 新增：天文钟楼可调度工厂班次、输出红石信号，并用乐谱卷整点报时。

@@ -93,6 +93,10 @@ public final class GuideShots {
             industrialShots(minecraft, STORAGE_SHOTS);
             return;
         }
+        if ("clock_tower".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, CLOCK_SHOTS);
+            return;
+        }
         if ("design".equals(System.getProperty("iuce.guideShots"))) {
             designShot(minecraft);
             return;
@@ -168,6 +172,9 @@ public final class GuideShots {
     private static final List<Shot> STORAGE_SHOTS = List.of(
         new Shot(ModBlocks.SILO_TOWER, 17, "iuce_silo_tower.png", -40, 13, 14, -14, 13, 36),
         new Shot(ModBlocks.TANK_FARM, 19, "iuce_tank_farm.png", 40, -24, 20, -22, 23, -36));
+    private static final List<Shot> CLOCK_SHOTS = List.of(
+        new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower.png", 0, 33, 29, -41, 5, 35),
+        new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower_look_up.png", 56, -13, 4, -20, -48, -26));
 
     private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
@@ -183,6 +190,7 @@ public final class GuideShots {
         boolean tower = shots == TOWER_SHOTS;
         boolean cracker = shots == CRACKER_SHOTS;
         boolean forming = shots == FORMING_SHOTS;
+        boolean clock = shots == CLOCK_SHOTS;
         boolean film = forming && shot.controller().get() == ModBlocks.BLOWN_FILM_TOWER.get();
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
@@ -194,7 +202,8 @@ public final class GuideShots {
                 var player = server.getPlayerList().getPlayer(uuid);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : forming ? 170 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
+                    : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 for (int x = -10; x <= 10; x++) {
                     for (int z = -12; z <= (cracker || forming ? Math.max(18, shot.length() + 3) : 40); z++) {
@@ -231,14 +240,15 @@ public final class GuideShots {
             var playerPos = industrialOrigin;
             server.execute(() -> {
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : forming ? 170 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
+                    : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
                 if (shot.length() > 0) state = state.setValue(PlantControllerBlock.LENGTH, shot.length());
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
-                    if ((cracker || forming || shots == COMPLEX_SHOTS || shots == STORAGE_SHOTS) && !controller.isFormed()) {
+                    if ((cracker || forming || clock || shots == COMPLEX_SHOTS || shots == STORAGE_SHOTS) && !controller.isFormed()) {
                         throw new IllegalStateException(controller.describe().getString());
                     }
                     if (tower) {
@@ -255,6 +265,31 @@ public final class GuideShots {
             if (tower) System.out.println("[GuideShots] " + shot.file() + " from " + minecraft.player.position()
                 + " pitch=" + minecraft.player.getXRot() + " yaw=" + minecraft.player.getYRot());
             Screenshot.grab(minecraft.gameDirectory, shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
+        } else if (step == 129 && (clock && index == 0 || shots == STORAGE_SHOTS)) {
+            var playerId = minecraft.player.getUUID();
+            var start = industrialOrigin;
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(playerId);
+                if (player == null) return;
+                var level = server.overworld();
+                int height = clock ? 180 : Math.min(level.getMaxY() - 32, Math.max(start.getY() + 28, 120));
+                var origin = new BlockPos(start.getX() + shot.dx(), height, start.getZ() + 8);
+                if (!(level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity plant)) return;
+                player.setGameMode(GameType.CREATIVE);
+                player.teleportTo(level, origin.getX() + 0.5, height, origin.getZ() - 3, Set.of(), 0, -12, true);
+                if (plant.clock() != null) {
+                    var roll = plant.clock().roll();
+                    roll.set(0, net.neoforged.neoforge.transfer.item.ItemResource.of(item.ModItems.MUSIC_ROLL.get()), 1);
+                    plant.clock().nextMelody();
+                    if (level.getBlockEntity(origin.west()) instanceof blockentity.EnergyHatchBlockEntity hatch) {
+                        hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
+                    }
+                }
+                multiblock.MultiblockMenu.open(player, plant);
+            });
+        } else if (step == 145 && (clock && index == 0 || shots == STORAGE_SHOTS)
+            && minecraft.screen instanceof client.gui.MultiblockScreen) {
+            Screenshot.grab(minecraft.gameDirectory, "panel_" + shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
         }
     }
 

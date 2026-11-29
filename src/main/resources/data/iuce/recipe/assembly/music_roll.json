@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:note_block",
+    "iuce:bronze_gear"
+  ],
+  "result": {
+    "id": "iuce:music_roll",
+    "count": 1
+  }
+}

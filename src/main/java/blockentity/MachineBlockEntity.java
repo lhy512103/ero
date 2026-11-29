@@ -32,6 +32,27 @@ public abstract class MachineBlockEntity extends BlockEntity implements Tickable
 
     /** 是否已注册到网络（避免重复注册） */
     private boolean registeredToNetwork = false;
+    private boolean pausedByClock;
+
+    public boolean shiftPaused(net.minecraft.server.level.ServerLevel server) {
+        if (!(this instanceof ProcessingDisplay || this instanceof BuilderBlockEntity
+            || this instanceof machine.pump.PumpBlockEntity)) return false;
+        boolean pause = multiblock.ClockTowerSchedule.pauses(server, worldPosition);
+        if (pause != pausedByClock) {
+            pausedByClock = pause;
+            var state = getBlockState();
+            if (state.hasProperty(block.MachineBlock.RUNNING) && this instanceof ProcessingDisplay display) {
+                boolean running = !pause && display.isProcessing();
+                if (state.getValue(block.MachineBlock.RUNNING) != running) {
+                    server.setBlock(worldPosition, state.setValue(block.MachineBlock.RUNNING, running), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                }
+            }
+            if (pause && this instanceof machine.utility.UtilityConsumer) {
+                machine.utility.UtilityNetwork.of(server).setDemand(worldPosition, java.util.Map.of());
+            }
+        }
+        return pause;
+    }
 
     public MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

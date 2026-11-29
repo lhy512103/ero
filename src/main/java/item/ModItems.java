@@ -372,6 +372,7 @@ public class ModItems {
 
     // 一次性电池 (Single-Use Battery) - 注册名复用自 industrialupgrade
     public static final DeferredItem<Item> SINGLE_USE_BATTERY = registerSimpleItem("single_use_battery");
+    public static final DeferredItem<Item> MUSIC_ROLL = registerItem("music_roll", props -> new Item(props.stacksTo(1)));
 
     public static <T extends Item> DeferredItem<T> registerItem(String name, Function<Item.Properties, T> factory) {
         return ITEMS.registerItem(name, factory);

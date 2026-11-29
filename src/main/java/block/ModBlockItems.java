@@ -138,6 +138,10 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INJECTION_ISLAND = registerBlockItem(ModBlocks.INJECTION_ISLAND);
     public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
     public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);
+    public static final DeferredItem<BlockItem> ASTRONOMICAL_CLOCK_TOWER = registerBlockItem(ModBlocks.ASTRONOMICAL_CLOCK_TOWER);
+    public static final DeferredItem<BlockItem> CLOCK_MASONRY = registerBlockItem(ModBlocks.CLOCK_MASONRY);
+    public static final DeferredItem<BlockItem> CLOCK_BRASS = registerBlockItem(ModBlocks.CLOCK_BRASS);
+    public static final DeferredItem<BlockItem> CLOCK_GLASS = registerBlockItem(ModBlocks.CLOCK_GLASS);
     public static final DeferredItem<BlockItem> GREENHOUSE_FILM = registerBlockItem(ModBlocks.GREENHOUSE_FILM);
     public static final DeferredItem<BlockItem> POLYOLEFIN_COMPLEX = registerBlockItem(ModBlocks.POLYOLEFIN_COMPLEX);
     public static final DeferredItem<BlockItem> CHLOR_ALKALI_VCM_COMPLEX = registerBlockItem(ModBlocks.CHLOR_ALKALI_VCM_COMPLEX);

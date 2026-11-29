@@ -111,6 +111,8 @@ public class MachineBlock extends BaseEntityBlock {
         }
         return (level1, pos, state1, blockEntity) -> {
             if (blockEntity instanceof TickableBlockEntity t) {
+                if (level1 instanceof net.minecraft.server.level.ServerLevel server
+                    && blockEntity instanceof MachineBlockEntity machine && machine.shiftPaused(server)) return;
                 t.tick();
             }
         };

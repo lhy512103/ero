@@ -1184,5 +1184,21 @@
   "gui.iuce.bulk_storage.items": "%s / %s 件",
   "gui.iuce.bulk_storage.fluid": "%s / %s mB",
   "block.iuce.packing_crate": "打包箱",
-  "message.iuce.packing_crate.packed": "已打包容器库存。"
+  "message.iuce.packing_crate.packed": "已打包容器库存。",
+  "block.iuce.astronomical_clock_tower": "天文钟楼",
+  "block.iuce.clock_masonry": "钟楼砌块",
+  "block.iuce.clock_brass": "钟楼铜饰块",
+  "block.iuce.clock_glass": "钟面玻璃",
+  "item.iuce.music_roll": "乐谱卷",
+  "gui.iuce.multiblock.status.off_shift": "班次暂停",
+  "gui.iuce.clock.on_shift": "开班中",
+  "gui.iuce.clock.off_shift": "已收班",
+  "gui.iuce.clock.start": "开班",
+  "gui.iuce.clock.end": "收班",
+  "gui.iuce.clock.power": "2 048 EU/t · %s / %s EU",
+  "gui.iuce.clock.range": "调度水平范围 %s 格内的生产设备",
+  "gui.iuce.clock.melody.0": "单声钟",
+  "gui.iuce.clock.melody.1": "四音钟",
+  "gui.iuce.clock.melody.2": "钟琴",
+  "gui.iuce.clock.melody_hint": "点击可更改已插入乐谱卷的曲目。"
 }

@@ -113,6 +113,7 @@ TERMINAL = set(STATION.values()) | {
     "fluid_pipe", "bronze_fluid_pipe", "conveyor_ii", "logistics_port_ii", "bulk_silo", "gas_tank",
     "conveyor_iii", "logistics_port_iii", "builder_ii",
     "order_board", "waste_packaging", "silo_tower", "tank_farm", "packing_crate",
+    "astronomical_clock_tower", "clock_masonry", "clock_brass", "clock_glass", "music_roll",
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
