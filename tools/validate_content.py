@@ -199,6 +199,7 @@ def check_id(ref, where):
 
 # ------------------------------------------------------------------ 2. recipes
 process_machines = {}   # id -> definition, from the generated iuce/machines/_index*.json
+machine_sources = {}
 for source in PROCESS_SOURCES:
     for index_name in ("iuce/machines/_index.json", "iuce/machines/_index_regression.json"):
         index_path = source + index_name
@@ -218,6 +219,7 @@ for source in PROCESS_SOURCES:
             if definition.get("id") != machine_id:
                 errors.append("%s: id does not match the index" % os.path.relpath(path, ROOT))
             process_machines[machine_id] = definition
+            machine_sources[machine_id] = source
 # Their blocks and block items are registered from the definitions at startup.
 block_items |= set(process_machines)
 all_items |= set(process_machines)
@@ -232,7 +234,7 @@ for machine_id, definition in process_machines.items():
                 errors.append("%s: %s tank of %d mB holds less than one bucket" % (machine_id, key, capacity))
     if definition.get("voltage", "LV") not in VOLTAGE:
         errors.append("%s: unknown voltage %s" % (machine_id, definition.get("voltage")))
-    if not os.path.exists(ASSETS + "blockstates/" + machine_id + ".json"):
+    if not os.path.exists(machine_sources[machine_id] + "assets/iuce/blockstates/" + machine_id + ".json"):
         errors.append("%s: missing blockstate (run tools/gen_content.py)" % machine_id)
 
 recipes = []  # (name, inputs, outputs, station or None)
@@ -469,14 +471,14 @@ for code in ("zh_cn", "en_us"):
         errors.append("cannot read lang/%s.json" % code)
         languages[code] = {}
 for item in sorted(all_items):
-    if not os.path.exists(ASSETS + "items/" + item + ".json"):
+    if not os.path.exists(machine_sources.get(item, RES) + "assets/iuce/items/" + item + ".json"):
         errors.append("missing item model definition: assets/iuce/items/%s.json" % item)
     key = ("block.iuce." if item in block_items else "item.iuce.") + item
     for code, table in languages.items():
         if key not in table:
             errors.append("missing %s translation: %s" % (code, key))
 for block in sorted(block_items):
-    if not os.path.exists(RES + "data/iuce/loot_table/blocks/" + block + ".json"):
+    if not os.path.exists(machine_sources.get(block, RES) + "data/iuce/loot_table/blocks/" + block + ".json"):
         errors.append("missing loot table (the block would drop nothing): data/iuce/loot_table/blocks/%s.json" % block)
 for path in glob.glob(ROOT + "/src/main/java/**/*.java", recursive=True):
     for key in set(re.findall(r'translatable\("([a-z0-9_.]*\biuce\.[a-z0-9_.]+)"[,)]', read(path))):
