@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "bead_foamer",
+  "time": 100,
+  "energy": 22400,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam"
+  ],
+  "items": [
+    {
+      "item": "iuce:eps_beads",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:foam_padding",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:package_mold"
+  }
+}

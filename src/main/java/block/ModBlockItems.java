@@ -108,6 +108,9 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> LIMESTONE = registerBlockItem(ModBlocks.LIMESTONE);
     public static final DeferredItem<BlockItem> OIL_SHALE = registerBlockItem(ModBlocks.OIL_SHALE);
     public static final DeferredItem<BlockItem> AIR_COMPRESSOR = registerBlockItem(ModBlocks.AIR_COMPRESSOR);
+    public static final DeferredItem<BlockItem> ASPHALT_ROAD = registerBlockItem(ModBlocks.ASPHALT_ROAD);
+    public static final DeferredItem<BlockItem> PVC_FLOORING = registerBlockItem(ModBlocks.PVC_FLOORING);
+    public static final DeferredItem<BlockItem> FOAM_INSULATION_BOARD = registerBlockItem(ModBlocks.FOAM_INSULATION_BOARD);
     public static final DeferredItem<BlockItem> CONVEYOR_II = registerBlockItem(ModBlocks.CONVEYOR_II);
     public static final DeferredItem<BlockItem> LOGISTICS_PORT_II = registerBlockItem(ModBlocks.LOGISTICS_PORT_II);
     public static final DeferredItem<BlockItem> BULK_SILO = registerBlockItem(ModBlocks.BULK_SILO);

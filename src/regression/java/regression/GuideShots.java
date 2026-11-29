@@ -90,7 +90,11 @@ public final class GuideShots {
             return;
         }
         if ("polyethylene".equals(System.getProperty("iuce.guideShots"))) {
-            polyethyleneShots(minecraft);
+            processShots(minecraft, false);
+            return;
+        }
+        if ("forming".equals(System.getProperty("iuce.guideShots"))) {
+            processShots(minecraft, true);
             return;
         }
         if (index >= pages.size()) {
@@ -342,10 +346,11 @@ public final class GuideShots {
         } else if (settle > 42) minecraft.stop();
     }
 
-    private static void polyethyleneShots(Minecraft minecraft) {
+    private static void processShots(Minecraft minecraft, boolean forming) {
         var server = minecraft.getSingleplayerServer();
         if (server == null || minecraft.player == null) { minecraft.stop(); return; }
-        var ids = List.of("pe_high_pressure_compressor", "pe_slurry_reactor", "fluidized_bed_reactor");
+        var ids = forming ? List.of("cast_film_line", "extrusion_blow_molder", "thermoformer")
+            : List.of("pe_high_pressure_compressor", "pe_slurry_reactor", "fluidized_bed_reactor");
         int step = settle / 42, phase = settle++ % 42;
         if (step >= ids.size()) { minecraft.stop(); return; }
         String id = ids.get(step);
@@ -363,6 +368,21 @@ public final class GuideShots {
                 var storage = (energy.EUEnergyStorageImpl) be.getEnergyStorage();
                 storage.setEnergy(storage.getMaxEnergyStored());
                 level.setBlockAndUpdate(pos.below(), ModBlocks.CREATIVE_UTILITY_SOURCE.get().defaultBlockState());
+                if (forming) {
+                    var material = switch (step) {
+                        case 0 -> item.ModItems.PP_RANDOM_PELLET.get();
+                        case 1 -> item.ModItems.HDPE_BLOW_MOLDING_PELLET.get();
+                        default -> item.ModItems.THERMOFORMING_SHEET.get();
+                    };
+                    var tool = switch (step) {
+                        case 0 -> item.ModItems.FILM_DIE.get();
+                        case 1 -> item.ModItems.PAIL_MOLD.get();
+                        default -> item.ModItems.TRAY_MOLD.get();
+                    };
+                    be.getItemHandler().set(0, net.neoforged.neoforge.transfer.item.ItemResource.of(material), 16);
+                    be.getItemHandler().set(be.def().catalystIndex(), net.neoforged.neoforge.transfer.item.ItemResource.of(tool), 1);
+                    return;
+                }
                 String[] feeds = switch (step) {
                     case 0 -> new String[] {"compressed_ethylene"};
                     case 1 -> new String[] {"ethylene", "hexane", "hydrogen", "hexene"};

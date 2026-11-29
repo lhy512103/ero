@@ -1,0 +1,132 @@
+{
+  "machines": [
+    {
+      "id": "cast_film_line",
+      "name_en": "Cast Film Line",
+      "name_zh": "流延机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": true,
+      "base_time": 110,
+      "model": "box"
+    },
+    {
+      "id": "extrusion_blow_molder",
+      "name_en": "Extrusion Blow Molder",
+      "name_zh": "挤出吹塑机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": true,
+      "base_time": 120,
+      "model": "box"
+    },
+    {
+      "id": "bead_foamer",
+      "name_en": "Bead Foamer",
+      "name_zh": "珠粒发泡机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": true,
+      "base_time": 100,
+      "model": "box"
+    },
+    {
+      "id": "calender",
+      "name_en": "Calender",
+      "name_zh": "压延机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 2,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": true,
+      "base_time": 100,
+      "model": "box"
+    },
+    {
+      "id": "thermoformer",
+      "name_en": "Thermoformer",
+      "name_zh": "吸塑机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": true,
+      "base_time": 90,
+      "model": "box"
+    },
+    {
+      "id": "internal_mixer",
+      "name_en": "Internal Mixer",
+      "name_zh": "密炼机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 3,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "base_time": 100,
+      "model": "box"
+    },
+    {
+      "id": "open_mill",
+      "name_en": "Open Mill",
+      "name_zh": "开炼机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "base_time": 90,
+      "model": "box"
+    },
+    {
+      "id": "asphalt_mixer",
+      "name_en": "Asphalt Mixer",
+      "name_zh": "沥青拌和机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 2,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "base_time": 100,
+      "model": "box"
+    },
+    {
+      "id": "xlpe_crosslinker",
+      "name_en": "XLPE Crosslinker",
+      "name_zh": "交联聚乙烯交联机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 2,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "base_time": 125,
+      "model": "box"
+    }
+  ]
+}

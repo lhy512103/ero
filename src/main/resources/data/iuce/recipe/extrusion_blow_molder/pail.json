@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "extrusion_blow_molder",
+  "time": 120,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "air",
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:hdpe_blow_molding_pellet",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pail_body",
+      "count": 2
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:pail_mold"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "iuce:process",
+  "machine": "open_mill",
+  "time": 90,
+  "energy": 23040,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:rubber_compound",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:milled_rubber",
+      "count": 4
+    }
+  ]
+}

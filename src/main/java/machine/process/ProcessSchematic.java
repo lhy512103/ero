@@ -240,7 +240,9 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
         "pp_loop_reactor", "pp_flash_drum", "pp_recovery_compressor", "styrene_stirred_reactor", "styrene_suspension_reactor",
         "vacuum_devolatilizer", "emulsion_reactor", "dewatering_extruder", "rubber_baler", "pentane_separator",
         "ethylene_chlorinator", "oxychlorination_reactor", "edc_distillation_column", "edc_cracking_furnace",
-        "edc_quench_boiler", "vcm_rectifier");
+        "edc_quench_boiler", "vcm_rectifier",
+        "cast_film_line", "extrusion_blow_molder", "bead_foamer", "calender", "thermoformer",
+        "internal_mixer", "open_mill", "asphalt_mixer", "xlpe_crosslinker");
 
     /** Cutaway with the solid feeds on the upper rail and fluid manifolds either side. */
     private static ProcessSchematic equipment(ProcessMachineDef def) {

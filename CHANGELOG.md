@@ -253,6 +253,7 @@
 244. Added: Polypropylene, polystyrene, and styrene-butadiene rubber production lines have dedicated animated machinery.
 245. Added: The ethylene-to-VCM line recycles hydrogen chloride and recovers steam during quenching.
 246. Added: Integrated polymer and chlor-alkali plants use route cards and a 30-second changeover.
+247. Added: New forming machines produce plastic packaging, reinforced rubber belts, asphalt and XLPE-insulated cables.
 
 ### 中文
 
@@ -503,3 +504,4 @@
 244. 新增：聚丙烯、聚苯乙烯和丁苯橡胶产线配有动态工艺设备。
 245. 新增：乙烯法氯乙烯产线可循环利用氯化氢，并在急冷时回收蒸汽。
 246. 新增：聚烯烃与氯碱联合装置支持工艺卡切换，换线需空载 30 秒。
+247. 新增：成型设备可生产塑料包装、增强橡胶输送带、沥青路面与交联聚乙烯绝缘导线。

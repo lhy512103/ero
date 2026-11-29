@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "calender",
+  "time": 120,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:milled_rubber",
+      "count": 4
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:reinforced_rubber_sheet",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:sheet_die"
+  }
+}

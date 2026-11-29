@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "xlpe_crosslinker",
+  "time": 120,
+  "energy": 57600,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:insulated_gold_cable",
+      "count": 4
+    },
+    {
+      "item": "iuce:xlpe_insulation",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:insulated_ev_cable",
+      "count": 4
+    }
+  ]
+}

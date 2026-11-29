@@ -239,6 +239,18 @@
     "iuce:oxychlorination_reactor",
     "iuce:vcm_rectifier",
     "iuce:polyolefin_complex",
-    "iuce:chlor_alkali_vcm_complex"
+    "iuce:chlor_alkali_vcm_complex",
+    "iuce:asphalt_road",
+    "iuce:pvc_flooring",
+    "iuce:foam_insulation_board",
+    "iuce:asphalt_mixer",
+    "iuce:bead_foamer",
+    "iuce:calender",
+    "iuce:cast_film_line",
+    "iuce:extrusion_blow_molder",
+    "iuce:internal_mixer",
+    "iuce:open_mill",
+    "iuce:thermoformer",
+    "iuce:xlpe_crosslinker"
   ]
 }

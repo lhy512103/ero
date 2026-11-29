@@ -131,6 +131,12 @@ public class ModBlocks {
         EvTransformerBlock::new, machineProperties());
     public static final DeferredBlock<ChuteBlock> CHUTE = BLOCKS.registerBlock("chute",
         ChuteBlock::new, () -> machineProperties().get().destroyTime(2.0f).noOcclusion());
+    public static final DeferredBlock<Block> ASPHALT_ROAD = BLOCKS.registerBlock("asphalt_road", Block::new,
+        () -> metalBlockProperties().get().speedFactor(1.25F));
+    public static final DeferredBlock<Block> PVC_FLOORING = BLOCKS.registerBlock("pvc_flooring", Block::new,
+        () -> metalBlockProperties().get());
+    public static final DeferredBlock<Block> FOAM_INSULATION_BOARD = BLOCKS.registerBlock("foam_insulation_board", Block::new,
+        () -> metalBlockProperties().get());
     public static final DeferredBlock<ConveyorBlock> CONVEYOR_II = BLOCKS.registerBlock("conveyor_ii", ConveyorBlock::new, () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<LogisticsPortBlock> LOGISTICS_PORT_II = BLOCKS.registerBlock("logistics_port_ii", LogisticsPortBlock::new, () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<StorageBlock> BULK_SILO = BLOCKS.registerBlock("bulk_silo", p -> new StorageBlock(p, false), () -> machineProperties().get().noOcclusion());

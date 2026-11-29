@@ -36,6 +36,15 @@
         ['edc_cracking_furnace', 1, 1, 'coil', 'DE916A'],
         ['edc_quench_boiler', 2, 3, 'exchanger', '99B2CA'],
         ['vcm_rectifier', 1, 1, 'column', 'C6B6D3'],
+        ['cast_film_line', 0, 0, 'rollers', '94C0D4'],
+        ['extrusion_blow_molder', 0, 0, 'molder', 'DAAC78'],
+        ['bead_foamer', 0, 0, 'bed', 'CADFE5'],
+        ['calender', 0, 0, 'rollers', 'D0A485'],
+        ['thermoformer', 0, 0, 'press', '9DC9BD'],
+        ['internal_mixer', 0, 0, 'agitator', 'CB987E'],
+        ['open_mill', 0, 0, 'rollers', 'B7A1D4'],
+        ['asphalt_mixer', 1, 0, 'agitator', 'D5A369'],
+        ['xlpe_crosslinker', 0, 0, 'coil', 'E39A6A'],
     ];
     const ITEMS = [
         ['pe_cable_initiator', 'initiator', 'E1A973'],
@@ -76,6 +85,31 @@
         ['pp_impact_raw_powder', 'raw', '9CB0C5'],
         ['pp_impact_powder', 'powder', '9CB0C5'],
         ['pp_impact_pellet', 'pellet', '9CB0C5'],
+        ['cast_film_roll', 'film', '96C8CF'],
+        ['thermoforming_sheet', 'sheet', 'ADCBE3'],
+        ['plastic_fuel_tank', 'tank', 'C1A174'],
+        ['foam_padding', 'tray', 'E2EBE9'],
+        ['pvc_soft_film', 'film', 'A1B6DC'],
+        ['faux_leather', 'sheet', 'BA826D'],
+        ['plastic_tray', 'tray', '89B8B0'],
+        ['thermoformed_box', 'tray', 'ABBED7'],
+        ['milled_rubber', 'sheet', '907E83'],
+        ['uncured_rubber_sheet', 'sheet', '625B6A'],
+        ['reinforced_rubber_belt', 'belt', '716874'],
+        ['rubber_tire', 'belt', '716A6D'],
+        ['xlpe_insulation', 'film', 'DE9867'],
+        ['reinforced_rubber_sheet', 'sheet', '898294'],
+        ['sheet_die', 'die', '9AABC0'],
+        ['tank_mold', 'die', 'B3A384'],
+        ['package_mold', 'die', '9DBBA6'],
+        ['tray_mold', 'die', '9FBACA'],
+        ['tire_mold', 'die', 'AAA2BC'],
+    ];
+
+    const PANELS = [
+        ['foam_insulation_board', 'D9E7EC'],
+        ['pvc_flooring', '94A9A9'],
+        ['asphalt_road', '4B4F54'],
     ];
 
     function pipe(g, x0, x1, y, color) {
@@ -142,6 +176,42 @@
                     g.px(x, y, glint);
                     g.px(x + 1, y + 1, color);
                 }
+            }
+        } else if (kind === 'rollers') {
+            const rollers = [Math.floor(w * 0.28), center, Math.floor(w * 0.72)];
+            if (idle) {
+                g.rect(6, 23, w - 7, 25, shell);
+                g.rect(7, 15, w - 8, 17, dark(color, 0.24));
+                g.rect(7, 15, w - 8, 15, glint);
+            }
+            for (const x of rollers) {
+                const y = x === center ? 9 : 18;
+                if (idle) disc(g, x, y, 7, iron);
+                disc(g, x, y, 5, shell);
+                const angle = Math.max(0, frame) * Math.PI / 4;
+                g.px(x + 3 * Math.cos(angle), y + 3 * Math.sin(angle), edge);
+                disc(g, x, y, 1, metal);
+            }
+            if (!idle) {
+                for (let x = 10 + frame; x < w - 10; x += 8) g.px(x, 15, glint);
+            }
+        } else if (kind === 'molder') {
+            if (idle) {
+                g.rect(center - 24, 8, center + 24, 9, shell);
+                g.rect(center - 24, 23, center + 24, 24, iron);
+                g.rect(center - 1, 2, center + 1, 17, glint);
+            }
+            const gap = idle ? 8 : 2 + Math.floor(6 * Math.abs(4 - frame) / 4);
+            for (const side of [-1, 1]) {
+                const x = center + gap * side;
+                const limit = x + side * 11;
+                g.rect(Math.min(x, limit), 11, Math.max(x, limit), 21, metal);
+                g.rect(Math.min(x, limit), 11, Math.max(x, limit), 12, edge);
+                g.rect(x, 13, x, 19, color);
+            }
+            if (!idle) {
+                g.rect(center - 1, 13, center + 1, 21, color);
+                g.px(center, 14, glint);
             }
         } else if (kind === 'press') {
             const platen = frame < 0 ? 6 : 6 + Math.round(9 * Math.sin(Math.PI * frame / 8));
@@ -222,6 +292,17 @@
         g.rect(4, 4, 11, 4, dark(color, 0.18));
         if (kind === 'rotor') {
             A.roundWindow(g, 7, 8, 3.2, A.blades(3, Math.max(0, frame) * 15, color, glass));
+        } else if (kind === 'rollers') {
+            for (const x of [5, 9]) {
+                disc(g, x, 8, 2, dark(color, 0.33));
+                g.px(x - 1, 7 + Math.max(0, frame) % 3, color);
+            }
+            g.rect(5, 10, 10, 10, color);
+        } else if (kind === 'molder' || kind === 'press') {
+            const y = frame < 0 ? 6 : 6 + Math.round(Math.sin(frame * Math.PI / 8) * 3);
+            g.rect(7, 5, 8, y, shell);
+            g.rect(5, y, 10, y + 1, color);
+            g.rect(5, 10, 10, 10, edge);
         } else if (kind === 'coil' || kind === 'exchanger') {
             for (let y = 6; y <= 10; y += 2) {
                 g.rect(5, y, 10, y, dark(color, 0.33));
@@ -238,7 +319,43 @@
 
     function sprite(g, kind, color, seed) {
         const rim = dark(color, 0.63), shadow = dark(color, 0.27), bright = light(color, 0.46);
-        if (kind === 'initiator') {
+        if (kind === 'film') {
+            g.rect(4, 4, 11, 12, rim);
+            g.rect(5, 4, 11, 10, color);
+            g.rect(5, 4, 10, 5, bright);
+            g.rect(5, 10, 12, 11, shadow);
+            disc(g, 11, 8, 3, shadow);
+            disc(g, 11, 8, 2, bright);
+            disc(g, 11, 8, 1, rim);
+        } else if (kind === 'sheet') {
+            for (let y = 5; y <= 10; y++) {
+                const x = 8 - Math.floor((y - 4) * 0.85);
+                g.rect(x, y + 2, x + 8, y + 2, rim);
+                g.rect(x, y, x + 8, y, y < 7 ? bright : color);
+            }
+            g.rect(3, 11, 11, 11, shadow);
+        } else if (kind === 'tray' || kind === 'die' || kind === 'tank') {
+            g.rect(3, 6, 12, 12, rim);
+            g.rect(4, 5, 11, 10, color);
+            g.rect(4, 5, 11, 5, bright);
+            g.rect(4, 10, 11, 11, shadow);
+            if (kind === 'tank') {
+                g.rect(9, 3, 11, 5, rim);
+                g.rect(9, 3, 11, 3, edge);
+                g.rect(5, 7, 6, 9, bright);
+            } else {
+                g.rect(5, 6, 10, 9, shadow);
+                g.rect(6, 7, 9, 8, rim);
+                g.rect(6, 9, 9, 9, bright);
+            }
+        } else if (kind === 'belt') {
+            disc(g, 8, 8, 6, rim);
+            disc(g, 8, 7, 5, shadow);
+            g.rect(5, 4, 10, 4, color);
+            g.rect(5, 11, 10, 11, color);
+            for (let x = 4; x <= 12; x += 2) g.px(x, 5, bright);
+            g.rect(6, 6, 9, 9, [0, 0, 0, 0]);
+        } else if (kind === 'initiator') {
             g.rect(5, 4, 10, 13, rim); g.rect(6, 5, 9, 12, color);
             g.rect(5, 2, 10, 4, shell); g.rect(5, 2, 10, 2, edge);
             g.rect(6, 7, 9, 9, bright); g.rect(6, 10, 9, 12, shadow);
@@ -276,7 +393,23 @@
         }
     }
 
+    function drawMaterial(id, tint, seed) {
+        const color = hex(tint);
+        const tile = A.paint(g => {
+            g.rect(0, 0, 15, 15, color);
+            A.noise(g, 0, 0, 15, 15, dark(color, 0.30), light(color, 0.23), seed, 0.5, id === 'asphalt_road' ? 0.35 : 0.12);
+            if (id === 'pvc_flooring') {
+                g.rect(0, 15, 15, 15, dark(color, 0.27));
+                g.rect(15, 0, 15, 15, dark(color, 0.27));
+                g.rect(0, 0, 14, 0, light(color, 0.3));
+                g.rect(0, 1, 0, 14, light(color, 0.3));
+            }
+        });
+        A.save(tile, 'block/' + id + '.png');
+    }
+
     function paint() {
+        PANELS.forEach(([id, tint], seed) => drawMaterial(id, tint, seed + 650));
         MACHINES.forEach(([id, fi, fo, kind, tint], seed) => {
             const color = hex(tint), path = 'block/machine/process/' + id + '_front';
             A.save(A.paint(g => drawFront(g, kind, color, seed + 241, -1)), path + '.png');

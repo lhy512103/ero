@@ -68,6 +68,7 @@ final class M1LineTests {
         tests.put("n5_styrenics", M1LineTests::styrenics);
         tests.put("n5_synthetic_rubber", M1LineTests::syntheticRubber);
         tests.put("n6_vcm_chloride_loop", M1LineTests::vcmChlorideLoop);
+        tests.put("n7_forming_lines", M1LineTests::formingLines);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -768,6 +769,52 @@ final class M1LineTests {
             "Every paired pass must finish 950 mB of vinyl chloride");
         check(helper, amount(output(quench, 2), ModFluids.chemical("high_pressure_steam")) == 800,
             "Quenching must recover high pressure steam");
+        helper.succeed();
+    }
+
+    private static void formingLines(GameTestHelper helper) {
+        var caster = machine(helper, "cast_film_line", 1);
+        var former = machine(helper, "thermoformer", 2);
+        var mixer = machine(helper, "internal_mixer", 3);
+        var mill = machine(helper, "open_mill", 4);
+        var calender = machine(helper, "calender", 5);
+        var vulcanizer = machine(helper, "vulcanizer", 6);
+        var crosslinker = machine(helper, "xlpe_crosslinker", 7);
+        utilityBus(helper, 1, 7);
+        newRound(helper);
+        give(caster, 0, new ItemStack(ModItems.GPPS_PELLET.get(), 4));
+        give(caster, caster.def().catalystIndex(), new ItemStack(ModItems.SHEET_DIE.get()));
+        runBatch(caster, 120);
+        moveItem(helper, caster, former, ModItems.THERMOFORMING_SHEET.get(), 4);
+        give(former, former.def().catalystIndex(), new ItemStack(ModItems.TRAY_MOLD.get()));
+        runBatch(former, 110);
+        check(helper, count(former, former.def().outputStart()) == 4
+            && former.getItemHandler().getResource(former.def().outputStart()).is(ModItems.PLASTIC_TRAY.get()),
+            "Cast sheet must form four plastic trays");
+
+        give(mixer, 0, new ItemStack(ModItems.SBR_BALE.get()));
+        give(mixer, 1, new ItemStack(ModItems.SULFUR.get()));
+        give(mixer, 2, new ItemStack(ModItems.CARBON_BLACK.get()));
+        runBatch(mixer, 110);
+        moveItem(helper, mixer, mill, ModItems.RUBBER_COMPOUND.get(), 12);
+        runBatch(mill, 280);
+        moveItem(helper, mill, calender, ModItems.MILLED_RUBBER.get(), 12);
+        give(calender, 1, new ItemStack(Items.STRING, 2));
+        give(calender, calender.def().catalystIndex(), new ItemStack(ModItems.SHEET_DIE.get()));
+        runBatch(calender, 130);
+        moveItem(helper, calender, vulcanizer, ModItems.REINFORCED_RUBBER_SHEET.get(), 4);
+        give(vulcanizer, vulcanizer.def().catalystIndex(), new ItemStack(ModItems.BELT_MOLD.get()));
+        runBatch(vulcanizer, 170);
+        check(helper, count(vulcanizer, vulcanizer.def().outputStart()) == 2
+            && vulcanizer.getItemHandler().getResource(vulcanizer.def().outputStart()).is(ModItems.REINFORCED_RUBBER_BELT.get()),
+            "The laminated rubber stock must cure into two reinforced belts");
+
+        give(crosslinker, 0, new ItemStack(ModItems.LDPE_CABLE_PELLET.get(), 8));
+        give(crosslinker, 1, new ItemStack(ModItems.PE_CABLE_INITIATOR.get()));
+        runBatch(crosslinker, 135);
+        check(helper, count(crosslinker, crosslinker.def().outputStart()) == 16
+            && crosslinker.getItemHandler().getResource(crosslinker.def().outputStart()).is(ModItems.XLPE_INSULATION.get()),
+            "Crosslinking cable-grade LDPE must yield sixteen insulation layers");
         helper.succeed();
     }
 
