@@ -73,6 +73,7 @@ public final class RegressionTests {
         N2Tests.register(TESTS);
         N3Tests.register(TESTS);
         N6Tests.register(TESTS);
+        N7Tests.register(TESTS);
     }
     public static void register(IEventBus bus) {
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");

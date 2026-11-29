@@ -191,6 +191,11 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> PUMPJACK = BLOCKS.registerBlock("pumpjack", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> ATMOSPHERIC_DISTILLATION_TOWER = BLOCKS.registerBlock("atmospheric_distillation_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> ETHYLENE_CRACKER = BLOCKS.registerBlock("ethylene_cracker", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> BLOWN_FILM_TOWER = BLOCKS.registerBlock("blown_film_tower", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> EXTRUSION_LINE = BLOCKS.registerBlock("extrusion_line", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> INJECTION_ISLAND = BLOCKS.registerBlock("injection_island", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<Block> GREENHOUSE_FILM = BLOCKS.registerBlock("greenhouse_film", Block::new,
+        () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GLASS).noOcclusion());
     public static final DeferredBlock<PlantControllerBlock> POLYOLEFIN_COMPLEX = BLOCKS.registerBlock("polyolefin_complex", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> CHLOR_ALKALI_VCM_COMPLEX = BLOCKS.registerBlock("chlor_alkali_vcm_complex", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<StructureBlock> MAIN_FEED_SEGMENT = BLOCKS.registerBlock("main_feed_segment", StructureBlock::new, metalBlockProperties());

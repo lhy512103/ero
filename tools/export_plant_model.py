@@ -32,6 +32,14 @@ TILE_SIZE = 16
 PAD = 8
 
 SETTINGS = {
+    **{f"blown_film_tower_{height}": {
+        "offset": (0.0, 0.0, 0.0),
+        "spinners": {
+            "film_bubble": {"axis": "y", "speed": 0.2, "translucent": True},
+            "winder_front": {"axis": "x", "speed": 1.3},
+            "winder_rear": {"axis": "x", "speed": -1.3},
+        },
+    } for height in (17, 25, 33, 49)},
     "twin_screw_extruder": {
         "offset": (0.0, 0.0, 0.0),
         "tile": True,

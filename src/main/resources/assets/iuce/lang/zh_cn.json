@@ -1146,5 +1146,13 @@
   "block.iuce.internal_mixer": "密炼机",
   "block.iuce.open_mill": "开炼机",
   "block.iuce.thermoformer": "吸塑机",
-  "block.iuce.xlpe_crosslinker": "交联聚乙烯交联机"
+  "block.iuce.xlpe_crosslinker": "交联聚乙烯交联机",
+  "block.iuce.blown_film_tower": "吹膜塔",
+  "block.iuce.extrusion_line": "挤出生产线",
+  "block.iuce.injection_island": "注塑岛",
+  "block.iuce.greenhouse_film": "大棚膜",
+  "item.iuce.packaging_film": "包装膜",
+  "item.iuce.bulk_bag": "吨袋",
+  "item.iuce.stretch_wrap": "拉伸缠绕膜",
+  "item.iuce.pvc_profile": "PVC 型材"
 }

@@ -72,11 +72,11 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private boolean isEthyleneCracker(){return getBlockState().is(ModBlocks.ETHYLENE_CRACKER.get());}
     /** True for plants that only take and give fluids, so they need no item hatches. */
     private boolean fluidOnly(){return isPumpjack() || isTower() || isEthyleneCracker();}
-    public boolean extensible(){return isMill() || getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get()) || getBlockState().is(ModBlocks.COKE_OVEN_BATTERY.get()) || isTower() || isEthyleneCracker();}
-    public int minimumLength(){return isMill()?9:getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get())?13:isEthyleneCracker()?33:17;}
-    public int maximumLength(){return isMill()?MILL_MAX:isTower()?49:isEthyleneCracker()?65:33;}
-    /** Length step of the size control: one block for the mill, eight for the tower (skipping heights it has no tier at), four for the others. */
-    public int lengthStep(){return isMill()?1:isTower()?8:4;}
+    public boolean extensible() { return minimumLength() < maximumLength(); }
+    public int minimumLength() { return isMill() ? MILL_MIN : PlantStructure.minimumLength(getBlockState()); }
+    public int maximumLength() { return isMill() ? MILL_MAX : PlantStructure.maximumLength(getBlockState()); }
+    /** Length step of the size control, skipping unsupported tower tiers. */
+    public int lengthStep() { return isMill() ? 1 : PlantStructure.growsUpward(getBlockState()) ? 8 : 4; }
     /** Input: a length. Output: whether this plant can be built at it. */
     public boolean buildable(int length){return PlantStructure.buildable(getBlockState(), length);}
     /** Above this many stored blocks the controller can only be broken while sneaking. */

@@ -64,7 +64,7 @@ final class N6Tests {
     }
 
     private static Plant assemble(GameTestHelper helper, PlantControllerBlock block, Direction facing, int height) {
-        BlockPos pos = new BlockPos(12, 15, 2);
+        BlockPos pos = new BlockPos(12, height == 13 ? 55 : 15, 2);
         var state = block.defaultBlockState().setValue(PlantControllerBlock.FACING, facing)
             .setValue(PlantControllerBlock.LEGACY, false);
         helper.setBlock(pos, state);

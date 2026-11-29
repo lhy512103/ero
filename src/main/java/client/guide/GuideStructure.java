@@ -72,12 +72,12 @@ public final class GuideStructure {
     @Nullable
     public PlantModel model() {
         if (machine == null) return null;
-        return PlantModel.get(switch (machine) {
-            case "mill_controller" -> PlantModel.ROLLING_MILL;
-            case "plant_controller" -> PlantModel.ORE_PLANT;
-            case "atmospheric_distillation_tower" -> machine + "_" + machineLength;
-            default -> machine;
-        });
+        Block block = controllerOf(machine);
+        if (block == null) return null;
+        BlockState state = block.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false)
+            .setValue(PlantControllerBlock.LENGTH, Math.max(9, machineLength));
+        String model = PlantStructure.formedModel(state);
+        return model == null ? null : PlantModel.get(model);
     }
 
     /**
@@ -131,10 +131,9 @@ public final class GuideStructure {
         Block controller = controllerOf(name);
         if (controller == null) return null;
         if (controller == ModBlocks.MILL_CONTROLLER.get()) return new int[]{9, 17, defaultLength(controller), 1};
-        if (controller == ModBlocks.TWIN_SCREW_EXTRUDER.get()) return new int[]{13, 33, defaultLength(controller), 4};
-        if (controller == ModBlocks.COKE_OVEN_BATTERY.get()) return new int[]{17, 33, defaultLength(controller), 4};
-        if (controller == ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get()) return new int[]{17, 49, defaultLength(controller), 8};
-        return null;
+        BlockState state = controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
+        int min = PlantStructure.minimumLength(state), max = PlantStructure.maximumLength(state);
+        return min < max ? new int[]{min, max, defaultLength(controller), PlantStructure.growsUpward(state) ? 8 : 4} : null;
     }
 
     /** Input: a machine name and a length. Output: whether the machine can be built at that length. */

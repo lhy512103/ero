@@ -291,6 +291,10 @@ public class ModItems {
     public static final DeferredItem<Item> RUBBER_SEAL = registerSimpleItem("rubber_seal");
     public static final DeferredItem<Item> BELT_MOLD = registerSimpleItem("belt_mold");
     public static final DeferredItem<Item> SEAL_MOLD = registerSimpleItem("seal_mold");
+    public static final DeferredItem<Item> PACKAGING_FILM = registerSimpleItem("packaging_film");
+    public static final DeferredItem<Item> BULK_BAG = registerSimpleItem("bulk_bag");
+    public static final DeferredItem<Item> STRETCH_WRAP = registerSimpleItem("stretch_wrap");
+    public static final DeferredItem<Item> PVC_PROFILE = registerSimpleItem("pvc_profile");
     public static final DeferredItem<Item> CAST_FILM_ROLL = registerSimpleItem("cast_film_roll");
     public static final DeferredItem<Item> THERMOFORMING_SHEET = registerSimpleItem("thermoforming_sheet");
     public static final DeferredItem<Item> PLASTIC_FUEL_TANK = registerSimpleItem("plastic_fuel_tank");

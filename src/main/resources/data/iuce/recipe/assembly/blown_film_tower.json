@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:cast_film_line",
+    "iuce:film_winder",
+    "iuce:steel_grating",
+    "iuce:insulated_hv_cable"
+  ],
+  "result": {
+    "id": "iuce:blown_film_tower",
+    "count": 1
+  }
+}

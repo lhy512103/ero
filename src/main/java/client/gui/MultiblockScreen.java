@@ -118,6 +118,9 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
 
     // ---- side tabs
 
+    private static final java.util.Set<String> SCHEMATICS = java.util.Set.of("ethylene_cracker", "blown_film_tower",
+        "extrusion_line", "injection_island");
+
     private static final String[] TAB_NAMES = {"machine", "status", "materials", "build"};
     private static final int STATUS_TAB = 3;
     /** Run history sampled on the client once a second: 0 idle, 1 running, 2 stalled. Costs the server nothing. */
@@ -188,7 +191,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         PlantControllerBlockEntity plant = controller();
         if (tab == MACHINE) {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
-            controller(g, id != null && ("ethylene_cracker".equals(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
+            controller(g, id != null && (SCHEMATICS.contains(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
             return;
         }
         if (plant == null) return;

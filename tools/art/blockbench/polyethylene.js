@@ -104,6 +104,10 @@
         ['package_mold', 'die', '9DBBA6'],
         ['tray_mold', 'die', '9FBACA'],
         ['tire_mold', 'die', 'AAA2BC'],
+        ['packaging_film', 'film', 'C5D6E6'],
+        ['bulk_bag', 'bale', 'E3CA96'],
+        ['stretch_wrap', 'film', 'ACBBDA'],
+        ['pvc_profile', 'sheet', 'ABBCCC'],
     ];
 
     const PANELS = [

@@ -1146,5 +1146,13 @@
   "block.iuce.internal_mixer": "Internal Mixer",
   "block.iuce.open_mill": "Open Mill",
   "block.iuce.thermoformer": "Thermoformer",
-  "block.iuce.xlpe_crosslinker": "XLPE Crosslinker"
+  "block.iuce.xlpe_crosslinker": "XLPE Crosslinker",
+  "block.iuce.blown_film_tower": "Blown Film Tower",
+  "block.iuce.extrusion_line": "Extrusion Line",
+  "block.iuce.injection_island": "Injection Island",
+  "block.iuce.greenhouse_film": "Greenhouse Film",
+  "item.iuce.packaging_film": "Packaging Film",
+  "item.iuce.bulk_bag": "Bulk Bag",
+  "item.iuce.stretch_wrap": "Stretch Wrap",
+  "item.iuce.pvc_profile": "PVC Profile"
 }

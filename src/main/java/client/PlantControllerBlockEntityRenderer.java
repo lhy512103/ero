@@ -47,7 +47,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     ) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         BlockState blockState = blockEntity.getBlockState();
-        state.model = PlantStructure.formedModel(blockState);
+        state.model = PlantStructure.renderModel(blockState);
         state.formed = blockState.getValue(PlantControllerBlock.FORMED) && state.model != null;
         state.mill = blockEntity.isMill();
         state.legacy = blockState.getValue(PlantControllerBlock.LEGACY);
@@ -115,7 +115,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     @Override
     public boolean shouldRender(PlantControllerBlockEntity blockEntity, Vec3 cameraPosition) {
         return blockEntity.getBlockState().getValue(PlantControllerBlock.FORMED)
-            && PlantStructure.formedModel(blockEntity.getBlockState()) != null
+            && PlantStructure.renderModel(blockEntity.getBlockState()) != null
             && getRenderBoundingBox(blockEntity).distanceToSqr(cameraPosition) <= (double) getViewDistance() * getViewDistance();
     }
 
@@ -123,7 +123,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     public AABB getRenderBoundingBox(PlantControllerBlockEntity blockEntity) {
         BlockState state = blockEntity.getBlockState();
         if (!state.getValue(PlantControllerBlock.FORMED)) return new AABB(blockEntity.getBlockPos());
-        String name = PlantStructure.formedModel(state);
+        String name = PlantStructure.renderModel(state);
         if (name == null) return new AABB(blockEntity.getBlockPos());
 
         BoundingBox box = blockEntity.box();

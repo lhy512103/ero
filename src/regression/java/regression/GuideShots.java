@@ -81,6 +81,10 @@ public final class GuideShots {
             industrialShots(minecraft, CRACKER_SHOTS);
             return;
         }
+        if ("forming_plants".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, FORMING_SHOTS);
+            return;
+        }
         if ("complexes".equals(System.getProperty("iuce.guideShots"))) {
             industrialShots(minecraft, COMPLEX_SHOTS);
             return;
@@ -152,6 +156,12 @@ public final class GuideShots {
         new Shot(ModBlocks.POLYOLEFIN_COMPLEX, 33, "iuce_polyolefin_complex.png", -66, 29, 18, -13, 16, 46),
         new Shot(ModBlocks.CHLOR_ALKALI_VCM_COMPLEX, 33, "iuce_chlor_alkali_vcm_complex.png", 66, -27, 17, -12, 17, -46));
 
+    private static final List<Shot> FORMING_SHOTS = List.of(
+        new Shot(ModBlocks.BLOWN_FILM_TOWER, 17, "iuce_blown_film_17.png", -80, 13, 10, -11, 4, 42),
+        new Shot(ModBlocks.BLOWN_FILM_TOWER, 49, "iuce_blown_film_49.png", -40, -14, 8, -16, -42, -35),
+        new Shot(ModBlocks.EXTRUSION_LINE, 65, "iuce_extrusion_line.png", 26, 32, 20, 6, 25, 55),
+        new Shot(ModBlocks.INJECTION_ISLAND, 9, "iuce_injection_island.png", 89, -12, 11, -9, 23, -42));
+
     private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
         if (server == null || minecraft.player == null) { minecraft.stop(); return; }
@@ -165,6 +175,8 @@ public final class GuideShots {
         Shot shot = shots.get(index);
         boolean tower = shots == TOWER_SHOTS;
         boolean cracker = shots == CRACKER_SHOTS;
+        boolean forming = shots == FORMING_SHOTS;
+        boolean film = forming && shot.controller().get() == ModBlocks.BLOWN_FILM_TOWER.get();
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
             if (index == 0) industrialOrigin = minecraft.player.blockPosition();
@@ -175,15 +187,15 @@ public final class GuideShots {
                 var player = server.getPlayerList().getPlayer(uuid);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : forming ? 170 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 for (int x = -10; x <= 10; x++) {
-                    for (int z = -12; z <= (cracker ? shot.length() + 3 : 40); z++) {
+                    for (int z = -12; z <= (cracker || forming ? Math.max(18, shot.length() + 3) : 40); z++) {
                         BlockPos floor = origin.offset(x, -2, z);
                         level.getChunkAt(floor);
                         level.setBlockAndUpdate(floor, Blocks.SMOOTH_STONE.defaultBlockState());
                         level.setBlockAndUpdate(origin.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState());
-                        for (int y = 0; y < (tower ? shot.length() : 23); y++) {
+                        for (int y = 0; y < (tower || film ? shot.length() : 23); y++) {
                             BlockPos air = origin.offset(x, y, z);
                             if (!level.getBlockState(air).isAir()) level.setBlockAndUpdate(air, Blocks.AIR.defaultBlockState());
                         }
@@ -212,14 +224,14 @@ public final class GuideShots {
             var playerPos = industrialOrigin;
             server.execute(() -> {
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : forming ? 170 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
                 if (shot.length() > 0) state = state.setValue(PlantControllerBlock.LENGTH, shot.length());
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
-                    if ((cracker || shots == COMPLEX_SHOTS) && !controller.isFormed()) {
+                    if ((cracker || forming || shots == COMPLEX_SHOTS) && !controller.isFormed()) {
                         throw new IllegalStateException(controller.describe().getString());
                     }
                     if (tower) {

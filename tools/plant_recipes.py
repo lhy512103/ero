@@ -17,10 +17,13 @@ def compile_plants(root):
         batches = []
         for name, definition in routes.items():
             if "steps" not in definition:
-                # A batch written out directly, for a plant whose run no small machine makes; it runs only at its height.
-                batches.append(dict(id=name, inputs={}, outputs={}, fluids=definition["fluids"], products=definition["products"],
-                                    tools={}, energy=definition["energy"], time=definition["time"], segments=[],
-                                    height=definition["height"]))
+                # A directly specified batch for a process without a small-machine equivalent.
+                batches.append(dict(id=name, inputs=definition.get("inputs", {}), outputs=definition.get("outputs", {}),
+                                    fluids=definition.get("fluids", {}), products=definition.get("products", {}),
+                                    tools=definition.get("tools", {}), energy=definition["energy"],
+                                    time=definition["time"], segments=[], **{
+                                        key: definition[key] for key in ("height", "utilities") if key in definition
+                                    }))
                 continue
             items, fluids, tools = Counter(), Counter(), {}
             separate_inputs, separate_outputs = Counter(), Counter()

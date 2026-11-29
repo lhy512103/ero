@@ -66,7 +66,7 @@ public final class PlantModelRenderer {
             poseStack.pushPose();
             poseStack.translate(spinner.pivot().x, spinner.pivot().y, spinner.pivot().z);
             move(poseStack, spinner, spin * spinner.speed());
-            sink.draw(poseStack, solid, spinner.quads(), light);
+            sink.draw(poseStack, spinner.translucent() ? RenderTypes.entityTranslucent(model.texture) : solid, spinner.quads(), light);
             poseStack.popPose();
         }
         sink.draw(poseStack, RenderTypes.entityTranslucent(model.texture), section.translucent(), light);

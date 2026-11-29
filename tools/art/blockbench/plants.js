@@ -1573,6 +1573,39 @@
         });
     };
 
+    TEXTURES.film = [64, 96, t => {
+        t.each((x, y) => {
+            const sheen = Math.pow(Math.max(0, Math.cos(x / 64 * Math.PI * 2)), 10);
+            t.px(x, y, [158 + 64 * sheen, 209 + 32 * sheen, 219 + 29 * sheen], 56 + 87 * sheen);
+        });
+        for (let y = 0; y < 96; y += 12) for (let x = 0; x < 64; x++) {
+            if ((x + y) % 11 < 6) t.px(x, y, [202, 235, 239], 112);
+        }
+    }];
+
+    for (const height of [17, 25, 33, 49]) BUILD['blown_film_tower_' + height] = () => {
+        const z = height === 17 ? 56 : 72, top = (height - 2) * 16 + 5;
+        const lower = 47, length = top - lower;
+        within('film_bubble', [8, lower, z], () => {
+            const profile = [0, 0.03, 0.08, 0.22, 0.36, 0.72, 0.91, 0.97, 1];
+            sweep('film_bubble', profile.map(f => [8, lower + f * length, z]), d => {
+                const f = d / length;
+                if (f < 0.36) return 7 + 18 * Math.sin(f / 0.36 * Math.PI / 2);
+                if (f > 0.72) return 7 + 18 * Math.sin((1 - f) / 0.28 * Math.PI / 2);
+                return 25;
+            }, 'film', {seg: 20, cap: false});
+        });
+        for (const [name, offset] of [['winder_front', -5], ['winder_rear', 5]]) {
+            const axle = [8, top + 7, z + offset];
+            within(name, axle, () => {
+                sweep('roller', [[-18, axle[1], axle[2]], [34, axle[1], axle[2]]], 4,
+                    'pipe', {seg: 12, noTile: true});
+                box(shape('key', false), [-14, axle[1] + 3.2, axle[2] - 1.3],
+                    [30, axle[1] + 4.6, axle[2] + 1.3], 'copper');
+            });
+        }
+    };
+
     function build(name) {
         const fs = A.fs;
         const texDir = MODELS + name + '_textures/';

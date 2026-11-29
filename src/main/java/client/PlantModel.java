@@ -67,7 +67,7 @@ public final class PlantModel {
      * {@code phase} offsets the cycle in degrees.
      */
     public record Spinner(List<Quad> quads, Vector3f pivot, Axis axis, float speed, Motion motion, float amplitude, float phase,
-                          Linkage linkage, float length) {}
+                          Linkage linkage, float length, boolean translucent) {}
 
     /**
      * {@code ROCKER}, {@code ROD} and {@code HANGER} follow a four-bar linkage instead of a fixed curve:
@@ -230,7 +230,7 @@ public final class PlantModel {
                     spinners.add(new Spinner(List.copyOf(byPart.get(spin.getKey())), vec3(def.getAsJsonArray("pivot")), axis,
                         GsonHelper.getAsFloat(def, "speed", 1), motion,
                         GsonHelper.getAsFloat(def, "amplitude", 0), GsonHelper.getAsFloat(def, "phase", 0), linkage,
-                        GsonHelper.getAsFloat(def, "length", 0)));
+                        GsonHelper.getAsFloat(def, "length", 0), GsonHelper.getAsBoolean(def, "translucent", false)));
                 }
                 sections.put(entry.getKey(), new Section(
                     List.copyOf(byPart.getOrDefault("static", List.of())),

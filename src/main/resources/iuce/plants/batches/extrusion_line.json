@@ -1,0 +1,100 @@
+[
+  {
+    "id": "pe_pipe",
+    "inputs": {
+      "#iuce:grade/pe_pipe": 4
+    },
+    "outputs": {
+      "iuce:pe_pipe": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:pipe_die": 0
+    },
+    "energy": 3760,
+    "time": 200,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pvc_pipe",
+    "inputs": {
+      "iuce:rigid_pvc_pellet": 4
+    },
+    "outputs": {
+      "iuce:pvc_pipe": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:pipe_die": 0
+    },
+    "energy": 3760,
+    "time": 200,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pvc_profile",
+    "inputs": {
+      "iuce:rigid_pvc_pellet": 4
+    },
+    "outputs": {
+      "iuce:pvc_profile": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:sheet_die": 0
+    },
+    "energy": 34560,
+    "time": 135,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "hv_cable",
+    "inputs": {
+      "iuce:gold_cable": 4,
+      "iuce:xlpe_insulation": 4
+    },
+    "outputs": {
+      "iuce:insulated_hv_cable": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 19200,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "ev_cable",
+    "inputs": {
+      "iuce:insulated_gold_cable": 4,
+      "iuce:xlpe_insulation": 8
+    },
+    "outputs": {
+      "iuce:insulated_ev_cable": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 28800,
+    "time": 120,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  }
+]

@@ -93,6 +93,8 @@ TERMINAL = set(STATION.values()) | {
     "atmospheric_distillation_tower",
     "ethylene_cracker",
     "polyolefin_complex", "chlor_alkali_vcm_complex",
+    "blown_film_tower", "extrusion_line", "injection_island",
+    "greenhouse_film", "packaging_film", "bulk_bag", "stretch_wrap", "pvc_profile",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",
@@ -383,6 +385,17 @@ for entries in flattened.values():
     if len(entries) > 1 and any(shape == "shapeless" for shape, _ in entries):
         errors.append("shaped and shapeless recipes overlap: " + ", ".join(name for _, name in entries))
 
+# Integrated plants can make products that have no single-block recipe.
+for path in sorted(glob.glob(RES + "iuce/plants/batches/*.json")):
+    plant = os.path.basename(path).removesuffix(".json")
+    for batch in json.loads(read(path)):
+        name = plant + "/" + batch["id"]
+        inputs = list(batch["inputs"]) + list(batch["tools"])
+        outputs = list(batch["outputs"])
+        for ref in inputs + outputs:
+            check_id(ref, name)
+        recipes.append((name, inputs, outputs, "iuce:" + plant))
+
 # reachability: what can be made starting from ores, world sources and vanilla items
 have = {"iuce:" + block for block in blocks if block.endswith("_ore")} | {"iuce:" + name for name in WORLD_SOURCES}
 tier = {item: 0 for item in have}
@@ -454,7 +467,9 @@ for key in sorted(set(languages["zh_cn"]) - set(languages["en_us"])):
 
 # ------------------------------------------------------------------ 4. guide
 GUIDE = ASSETS + "guide/"
-structures = {os.path.basename(p)[:-5] for p in glob.glob(GUIDE + "structures/*.json")}
+guide_structures = {os.path.basename(p)[:-5] for p in glob.glob(GUIDE + "structures/*.json")}
+structures = guide_structures | {os.path.basename(p)[:-5] for p in glob.glob(RES + "iuce/plants/*.json")
+               if os.path.basename(p)[:-5] in blocks}
 for language_dir in sorted(glob.glob(GUIDE + "*/")):
     language = os.path.basename(os.path.dirname(language_dir))
     if language == "structures":
@@ -494,7 +509,7 @@ for language_dir in sorted(glob.glob(GUIDE + "*/")):
         for machine in re.findall(r"\{recipes:\s*([a-z0-9_]+)", text):
             if machine not in STATION and machine not in process_machines:
                 errors.append("%s: unknown machine type %s" % (where, machine))
-for structure in sorted(structures):
+for structure in sorted(guide_structures):
     data = json.loads(read(GUIDE + "structures/" + structure + ".json"))
     for ref in data.get("palette", {}).values():
         check_id(ref, "guide/structures/" + structure)

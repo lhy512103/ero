@@ -120,7 +120,8 @@ public class ModBlockEntities {
         BLOCK_ENTITIES.register("plant_controller", () ->
             new BlockEntityType<>(PlantControllerBlockEntity::new, false, ModBlocks.PLANT_CONTROLLER.get(), ModBlocks.MILL_CONTROLLER.get(),
                 ModBlocks.TWIN_SCREW_EXTRUDER.get(), ModBlocks.BIO_ETHYLENE_PLANT.get(), ModBlocks.CARBIDE_FURNACE_PLANT.get(), ModBlocks.COKE_OVEN_BATTERY.get(), ModBlocks.WASTE_HEAT_POWER_PLANT.get(), ModBlocks.PUMPJACK.get(),
-                ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get(), ModBlocks.ETHYLENE_CRACKER.get(), ModBlocks.POLYOLEFIN_COMPLEX.get(), ModBlocks.CHLOR_ALKALI_VCM_COMPLEX.get())
+                ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get(), ModBlocks.ETHYLENE_CRACKER.get(), ModBlocks.POLYOLEFIN_COMPLEX.get(), ModBlocks.CHLOR_ALKALI_VCM_COMPLEX.get(),
+                ModBlocks.BLOWN_FILM_TOWER.get(), ModBlocks.EXTRUSION_LINE.get(), ModBlocks.INJECTION_ISLAND.get())
         );
 
     public static final Supplier<BlockEntityType<HatchBlockEntity>> ITEM_HATCH =

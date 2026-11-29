@@ -150,7 +150,8 @@ public final class PlantStructure {
     public static String industrialId(BlockState state) {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
-            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex" -> id;
+            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
+        "blown_film_tower", "extrusion_line", "injection_island" -> id;
             default -> null;
         };
     }
@@ -184,6 +185,16 @@ public final class PlantStructure {
             : state.getValue(PlantControllerBlock.LEGACY)?5:ORE_LENGTH;
         return Math.clamp(state.getValue(PlantControllerBlock.LENGTH),d.minimum(),d.maximum());
     }
+    public static int minimumLength(BlockState state) { return definition(state).minimum(); }
+    public static int maximumLength(BlockState state) { return definition(state).maximum(); }
+    public static boolean growsUpward(BlockState state) { return definition(state).vertical(); }
+
+    /** Blockbench detail placed in a gap inside the structural shell. */
+    public static String renderModel(BlockState state) {
+        if (state.is(ModBlocks.BLOWN_FILM_TOWER.get())) return "blown_film_tower_" + length(state);
+        return formedModel(state);
+    }
+
     /** Input: a controller. Output: the tier of its height, or null when its structure has no tiers. */
     public static Tier tier(BlockState state) {
         var tiers = definition(state).tiers();

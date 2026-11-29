@@ -251,6 +251,9 @@
     "iuce:internal_mixer",
     "iuce:open_mill",
     "iuce:thermoformer",
-    "iuce:xlpe_crosslinker"
+    "iuce:xlpe_crosslinker",
+    "iuce:blown_film_tower",
+    "iuce:extrusion_line",
+    "iuce:injection_island"
   ]
 }
