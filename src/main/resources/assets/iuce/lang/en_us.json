@@ -953,5 +953,8 @@
   "fluid_type.iuce.propane_compressed_cracked_gas": "Propane Compressed Cracked Gas",
   "fluid_type.iuce.propane_washed_cracked_gas": "Propane Washed and Dried Cracked Gas",
   "fluid_type.iuce.propane_chilled_cracked_gas": "Propane Chilled Cracked Gas",
-  "fluid_type.iuce.high_pressure_steam": "High-Pressure Steam"
+  "fluid_type.iuce.high_pressure_steam": "High-Pressure Steam",
+  "block.iuce.ethylene_cracker": "Ethylene Cracker",
+  "message.iuce.plant.waiting_utilities": "Waiting for utility supply",
+  "gui.iuce.multiblock.status.no_utility": "Waiting for utility supply"
 }

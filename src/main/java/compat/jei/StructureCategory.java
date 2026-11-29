@@ -49,7 +49,7 @@ final class StructureCategory extends AbstractRecipeCategory<StructureCategory.P
 
     static final IRecipeType<Page> TYPE = IRecipeType.create(Identifier.parse("iuce:structure"), Page.class);
     static final List<String> NAMES = List.of("ore_plant", "rolling_mill", "twin_screw_extruder", "bio_ethylene_plant",
-        "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower");
+        "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker");
 
     private static final int PAD = RecipePage.PAD, WIDTH = 178, VIEW_W = WIDTH - 2 * PAD, VIEW_H = 112;
     private static final int TOP = PAD, BAR_Y = TOP + VIEW_H + 3, BAR_H = 12, PER_ROW = 7;

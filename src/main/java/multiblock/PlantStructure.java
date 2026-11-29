@@ -149,12 +149,12 @@ public final class PlantStructure {
     public static String industrialId(BlockState state) {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
-            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower" -> id;
+            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker" -> id;
             default -> null;
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;

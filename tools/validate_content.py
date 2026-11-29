@@ -91,6 +91,7 @@ TERMINAL = set(STATION.values()) | {
     "waste_heat_power_plant",
     "pumpjack",
     "atmospheric_distillation_tower",
+    "ethylene_cracker",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",

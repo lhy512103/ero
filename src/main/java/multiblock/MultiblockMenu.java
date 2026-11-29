@@ -23,7 +23,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
     public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY }
 
     private final Kind kind;
     private final BlockEntity target;
@@ -150,10 +150,11 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             Status current;
             if (plant.isScanning()) current = Status.CHECKING;
             else if (!plant.isFormed()) current = Status.INCOMPLETE;
+            else if (plant.isWaitingForUtilities()) current = Status.NO_UTILITY;
             else if (plant.isWorking()) current = plant.isBlocked() ? Status.BLOCKED : plant.isStarved() ? Status.LOW_POWER : Status.RUNNING;
             else current = plant.isMill() && plant.getMold().isEmpty() ? Status.NO_MOLD : Status.IDLE;
             status.set(current.ordinal());
-            progress.set(plant.getProgress());
+            progress.set(plant.progressPercent());
             parallel.set(plant.isFormed() ? plant.getParallel() : 0);
             length.set(PlantControllerBlockEntity.targetLength(plant.getBlockState()));
             long[] energy = plant.hatchEnergy();

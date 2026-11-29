@@ -1,6 +1,11 @@
 package regression;
 
 import block.ModBlocks;
+import block.PlantControllerBlock;
+import block.PlantTankBlock;
+import blockentity.EnergyHatchBlockEntity;
+import blockentity.PlantControllerBlockEntity;
+import blockentity.PlantTankEntity;
 import energy.EUEnergyStorageImpl;
 import init.ModFluids;
 import machine.process.ProcessMachineBlockEntity;
@@ -10,8 +15,12 @@ import machine.gas_power_plant.GasPowerPlantBlockEntity;
 import fluid.MachineTank;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Block;
+import multiblock.PlantStructure;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
@@ -25,6 +34,7 @@ final class N3Tests {
         tests.put("cracking_furnace_requires_steam", N3Tests::requiresSteam);
         tests.put("cracker_separation_yields", N3Tests::separationYields);
         tests.put("cracker_derivatives_and_turbine_fuels", N3Tests::derivativesAndFuels);
+        tests.put("ethylene_cracker_game_day", N3Tests::crackerGameDay);
     }
 
     private static void feedstocksAndFuels(GameTestHelper helper) {
@@ -167,5 +177,79 @@ final class N3Tests {
         }
         helper.assertTrue(!products.isEmpty(), id + " must complete for " + charge);
         return products;
+    }
+
+    private static void crackerGameDay(GameTestHelper helper) {
+        BlockPos at = new BlockPos(12, 100, 12);
+        Direction facing = Direction.WEST;
+        var state = ModBlocks.ETHYLENE_CRACKER.get().defaultBlockState()
+            .setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, facing)
+            .setValue(PlantControllerBlock.LENGTH, 65);
+        helper.setBlock(at, state);
+        var cracker = helper.getBlockEntity(at, PlantControllerBlockEntity.class);
+        var level = helper.getLevel();
+        var cells = PlantStructure.cells(cracker.getBlockPos(), facing, state);
+        helper.assertTrue(cracker.minimumLength() == 33 && cracker.maximumLength() == 65,
+            "the cracker must extend from 33 to 65 blocks");
+        for (var cell : cells) {
+            if (cell.part() == PlantStructure.Part.POWER) level.setBlock(cell.pos(),
+                ModBlocks.ENERGY_HATCH_EV.get().withPropertiesOf(cell.sample(facing)), Block.UPDATE_ALL);
+        }
+        cracker.assembleCreative();
+        helper.assertTrue(cracker.isFormed(), "the longest cracker must form: " + cracker.describe().getString());
+        var inputs = new ArrayList<PlantTankEntity>();
+        var products = new ArrayList<PlantTankEntity>();
+        var power = new ArrayList<EnergyHatchBlockEntity>();
+        for (var cell : cells) {
+            var entity = level.getBlockEntity(cell.pos());
+            switch (cell.part()) {
+                case FLUID_IN, FLUID_OUT, GAS_OUT -> {
+                    var hatch = (PlantTankEntity) entity;
+                    var hatchState = hatch.getBlockState();
+                    Direction side = cell.part() == PlantStructure.Part.FLUID_IN ? facing : facing.getOpposite();
+                    helper.assertTrue(hatchState.getValue(PlantTankBlock.FACING) == side && hatchState.getValue(PlantTankBlock.FORMED),
+                        cell.part() + " must face the outside of the skid");
+                    (cell.part() == PlantStructure.Part.FLUID_IN ? inputs : products).add(hatch);
+                }
+                case POWER -> power.add((EnergyHatchBlockEntity) entity);
+                default -> {}
+            }
+        }
+        var charge = inputs.getFirst().getTanks();
+        var feed = ModFluids.chemical("naphtha");
+        var methane = ModFluids.chemical("methane");
+        var water = ModFluids.chemical("process_water");
+        var caustic = ModFluids.chemical("caustic_solution");
+        charge.get(0).fill(feed, 1000);
+        charge.get(1).fill(methane, 100);
+        charge.get(2).fill(water, 250);
+        charge.get(3).fill(caustic, 50);
+        for (var hatch : power) hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
+        cracker.tick();
+        helper.assertTrue(cracker.isWaitingForUtilities() && cracker.getProgress() == 0,
+            "the integrated cracker must wait until it has steam and cooling water");
+        helper.setBlock(at.above(), ModBlocks.CREATIVE_UTILITY_SOURCE.get());
+        var totals = new HashMap<String, Integer>();
+        for (int tick = 0; tick < 24000; tick++) {
+            for (var hatch : power) hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
+            cracker.tick();
+            if (!charge.getFirst().isEmpty()) continue;
+            for (var hatch : products) for (MachineTank tank : hatch.getTanks()) {
+                if (tank.isEmpty()) continue;
+                String fluid = BuiltInRegistries.FLUID.getKey(tank.getResource().getFluid()).getPath();
+                totals.merge(fluid, tank.getAmount(), Integer::sum);
+                tank.drain(tank.getAmount());
+            }
+            charge.get(0).fill(feed, 1000);
+            charge.get(1).fill(methane, 100);
+            charge.get(2).fill(water, 250);
+            charge.get(3).fill(caustic, 50);
+        }
+        int batches = totals.getOrDefault("ethylene", 0) / 300;
+        helper.assertTrue(batches >= 25, "a day of operation should finish at least 25 batches, got " + batches);
+        Map.of("ethylene", 300, "propylene", 150, "mixed_c4", 100, "pyrolysis_gasoline", 200, "hydrogen", 20,
+            "methane", 150, "pyrolysis_fuel_oil", 80, "high_pressure_steam", 250, "spent_lye", 50).forEach((id, perBatch) ->
+            helper.assertTrue(totals.getOrDefault(id, 0) == batches * perBatch, id + " yield during the game day"));
+        helper.succeed();
     }
 }

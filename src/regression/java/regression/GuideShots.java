@@ -77,6 +77,10 @@ public final class GuideShots {
             industrialShots(minecraft, TOWER_SHOTS);
             return;
         }
+        if ("cracker".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, CRACKER_SHOTS);
+            return;
+        }
         if (index >= pages.size()) {
             if (++settle > 20) minecraft.stop();
             return;
@@ -124,6 +128,10 @@ public final class GuideShots {
         new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 49, "iuce_tower_high_look_up.png", -32, 0, 33, -4, -38, 0),
         new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 33, "iuce_tower_mid_look_up.png", 0, 0, 20, -5, -28, 0),
         new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 17, "iuce_tower_flush_ports.png", 32, 0, 2, -6, 24, 5));
+    private static final List<Shot> CRACKER_SHOTS = List.of(
+        new Shot(ModBlocks.ETHYLENE_CRACKER, 33, "iuce_cracker_front.png", -72, 26, 16, -16, 18, 45),
+        new Shot(ModBlocks.ETHYLENE_CRACKER, 65, "iuce_cracker_rear.png", 72, -22, 10, 76, 10, -131),
+        new Shot(ModBlocks.ETHYLENE_CRACKER, 65, "iuce_cracker_look_up.png", 72, -9, 3, 70, -24, -144));
 
     private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
@@ -137,6 +145,7 @@ public final class GuideShots {
         }
         Shot shot = shots.get(index);
         boolean tower = shots == TOWER_SHOTS;
+        boolean cracker = shots == CRACKER_SHOTS;
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
             if (index == 0) industrialOrigin = minecraft.player.blockPosition();
@@ -147,10 +156,10 @@ public final class GuideShots {
                 var player = server.getPlayerList().getPlayer(uuid);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 for (int x = -10; x <= 10; x++) {
-                    for (int z = -12; z <= 40; z++) {
+                    for (int z = -12; z <= (cracker ? shot.length() + 3 : 40); z++) {
                         BlockPos floor = origin.offset(x, -2, z);
                         level.getChunkAt(floor);
                         level.setBlockAndUpdate(floor, Blocks.SMOOTH_STONE.defaultBlockState());
@@ -184,13 +193,14 @@ public final class GuideShots {
             var playerPos = industrialOrigin;
             server.execute(() -> {
                 var level = server.overworld();
-                int height = tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = cracker ? 260 : tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
                 if (shot.length() > 0) state = state.setValue(PlantControllerBlock.LENGTH, shot.length());
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
+                    if (cracker && !controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
                     if (tower) {
                         if (!controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
                         if (shot.length() == 17) {

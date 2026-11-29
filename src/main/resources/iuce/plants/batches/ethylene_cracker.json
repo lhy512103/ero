@@ -1,0 +1,269 @@
+[
+  {
+    "id": "naphtha_refinery_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:naphtha": 1000,
+      "iuce:refinery_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 150,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 300,
+      "iuce:propylene": 150,
+      "iuce:mixed_c4": 100,
+      "iuce:pyrolysis_gasoline": 200,
+      "iuce:pyrolysis_fuel_oil": 80
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "naphtha_methane",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:naphtha": 1000,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50,
+      "iuce:methane": 100
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 300,
+      "iuce:propylene": 150,
+      "iuce:mixed_c4": 100,
+      "iuce:pyrolysis_gasoline": 200,
+      "iuce:pyrolysis_fuel_oil": 80,
+      "iuce:methane": 150
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "naphtha_associated_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:naphtha": 1000,
+      "iuce:associated_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 150,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 300,
+      "iuce:propylene": 150,
+      "iuce:mixed_c4": 100,
+      "iuce:pyrolysis_gasoline": 200,
+      "iuce:pyrolysis_fuel_oil": 80
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "ethane_refinery_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:ethane": 1000,
+      "iuce:refinery_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 100,
+      "iuce:hydrogen": 60,
+      "iuce:ethylene": 780,
+      "iuce:propylene": 20,
+      "iuce:mixed_c4": 20,
+      "iuce:pyrolysis_gasoline": 20
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "ethane_methane",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:ethane": 1000,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50,
+      "iuce:methane": 100
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:hydrogen": 60,
+      "iuce:ethylene": 780,
+      "iuce:propylene": 20,
+      "iuce:mixed_c4": 20,
+      "iuce:pyrolysis_gasoline": 20,
+      "iuce:methane": 100
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "ethane_associated_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:ethane": 1000,
+      "iuce:associated_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 100,
+      "iuce:hydrogen": 60,
+      "iuce:ethylene": 780,
+      "iuce:propylene": 20,
+      "iuce:mixed_c4": 20,
+      "iuce:pyrolysis_gasoline": 20
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "propane_refinery_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:propane": 1000,
+      "iuce:refinery_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 300,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 400,
+      "iuce:propylene": 180,
+      "iuce:mixed_c4": 30,
+      "iuce:pyrolysis_gasoline": 50,
+      "iuce:pyrolysis_fuel_oil": 20
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "propane_methane",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:propane": 1000,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50,
+      "iuce:methane": 100
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 400,
+      "iuce:propylene": 180,
+      "iuce:mixed_c4": 30,
+      "iuce:pyrolysis_gasoline": 50,
+      "iuce:pyrolysis_fuel_oil": 20,
+      "iuce:methane": 300
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "propane_associated_gas",
+    "inputs": {},
+    "outputs": {},
+    "fluids": {
+      "iuce:propane": 1000,
+      "iuce:associated_gas": 100,
+      "iuce:process_water": 250,
+      "iuce:caustic_solution": 50
+    },
+    "products": {
+      "iuce:high_pressure_steam": 250,
+      "iuce:spent_lye": 50,
+      "iuce:methane": 300,
+      "iuce:hydrogen": 20,
+      "iuce:ethylene": 400,
+      "iuce:propylene": 180,
+      "iuce:mixed_c4": 30,
+      "iuce:pyrolysis_gasoline": 50,
+      "iuce:pyrolysis_fuel_oil": 20
+    },
+    "tools": {},
+    "energy": 70720,
+    "time": 770,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ]
+  }
+]

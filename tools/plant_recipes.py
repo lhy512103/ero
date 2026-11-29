@@ -2,12 +2,15 @@
 import json
 from collections import Counter
 from pathlib import Path
+from cracker_recipes import integrated_routes
 
 def compile_plants(root):
     root = Path(root)
     recipes = root / "src/main/resources/data/iuce/recipe"
     result = {}
-    for plant, routes in json.loads((root / "tools/content/plants.json").read_text(encoding="utf8")).items():
+    plants = json.loads((root / "tools/content/plants.json").read_text(encoding="utf8"))
+    plants["ethylene_cracker"] = dict(integrated_routes())
+    for plant, routes in plants.items():
         batches = []
         for name, definition in routes.items():
             if "steps" not in definition:
@@ -17,6 +20,8 @@ def compile_plants(root):
                                     height=definition["height"]))
                 continue
             items, fluids, tools = Counter(), Counter(), {}
+            separate_inputs, separate_outputs = Counter(), Counter()
+            keep_flows = definition.get("keep_flows", ())
             energy = duration = 0
             for step, count in definition["steps"]:
                 recipe = json.loads((recipes / (step + ".json")).read_text(encoding="utf8"))
@@ -36,7 +41,12 @@ def compile_plants(root):
                         items[ref] += count * entry.get("count", 1)
                     for sign, key in [(-1,"fluids"),(1,"fluid_results")]:
                         for entry in recipe.get(key, []):
-                            fluids[entry["fluid"]] += sign * count * entry["amount"]
+                            fluid = entry["fluid"]
+                            amount = count * entry["amount"]
+                            if fluid in keep_flows:
+                                (separate_inputs if sign < 0 else separate_outputs)[fluid] += amount
+                            else:
+                                fluids[fluid] += sign * amount
                     if "catalyst" in recipe:
                         catalyst = recipe["catalyst"]
                         ref = catalyst["item"]
@@ -49,8 +59,12 @@ def compile_plants(root):
             outputs = {k:v for k,v in items.items() if v>0}
             if feed:
                 inputs[feed] = outputs[feed] = 25
-            batches.append(dict(id=name, inputs=inputs, outputs=outputs,
-                fluids={k:-v for k,v in fluids.items() if v<0}, products={k:v for k,v in fluids.items() if v>0},
-                tools=tools, energy=energy//2, time=duration, segments=definition.get("segments",[])))
+            batch = dict(id=name, inputs=inputs, outputs=outputs,
+                fluids={k:-v for k,v in fluids.items() if v<0} | dict(separate_inputs),
+                products={k:v for k,v in fluids.items() if v>0} | dict(separate_outputs),
+                tools=tools, energy=energy//2, time=duration, segments=definition.get("segments",[]))
+            if "utilities" in definition:
+                batch["utilities"] = definition["utilities"]
+            batches.append(batch)
         result[plant] = batches
     return result

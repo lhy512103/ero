@@ -207,6 +207,7 @@
     "iuce:demethanizer",
     "iuce:depropanizer",
     "iuce:quench_boiler",
-    "iuce:styrene_unit"
+    "iuce:styrene_unit",
+    "iuce:ethylene_cracker"
   ]
 }

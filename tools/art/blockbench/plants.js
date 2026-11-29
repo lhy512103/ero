@@ -755,7 +755,7 @@
     const PORT_FACE = { I: 'item_in', O: 'item_out', L: 'flange_in', R: 'flange_out', Q: 'flange_gas', M: 'maint', '@': 'panel', S: 'socket', H: 'socket', E: 'socket', J: 'socket' };
         // Hatch boxes on one face of row d; rows maps a layer to its row text, as in the layout.
         // Internal vertical faces between adjacent ports in the same row are skipped so they merge without Z-fighting!
-        function ports(w, side, d, rows, baseY) {
+        function ports(w, side, d, rows, baseY, insideSkid = false) {
             for (const layer in rows) {
                 const line = [...rows[layer]];
                 line.forEach((ch, i) => {
@@ -763,6 +763,7 @@
                     if (!face) return;
                     const x0 = cellX(w, i), y0 = layer * 16 + (baseY || 0), z0 = d * 16;
                     const skip = ['down'];
+                    if (insideSkid) skip.push(side === 'north' ? 'south' : 'north', 'east', 'west');
                     if (i > 0 && PORT_FACE[line[i - 1]]) skip.push('west');
                     if (i + 1 < line.length && PORT_FACE[line[i + 1]]) skip.push('east');
                     box(shape('port', false), [x0, y0, z0], [x0 + 16, y0 + 16, z0 + 16], { [side]: face, up: 'cabinet_top', all: 'cabinet' }, skip, { [side]: true });
@@ -785,10 +786,11 @@
         return s;
     }
     // Vertical vessel: shell, stiffening bands and a dished head.
-    function vessel(name, x, z, r, y0, y1, tex, head) {
-        tube(name, x, z, r, y0, y1, tex, { seg: 24, noTile: true });
+    function vessel(name, x, z, r, y0, y1, tex, head, onDeck = false) {
+        tube(name, x, z, r, y0, y1, tex, { seg: 24, noTile: true, cap: onDeck ? false : tex });
         const h = head || r * 0.5;
-        sweep(name, [[x, y1, z], [x, y1 + h, z]], d => r * Math.sqrt(Math.max(0, 1 - (d / h) ** 2)), tex, { seg: 24, noTile: true, extra: [h * 0.3, h * 0.55, h * 0.75, h * 0.9] });
+        sweep(name, [[x, y1, z], [x, y1 + h, z]], d => r * Math.sqrt(Math.max(0, 1 - (d / h) ** 2)), tex,
+            { seg: 24, noTile: true, cap: onDeck ? false : tex, extra: [h * 0.3, h * 0.55, h * 0.75, h * 0.9] });
         band(name, x, z, r - 0.5, r + 1, y0, y0 + 4, 'frame', 24);
     }
     // Horizontal drum along x or z with flat ends.
@@ -1448,6 +1450,127 @@
             sweep('draw', fillet([[8 + dir * (R - 3), mid, cz - 10], [8 + dir * (R + 3), mid, cz - 10], [8 + dir * (R + 3), 40, cz - 10],
                 [8 + dir * (R - 2), 40, cz - 4], [8 + dir * (R - 2), 31, cz - 4]], 4, 4), 2.2, 'pipe', { seg: 10 });
         }
+    };
+
+    BUILD.ethylene_cracker = function () {
+        const w = 17, X = i => cellX(w, i), x = i => X(i) + 8, z = d => d * 16 + 8;
+        const fr = shape('frame', false);
+        const deck = (i0, i1, d0, d1, skip) => box(shape('base', false),
+            [X(i0), 0, d0 * 16], [X(i1), 16, d1 * 16], {up: 'deck', all: 'skid'}, ['down', ...skip]);
+        deck(0, 5, 0, 1, ['south', 'east']); deck(10, 17, 0, 1, ['south', 'west']);
+        deck(0, 17, 1, 17, ['north']);
+        ports(w, 'north', 0, {0: '     LLE@E       '}, 0, true);
+        for (const i of [3, 8, 13]) {
+            const a = X(i - 1), b = X(i + 2), front = 32, back = 112;
+            box(shape('firebox', false), [a, 16, front], [b, 64, back],
+                {all: 'brick', up: 'skid'}, ['down', 'up']);
+            box(shape('convection_deck', false), [a, 64, front], [b, 80, back],
+                {all: 'insul', up: 'deck'}, ['down']);
+            for (let d = 2; d <= 6; d += 2) for (const side of [a + 2, b - 2]) {
+                hbeam(fr, [side, 16, z(d)], [side, 80, z(d)], 3.5);
+            }
+            for (let part = 0; part < 3; part++) {
+                const ox = a + 7 + part * 12;
+                box(shape('burner', false), [ox, 23, front - 0.6], [ox + 9, 34, front],
+                    {all: 'cast', north: 'cavity'}, ['south']);
+                box(shape('glow_burner', false), [ox + 2, 25, front - 0.9], [ox + 7, 31, front - 0.6],
+                    {all: 'cast', north: 'glow'}, ['south']);
+            }
+            tube('flue', x(i), z(5), 5.5, 80, 142, 'pipe', {seg: 14, cap: 'cavity', capEnds: ['end']});
+            band('flue', x(i), z(5), 5.5, 7, 137, 142, 'frame', 14);
+            sweep('transfer_line', [[x(i), 39, 112], [x(i), 39, 145]], 3.5, 'insul', {seg: 12});
+        }
+        // Quench drum bank, twin compressor casings, the caustic tower and insulated cold box.
+        for (const i of [2, 3, 4]) {
+            for (const d of [9, 11]) hbeam(fr, [x(i), 16, z(d)], [x(i), 33, z(d)], 7);
+            drum('quench_drum', [x(i), 39, 144], [x(i), 39, 192], 7, 'vessel');
+        }
+        box(shape('compressor_bed', false), [X(7), 16, 145], [X(10), 24, 207], 'cast', ['down']);
+        for (const i of [7, 9]) {
+            drum('compressor', [x(i), 34, 149], [x(i), 34, 203], 6.9, 'blue');
+            drum('drive', [x(i), 34, 145], [x(i), 34, 148], 6, 'cast');
+            for (let d = 151; d <= 195; d += 6) drum('compressor_rib', [x(i), 34, d], [x(i), 34, d + 1.2], 7.5, 'pipe');
+        }
+        for (const i of [12, 14]) for (const d of [9, 11]) hbeam(fr, [x(i), 16, z(d)], [x(i), 35, z(d)], 6);
+        vessel('caustic_wash', x(13), z(10), 21.5, 32, 101, 'vessel', 9, true);
+        band('wash_ring', x(13), z(10), 21.3, 22.6, 61, 64, 'copper', 24);
+        box(shape('cold_box', false), [X(12), 16, 208], [X(15), 64, 256], 'insul', ['down']);
+        for (let i = 0; i < 7; i++) {
+            const bx = X(12) + 4 + i * 6;
+            box(shape('exchanger_fins', false), [bx, 25, 255.8], [bx + 2, 54, 256.5], 'blue', ['north']);
+        }
+        sweep('cross_header', [[x(3), 72, z(12)], [x(13), 72, z(12)]], 3.2, 'water', {seg: 12});
+        for (const i of [3, 8, 13]) sweep('riser',
+            [[x(i), 45, 187], [x(i), 72, 187], [x(i), 72, z(12) - 2]], 2, 'pipe', {seg: 8});
+
+        const rack = (d, isStand, deck) => {
+            const z0 = d * 16;
+            if (deck) box(shape('rack_deck', false), [X(6), 0, z0], [X(11), 16, z0 + 16],
+                {up: 'deck', all: 'skid'}, ['down', 'north', 'south']);
+            const frame = shape('pipe_rack', false);
+            for (const [i, material] of [[7, 'gas'], [8, 'water'], [9, 'pipe']]) {
+                sweep('pipe_rack', [[x(i), 73, z0], [x(i), 73, z0 + 16]], 3.4, material, {seg: 8, cap: false});
+            }
+            if (!isStand) return;
+            hbeam(frame, [x(6), 16, z(d)], [x(6), 78, z(d)], 8);
+            hbeam(frame, [x(10), 16, z(d)], [x(10), 78, z(d)], 8);
+            hbeam(frame, [x(6) + 4, 60, z(d)], [x(10) - 4, 60, z(d)], 7);
+            for (const i of [7, 8, 9]) {
+                box(frame, [x(i) - 2.4, 63.8, z(d) - 2], [x(i) + 2.4, 70, z(d) + 2], 'cast');
+            }
+        };
+        for (let d = 13; d < 17; d++) rack(d, d === 15, false);
+        within('bay', null, () => rack(17, false, true));
+        within('stand', null, () => rack(17, true, true));
+        within('tail', null, () => {
+            deck(0, 17, 23, 32, ['south']);
+            for (const [a, b] of [[0, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 17]]) {
+                const skip = ['north'];
+                if (a > 0) skip.push('west');
+                if (b < 17) skip.push('east');
+                deck(a, b, 32, 33, skip);
+            }
+            ports(w, 'south', 32, {0: '   R R Q Q Q     '}, 0, true);
+            rack(23, false, false); rack(24, false, false);
+            const columns = [[3, 25, 13, 'water', 3], [8, 25, 16, 'pipe', 7], [13, 25, 15, 'copper', 11],
+                [5, 29, 12, 'blue', 5], [11, 29, 10, 'gas', 9]];
+            for (const [i, d, height, accent, outlet] of columns) {
+                const cx = x(i), cz = z(d), top = (height - 1) * 16;
+                vessel('fractionator', cx, cz, 21.3, 16, top, 'insul', 13, true);
+                for (let y = 42; y < top; y += 34) band('tray_band', cx, cz, 21, 22.3, y, y + 1.5, accent, 12);
+                for (let p = 4; p < height - 2; p += 5) {
+                    const y = p * 16;
+                    band('service_walkway', cx, cz, 21.4, 31.5, y + 13, y + 15, 'grating', 24);
+                    band('walkway_rail', cx, cz, 29.8, 30.8, y + 24, y + 25.2, 'pipe', 16);
+                    for (let n = 0; n < 8; n++) {
+                        const a = n * Math.PI / 4;
+                        const edgeX = cx + 30 * Math.cos(a), edgeZ = cz + 30 * Math.sin(a);
+                        sweep('handrail_post', [[edgeX, y + 15, edgeZ], [edgeX, y + 24, edgeZ]], 0.58,
+                            'frame', {seg: 4, cap: false});
+                    }
+                }
+                const lz = (d - 1) * 16 - 1;
+                const access = shape('ladder', false);
+                for (const railX of [cx - 5, cx + 4]) box(access, [railX, 16, lz], [railX + 1, top, lz + 1], 'frame');
+                for (let y = 18; y < top; y += 6) box(access, [cx - 4, y, lz], [cx + 4, y + 1, lz + 0.9],
+                    'pipe', ['east', 'west']);
+                sweep('draw_riser', fillet([[cx + 4, 72, cz - 31], [cx + 5, 72, cz - 28],
+                    [cx + 5, top - 18, cz - 28], [cx + 5, top - 12, cz - 19]], 3, 4), 1.65, accent, {seg: 8});
+                const line = [[cx, 23, cz + 19], [cx, 23, z(31) + (outlet % 3 - 1) * 4]];
+                if (i !== outlet) line.push([x(outlet), 23, line[1][2]]);
+                line.push([x(outlet), 23, 520], [x(outlet), 13, 520]);
+                sweep('product_line', fillet(line, 3, 3), 1.5, accent, {seg: 8, cap: false});
+            }
+            const fx = x(15), fz = z(31);
+            tube('flare_stack', fx, fz, 5.4, 16, 271, 'pipe', {seg: 16, cap: 'cavity', capEnds: ['end']});
+            band('burner_head', fx, fz, 5.3, 7.3, 264, 271.5, 'cast', 16);
+            band('glow_flare', fx, fz, 4.9, 5.4, 268, 269.3, 'glow', 16);
+            for (const i of [14, 16]) {
+                hbeam(fr, [x(i), 16, fz], [x(i), 91, fz], 6);
+                strut('flare_brace', [x(i), 20, fz], [fx, 91, fz], 1.6);
+            }
+            sweep('offgas_manifold', [[x(11), 39, fz], [fx, 39, fz]], 3.1, 'gas', {seg: 12});
+        });
     };
 
     function build(name) {

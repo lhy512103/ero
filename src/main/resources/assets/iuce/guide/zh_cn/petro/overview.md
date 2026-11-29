@@ -24,7 +24,7 @@ items: iuce:seismic_scanner
 
 ## 裂解与分馏
 
-{cards: petro/quench_boiler, petro/cracked_gas_compressor, petro/caustic_drying_tower, petro/cracker_cold_box, petro/demethanizer, petro/deethanizer, petro/depropanizer, petro/debutanizer, petro/butadiene_extractor, petro/aromatics_unit, petro/styrene_unit}
+{cards: petro/ethylene_cracker, petro/quench_boiler, petro/cracked_gas_compressor, petro/caustic_drying_tower, petro/cracker_cold_box, petro/demethanizer, petro/deethanizer, petro/depropanizer, petro/debutanizer, petro/butadiene_extractor, petro/aromatics_unit, petro/styrene_unit}
 
 > [!TIP]
 > 地震勘探仪右键打开以自己为中心 9×9 区块的储量图，最富的区块会闪烁标出。

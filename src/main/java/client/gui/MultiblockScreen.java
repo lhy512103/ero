@@ -5,6 +5,7 @@ import client.StructureProjection;
 import multiblock.MultiblockMenu;
 import multiblock.MultiblockMenu.Kind;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -70,29 +71,48 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         }
     }
 
-    private void controller(GuiGraphicsExtractor g) {
+    private void controller(GuiGraphicsExtractor g, boolean cracker) {
         var status = menu.status();
         int lamp, color;
         switch (status) {
             case RUNNING -> { lamp = LAMP_GREEN; color = GREEN; }
-            case CHECKING, NO_MOLD, LOW_POWER -> { lamp = LAMP_AMBER; color = AMBER; }
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY -> { lamp = LAMP_AMBER; color = AMBER; }
             case INCOMPLETE, BLOCKED -> { lamp = LAMP_RED; color = RED; }
             default -> { lamp = LAMP_CYAN; color = CYAN; }
         }
         boolean mill = menu.kind() == Kind.MILL;
-        display(g, 8, 20, 120, 64);
-        int percent = Math.clamp(menu.progress() * 100L / PlantControllerBlockEntity.DURATION, 0, 100);
-        line(g, 0, Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT)), color);
-        line(g, 1, Component.translatable("gui.iuce.multiblock.progress", percent), TEXT);
-        int row = 2;
-        if (menu.parallel() > 1) line(g, row++, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
-        line(g, row++, Component.translatable("gui.iuce.multiblock.stored", compact(menu.energy()), compact(menu.capacity())), DIM);
-        if (mill) line(g, row, Component.translatable("gui.iuce.multiblock.length", menu.length()), DIM);
+        int percent = menu.progress();
+        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT));
+        var progress = Component.translatable("gui.iuce.multiblock.progress", percent);
+        if (cracker) {
+            crackerSchematic(g, status == MultiblockMenu.Status.RUNNING);
+            text(g, state, 10, 65, LABEL);
+            text(g, progress, 10, 76, LABEL);
+            if (menu.parallel() > 1)
+                text(g, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), 74, 76, LABEL);
+        } else {
+            display(g, 8, 20, 120, 64);
+            line(g, 0, state, color);
+            line(g, 1, progress, TEXT);
+            int row = 2;
+            if (menu.parallel() > 1) line(g, row++, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
+            line(g, row++, Component.translatable("gui.iuce.multiblock.stored", compact(menu.energy()), compact(menu.capacity())), DIM);
+            if (mill) line(g, row, Component.translatable("gui.iuce.multiblock.length", menu.length()), DIM);
+        }
         energy(g, 133, 22, 12, 60, menu.energy(), menu.capacity());
         lamp(g, 154, 46, 12, lamp);
         inset(g, leftPos + 9, topPos + 90, 158, 6, SCREEN);
         int filled = 158 * percent / 100;
         if (filled > 0) g.fill(leftPos + 9, topPos + 90, leftPos + 9 + filled, topPos + 96, lamp == LAMP_GREEN ? LAMP_GREEN : LAMP_AMBER);
+    }
+
+    private void crackerSchematic(GuiGraphicsExtractor g, boolean running) {
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("ethylene_cracker"), leftPos + 8, topPos + 20, 0, 0, 120, 42, 120, 42);
+        if (running && minecraft.level != null) {
+            int row = (int) (minecraft.level.getGameTime() / 3 % 6);
+            g.blit(RenderPipelines.GUI_TEXTURED, texture("ethylene_cracker_progress"), leftPos + 8, topPos + 20,
+                0, row * 42, 120, 42, 120, 42 * 6);
+        }
     }
 
     // ---- side tabs
@@ -121,7 +141,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         historyTicks = 0;
         var status = menu.status();
         history[historyAt] = (byte) (status == MultiblockMenu.Status.RUNNING ? 1
-            : status == MultiblockMenu.Status.BLOCKED || status == MultiblockMenu.Status.LOW_POWER ? 2 : 0);
+            : status == MultiblockMenu.Status.BLOCKED || status == MultiblockMenu.Status.LOW_POWER || status == MultiblockMenu.Status.NO_UTILITY ? 2 : 0);
         historyAt = (historyAt + 1) % history.length;
     }
 
@@ -165,7 +185,10 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             if (page == tab) tab(g, i, true);
         }
         PlantControllerBlockEntity plant = controller();
-        if (tab == MACHINE) { controller(g); return; }
+        if (tab == MACHINE) {
+            controller(g, plant != null && plant.getBlockState().is(block.ModBlocks.ETHYLENE_CRACKER.get()));
+            return;
+        }
         if (plant == null) return;
         switch (tab) {
             case STATUS_TAB -> status(g, plant);

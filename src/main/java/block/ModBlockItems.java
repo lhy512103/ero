@@ -123,6 +123,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> WASTE_HEAT_POWER_PLANT = registerBlockItem(ModBlocks.WASTE_HEAT_POWER_PLANT);
     public static final DeferredItem<BlockItem> PUMPJACK = registerBlockItem(ModBlocks.PUMPJACK);
     public static final DeferredItem<BlockItem> ATMOSPHERIC_DISTILLATION_TOWER = registerBlockItem(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER);
+    public static final DeferredItem<BlockItem> ETHYLENE_CRACKER = registerBlockItem(ModBlocks.ETHYLENE_CRACKER);
     public static final DeferredItem<BlockItem> MAIN_FEED_SEGMENT = registerBlockItem(ModBlocks.MAIN_FEED_SEGMENT);
     public static final DeferredItem<BlockItem> MELTING_SEGMENT = registerBlockItem(ModBlocks.MELTING_SEGMENT);
     public static final DeferredItem<BlockItem> SIDE_FEED_SEGMENT = registerBlockItem(ModBlocks.SIDE_FEED_SEGMENT);

@@ -953,5 +953,8 @@
   "fluid_type.iuce.propane_compressed_cracked_gas": "丙烷压缩裂解气",
   "fluid_type.iuce.propane_washed_cracked_gas": "丙烷碱洗干燥裂解气",
   "fluid_type.iuce.propane_chilled_cracked_gas": "丙烷深冷裂解气",
-  "fluid_type.iuce.high_pressure_steam": "高压蒸汽"
+  "fluid_type.iuce.high_pressure_steam": "高压蒸汽",
+  "block.iuce.ethylene_cracker": "乙烯裂解联合装置",
+  "message.iuce.plant.waiting_utilities": "等待蒸汽或冷却水",
+  "gui.iuce.multiblock.status.no_utility": "等待蒸汽或冷却水"
 }

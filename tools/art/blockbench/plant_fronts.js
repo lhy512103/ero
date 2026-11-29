@@ -119,6 +119,22 @@
         A.lamp(g, 11, 11, false);
     };
 
+    FRONTS.ethylene_cracker = g => {
+        A.casing(g, 161);
+        A.recess(g, 2, 3, 13, 12, [37, 50, 61]);
+        const outlets = [[184, 207, 218], [220, 194, 120], [192, 214, 171]];
+        for (const [n, x, h] of [[0, 6, 7], [1, 9, 5], [2, 12, 6]]) {
+            g.rect(x, 10 - h, x + 1, 10, STEEL[2]);
+            g.rect(x, 10 - h, x, 10, outlets[n]);
+            g.px(x + 1, 11 - h, FRAME[1]);
+            g.px(x + 1, 9, FRAME[1]);
+        }
+        g.rect(3, 9, 4, 11, BRICK);
+        g.px(4, 10, HOT[2]); g.px(3, 11, HOT[3]);
+        g.rect(5, 11, 11, 11, STEEL[1]);
+        A.lamp(g, 11, 13, false);
+    };
+
     function write(id) { return A.save(A.paint(FRONTS[id]), 'block/' + id + '.png'); }
     function all() { return Object.keys(FRONTS).map(write); }
 

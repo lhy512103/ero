@@ -46,6 +46,16 @@ class Grid:
                     for y in range(y0, y1 + 1):
                         self.set(i, d, y, ch)
 
+    def annulus(self, cx, cz, r0, r1, y, ch):
+        """The cells that a thin circular walkway or guardrail intersects."""
+        for d in range(self.d):
+            for i in range(self.w):
+                dx, dz = abs(self.x(i) - cx), abs(self.z(d) - cz)
+                near = math.hypot(max(0, dx - 8), max(0, dz - 8))
+                far = math.hypot(dx + 8, dz + 8)
+                if near < r1 and far > r0:
+                    self.set(i, d, y, ch)
+
     def perimeter(self, y, ch, inset=0):
         for d in range(inset, self.d - inset):
             for i in range(inset, self.w - inset):
@@ -403,10 +413,78 @@ def atmospheric_distillation_tower():
             "tiers": [{"height": h, "cuts": n, "parallel": p} for h, _, _, n, p in TOWER_TIERS], "layouts": layouts}
 
 
+CRACKER_STRETCH = dict(base_length=33, bay_first=17, bay_last=10, stand_first=17,
+                       stand_every=4, stand_last=11)
+CRACKER_COLUMNS = ((3, 25, 13), (8, 25, 16), (13, 25, 15), (5, 29, 12), (11, 29, 10))
+CRACKER_OUTLETS = (3, 7, 11, 5, 9)
+
+
+def ethylene_cracker():
+    def head(g):
+        g.fill(0, 16, 0, 16, 0, 0, "c")
+        g.row(0, 0, "     LLE@E       ")
+        for x in (3, 8, 13):
+            g.fill(x - 1, x + 1, 2, 6, 1, 3, "k")
+            g.fill(x - 1, x + 1, 2, 6, 4, 4, "u")
+            g.fill(x, x, 5, 5, 5, 8, "p")
+            g.fill(x, x, 6, 8, 2, 2, "q")
+        g.fill(2, 4, 9, 11, 1, 1, "V")
+        g.fill(2, 4, 9, 11, 2, 2, "Y")
+        g.fill(7, 9, 9, 12, 1, 2, "u")
+        g.fill(12, 14, 9, 11, 1, 1, "V")
+        g.ring(g.x(13), g.z(10), 0, 23, 2, 6, "t")
+        g.fill(12, 14, 13, 15, 1, 3, "t")
+        for x in (3, 8):
+            g.fill(x, x, 11, 11, 3, 4, "p")
+        g.fill(3, 13, 12, 12, 4, 4, "r")
+        for x in (7, 8, 9):
+            g.fill(x, x, 13, 16, 4, 4, "q")
+        for x in (6, 10):
+            g.fill(x, x, 15, 15, 1, 4, "V")
+        g.fill(7, 9, 15, 15, 3, 3, "B")
+
+    def bay(g, d):
+        g.fill(6, 10, d, d, 0, 0, "c")
+        g.fill(7, 9, d, d, 4, 4, "q")
+
+    def stand(g, d):
+        bay(g, d)
+        for x in (6, 10):
+            g.fill(x, x, d, d, 1, 4, "V")
+        g.fill(7, 9, d, d, 3, 3, "B")
+
+    def tail(g, shift):
+        g.fill(0, 16, 23 + shift, 32 + shift, 0, 0, "c")
+        g.row(0, 32 + shift, "   R R Q Q Q     ")
+        for x in (7, 8, 9):
+            g.fill(x, x, 23 + shift, 24 + shift, 4, 4, "q")
+        for (x, d, h), outlet in zip(CRACKER_COLUMNS, CRACKER_OUTLETS):
+            d += shift
+            g.ring(g.x(x), g.z(d), 8, 23, 1, h - 2, "u")
+            g.ring(g.x(x), g.z(d), 0, 23, h - 1, h - 1, "u")
+            for y in range(4, h - 2, 5):
+                g.annulus(g.x(x), g.z(d), 22, 32, y, "g")
+                g.annulus(g.x(x), g.z(d), 29, 32, y + 1, "f")
+            g.fill(x, x, d - 2, d - 2, 1, h - 2, "m")
+            for outlet_depth in range(d + 2, 32 + shift):
+                if g.cells[1][outlet_depth][x] == ".":
+                    g.set(x, outlet_depth, 1, "q")
+            for arm in range(min(x, outlet), max(x, outlet) + 1):
+                if g.cells[1][31 + shift][arm] == ".":
+                    g.set(arm, 31 + shift, 1, "r")
+            g.set(outlet, 32 + shift, 1, "p")
+        g.fill(15, 15, 31 + shift, 31 + shift, 1, 16, "p")
+        for x in (14, 16):
+            g.fill(x, x, 31 + shift, 31 + shift, 1, 5, "V")
+        g.fill(11, 14, 31 + shift, 31 + shift, 2, 2, "r")
+
+    return stretched(17, 17, 33, 65, CRACKER_STRETCH, head, bay, stand, tail)
+
+
 BUILD = {"carbide_furnace_plant": carbide_furnace_plant, "ore": ore, "mill": mill, "twin_screw_extruder": twin_screw_extruder,
          "coke_oven_battery": coke_oven_battery, "bio_ethylene_plant": bio_ethylene_plant,
          "waste_heat_power_plant": waste_heat_power_plant, "pumpjack": pumpjack,
-         "atmospheric_distillation_tower": atmospheric_distillation_tower}
+         "atmospheric_distillation_tower": atmospheric_distillation_tower, "ethylene_cracker": ethylene_cracker}
 
 
 def count(data):

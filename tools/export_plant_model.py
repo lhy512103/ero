@@ -76,6 +76,9 @@ SETTINGS = {
     },
     "bio_ethylene_plant": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "waste_heat_power_plant": {"offset": (0.0, 0.0, 0.0), "tile": True},
+    "ethylene_cracker": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
+                         "stretch": {"base_length": 33, "bay_first": 17, "bay_last": 10,
+                                     "stand_first": 17, "stand_every": 4, "stand_last": 11}},
     # One model per tower height; the burner window glows while the tower runs.
     **{"atmospheric_distillation_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
        for h in (17, 25, 33, 49)},

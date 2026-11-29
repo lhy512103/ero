@@ -64,3 +64,18 @@ def recipes():
         (("benzene", 45), ("toluene", 35), ("xylene", 20)))
     yield "styrene_unit/styrene", process(
         "styrene_unit", 120, 192, (("benzene", 45), ("ethylene", 55)), (("styrene", 100),))
+
+
+def integrated_routes():
+    for feed, yields in YIELDS.items():
+        for fuel in ("refinery_gas", "methane", "associated_gas"):
+            yield feed + "_" + fuel, {
+                "steps": [
+                    ("cracking_furnace/" + feed + "_" + fuel, 1),
+                    *((step, 1) for step, _ in separation(feed, yields)),
+                ],
+                # The inlet and outlet manifolds are separate. In particular, methane can
+                # be fed to the burners while also being collected from the overheads.
+                "keep_flows": ["iuce:methane"] if fuel == "methane" else [],
+                "utilities": ["steam", "cooling_water"],
+            }
