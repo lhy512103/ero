@@ -15,6 +15,7 @@ public interface MeConnection {
     void save(ValueOutput output);
     void connect();
     void disconnect();
+    void cancelCrafting();
     boolean online();
     void transfer();
 }

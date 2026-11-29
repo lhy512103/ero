@@ -78,8 +78,10 @@ public final class RegressionTests {
         N9StorageTests.register(TESTS);
         TESTS.put("n10_packing_crate", PackingCrateTest::run);
         TESTS.put("n10_clock_tower", ClockTowerTest::run);
-        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) TESTS.put("n10_me_coupler", MeCouplerTest::run);
-        else TESTS.put("n10_me_coupler", helper -> {
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            TESTS.put("n10_me_coupler", MeCouplerTest::run);
+            TESTS.put("n10_me_stock", MeCouplerTest::stock);
+        } else TESTS.put("n10_me_coupler", helper -> {
             var pos = new net.minecraft.core.BlockPos(3, 2, 2);
             helper.setBlock(pos, block.ModBlocks.ME_COUPLER.get());
             var coupler = helper.getBlockEntity(pos, blockentity.MeCouplerBlockEntity.class);
@@ -100,6 +102,7 @@ public final class RegressionTests {
                     switch (name) {
                         case "stress_logistics_2000", "factory_benchmark" -> 100000;
                         case "n10_me_coupler" -> 200;
+                        case "n10_me_stock" -> 1000;
                         default -> 100;
                     }, 0, true))));
         });

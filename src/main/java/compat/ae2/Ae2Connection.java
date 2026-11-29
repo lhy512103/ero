@@ -13,6 +13,7 @@ import appeng.api.stacks.AEKey;
 import appeng.api.storage.MEStorage;
 import blockentity.FactoryHubBlockEntity;
 import blockentity.HatchBlockEntity;
+import blockentity.LogisticsPortBlockEntity;
 import blockentity.MeCouplerBlockEntity;
 import blockentity.MeCouplerBlockEntity.Cargo;
 import blockentity.ModBlockEntities;
@@ -43,10 +44,12 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import java.util.EnumSet;
 
 public final class Ae2Connection implements MeConnection {
-    private static final int ITEM_RATE = 64, FLUID_RATE = 256_000;
+    static final int ITEM_RATE = 64;
+    private static final int FLUID_RATE = 256_000;
     private final MeCouplerBlockEntity coupler;
     private final IManagedGridNode node;
     private final IActionSource source;
+    private final Ae2StockRequest stock;
     private final IInWorldGridNodeHost host;
     private Direction machineFace;
 
@@ -56,6 +59,7 @@ public final class Ae2Connection implements MeConnection {
             .setInWorldNode(true).setFlags(GridFlags.REQUIRE_CHANNEL)
             .setTagName("IuceMeNode").setIdlePowerUsage(1).setVisualRepresentation(coupler.getBlockState().getBlock());
         source = IActionSource.ofMachine(node::getNode);
+        stock = new Ae2StockRequest(coupler, node, source);
         host = side -> side == coupler.face() ? null : node.getNode();
         exposeCableFaces();
     }
@@ -79,9 +83,10 @@ public final class Ae2Connection implements MeConnection {
             if (!block.isRemoved()) node.create(block.getLevel(), block.getBlockPos());
         });
     }
-    @Override public void disconnect() { node.destroy(); }
-    @Override public void load(ValueInput input) { node.deserialize(input); }
-    @Override public void save(ValueOutput output) { node.serialize(output); }
+    @Override public void disconnect() { stock.cancelPlanning(); node.destroy(); }
+    @Override public void cancelCrafting() { stock.cancel(); }
+    @Override public void load(ValueInput input) { node.deserialize(input); stock.load(input); }
+    @Override public void save(ValueOutput output) { node.serialize(output); stock.save(output); }
     @Override public boolean online() {
         if (coupler.face() != machineFace) exposeCableFaces();
         return node.isActive();
@@ -92,6 +97,12 @@ public final class Ae2Connection implements MeConnection {
         if (grid == null) return;
         var inventory = grid.getStorageService().getInventory();
         var target = coupler.target();
+        if (target == null && !coupler.getLevel().hasChunkAt(coupler.getBlockPos().relative(coupler.face()))) return;
+        var sample = coupler.filter().getResource(0);
+        int limit = MeCouplerBlockEntity.stockLimit(coupler.stockLevel());
+        if (target instanceof LogisticsPortBlockEntity port && port.receives() && port.passes(sample) && limit > 0) {
+            stock.configure(sample, port.targetPos(), limit);
+        } else stock.configure(ItemResource.EMPTY, null, 0);
         if (!coupler.cargo().isEmpty()) {
             flush(inventory, target);
             return;
@@ -110,6 +121,7 @@ public final class Ae2Connection implements MeConnection {
                 }
             }
             case FactoryHubBlockEntity hub -> fillHub(inventory, hub);
+            case LogisticsPortBlockEntity port -> maintainStock(grid, inventory, port, sample, limit);
             case OrderBoardBlockEntity board -> {
                 if (board.status() != 1) return;
                 var order = FactoryOrder.DAILY.get(board.orderIndex());
@@ -119,6 +131,26 @@ public final class Ae2Connection implements MeConnection {
             case null, default -> { }
         }
         flush(inventory, target);
+    }
+
+    private void maintainStock(appeng.api.networking.IGrid grid, MEStorage inventory, LogisticsPortBlockEntity port,
+                               ItemResource sample, int limit) {
+        if (limit == 0 || sample.isEmpty() || !port.receives() || !port.passes(sample)) return;
+        var handler = port.handler();
+        if (handler == null) return;
+        int needed = deficit(handler, sample, limit);
+        if (needed == 0) stock.cancel();
+        else if (!stock.inProgress() && !importItem(inventory, handler, sample, needed)) {
+            stock.request(grid, insert(handler, sample, Math.min(needed, ITEM_RATE), false));
+        }
+    }
+
+    private static int deficit(ResourceHandler<ItemResource> handler, ItemResource sample, int limit) {
+        long remaining = limit;
+        for (int slot = 0; slot < handler.size() && remaining > 0; slot++) {
+            if (handler.getResource(slot).equals(sample)) remaining -= handler.getAmountAsLong(slot);
+        }
+        return (int) Math.max(0, remaining);
     }
 
     private FluidResource filterFluid() {
@@ -208,13 +240,21 @@ public final class Ae2Connection implements MeConnection {
         int moved = 0;
         if (cargo.incoming()) {
             if (!cargo.item().isEmpty()) {
+                int limit = cargo.amount();
                 var handler = switch (target) {
                     case HatchBlockEntity hatch -> !hatch.isOutput() && !hatch.getBlockState().is(block.ModBlocks.MAINTENANCE_HATCH.get()) ? hatch.external() : null;
                     case OrderBoardBlockEntity board -> board.accepts(cargo.item().toStack(1)) ? board.automation() : null;
                     case FactoryHubBlockEntity hub -> hub.accepts(cargo.item()) ? hub.getIntake() : null;
+                    case LogisticsPortBlockEntity port -> port.receives() && port.passes(cargo.item())
+                        && coupler.filter().getResource(0).equals(cargo.item()) ? port.handler() : null;
                     case null, default -> null;
                 };
-                if (handler != null) moved = insert(handler, cargo.item(), cargo.amount(), true);
+                if (handler != null) {
+                    if (target instanceof LogisticsPortBlockEntity) {
+                        limit = Math.min(limit, deficit(handler, cargo.item(), MeCouplerBlockEntity.stockLimit(coupler.stockLevel())));
+                    }
+                    if (limit > 0) moved = insert(handler, cargo.item(), limit, true);
+                }
             } else if (target instanceof PlantTankEntity tank && tank.getInputTankCount() > 0) {
                 moved = insert(tank.getFluidHandler(), cargo.fluid(), cargo.amount(), true);
             }

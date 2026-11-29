@@ -17,6 +17,7 @@ public final class MeCouplerMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, HEIGHT = 162, INVENTORY_Y = 80, SAMPLE_X = 30, SAMPLE_Y = 44;
     private final MeCouplerBlockEntity coupler;
     private final DataSlot target = DataSlot.standalone(), state = DataSlot.standalone();
+    private final DataSlot stock = DataSlot.standalone();
 
     public MeCouplerMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
         this(id, inventory, null, buf.readBlockPos());
@@ -34,12 +35,14 @@ public final class MeCouplerMenu extends AbstractContainerMenu {
         addStandardInventorySlots(inventory, 8, INVENTORY_Y);
         addDataSlot(state);
         addDataSlot(target);
+        addDataSlot(stock);
         update();
     }
 
     private void update() {
         if (coupler == null) return;
         target.set(coupler.targetKind().ordinal());
+        stock.set(coupler.stockLevel());
         var connection = coupler.connection();
         state.set(connection == null ? 0 : !connection.online() ? 1 : coupler.cargo().isEmpty() ? 2 : 3);
     }
@@ -51,6 +54,14 @@ public final class MeCouplerMenu extends AbstractContainerMenu {
 
     public int linkState() { return state.get(); }
     public MeCouplerBlockEntity.Target target() { return MeCouplerBlockEntity.Target.values()[target.get()]; }
+    public int stockLimit() { return MeCouplerBlockEntity.stockLimit(stock.get()); }
+
+    @Override public boolean clickMenuButton(Player player, int button) {
+        if (coupler == null || coupler.connection() == null || !stillValid(player)
+            || coupler.targetKind() != MeCouplerBlockEntity.Target.STOCK || button < 0 || button > 1) return false;
+        coupler.stepStockLevel(button == 0 ? -1 : 1);
+        return true;
+    }
 
     @Override public boolean stillValid(Player player) {
         if (coupler == null) return true;

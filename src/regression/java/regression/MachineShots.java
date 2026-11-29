@@ -1,6 +1,7 @@
 package regression;
 
 import block.ModBlocks;
+import block.LogisticsPortBlock;
 import client.gui.ProcessMachineScreen;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachineMenu.Page;
@@ -28,7 +29,8 @@ public final class MachineShots {
     private MachineShots() {}
 
     private static final boolean PACKING_ONLY = "machines:packing".equals(System.getProperty("iuce.guideShots"));
-    private static final boolean ME_ONLY = "machines:me".equals(System.getProperty("iuce.guideShots"));
+    private static final boolean ME_STOCK = "machines:me-stock".equals(System.getProperty("iuce.guideShots"));
+    private static final boolean ME_ONLY = ME_STOCK || "machines:me".equals(System.getProperty("iuce.guideShots"));
     private static final List<String> MACHINES = ME_ONLY ? List.of() : PACKING_ONLY ? List.of("case_packer", "palletizer") : List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
         "smokehouse", "film_winder", "haul_off_cutter", "cnc_machining_center", "polymerization_reactor",
         "distillation_column", "lime_kiln", "fermenter", "additive_reactor", "catalyst_prep_tank", "dehydration_reactor",
@@ -162,10 +164,20 @@ public final class MachineShots {
             }
             if (ME_ONLY && entity instanceof blockentity.MeCouplerBlockEntity coupler) {
                 var level = player.level();
-                level.setBlockAndUpdate(pos.relative(coupler.face()), ModBlocks.FLUID_INPUT_HATCH.get().defaultBlockState());
+                var target = pos.relative(coupler.face());
+                if (ME_STOCK) {
+                    level.setBlockAndUpdate(target, ModBlocks.LOGISTICS_PORT_III.get().defaultBlockState()
+                        .setValue(LogisticsPortBlock.FACING, coupler.face()));
+                    level.setBlockAndUpdate(target.relative(coupler.face()), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+                    coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.IRON_INGOT), 1);
+                    coupler.stepStockLevel(1);
+                    coupler.stepStockLevel(1);
+                } else {
+                    level.setBlockAndUpdate(target, ModBlocks.FLUID_INPUT_HATCH.get().defaultBlockState());
+                    coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.WATER_BUCKET), 1);
+                }
                 var power = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse("ae2:creative_energy_cell"));
                 level.setBlockAndUpdate(pos.below(), power.defaultBlockState());
-                coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.WATER_BUCKET), 1);
             }
             if (entity instanceof blockentity.EnergyDisplay provider && provider.getEnergyStorage() instanceof energy.EUEnergyStorageImpl storage) {
                 storage.setEnergy(storage.getMaxEnergyStored() * 3 / 4);
@@ -179,7 +191,7 @@ public final class MachineShots {
             }
         });
         if (phase == FIRST_PAGE + PER_PAGE - 2 && minecraft.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
-            String name = "machine_" + id + ".png";
+            String name = "machine_" + id + (ME_STOCK ? "_stock" : "") + ".png";
             Screenshot.grab(minecraft.gameDirectory, name, minecraft.getMainRenderTarget(), 1, message -> { });
             System.out.println("[MachineShots] " + name);
         }

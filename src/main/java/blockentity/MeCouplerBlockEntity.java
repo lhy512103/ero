@@ -27,7 +27,9 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
 public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvider {
-    public enum Target { NONE, ITEM_IN, ITEM_OUT, FLUID_IN, FLUID_OUT, HUB, ORDER }
+    public enum Target { NONE, ITEM_IN, ITEM_OUT, FLUID_IN, FLUID_OUT, HUB, ORDER, STOCK }
+
+    private static final int[] STOCK_LIMITS = {0, 16, 64, 256, 1024, 4096};
 
     public record Cargo(ItemResource item, FluidResource fluid, int amount, boolean incoming) {
         static final Cargo EMPTY = new Cargo(ItemResource.EMPTY, FluidResource.EMPTY, 0, false);
@@ -41,6 +43,7 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
     };
     private final MeConnection connection;
     private Cargo cargo = Cargo.EMPTY;
+    private int stockLevel;
 
     public MeCouplerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ME_COUPLER.get(), pos, state);
@@ -51,6 +54,12 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
     public MeConnection connection() { return connection; }
     public Direction face() { return getBlockState().getValue(MeCouplerBlock.FACING); }
     public Cargo cargo() { return cargo; }
+    public int stockLevel() { return stockLevel; }
+    public static int stockLimit(int level) { return STOCK_LIMITS[level]; }
+    public void stepStockLevel(int change) {
+        stockLevel = Math.clamp(stockLevel + change, 0, STOCK_LIMITS.length - 1);
+        setChanged();
+    }
     public void setCargo(Cargo next) {
         if (next.equals(cargo)) return;
         cargo = next;
@@ -69,6 +78,7 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
             case PlantTankEntity tank -> tank.getInputTankCount() == 0 ? Target.FLUID_OUT : Target.FLUID_IN;
             case FactoryHubBlockEntity ignored -> Target.HUB;
             case OrderBoardBlockEntity ignored -> Target.ORDER;
+            case LogisticsPortBlockEntity ignored -> Target.STOCK;
             case null, default -> Target.NONE;
         };
     }
@@ -95,6 +105,7 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
 
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
+        if (connection != null && level != null && !level.isClientSide()) connection.cancelCrafting();
         if (level != null && !filter.getResource(0).isEmpty()) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), filter.getResource(0).toStack(1));
         }
@@ -108,6 +119,7 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         if (connection != null) connection.save(output);
+        if (stockLevel > 0) output.putInt("StockLevel", stockLevel);
         output.store("Filter", ItemResource.OPTIONAL_CODEC, filter.getResource(0));
         if (!cargo.isEmpty()) {
             output.store("CargoItem", ItemResource.OPTIONAL_CODEC, cargo.item());
@@ -120,6 +132,7 @@ public final class MeCouplerBlockEntity extends BlockEntity implements MenuProvi
     @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         if (connection != null) connection.load(input);
+        stockLevel = Math.clamp(input.getIntOr("StockLevel", 0), 0, STOCK_LIMITS.length - 1);
         input.read("Filter", ItemResource.OPTIONAL_CODEC).ifPresent(sample -> filter.set(0, sample, sample.isEmpty() ? 0 : 1));
         var item = input.read("CargoItem", ItemResource.OPTIONAL_CODEC).orElse(ItemResource.EMPTY);
         var fluid = input.read("CargoFluid", FluidResource.OPTIONAL_CODEC).orElse(FluidResource.EMPTY);

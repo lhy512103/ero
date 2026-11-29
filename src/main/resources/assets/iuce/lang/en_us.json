@@ -1213,5 +1213,7 @@
   "gui.iuce.me.target.fluid_out": "Fluid hatch → ME",
   "gui.iuce.me.target.hub": "Send to factory hub",
   "gui.iuce.me.target.order": "Supply daily order",
+  "gui.iuce.me.target.stock": "Maintain port stock",
+  "gui.iuce.me.stock.off": "Off",
   "gui.iuce.me.sample": "Input sample or filled fluid container"
 }

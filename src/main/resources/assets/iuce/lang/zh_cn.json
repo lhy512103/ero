@@ -1213,5 +1213,7 @@
   "gui.iuce.me.target.fluid_out": "流体输出仓 → ME",
   "gui.iuce.me.target.hub": "供给工厂中枢",
   "gui.iuce.me.target.order": "供给每日订单",
+  "gui.iuce.me.target.stock": "物流接口补库存",
+  "gui.iuce.me.stock.off": "关闭",
   "gui.iuce.me.sample": "输入样品或装有流体的容器"
 }
