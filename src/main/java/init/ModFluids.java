@@ -210,7 +210,11 @@ public class ModFluids {
         liquid("eps_suspension", 0xFFCBD5D8),
         liquid("sbr_prepolymer", 0xFFC7B8B3),
         liquid("sbr_latex", 0xFFD4C3B3),
-        liquid("degassed_sbr_latex", 0xFFDECEC1));
+        liquid("degassed_sbr_latex", 0xFFDECEC1),
+        liquid("crude_edc", 0xFFBBC5A0),
+        liquid("purified_edc", 0xFFDCE3C0),
+        gas("hot_vcm", 0xFFD8A57A),
+        gas("crude_ethylene_vcm", 0xFFC7D2AF));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

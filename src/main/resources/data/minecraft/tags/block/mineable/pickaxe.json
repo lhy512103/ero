@@ -231,6 +231,12 @@
     "iuce:rubber_baler",
     "iuce:styrene_stirred_reactor",
     "iuce:styrene_suspension_reactor",
-    "iuce:vacuum_devolatilizer"
+    "iuce:vacuum_devolatilizer",
+    "iuce:edc_cracking_furnace",
+    "iuce:edc_distillation_column",
+    "iuce:edc_quench_boiler",
+    "iuce:ethylene_chlorinator",
+    "iuce:oxychlorination_reactor",
+    "iuce:vcm_rectifier"
   ]
 }

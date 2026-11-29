@@ -1093,5 +1093,15 @@
   "block.iuce.rubber_baler": "橡胶压块机",
   "block.iuce.styrene_stirred_reactor": "苯乙烯搅拌反应釜",
   "block.iuce.styrene_suspension_reactor": "苯乙烯悬浮聚合釜",
-  "block.iuce.vacuum_devolatilizer": "真空脱挥器"
+  "block.iuce.vacuum_devolatilizer": "真空脱挥器",
+  "fluid_type.iuce.crude_edc": "粗二氯乙烷",
+  "fluid_type.iuce.purified_edc": "精制二氯乙烷",
+  "fluid_type.iuce.hot_vcm": "高温二氯乙烷裂解气",
+  "fluid_type.iuce.crude_ethylene_vcm": "乙烯法粗氯乙烯",
+  "block.iuce.edc_cracking_furnace": "二氯乙烷裂解炉",
+  "block.iuce.edc_distillation_column": "二氯乙烷精馏塔",
+  "block.iuce.edc_quench_boiler": "二氯乙烷急冷锅炉",
+  "block.iuce.ethylene_chlorinator": "直接氯化反应器",
+  "block.iuce.oxychlorination_reactor": "氧氯化反应器",
+  "block.iuce.vcm_rectifier": "氯乙烯精馏塔"
 }

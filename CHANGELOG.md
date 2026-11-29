@@ -251,6 +251,7 @@
 242. Improved: The Process Design Table previews card settings and products on an animated writing panel.
 243. Added: Tubular, slurry, and gas-phase polyethylene lines produce seven grades, with existing bio-based pellets converted to HDPE injection grade.
 244. Added: Polypropylene, polystyrene, and styrene-butadiene rubber production lines have dedicated animated machinery.
+245. Added: The ethylene-to-VCM line recycles hydrogen chloride and recovers steam during quenching.
 
 ### 中文
 
@@ -499,3 +500,4 @@
 242. 优化：工艺设计台采用动态写卡界面，可预览工艺选项和产物。
 243. 新增：管式、淤浆和气相聚乙烯产线共生产七个牌号，原生物基颗粒转为 HDPE 注塑级。
 244. 新增：聚丙烯、聚苯乙烯和丁苯橡胶产线配有动态工艺设备。
+245. 新增：乙烯法氯乙烯产线可循环利用氯化氢，并在急冷时回收蒸汽。

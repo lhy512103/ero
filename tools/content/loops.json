@@ -100,6 +100,27 @@
         "iuce:cool_polymer_cycle_gas",
         "iuce:polymer_cycle_gas"
       ]
+    },
+    {
+      "name": "VCM hydrogen chloride recycle",
+      "recipes": [
+        "ethylene_chlorinator/direct",
+        "oxychlorination_reactor/oxychlorination",
+        "edc_distillation_column/edc",
+        "edc_distillation_column/edc",
+        "edc_cracking_furnace/cracking",
+        "edc_cracking_furnace/cracking",
+        "edc_quench_boiler/edc_cracking",
+        "edc_quench_boiler/edc_cracking",
+        "vcm_rectifier/ethylene"
+      ],
+      "conserved": [
+        "iuce:hydrogen_chloride",
+        "iuce:crude_edc",
+        "iuce:purified_edc",
+        "iuce:hot_vcm",
+        "iuce:crude_ethylene_vcm"
+      ]
     }
   ]
 }

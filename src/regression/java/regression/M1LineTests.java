@@ -67,6 +67,7 @@ final class M1LineTests {
         tests.put("n5_polypropylene_combined", M1LineTests::polypropyleneCombined);
         tests.put("n5_styrenics", M1LineTests::styrenics);
         tests.put("n5_synthetic_rubber", M1LineTests::syntheticRubber);
+        tests.put("n6_vcm_chloride_loop", M1LineTests::vcmChlorideLoop);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -728,6 +729,46 @@ final class M1LineTests {
             "Expected " + expectedCount + " units of " + expectedItem);
         give(to, 0, resource.toStack(expectedCount));
         from.getItemHandler().set(slot, ItemResource.EMPTY, 0);
+    }
+
+    private static void vcmChlorideLoop(GameTestHelper helper) {
+        var direct = machine(helper, "ethylene_chlorinator", 1);
+        var oxy = machine(helper, "oxychlorination_reactor", 2);
+        var column = machine(helper, "edc_distillation_column", 3);
+        var furnace = machine(helper, "edc_cracking_furnace", 4);
+        var quench = machine(helper, "edc_quench_boiler", 5);
+        var rectifier = machine(helper, "vcm_rectifier", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        input(direct, 0).fill(ModFluids.chemical("ethylene"), 1000);
+        input(direct, 1).fill(ModFluids.chemical("chlorine"), 1000);
+        runBatch(direct, 250);
+        moveFluid(helper, direct, 0, column, 0, "crude_edc", 2000);
+        input(quench, 1).fill(ModFluids.chemical("process_water"), 800);
+        for (int round = 0; round < 2; round++) {
+            runBatch(column, 210);
+            moveFluid(helper, column, 0, furnace, 0, "purified_edc", 2000);
+            runBatch(furnace, 310);
+            moveFluid(helper, furnace, 0, quench, 0, "hot_vcm", 2000);
+            runBatch(quench, 130);
+            moveFluid(helper, quench, 0, rectifier, 0, "crude_ethylene_vcm", 1000);
+            moveFluid(helper, quench, 1, oxy, 1, "hydrogen_chloride", 500);
+            input(oxy, 0).fill(ModFluids.chemical("ethylene"), 500);
+            runBatch(oxy, 150);
+            moveFluid(helper, oxy, 0, column, 0, "crude_edc", 1000);
+            if (round == 0) {
+                input(direct, 0).fill(ModFluids.chemical("ethylene"), 500);
+                input(direct, 1).fill(ModFluids.chemical("chlorine"), 500);
+                runBatch(direct, 130);
+                moveFluid(helper, direct, 0, column, 0, "crude_edc", 1000);
+            }
+            runBatch(rectifier, 140);
+        }
+        check(helper, amount(output(rectifier, 0), ModFluids.chemical("vinyl_chloride")) == 1900,
+            "Every paired pass must finish 950 mB of vinyl chloride");
+        check(helper, amount(output(quench, 2), ModFluids.chemical("high_pressure_steam")) == 800,
+            "Quenching must recover high pressure steam");
+        helper.succeed();
     }
 
     private static void drip(GameTestHelper helper) {

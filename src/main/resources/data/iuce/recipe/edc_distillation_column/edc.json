@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "edc_distillation_column",
+  "time": 100,
+  "energy": 28800,
+  "fluids": [
+    {
+      "fluid": "iuce:crude_edc",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:purified_edc",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "steam"
+  ]
+}

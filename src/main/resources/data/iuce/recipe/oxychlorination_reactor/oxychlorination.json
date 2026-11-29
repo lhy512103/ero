@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "oxychlorination_reactor",
+  "time": 140,
+  "energy": 49280,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:hydrogen_chloride",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:crude_edc",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 100
+    }
+  ],
+  "utilities": [
+    "air",
+    "cooling_water"
+  ]
+}

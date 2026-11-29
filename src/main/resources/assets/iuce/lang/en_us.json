@@ -1093,5 +1093,15 @@
   "block.iuce.rubber_baler": "Rubber Baler",
   "block.iuce.styrene_stirred_reactor": "Styrene Stirred Reactor",
   "block.iuce.styrene_suspension_reactor": "Styrene Suspension Reactor",
-  "block.iuce.vacuum_devolatilizer": "Vacuum Devolatilizer"
+  "block.iuce.vacuum_devolatilizer": "Vacuum Devolatilizer",
+  "fluid_type.iuce.crude_edc": "Crude EDC",
+  "fluid_type.iuce.purified_edc": "Purified EDC",
+  "fluid_type.iuce.hot_vcm": "Hot EDC Cracking Gas",
+  "fluid_type.iuce.crude_ethylene_vcm": "Crude VCM from Ethylene",
+  "block.iuce.edc_cracking_furnace": "EDC Cracking Furnace",
+  "block.iuce.edc_distillation_column": "EDC Purification Column",
+  "block.iuce.edc_quench_boiler": "EDC Quench Boiler",
+  "block.iuce.ethylene_chlorinator": "Direct Chlorination Reactor",
+  "block.iuce.oxychlorination_reactor": "Oxychlorination Reactor",
+  "block.iuce.vcm_rectifier": "VCM Rectification Column"
 }

@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "ethylene_chlorinator",
+  "time": 120,
+  "energy": 38400,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:chlorine",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:crude_edc",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

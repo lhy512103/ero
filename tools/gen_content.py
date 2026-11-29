@@ -215,6 +215,10 @@ from polymer_recipes import recipes as polymer_recipes
 for name, recipe in polymer_recipes():
     write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
 
+from vcm_recipes import recipes as vcm_recipes
+for name, recipe in vcm_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
 from plant_recipes import compile_plants
 for plant, batches in compile_plants(ROOT).items():
     write(MAIN + "iuce/plants/batches/" + plant + ".json", batches)

@@ -30,6 +30,12 @@
         ['dewatering_extruder', 0, 1, 'rotor', '85B6C6'],
         ['rubber_baler', 0, 0, 'press', 'C58A64'],
         ['pentane_separator', 1, 2, 'column', 'D4BE88'],
+        ['ethylene_chlorinator', 2, 1, 'agitator', 'B2C995'],
+        ['oxychlorination_reactor', 2, 2, 'bed', 'D7B98D'],
+        ['edc_distillation_column', 1, 1, 'column', 'CDDAA8'],
+        ['edc_cracking_furnace', 1, 1, 'coil', 'DE916A'],
+        ['edc_quench_boiler', 2, 3, 'exchanger', '99B2CA'],
+        ['vcm_rectifier', 1, 1, 'column', 'C6B6D3'],
     ];
     const ITEMS = [
         ['pe_cable_initiator', 'initiator', 'E1A973'],
