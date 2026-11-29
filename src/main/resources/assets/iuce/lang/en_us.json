@@ -1200,5 +1200,18 @@
   "gui.iuce.clock.melody.0": "Bell",
   "gui.iuce.clock.melody.1": "Quarter Chime",
   "gui.iuce.clock.melody.2": "Carillon",
-  "gui.iuce.clock.melody_hint": "Click to change the score on the inserted roll."
+  "gui.iuce.clock.melody_hint": "Click to change the score on the inserted roll.",
+  "block.iuce.me_coupler": "ME Coupler",
+  "gui.iuce.me.link.0": "Applied Energistics absent",
+  "gui.iuce.me.link.1": "ME link offline",
+  "gui.iuce.me.link.2": "ME link online",
+  "gui.iuce.me.link.3": "Transfer buffered",
+  "gui.iuce.me.target.none": "No terminal attached",
+  "gui.iuce.me.target.item_in": "ME → item hatch",
+  "gui.iuce.me.target.item_out": "Item hatch → ME",
+  "gui.iuce.me.target.fluid_in": "ME → fluid hatch",
+  "gui.iuce.me.target.fluid_out": "Fluid hatch → ME",
+  "gui.iuce.me.target.hub": "Send to factory hub",
+  "gui.iuce.me.target.order": "Supply daily order",
+  "gui.iuce.me.sample": "Input sample or filled fluid container"
 }

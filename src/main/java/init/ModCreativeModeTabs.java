@@ -99,6 +99,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.SILO_TOWER,
         ModBlockItems.TANK_FARM,
         ModBlockItems.ASTRONOMICAL_CLOCK_TOWER,
+        ModBlockItems.ME_COUPLER,
         ModBlockItems.CLOCK_MASONRY, ModBlockItems.CLOCK_BRASS, ModBlockItems.CLOCK_GLASS,
         ModItems.MUSIC_ROLL,
         ModBlockItems.ORDER_BOARD,

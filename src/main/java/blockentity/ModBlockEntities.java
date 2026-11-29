@@ -103,6 +103,8 @@ public class ModBlockEntities {
             new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get())
         );
 
+    public static final Supplier<BlockEntityType<MeCouplerBlockEntity>> ME_COUPLER = BLOCK_ENTITIES.register("me_coupler",
+        () -> new BlockEntityType<>(MeCouplerBlockEntity::new, false, ModBlocks.ME_COUPLER.get()));
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE = BLOCK_ENTITIES.register("crate",
         () -> new BlockEntityType<>(CrateBlockEntity::new, false, ModBlocks.CRATE.get(), ModBlocks.PACKING_CRATE.get()));
     public static final Supplier<BlockEntityType<OrderBoardBlockEntity>> ORDER_BOARD =

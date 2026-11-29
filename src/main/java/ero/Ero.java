@@ -35,6 +35,9 @@ public class Ero {
 
         // 注册能量能力
         modEventBus.addListener(EUCapabilityRegistry::registerAll);
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            modEventBus.addListener(compat.ae2.Ae2Connection::registerCapabilities);
+        }
 
 
         // 初始化性能监控系统

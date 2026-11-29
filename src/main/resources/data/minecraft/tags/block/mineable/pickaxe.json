@@ -139,6 +139,7 @@
     "iuce:crate",
     "iuce:packing_crate",
     "iuce:astronomical_clock_tower",
+    "iuce:me_coupler",
     "iuce:clock_masonry",
     "iuce:clock_brass",
     "iuce:clock_glass",

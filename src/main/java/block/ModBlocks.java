@@ -203,6 +203,7 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> TANK_FARM = BLOCKS.registerBlock("tank_farm", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<ClockTowerBlock> ASTRONOMICAL_CLOCK_TOWER =
         BLOCKS.registerBlock("astronomical_clock_tower", ClockTowerBlock::new, machineProperties());
+    public static final DeferredBlock<MeCouplerBlock> ME_COUPLER = BLOCKS.registerBlock("me_coupler", MeCouplerBlock::new, machineProperties());
     public static final DeferredBlock<Block> CLOCK_MASONRY = BLOCKS.registerBlock("clock_masonry", Block::new, metalBlockProperties());
     public static final DeferredBlock<Block> CLOCK_BRASS = BLOCKS.registerBlock("clock_brass", Block::new, metalBlockProperties());
     public static final DeferredBlock<Block> CLOCK_GLASS = BLOCKS.registerBlock("clock_glass", Block::new,

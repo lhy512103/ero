@@ -104,5 +104,30 @@
         save(g, 'gui/machine/schematic/astronomical_clock_tower.png');
     }
 
-    window.IUCELandmarks = {crate, clock};
+    function meCoupler() {
+        const {G, save} = window.IUCEGui;
+        const violet = [137, 116, 199], light = [180, 239, 231];
+        A.save(A.paint(g => {
+            A.casing(g, 514);
+            A.recess(g, 2, 2, 13, 13, indigo);
+            g.rect(5, 3, 10, 12, rib);
+            g.rect(3, 5, 12, 10, rib);
+            g.rect(5, 5, 10, 10, shadow);
+            g.rect(6, 6, 9, 9, violet);
+            g.rect(7, 7, 8, 8, light);
+            for (const [x, y] of [[3, 3], [12, 3], [3, 12], [12, 12]]) g.px(x, y, amber);
+        }), 'block/me_coupler.png');
+        const g = new G(176, 53);
+        g.rect(6, 3, 169, 50, shadow); g.rect(7, 4, 168, 49, rib);
+        g.rect(8, 5, 167, 48, indigo); g.rect(59, 7, 165, 46, [20, 36, 41]);
+        for (let y = 9; y < 45; y += 3) g.rect(61, y, 163, y, [24, 44, 49]);
+        g.rect(17, 20, 54, 47, rib); g.rect(18, 21, 53, 46, shadow);
+        g.rect(22, 23, 49, 44, violet); g.rect(23, 24, 48, 43, indigo);
+        g.rect(44, 34, 62, 35, amber); g.rect(27, 25, 46, 45, shadow);
+        g.rect(70, 38, 142, 42, [40, 66, 71]);
+        for (let x = 75; x < 140; x += 11) g.rect(x, 39, x + 2, 41, rib);
+        save(g, 'gui/machine/schematic/me_coupler.png');
+    }
+
+    window.IUCELandmarks = {crate, clock, meCoupler};
 })();

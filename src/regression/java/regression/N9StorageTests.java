@@ -42,6 +42,9 @@ final class N9StorageTests {
             tx.commit();
         }
         checkSaved(helper, controller);
+        if (height == 65 && net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            MeCouplerTest.checkBulkStorage(helper, controller, amount);
+        }
         var part = PlantStructure.cells(controller.getBlockPos(), Direction.NORTH, controller.getBlockState()).getFirst().pos();
         level.setBlockAndUpdate(part, Blocks.AIR.defaultBlockState());
         controller.markStructureDirty();

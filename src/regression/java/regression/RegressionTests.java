@@ -78,6 +78,15 @@ public final class RegressionTests {
         N9StorageTests.register(TESTS);
         TESTS.put("n10_packing_crate", PackingCrateTest::run);
         TESTS.put("n10_clock_tower", ClockTowerTest::run);
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) TESTS.put("n10_me_coupler", MeCouplerTest::run);
+        else TESTS.put("n10_me_coupler", helper -> {
+            var pos = new net.minecraft.core.BlockPos(3, 2, 2);
+            helper.setBlock(pos, block.ModBlocks.ME_COUPLER.get());
+            var coupler = helper.getBlockEntity(pos, blockentity.MeCouplerBlockEntity.class);
+            helper.assertTrue(coupler.connection() == null && coupler.targetKind() == blockentity.MeCouplerBlockEntity.Target.NONE,
+                "The optional terminal must load without AE2 classes");
+            helper.succeed();
+        });
     }
     public static void register(IEventBus bus) {
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");
@@ -87,7 +96,12 @@ public final class RegressionTests {
             var environment = event.registerEnvironment(id("regression"));
             TESTS.forEach((name, function) -> event.registerTest(id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, id(name)),
-                new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"), (name.equals("stress_logistics_2000") || name.equals("factory_benchmark")) ? 100000 : 100, 0, true))));
+                new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"),
+                    switch (name) {
+                        case "stress_logistics_2000", "factory_benchmark" -> 100000;
+                        case "n10_me_coupler" -> 200;
+                        default -> 100;
+                    }, 0, true))));
         });
     }
     /** Tests that build a full-size multiblock and need a 24x12x24 arena. */

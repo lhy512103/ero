@@ -1,5 +1,6 @@
 package regression;
 
+import block.ModBlocks;
 import client.gui.ProcessMachineScreen;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachineMenu.Page;
@@ -27,7 +28,8 @@ public final class MachineShots {
     private MachineShots() {}
 
     private static final boolean PACKING_ONLY = "machines:packing".equals(System.getProperty("iuce.guideShots"));
-    private static final List<String> MACHINES = PACKING_ONLY ? List.of("case_packer", "palletizer") : List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
+    private static final boolean ME_ONLY = "machines:me".equals(System.getProperty("iuce.guideShots"));
+    private static final List<String> MACHINES = ME_ONLY ? List.of() : PACKING_ONLY ? List.of("case_packer", "palletizer") : List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
         "smokehouse", "film_winder", "haul_off_cutter", "cnc_machining_center", "polymerization_reactor",
         "distillation_column", "lime_kiln", "fermenter", "additive_reactor", "catalyst_prep_tank", "dehydration_reactor",
         "depolymerization_reactor", "oligomerization_reactor", "vcm_converter", "neutralizer", "acetylene_generator",
@@ -39,7 +41,7 @@ public final class MachineShots {
         "compounding_extruder", "dehumidifying_dryer", "high_speed_mixer", "injection_molder", "plastic_granulator",
         "rubber_mixer");
     /** The older machines, opened from their own block; one screenshot each, as they have no tabs. */
-    private static final List<String> OLD = PACKING_ONLY ? List.of("factory_hub", "order_board", "packing_crate") : List.of("macerator", "compressor", "extractor", "metal_former",
+    private static final List<String> OLD = ME_ONLY ? List.of("me_coupler") : PACKING_ONLY ? List.of("factory_hub", "order_board", "packing_crate") : List.of("macerator", "compressor", "extractor", "metal_former",
         "electric_furnace", "induction_furnace", "generator", "batbox", "ore_washer", "electrolyzer", "planter",
         "industrial_workbench", "crate", "factory_hub");
     private static final int PER_MACHINE = 100, OPEN = 10, FIRST_PAGE = 40, PER_PAGE = 10;
@@ -157,6 +159,13 @@ public final class MachineShots {
             if (PACKING_ONLY && entity instanceof blockentity.OrderBoardBlockEntity board) {
                 board.setOwner(player.getUUID());
                 factory.FactoryData.get(player.level()).setStars(player.getUUID(), 2);
+            }
+            if (ME_ONLY && entity instanceof blockentity.MeCouplerBlockEntity coupler) {
+                var level = player.level();
+                level.setBlockAndUpdate(pos.relative(coupler.face()), ModBlocks.FLUID_INPUT_HATCH.get().defaultBlockState());
+                var power = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse("ae2:creative_energy_cell"));
+                level.setBlockAndUpdate(pos.below(), power.defaultBlockState());
+                coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.WATER_BUCKET), 1);
             }
             if (entity instanceof blockentity.EnergyDisplay provider && provider.getEnergyStorage() instanceof energy.EUEnergyStorageImpl storage) {
                 storage.setEnergy(storage.getMaxEnergyStored() * 3 / 4);

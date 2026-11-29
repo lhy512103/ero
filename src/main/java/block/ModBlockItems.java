@@ -139,6 +139,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
     public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);
     public static final DeferredItem<BlockItem> ASTRONOMICAL_CLOCK_TOWER = registerBlockItem(ModBlocks.ASTRONOMICAL_CLOCK_TOWER);
+    public static final DeferredItem<BlockItem> ME_COUPLER = registerBlockItem(ModBlocks.ME_COUPLER);
     public static final DeferredItem<BlockItem> CLOCK_MASONRY = registerBlockItem(ModBlocks.CLOCK_MASONRY);
     public static final DeferredItem<BlockItem> CLOCK_BRASS = registerBlockItem(ModBlocks.CLOCK_BRASS);
     public static final DeferredItem<BlockItem> CLOCK_GLASS = registerBlockItem(ModBlocks.CLOCK_GLASS);

@@ -1200,5 +1200,18 @@
   "gui.iuce.clock.melody.0": "单声钟",
   "gui.iuce.clock.melody.1": "四音钟",
   "gui.iuce.clock.melody.2": "钟琴",
-  "gui.iuce.clock.melody_hint": "点击可更改已插入乐谱卷的曲目。"
+  "gui.iuce.clock.melody_hint": "点击可更改已插入乐谱卷的曲目。",
+  "block.iuce.me_coupler": "ME 耦合器",
+  "gui.iuce.me.link.0": "未安装应用能源",
+  "gui.iuce.me.link.1": "ME 网络离线",
+  "gui.iuce.me.link.2": "ME 网络已连接",
+  "gui.iuce.me.link.3": "等待释放缓冲库存",
+  "gui.iuce.me.target.none": "未连接终端",
+  "gui.iuce.me.target.item_in": "ME → 物品输入仓",
+  "gui.iuce.me.target.item_out": "物品输出仓 → ME",
+  "gui.iuce.me.target.fluid_in": "ME → 流体输入仓",
+  "gui.iuce.me.target.fluid_out": "流体输出仓 → ME",
+  "gui.iuce.me.target.hub": "供给工厂中枢",
+  "gui.iuce.me.target.order": "供给每日订单",
+  "gui.iuce.me.sample": "输入样品或装有流体的容器"
 }
