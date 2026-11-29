@@ -171,6 +171,22 @@
       ]
     },
     {
+      "id": "cracking_furnace",
+      "name_en": "Steam Cracking Furnace",
+      "name_zh": "蒸汽裂解炉",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [8000, 8000],
+      "fluids_out": [8000]
+    },
+    {
       "id": "carbon_black_reactor",
       "name_en": "Carbon Black Reactor",
       "name_zh": "炭黑反应炉",

@@ -242,6 +242,7 @@
 233. Added: A formed Atmospheric Distillation Tower now shows an assembled 3D model, with its own column, platforms and heater at each tower height.
 234. Added: Twenty-five petrochemical fluids for the upcoming ethylene cracking line: a separate cracked gas and four fractionation-bottoms cut per feedstock (naphtha, ethane, propane), plus the shared downstream cuts propylene, mixed butanes, pyrolysis gasoline, pyrolysis fuel oil, butadiene, raffinate butanes, benzene, toluene, xylene and styrene.
 235. Fixed: A formed large machine no longer loses its model at some camera angles or distances, where its real geometry overhung the fixed render bounds used for culling.
+236. Added: An HV Steam Cracking Furnace with animated controls and separate cracked gas outputs for naphtha, ethane, and propane.
 
 ### 中文
 
@@ -481,3 +482,4 @@
 233. 新增：常压蒸馏塔成型后显示整机 3D 模型，每种塔高各有一套塔身、平台和加热炉。
 234. 新增：乘烯裂解产线即将用到的 25 种新流体：石脑油、乙烷、丙烷三种原料各自的裂解气和四段精馏釜液，加上共用的丙烯、混合碳四、裂解汽油、裂解燃料油、丁二烯、抽余碳四、苯、甲苯、二甲苯和苯乙烯。
 235. 修复：大型机器成型后的整机模型不再在某些视角或距离下消失，此前它的真实几何会探出用于裁剪判断的固定渲染范围。
+236. 新增：带动态工艺界面的 HV 蒸汽裂解炉，分别产出石脑油、乙烷与丙烷裂解气。

@@ -1238,9 +1238,72 @@
         return g;
     }
 
+    const CRACKING_TUBE = [49, 42, 35, 28, 21, 14, 7, 0];
+    function crackingCoil(g, colour) {
+        for (let i = 0; i < CRACKING_TUBE.length; i++) {
+            const x = CRACKING_TUBE[i] + 1;
+            for (let y = 2; y <= 17; y++) g.px(x, y, colour(x, y));
+            if (i == 0) continue;
+            const y = i % 2 ? 17 : 2;
+            for (let k = 1; k < 7; k++) g.px(x + k, y, colour(x + k, y));
+        }
+    }
+
+    function crackingBack() {
+        const c = panelCanvas(), { g, R, P, body } = c, { h, v } = pipes(R);
+        drums(c, 17, 47); drums(c, 147, 163);
+        h(46, 63, 38); h(46, 65, 67); h(118, 146, 42);
+        v(91, 16, 30);
+        body(60, 29, 121, 70, [118, 124, 131], [201, 205, 210], [61, 68, 78]);
+        body(64, 22, 117, 31);
+        for (let x = 68; x < 115; x += 6) R(x, 25, x + 3, 27, METAL_D);
+        body(62, 70, 70, 74); body(111, 70, 119, 74);
+
+        const chamber = new G(52, 28);
+        for (let y = 0; y < 28; y++) {
+            for (let x = 0; x < 52; x++) {
+                const seam = y % 5 === 0 || (x + Math.floor(y / 5) * 4) % 8 === 0;
+                chamber.px(x, y, seam ? [53, 37, 38] : [84 - y, 56 - Math.floor(y / 2), 48]);
+            }
+        }
+        crackingCoil(chamber, (_, y) => y % 2 ? [166, 155, 146] : [138, 129, 123]);
+        for (let x = 3; x < 50; x += 8) chamber.rect(x, 24, x + 3, 26, COPPER[1]);
+        cutaway(c, 65, 37, 116, 64, chamber);
+        for (const [x, y] of [[62, 32], [119, 32], [62, 68], [119, 68]]) P(x, y, METAL_L);
+        R(20, 22, 29, 22, [193, 155, 86]); R(35, 22, 44, 22, COPPER[2]); R(150, 22, 159, 22, [134, 161, 179]);
+        return g;
+    }
+
+    function crackingHeat() {
+        const g = new G(52, 28);
+        crackingCoil(g, (x, y) => mix(HOT[1], HOT[3], (x + 17 - y) / 67));
+        return g;
+    }
+
+    function crackingFlames(frame) {
+        const g = new G(52, 28);
+        for (let x = 4; x <= 46; x += 8) {
+            const height = 3 + (frame + x * 3) % 4;
+            for (let row = 0; row < height; row++) {
+                g.px(x + (row > 2 ? (frame % 2 ? 1 : -1) : 0), 24 - row, HOT[row > 1 ? 1 : 3]);
+                if (row < 2) g.px(x - 1, 24 - row, HOT[1]);
+            }
+        }
+        return g;
+    }
+
+    function paintCrackingFurnace() {
+        const root = 'gui/process/schematic/cracking_furnace';
+        return [
+            save(crackingBack(), root + '.png'),
+            save(sheet([crackingHeat(), ...rowsOf(6, crackingFlames)]), root + '_progress.png'),
+        ].join(', ');
+    }
+
     function paintSchematics() {
         const S = 'gui/process/schematic/';
         return [
+            paintCrackingFurnace(),
             save(extruderBack(), S + 'single_screw_extruder.png'),
             save(sheet([extruderMelt(), ...rowsOf(6, extruderScrew)]), S + 'single_screw_extruder_progress.png'),
             save(coolingBack(), S + 'cooling_tank.png'),
@@ -1294,7 +1357,7 @@
     }
 
     window.IUCEGui = {
-        G, PARTS, PROGRESS, paintAll, paintSchematics,
+        G, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace,
         // for machine_screens.js, which paints the older machines' screens with the same parts
         parts: { save, sheet, rowsOf, panelCanvas, cutaway, drums, pipes, discAt, seg, roller,
             VD, VS, VL, METAL, METAL_L, METAL_D, HOLE, PELLET },

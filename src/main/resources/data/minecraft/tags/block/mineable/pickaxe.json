@@ -195,6 +195,7 @@
     "iuce:fired_heater",
     "iuce:carbon_black_reactor",
     "iuce:delayed_coker",
-    "iuce:vacuum_column"
+    "iuce:vacuum_column",
+    "iuce:cracking_furnace"
   ]
 }

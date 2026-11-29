@@ -123,6 +123,9 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     }
 
     private static final Map<String, ProcessSchematic> ALL = index(List.of(
+        new ProcessSchematic("cracking_furnace", 8, List.of(), List.of(), null, null,
+            List.of(new Box(19, 24, 12, 46), new Box(34, 24, 12, 46), new Box(149, 24, 12, 46)),
+            new Pos(65, 37), 52, 28, Mode.RIGHT, 6, false),
         // pellets drop through the hopper into the barrel, the core wire comes down into the die, the product leaves on the right
         new ProcessSchematic("single_screw_extruder", 8,
             List.of(new Pos(32, 20), new Pos(122, 20)), List.of(new Pos(150, 47)), new Pos(122, 47), null,

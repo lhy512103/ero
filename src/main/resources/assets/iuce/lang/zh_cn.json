@@ -928,5 +928,6 @@
   "block.iuce.fired_heater": "加热炉",
   "block.iuce.carbon_black_reactor": "炭黑反应炉",
   "block.iuce.delayed_coker": "延迟焦化",
-  "block.iuce.vacuum_column": "减压塔"
+  "block.iuce.vacuum_column": "减压塔",
+  "block.iuce.cracking_furnace": "蒸汽裂解炉"
 }

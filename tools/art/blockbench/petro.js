@@ -453,6 +453,34 @@
         return 'gas power: 2 textures';
     }
 
+    function crackingFront(g, frame, active) {
+        A.casing(g, 147);
+        const brick = [83, 55, 48], firebox = [42, 30, 31];
+        A.pipeH(g, 2, 12, 2);
+        g.px(3, 2, [108, 177, 212]); g.px(12, 2, [206, 183, 137]);
+        A.recess(g, 2, 4, 13, 12, firebox);
+        g.rect(3, 5, 12, 11, brick);
+        for (let y = 5; y <= 11; y++) {
+            for (let x = 3 + (y % 2) * 2; x <= 12; x += 4) g.px(x, y, dark(brick, 0.28));
+        }
+        for (let x = 4; x <= 11; x += 2) {
+            for (let y = 5; y <= 9; y++) {
+                g.px(x, y, active ? HOT[(frame + x + y) % 2 + 1] : STEEL[2]);
+            }
+            g.px(x + 1, x % 4 === 0 ? 9 : 5, active ? HOT[2] : STEEL[3]);
+            g.px(x, 11, active ? HOT[frame % 2 + 1] : firebox);
+        }
+        g.rect(3, 13, 10, 13, COPPER[1]); g.px(3, 13, COPPER[2]);
+        A.lamp(g, 12, 13, active);
+    }
+
+    function crackingFurnace() {
+        const path = 'block/machine/process/cracking_furnace_front';
+        A.save(A.paint(g => crackingFront(g, 0, false)), path + '.png');
+        A.save(A.paint((g, frame) => crackingFront(g, frame, true), 8), path + '_active.png', 3);
+        return 'cracking furnace: 2 textures';
+    }
+
     function all() {
         const idle = A.paint(g => retortFront(g, 0, false));
         const active = A.paint((g, f) => retortFront(g, f, true), 8);
@@ -465,12 +493,13 @@
         refinery();
         residue();
         gasPower();
-        return 'petro: 24 textures';
+        crackingFurnace();
+        return 'petro: 26 textures';
     }
 
     window.IUCEPetro = { retortFront, oilShale, spentShale, separatorFront, separator, gasUnitFront, gasUnit,
                          desalterFront, heaterFront, atmColumnFront, refinery,
                          vacuumFront, cokerFront, carbonBlackFront, petroleumCoke, carbonBlack, residue,
-                         gasPowerFront, gasPower, all };
+                         gasPowerFront, gasPower, crackingFurnace, all };
     return 'petro loaded';
 })();

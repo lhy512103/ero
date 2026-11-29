@@ -928,5 +928,6 @@
   "block.iuce.fired_heater": "Fired Heater",
   "block.iuce.carbon_black_reactor": "Carbon Black Reactor",
   "block.iuce.delayed_coker": "Delayed Coker",
-  "block.iuce.vacuum_column": "Vacuum Column"
+  "block.iuce.vacuum_column": "Vacuum Column",
+  "block.iuce.cracking_furnace": "Steam Cracking Furnace"
 }

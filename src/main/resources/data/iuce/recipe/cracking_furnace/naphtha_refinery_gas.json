@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "cracking_furnace",
+  "time": 100,
+  "energy": 25600,
+  "fluids": [
+    {
+      "fluid": "iuce:naphtha",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:refinery_gas",
+      "amount": 100
+    }
+  ],
+  "utilities": [
+    "steam"
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:naphtha_cracked_gas",
+      "amount": 1000
+    }
+  ]
+}
