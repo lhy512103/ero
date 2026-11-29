@@ -99,6 +99,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.SILO_TOWER,
         ModBlockItems.TANK_FARM,
         ModBlockItems.ORDER_BOARD,
+        ModBlockItems.PACKING_CRATE,
         ModBlockItems.CHLOR_ALKALI_VCM_COMPLEX,
         ModBlockItems.MAIN_FEED_SEGMENT,
         ModBlockItems.MELTING_SEGMENT,

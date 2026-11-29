@@ -1182,5 +1182,7 @@
   "gui.iuce.bulk_storage.gas": "球罐 %s",
   "gui.iuce.bulk_storage.liquid": "立罐 %s",
   "gui.iuce.bulk_storage.items": "%s / %s 件",
-  "gui.iuce.bulk_storage.fluid": "%s / %s mB"
+  "gui.iuce.bulk_storage.fluid": "%s / %s mB",
+  "block.iuce.packing_crate": "打包箱",
+  "message.iuce.packing_crate.packed": "已打包容器库存。"
 }

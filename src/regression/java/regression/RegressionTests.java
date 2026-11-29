@@ -76,6 +76,7 @@ public final class RegressionTests {
         N6Tests.register(TESTS);
         N7Tests.register(TESTS);
         N9StorageTests.register(TESTS);
+        TESTS.put("n10_packing_crate", PackingCrateTest::run);
     }
     public static void register(IEventBus bus) {
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");

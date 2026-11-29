@@ -112,7 +112,7 @@ TERMINAL = set(STATION.values()) | {
     "mulch_film_pe", "mulch_film_pla", "mulched_farmland", "waste_film", "drip_pipe",
     "fluid_pipe", "bronze_fluid_pipe", "conveyor_ii", "logistics_port_ii", "bulk_silo", "gas_tank",
     "conveyor_iii", "logistics_port_iii", "builder_ii",
-    "order_board", "waste_packaging", "silo_tower", "tank_farm",
+    "order_board", "waste_packaging", "silo_tower", "tank_farm", "packing_crate",
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
@@ -160,6 +160,7 @@ items = set(re.findall(r'register(?:Simple)?Item\(\s*"([a-z0-9_]+)"', java("item
 blocks = set(re.findall(r'register(?:Simple)?Block\(\s*"([a-z0-9_]+)"', java("block/ModBlocks.java")))
 block_item_source = java("block/ModBlockItems.java")
 block_items = {name.lower() for name in re.findall(r"registerBlockItem\(ModBlocks\.([A-Z0-9_]+)\)", block_item_source)}
+block_items.update(re.findall(r'BLOCK_ITEMS\.registerItem\(\s*"([a-z0-9_]+)"', block_item_source))
 block_items |= set(re.findall(r'register(?:Block|Controller)Item\("([a-z0-9_]+)"', block_item_source))
 block_items &= blocks
 all_items = items | block_items

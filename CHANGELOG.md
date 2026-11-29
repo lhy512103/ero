@@ -261,6 +261,7 @@
 252. Added: Earn a third factory star by supplying eight packed products, including two plastics, for eight consecutive minutes.
 253. Added: Daily orders award factory points and return waste packaging on plastic orders.
 254. Added: Expandable silo towers hold bulk items, and tank farms store gases and liquids in four vessels.
+255. Added: Packing crates move the contents of a chest or barrel and preserve each inventory slot when placed.
 
 ### 中文
 
@@ -519,3 +520,4 @@
 252. 新增：连续八分钟供应八种装箱制品且包含至少两种塑料制品，即可获得工厂三星。
 253. 新增：每日订单奖励工厂点数，塑料订单交付后退回废旧包装。
 254. 新增：可扩建筒仓塔存放大宗物品，罐区通过四个罐位存放气体和液体。
+255. 新增：打包箱可搬运单个箱子或木桶的库存，放置后保留原有格位。

@@ -77,6 +77,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<ToyBrickBlock> TOY_BRICK = BLOCKS.registerBlock("toy_brick", ToyBrickBlock::new, () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<CrateBlock> CRATE = BLOCKS.registerBlock("crate", CrateBlock::new, metalBlockProperties());
+    public static final DeferredBlock<CrateBlock> PACKING_CRATE = BLOCKS.registerBlock("packing_crate", CrateBlock::new, metalBlockProperties());
     public static final DeferredBlock<Block> ROCK_SALT_ORE = BLOCKS.registerSimpleBlock("rock_salt_ore", oreProperties());
     public static final DeferredBlock<Block> LIMESTONE = BLOCKS.registerSimpleBlock("limestone", softStoneProperties());
     public static final DeferredBlock<Block> OIL_SHALE = BLOCKS.registerSimpleBlock("oil_shale", softStoneProperties());

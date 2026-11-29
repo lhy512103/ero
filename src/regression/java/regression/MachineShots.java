@@ -39,7 +39,7 @@ public final class MachineShots {
         "compounding_extruder", "dehumidifying_dryer", "high_speed_mixer", "injection_molder", "plastic_granulator",
         "rubber_mixer");
     /** The older machines, opened from their own block; one screenshot each, as they have no tabs. */
-    private static final List<String> OLD = PACKING_ONLY ? List.of("factory_hub", "order_board") : List.of("macerator", "compressor", "extractor", "metal_former",
+    private static final List<String> OLD = PACKING_ONLY ? List.of("factory_hub", "order_board", "packing_crate") : List.of("macerator", "compressor", "extractor", "metal_former",
         "electric_furnace", "induction_furnace", "generator", "batbox", "ore_washer", "electrolyzer", "planter",
         "industrial_workbench", "crate", "factory_hub");
     private static final int PER_MACHINE = 100, OPEN = 10, FIRST_PAGE = 40, PER_PAGE = 10;
@@ -165,7 +165,8 @@ public final class MachineShots {
         if (phase == OPEN) server.execute(() -> {
             var player = server.getPlayerList().getPlayer(uuid);
             if (player != null && placed != null && player.level().getBlockEntity(placed) instanceof net.minecraft.world.MenuProvider provider) {
-                player.openMenu(provider, placed);
+                if (provider instanceof blockentity.CrateBlockEntity) player.openMenu(provider);
+                else player.openMenu(provider, placed);
             }
         });
         if (phase == FIRST_PAGE + PER_PAGE - 2 && minecraft.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {

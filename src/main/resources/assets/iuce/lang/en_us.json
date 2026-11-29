@@ -1182,5 +1182,7 @@
   "gui.iuce.bulk_storage.gas": "Gas vessel %s",
   "gui.iuce.bulk_storage.liquid": "Liquid tank %s",
   "gui.iuce.bulk_storage.items": "%s / %s items",
-  "gui.iuce.bulk_storage.fluid": "%s / %s mB"
+  "gui.iuce.bulk_storage.fluid": "%s / %s mB",
+  "block.iuce.packing_crate": "Packing Crate",
+  "message.iuce.packing_crate.packed": "Packed container contents."
 }

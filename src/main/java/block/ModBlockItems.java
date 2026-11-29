@@ -105,6 +105,8 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> BOILER = registerBlockItem(ModBlocks.BOILER);
     public static final DeferredItem<BlockItem> TOY_BRICK = registerBlockItem(ModBlocks.TOY_BRICK);
     public static final DeferredItem<BlockItem> CRATE = registerBlockItem(ModBlocks.CRATE);
+    public static final DeferredItem<item.PackingCrateItem> PACKING_CRATE = BLOCK_ITEMS.registerItem("packing_crate",
+        props -> new item.PackingCrateItem(ModBlocks.PACKING_CRATE.get(), props.stacksTo(1).useBlockDescriptionPrefix()));
     public static final DeferredItem<BlockItem> ORDER_BOARD = registerBlockItem(ModBlocks.ORDER_BOARD);
     public static final DeferredItem<BlockItem> ROCK_SALT_ORE = registerBlockItem(ModBlocks.ROCK_SALT_ORE);
     public static final DeferredItem<BlockItem> LIMESTONE = registerBlockItem(ModBlocks.LIMESTONE);

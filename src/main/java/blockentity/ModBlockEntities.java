@@ -103,7 +103,8 @@ public class ModBlockEntities {
             new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get())
         );
 
-    public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE = BLOCK_ENTITIES.register("crate", () -> new BlockEntityType<>(CrateBlockEntity::new, false, ModBlocks.CRATE.get()));
+    public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE = BLOCK_ENTITIES.register("crate",
+        () -> new BlockEntityType<>(CrateBlockEntity::new, false, ModBlocks.CRATE.get(), ModBlocks.PACKING_CRATE.get()));
     public static final Supplier<BlockEntityType<OrderBoardBlockEntity>> ORDER_BOARD =
         BLOCK_ENTITIES.register("order_board", () -> new BlockEntityType<>(OrderBoardBlockEntity::new, false, ModBlocks.ORDER_BOARD.get()));
     public static final Supplier<BlockEntityType<DripPipeBlockEntity>> DRIP_PIPE = BLOCK_ENTITIES.register("drip_pipe", () -> new BlockEntityType<>(DripPipeBlockEntity::new,false,ModBlocks.DRIP_PIPE.get()));

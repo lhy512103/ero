@@ -1,0 +1,12 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:hdpe_blow_molding_pellet",
+    "iuce:hdpe_blow_molding_pellet",
+    "iuce:hdpe_blow_molding_pellet",
+    "iuce:hdpe_blow_molding_pellet",
+    "iuce:steel_plate",
+    "iuce:reinforced_rubber_belt"
+  ],
+  "result": {"id": "iuce:packing_crate", "count": 1}
+}

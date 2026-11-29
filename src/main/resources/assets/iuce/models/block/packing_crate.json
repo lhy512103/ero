@@ -1,0 +1,9 @@
+{
+  "parent": "iuce:block/crate",
+  "textures": {
+    "side": "iuce:block/packing_crate",
+    "top": "iuce:block/packing_crate_top",
+    "inner": "iuce:block/packing_crate_inner",
+    "particle": "#side"
+  }
+}
