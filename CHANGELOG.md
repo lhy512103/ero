@@ -252,6 +252,7 @@
 243. Added: Tubular, slurry, and gas-phase polyethylene lines produce seven grades, with existing bio-based pellets converted to HDPE injection grade.
 244. Added: Polypropylene, polystyrene, and styrene-butadiene rubber production lines have dedicated animated machinery.
 245. Added: The ethylene-to-VCM line recycles hydrogen chloride and recovers steam during quenching.
+246. Added: Integrated polymer and chlor-alkali plants use route cards and a 30-second changeover.
 
 ### 中文
 
@@ -501,3 +502,4 @@
 243. 新增：管式、淤浆和气相聚乙烯产线共生产七个牌号，原生物基颗粒转为 HDPE 注塑级。
 244. 新增：聚丙烯、聚苯乙烯和丁苯橡胶产线配有动态工艺设备。
 245. 新增：乙烯法氯乙烯产线可循环利用氯化氢，并在急冷时回收蒸汽。
+246. 新增：聚烯烃与氯碱联合装置支持工艺卡切换，换线需空载 30 秒。

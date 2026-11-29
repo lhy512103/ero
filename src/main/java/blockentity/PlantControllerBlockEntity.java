@@ -13,6 +13,8 @@ import item.MoldItem;
 import machine.utility.Utility;
 import machine.utility.UtilityConsumer;
 import machine.utility.UtilityNetwork;
+import machine.process.ProcessCards;
+import multiblock.PlantBatch;
 import multiblock.MultiblockManager;
 import multiblock.PlantStructure;
 import multiblock.ProcessChain;
@@ -55,6 +57,9 @@ import java.util.Map;
  */
 public class PlantControllerBlockEntity extends BlockEntity implements machine.utility.UtilitySupplier, UtilityConsumer {
     private String batchId="", stageStatus="";
+    private static final int CHANGEOVER_TICKS = 30 * 20;
+    private String routeBatch = "";
+    private int changeover;
     private int operations, burnTicks;
     /** True while the pumpjack runs a paid stroke; drives the nodding beam. Not saved: the next tick sets it again. */
     private boolean pumping;
@@ -140,6 +145,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean isBlocked() { return blocked || stageStatus.equals("message.iuce.plant.batch_stalled"); }
     public boolean isStarved() { return starved || stageStatus.equals("message.iuce.plant.starved"); }
     public boolean isWaitingForUtilities() { return stageStatus.equals("message.iuce.plant.waiting_utilities"); }
+    public boolean isWaitingForRoute() { return stageStatus.equals("message.iuce.plant.choose_route"); }
+    public int changeoverTicks() { return changeover; }
     public void markStructureDirty() { structureDirty = true; }
 
     /** Changes target length while immediately restoring visibility of all parts of the previous length. */
@@ -602,13 +609,23 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private void industrialTick(ServerLevel server) {
         if(getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get())) { generatePower(server);return; }
         if(isPumpjack()) { pump(server);return; }
-        if(batchId.isEmpty() && idleTicks++%10!=0)return;
-        var ports=new multiblock.PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),inventories(service),tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
-        var recipes=multiblock.PlantBatch.all(industrial());
-        multiblock.PlantBatch selected=null;
+        String industrial = industrial();
+        boolean routed = PlantBatch.ROUTED_PLANTS.contains(industrial);
+        if (!routed && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        var recipes = PlantBatch.all(industrial);
+        List<ItemStacksResourceHandler> maintenance = inventories(service);
+        PlantBatch route = null;
+        if (routed) {
+            route = route(maintenance, recipes);
+            if (!routeReady(server, route)) return;
+            if (batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        }
+        var ports=new PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),maintenance,tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
+        PlantBatch selected=null;
         if(batchId.isEmpty()){
             stageStatus="";
             for(var recipe:recipes){
+                if (route != null && route != recipe) continue;
                 if(recipe.height()!=0 && recipe.height()!=length)continue;
                 if(!recipe.transfer(ports,1,false))continue;
                 if(!screwSegments.containsAll(recipe.segments())){stageStatus="message.iuce.plant.missing_segments";continue;}
@@ -642,6 +659,49 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             batchId="";progress=0;batchPaid=0;stageStatus="";
             if (!selected.utilities().isEmpty()) UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
         }
+        setChanged();
+    }
+
+    private static PlantBatch route(List<ItemStacksResourceHandler> maintenance, List<PlantBatch> batches) {
+        recipe.ProcessRecipe.CardRequirement card = null;
+        for (var inventory : maintenance) {
+            for (int slot = 0; slot < inventory.size(); slot++) {
+                var resource = inventory.getResource(slot);
+                if (!resource.is(item.ModItems.PROCESS_CARD.get())) continue;
+                if (card != null || inventory.getAmountAsInt(slot) != 1) return null;
+                card = resource.toStack(1).get(ProcessCards.TYPE.get());
+                if (card == null) return null;
+            }
+        }
+        if (card == null) return null;
+        for (PlantBatch batch : batches) if (card.equals(batch.card())) return batch;
+        return null;
+    }
+
+    private boolean routeReady(ServerLevel server, @Nullable PlantBatch route) {
+        if (route == null) {
+            if (!batchId.isEmpty()) cancelRouteBatch(server);
+            stageStatus = "message.iuce.plant.choose_route";
+            return false;
+        }
+        if (!route.id().equals(routeBatch)) {
+            if (!routeBatch.isEmpty()) changeover = CHANGEOVER_TICKS;
+            routeBatch = route.id();
+            cancelRouteBatch(server);
+        }
+        if (changeover == 0) return true;
+        stageStatus = "message.iuce.plant.changeover";
+        changeover--;
+        setChanged();
+        return false;
+    }
+
+    private void cancelRouteBatch(ServerLevel server) {
+        batchId = "";
+        progress = 0;
+        batchPaid = 0;
+        idleTicks = 0;
+        UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
         setChanged();
     }
 
@@ -878,6 +938,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putString("IndustrialBatch",batchId);output.putInt("Operations",operations);output.putLong("BatchPaid",batchPaid);output.putInt("BurnTicks",burnTicks);
+        if (!routeBatch.isEmpty()) output.putString("RouteBatch", routeBatch);
+        if (changeover > 0) output.putInt("Changeover", changeover);
         output.putInt("Progress", progress);
         output.putLong("EnergyPerTick", energyPerTick);
         output.putLong("Paid", paid);
@@ -914,6 +976,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         batchId=input.getStringOr("IndustrialBatch","");operations=input.getIntOr("Operations",0);batchPaid=input.getLongOr("BatchPaid",0);burnTicks=input.getIntOr("BurnTicks",0);
+        routeBatch = input.getStringOr("RouteBatch", "");
+        changeover = Math.clamp(input.getIntOr("Changeover", 0), 0, CHANGEOVER_TICKS);
         progress = input.getIntOr("Progress", 0);
         energyPerTick = input.getLong("EnergyPerTick").orElse(0L);
         paid = input.getLong("Paid").orElse(0L);

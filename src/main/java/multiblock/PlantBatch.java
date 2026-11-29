@@ -10,17 +10,34 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.core.component.DataComponents;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.*;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import recipe.ProcessRecipe;
 
 /** One run of an integrated plant. {@code height} is the only tower height it runs at, or 0 for every length. */
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
                          Map<String,Integer> fluids, Map<String,Integer> products, Map<String,Integer> tools,
-                         long energy, int time, List<String> segments, int height, List<String> utilities) {
+                         long energy, int time, List<String> segments, int height, List<String> utilities,
+                         ProcessRecipe.CardRequirement card) {
+    public static final Set<String> ROUTED_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex");
+
     public PlantBatch {
         utilities = utilities == null ? List.of() : List.copyOf(utilities);
+    }
+
+    public ProcessRecipe designPreview(String plant) {
+        var items = outputs.entrySet().stream()
+            .map(entry -> new ProcessRecipe.Output(
+                new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(Identifier.parse(entry.getKey())), entry.getValue()), 1f))
+            .toList();
+        var fluids = products.entrySet().stream()
+            .map(entry -> new ProcessRecipe.FluidOutput(BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey())), entry.getValue()))
+            .toList();
+        return new ProcessRecipe(plant, List.of(), List.of(), Optional.empty(), Optional.of(card),
+            utilities, segments, items, fluids, energy, time);
     }
     private static final Map<String,List<PlantBatch>> CACHE=new HashMap<>();
     public static synchronized List<PlantBatch> all(String plant) {

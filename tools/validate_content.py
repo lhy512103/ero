@@ -92,6 +92,7 @@ TERMINAL = set(STATION.values()) | {
     "pumpjack",
     "atmospheric_distillation_tower",
     "ethylene_cracker",
+    "polyolefin_complex", "chlor_alkali_vcm_complex",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",

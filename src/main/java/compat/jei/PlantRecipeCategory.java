@@ -42,7 +42,7 @@ import java.util.Map;
  */
 final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
     static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant",
-        "atmospheric_distillation_tower", "ethylene_cracker");
+        "atmospheric_distillation_tower", "ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex");
     static final Map<String, IRecipeType<PlantBatch>> TYPES = new LinkedHashMap<>();
     static { for (String name : PLANTS) TYPES.put(name, IRecipeType.create(Identifier.parse("iuce:" + name), PlantBatch.class)); }
 
@@ -74,8 +74,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     static List<PlantBatch> recipes(String name) {
         if (name.equals("waste_heat_power_plant"))
-            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of()),
-                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of()));
+            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null),
+                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null));
         return PlantBatch.all(name);
     }
 
@@ -88,7 +88,7 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         for (PlantBatch b : recipes(name)) {
             in = Math.max(in, b.inputs().size() + b.fluids().size());
             out = Math.max(out, b.outputs().size() + b.products().size());
-            tools = Math.max(tools, b.tools().size());
+            tools = Math.max(tools, b.tools().size() + (b.card() == null ? 0 : 1));
             segments = Math.max(segments, b.segments().size());
             power |= power(b);
         }
@@ -152,7 +152,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         for (int i = 0; i < in && i < page.inputs.length; i++) marks.add(new Mark(page.inputs[i][0], page.inputs[i][1], Role.INPUT));
         int out = batch.outputs().size() + batch.products().size();
         for (int i = 0; i < out && i < page.outputs.length; i++) marks.add(new Mark(page.outputs[i][0], page.outputs[i][1], Role.OUTPUT));
-        for (int i = 0; i < batch.tools().size() && i < page.tools.length; i++) marks.add(new Mark(page.tools[i][0], page.tools[i][1], Role.STATION));
+        int tools = batch.tools().size() + (batch.card() == null ? 0 : 1);
+        for (int i = 0; i < tools && i < page.tools.length; i++) marks.add(new Mark(page.tools[i][0], page.tools[i][1], Role.STATION));
         for (int i = 0; i < batch.segments().size() && i < page.segments.length; i++)
             marks.add(new Mark(page.segments[i][0], page.segments[i][1], Role.STATION));
         return marks;
@@ -187,6 +188,11 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
                     tooltip.add(Component.translatable("jei.iuce.catalyst_hint").withStyle(ChatFormatting.AQUA));
                     if (wear > 0) tooltip.add(Component.translatable("jei.iuce.catalyst_wear", wear).withStyle(ChatFormatting.GRAY));
                 });
+        }
+        if (batch.card() != null && i < page.tools.length) {
+            int[] p = page.tools[i];
+            builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, p[0], p[1])
+                .add(machine.process.ProcessCards.write(batch.card()));
         }
         i = 0;
         for (var entry : batch.outputs().entrySet()) {

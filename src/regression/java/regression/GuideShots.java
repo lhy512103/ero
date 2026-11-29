@@ -81,6 +81,10 @@ public final class GuideShots {
             industrialShots(minecraft, CRACKER_SHOTS);
             return;
         }
+        if ("complexes".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, COMPLEX_SHOTS);
+            return;
+        }
         if ("design".equals(System.getProperty("iuce.guideShots"))) {
             designShot(minecraft);
             return;
@@ -140,6 +144,9 @@ public final class GuideShots {
         new Shot(ModBlocks.ETHYLENE_CRACKER, 33, "iuce_cracker_front.png", -72, 26, 16, -16, 18, 45),
         new Shot(ModBlocks.ETHYLENE_CRACKER, 65, "iuce_cracker_rear.png", 72, -22, 10, 76, 10, -131),
         new Shot(ModBlocks.ETHYLENE_CRACKER, 65, "iuce_cracker_look_up.png", 72, -9, 3, 70, -24, -144));
+    private static final List<Shot> COMPLEX_SHOTS = List.of(
+        new Shot(ModBlocks.POLYOLEFIN_COMPLEX, 33, "iuce_polyolefin_complex.png", -66, 29, 18, -13, 16, 46),
+        new Shot(ModBlocks.CHLOR_ALKALI_VCM_COMPLEX, 33, "iuce_chlor_alkali_vcm_complex.png", 66, -27, 17, -12, 17, -46));
 
     private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
@@ -208,7 +215,9 @@ public final class GuideShots {
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
-                    if (cracker && !controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
+                    if ((cracker || shots == COMPLEX_SHOTS) && !controller.isFormed()) {
+                        throw new IllegalStateException(controller.describe().getString());
+                    }
                     if (tower) {
                         if (!controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
                         if (shot.length() == 17) {

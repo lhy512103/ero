@@ -124,6 +124,8 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> PUMPJACK = registerBlockItem(ModBlocks.PUMPJACK);
     public static final DeferredItem<BlockItem> ATMOSPHERIC_DISTILLATION_TOWER = registerBlockItem(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER);
     public static final DeferredItem<BlockItem> ETHYLENE_CRACKER = registerBlockItem(ModBlocks.ETHYLENE_CRACKER);
+    public static final DeferredItem<BlockItem> POLYOLEFIN_COMPLEX = registerBlockItem(ModBlocks.POLYOLEFIN_COMPLEX);
+    public static final DeferredItem<BlockItem> CHLOR_ALKALI_VCM_COMPLEX = registerBlockItem(ModBlocks.CHLOR_ALKALI_VCM_COMPLEX);
     public static final DeferredItem<BlockItem> MAIN_FEED_SEGMENT = registerBlockItem(ModBlocks.MAIN_FEED_SEGMENT);
     public static final DeferredItem<BlockItem> MELTING_SEGMENT = registerBlockItem(ModBlocks.MELTING_SEGMENT);
     public static final DeferredItem<BlockItem> SIDE_FEED_SEGMENT = registerBlockItem(ModBlocks.SIDE_FEED_SEGMENT);

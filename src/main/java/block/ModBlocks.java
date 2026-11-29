@@ -185,6 +185,8 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> PUMPJACK = BLOCKS.registerBlock("pumpjack", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> ATMOSPHERIC_DISTILLATION_TOWER = BLOCKS.registerBlock("atmospheric_distillation_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> ETHYLENE_CRACKER = BLOCKS.registerBlock("ethylene_cracker", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> POLYOLEFIN_COMPLEX = BLOCKS.registerBlock("polyolefin_complex", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> CHLOR_ALKALI_VCM_COMPLEX = BLOCKS.registerBlock("chlor_alkali_vcm_complex", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<StructureBlock> MAIN_FEED_SEGMENT = BLOCKS.registerBlock("main_feed_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> MELTING_SEGMENT = BLOCKS.registerBlock("melting_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> SIDE_FEED_SEGMENT = BLOCKS.registerBlock("side_feed_segment", StructureBlock::new, metalBlockProperties());

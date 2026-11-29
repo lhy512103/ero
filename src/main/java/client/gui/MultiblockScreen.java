@@ -71,21 +71,22 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         }
     }
 
-    private void controller(GuiGraphicsExtractor g, boolean cracker) {
+    private void controller(GuiGraphicsExtractor g, String schematic) {
         var status = menu.status();
         int lamp, color;
         switch (status) {
             case RUNNING -> { lamp = LAMP_GREEN; color = GREEN; }
-            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY -> { lamp = LAMP_AMBER; color = AMBER; }
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER -> { lamp = LAMP_AMBER; color = AMBER; }
             case INCOMPLETE, BLOCKED -> { lamp = LAMP_RED; color = RED; }
             default -> { lamp = LAMP_CYAN; color = CYAN; }
         }
         boolean mill = menu.kind() == Kind.MILL;
         int percent = menu.progress();
-        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT));
+        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT),
+            menu.changeoverSeconds());
         var progress = Component.translatable("gui.iuce.multiblock.progress", percent);
-        if (cracker) {
-            crackerSchematic(g, status == MultiblockMenu.Status.RUNNING);
+        if (schematic != null) {
+            plantSchematic(g, schematic, status == MultiblockMenu.Status.RUNNING);
             text(g, state, 10, 65, LABEL);
             text(g, progress, 10, 76, LABEL);
             if (menu.parallel() > 1)
@@ -106,11 +107,11 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         if (filled > 0) g.fill(leftPos + 9, topPos + 90, leftPos + 9 + filled, topPos + 96, lamp == LAMP_GREEN ? LAMP_GREEN : LAMP_AMBER);
     }
 
-    private void crackerSchematic(GuiGraphicsExtractor g, boolean running) {
-        g.blit(RenderPipelines.GUI_TEXTURED, texture("ethylene_cracker"), leftPos + 8, topPos + 20, 0, 0, 120, 42, 120, 42);
+    private void plantSchematic(GuiGraphicsExtractor g, String id, boolean running) {
+        g.blit(RenderPipelines.GUI_TEXTURED, texture(id), leftPos + 8, topPos + 20, 0, 0, 120, 42, 120, 42);
         if (running && minecraft.level != null) {
             int row = (int) (minecraft.level.getGameTime() / 3 % 6);
-            g.blit(RenderPipelines.GUI_TEXTURED, texture("ethylene_cracker_progress"), leftPos + 8, topPos + 20,
+            g.blit(RenderPipelines.GUI_TEXTURED, texture(id + "_progress"), leftPos + 8, topPos + 20,
                 0, row * 42, 120, 42, 120, 42 * 6);
         }
     }
@@ -186,7 +187,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         }
         PlantControllerBlockEntity plant = controller();
         if (tab == MACHINE) {
-            controller(g, plant != null && plant.getBlockState().is(block.ModBlocks.ETHYLENE_CRACKER.get()));
+            String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
+            controller(g, id != null && ("ethylene_cracker".equals(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
             return;
         }
         if (plant == null) return;

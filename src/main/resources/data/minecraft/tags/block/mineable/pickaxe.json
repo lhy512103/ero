@@ -237,6 +237,8 @@
     "iuce:edc_quench_boiler",
     "iuce:ethylene_chlorinator",
     "iuce:oxychlorination_reactor",
-    "iuce:vcm_rectifier"
+    "iuce:vcm_rectifier",
+    "iuce:polyolefin_complex",
+    "iuce:chlor_alkali_vcm_complex"
   ]
 }

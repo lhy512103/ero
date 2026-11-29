@@ -1103,5 +1103,17 @@
   "block.iuce.edc_quench_boiler": "二氯乙烷急冷锅炉",
   "block.iuce.ethylene_chlorinator": "直接氯化反应器",
   "block.iuce.oxychlorination_reactor": "氧氯化反应器",
-  "block.iuce.vcm_rectifier": "氯乙烯精馏塔"
+  "block.iuce.vcm_rectifier": "氯乙烯精馏塔",
+  "block.iuce.polyolefin_complex": "聚烯烃联合装置",
+  "block.iuce.chlor_alkali_vcm_complex": "氯碱－氯乙烯联合装置",
+  "gui.iuce.design.pe_tubular": "管式低密度聚乙烯",
+  "gui.iuce.design.ldpe_grade.1": "薄膜级",
+  "gui.iuce.design.ldpe_grade.2": "电缆级",
+  "gui.iuce.design.vcm_route": "氯乙烯路线",
+  "gui.iuce.design.vcm_feed.1": "电石法",
+  "gui.iuce.design.vcm_feed.2": "乙烯法",
+  "gui.iuce.multiblock.status.no_route": "插入一张路线卡",
+  "gui.iuce.multiblock.status.changeover": "切换路线 %s 秒",
+  "message.iuce.plant.choose_route": "在维护仓插入一张路线卡",
+  "message.iuce.plant.changeover": "正在切换路线"
 }

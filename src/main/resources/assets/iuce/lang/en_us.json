@@ -1103,5 +1103,17 @@
   "block.iuce.edc_quench_boiler": "EDC Quench Boiler",
   "block.iuce.ethylene_chlorinator": "Direct Chlorination Reactor",
   "block.iuce.oxychlorination_reactor": "Oxychlorination Reactor",
-  "block.iuce.vcm_rectifier": "VCM Rectification Column"
+  "block.iuce.vcm_rectifier": "VCM Rectification Column",
+  "block.iuce.polyolefin_complex": "Polyolefin Complex",
+  "block.iuce.chlor_alkali_vcm_complex": "Chlor-alkali–VCM Complex",
+  "gui.iuce.design.pe_tubular": "Tubular LDPE",
+  "gui.iuce.design.ldpe_grade.1": "Film grade",
+  "gui.iuce.design.ldpe_grade.2": "Cable grade",
+  "gui.iuce.design.vcm_route": "VCM route",
+  "gui.iuce.design.vcm_feed.1": "Carbide route",
+  "gui.iuce.design.vcm_feed.2": "Ethylene route",
+  "gui.iuce.multiblock.status.no_route": "Insert one route card",
+  "gui.iuce.multiblock.status.changeover": "Changeover %s s",
+  "message.iuce.plant.choose_route": "Insert one route card in the maintenance hatch",
+  "message.iuce.plant.changeover": "Route changeover"
 }

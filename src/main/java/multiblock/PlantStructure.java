@@ -24,10 +24,10 @@ public final class PlantStructure {
         FLUID_IN, FLUID_OUT, MAINTENANCE, GENERATION, HV, SEGMENT,
         GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, PIPE_UP, PIPE_ALONG, PIPE_ACROSS,
         STAIRS_BACK, STAIRS_FRONT, STAIRS_RIGHT, STAIRS_LEFT, GAS_OUT, ELECTRODE,
-        LADDER_BACK, LADDER_FRONT, LADDER_RIGHT, LADDER_LEFT;
+        LADDER_BACK, LADDER_FRONT, LADDER_RIGHT, LADDER_LEFT, EV;
 
         /** Layout symbol of each part, in declaration order. */
-        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmno";
+        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD";
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -53,6 +53,7 @@ public final class PlantStructure {
                 case MAINTENANCE -> ModBlocks.MAINTENANCE_HATCH.get().defaultBlockState();
                 case GENERATION -> ModBlocks.GENERATION_HATCH.get().defaultBlockState();
                 case HV -> ModBlocks.ENERGY_HATCH_HV.get().defaultBlockState();
+                case EV -> ModBlocks.ENERGY_HATCH_EV.get().defaultBlockState();
                 case SEGMENT -> ModBlocks.MELTING_SEGMENT.get().defaultBlockState();
                 case INPUT -> ModBlocks.ITEM_INPUT_HATCH.get().defaultBlockState();
                 case OUTPUT -> ModBlocks.ITEM_OUTPUT_HATCH.get().defaultBlockState();
@@ -98,7 +99,7 @@ public final class PlantStructure {
                     || state.is(ModBlocks.ITEM_OUTPUT_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH.get())
                     || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
                 case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
-                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV,
+                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV,
                      GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK -> state.is(sample(facing).getBlock());
                 case STAIRS_BACK, STAIRS_FRONT, STAIRS_RIGHT, STAIRS_LEFT -> state.is(ModBlocks.STEEL_STAIRS.get())
                     && state.getValue(StairBlock.FACING) == climb(facing);
@@ -149,7 +150,7 @@ public final class PlantStructure {
     public static String industrialId(BlockState state) {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
-            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker" -> id;
+            case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex" -> id;
             default -> null;
         };
     }

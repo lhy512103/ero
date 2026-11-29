@@ -23,7 +23,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
     public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER }
 
     private final Kind kind;
     private final BlockEntity target;
@@ -34,6 +34,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot progress = DataSlot.standalone();
     private final DataSlot parallel = DataSlot.standalone();
     private final DataSlot length = DataSlot.standalone();
+    private final DataSlot changeover = DataSlot.standalone();
     // Data slots travel as 16-bit values, so EU readings are split into two halves.
     private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
     private final DataSlot capacityLow = DataSlot.standalone(), capacityHigh = DataSlot.standalone();
@@ -138,6 +139,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             addDataSlot(fitted[i] = DataSlot.standalone());
             addDataSlot(wrong[i] = DataSlot.standalone());
         }
+        addDataSlot(changeover);
         updateReadings();
     }
 
@@ -150,9 +152,12 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             Status current;
             if (plant.isScanning()) current = Status.CHECKING;
             else if (!plant.isFormed()) current = Status.INCOMPLETE;
+            else if (plant.isWaitingForRoute()) current = Status.NO_ROUTE;
+            else if (plant.changeoverTicks() > 0) current = Status.CHANGEOVER;
             else if (plant.isWaitingForUtilities()) current = Status.NO_UTILITY;
             else if (plant.isWorking()) current = plant.isBlocked() ? Status.BLOCKED : plant.isStarved() ? Status.LOW_POWER : Status.RUNNING;
             else current = plant.isMill() && plant.getMold().isEmpty() ? Status.NO_MOLD : Status.IDLE;
+            changeover.set((plant.changeoverTicks() + 19) / 20);
             status.set(current.ordinal());
             progress.set(plant.progressPercent());
             parallel.set(plant.isFormed() ? plant.getParallel() : 0);
@@ -230,6 +235,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
 
     public Kind kind() { return kind; }
     public Status status() { return Status.values()[status.get()]; }
+    public int changeoverSeconds() { return changeover.get(); }
     public int progress() { return progress.get(); }
     public int parallel() { return parallel.get(); }
     public int length() { return length.get(); }

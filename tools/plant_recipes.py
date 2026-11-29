@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from cracker_recipes import integrated_routes
+from polymer_plant_routes import polyolefins, chloralkali
 
 def compile_plants(root):
     root = Path(root)
@@ -10,6 +11,8 @@ def compile_plants(root):
     result = {}
     plants = json.loads((root / "tools/content/plants.json").read_text(encoding="utf8"))
     plants["ethylene_cracker"] = dict(integrated_routes())
+    plants["polyolefin_complex"] = dict(polyolefins())
+    plants["chlor_alkali_vcm_complex"] = dict(chloralkali())
     for plant, routes in plants.items():
         batches = []
         for name, definition in routes.items():
@@ -65,6 +68,8 @@ def compile_plants(root):
                 tools=tools, energy=energy//2, time=duration, segments=definition.get("segments",[]))
             if "utilities" in definition:
                 batch["utilities"] = definition["utilities"]
+            if "card" in definition:
+                batch["card"] = definition["card"]
             batches.append(batch)
         result[plant] = batches
     return result

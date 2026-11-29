@@ -89,6 +89,8 @@ public class ModCreativeModeTabs {
         ModBlockItems.PUMPJACK,
         ModBlockItems.ATMOSPHERIC_DISTILLATION_TOWER,
         ModBlockItems.ETHYLENE_CRACKER,
+        ModBlockItems.POLYOLEFIN_COMPLEX,
+        ModBlockItems.CHLOR_ALKALI_VCM_COMPLEX,
         ModBlockItems.MAIN_FEED_SEGMENT,
         ModBlockItems.MELTING_SEGMENT,
         ModBlockItems.SIDE_FEED_SEGMENT,
