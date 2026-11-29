@@ -1176,5 +1176,11 @@
   "gui.iuce.order_board.locked": "达到工厂一星后解锁订单。",
   "gui.iuce.order_board.complete": "今日订单已交付。",
   "gui.iuce.order_board.scrap": "退回废旧包装 %s 件",
-  "gui.iuce.order_board.supply": "将封箱货物放入左侧槽位。"
+  "gui.iuce.order_board.supply": "将封箱货物放入左侧槽位。",
+  "block.iuce.silo_tower": "筒仓塔",
+  "block.iuce.tank_farm": "罐区",
+  "gui.iuce.bulk_storage.gas": "球罐 %s",
+  "gui.iuce.bulk_storage.liquid": "立罐 %s",
+  "gui.iuce.bulk_storage.items": "%s / %s 件",
+  "gui.iuce.bulk_storage.fluid": "%s / %s mB"
 }

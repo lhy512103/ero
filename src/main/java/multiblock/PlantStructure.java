@@ -151,7 +151,7 @@ public final class PlantStructure {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
             case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
-        "blown_film_tower", "extrusion_line", "injection_island" -> id;
+        "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm" -> id;
             default -> null;
         };
     }

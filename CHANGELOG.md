@@ -260,6 +260,7 @@
 251. Added: The Case Packer seals 64 products in a case and the Palletizer wraps 64 matching cases onto one pallet.
 252. Added: Earn a third factory star by supplying eight packed products, including two plastics, for eight consecutive minutes.
 253. Added: Daily orders award factory points and return waste packaging on plastic orders.
+254. Added: Expandable silo towers hold bulk items, and tank farms store gases and liquids in four vessels.
 
 ### 中文
 
@@ -517,3 +518,4 @@
 251. 新增：装箱机把 64 件制品封装成一箱，码垛机把 64 箱同种制品码成一托。
 252. 新增：连续八分钟供应八种装箱制品且包含至少两种塑料制品，即可获得工厂三星。
 253. 新增：每日订单奖励工厂点数，塑料订单交付后退回废旧包装。
+254. 新增：可扩建筒仓塔存放大宗物品，罐区通过四个罐位存放气体和液体。

@@ -134,6 +134,8 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> BLOWN_FILM_TOWER = registerBlockItem(ModBlocks.BLOWN_FILM_TOWER);
     public static final DeferredItem<BlockItem> EXTRUSION_LINE = registerBlockItem(ModBlocks.EXTRUSION_LINE);
     public static final DeferredItem<BlockItem> INJECTION_ISLAND = registerBlockItem(ModBlocks.INJECTION_ISLAND);
+    public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
+    public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);
     public static final DeferredItem<BlockItem> GREENHOUSE_FILM = registerBlockItem(ModBlocks.GREENHOUSE_FILM);
     public static final DeferredItem<BlockItem> POLYOLEFIN_COMPLEX = registerBlockItem(ModBlocks.POLYOLEFIN_COMPLEX);
     public static final DeferredItem<BlockItem> CHLOR_ALKALI_VCM_COMPLEX = registerBlockItem(ModBlocks.CHLOR_ALKALI_VCM_COMPLEX);

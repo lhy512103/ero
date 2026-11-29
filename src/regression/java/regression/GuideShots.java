@@ -89,6 +89,10 @@ public final class GuideShots {
             industrialShots(minecraft, COMPLEX_SHOTS);
             return;
         }
+        if ("bulk_storage".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, STORAGE_SHOTS);
+            return;
+        }
         if ("design".equals(System.getProperty("iuce.guideShots"))) {
             designShot(minecraft);
             return;
@@ -161,6 +165,9 @@ public final class GuideShots {
         new Shot(ModBlocks.BLOWN_FILM_TOWER, 49, "iuce_blown_film_49.png", -40, -14, 8, -16, -42, -35),
         new Shot(ModBlocks.EXTRUSION_LINE, 65, "iuce_extrusion_line.png", 26, 32, 20, 6, 25, 55),
         new Shot(ModBlocks.INJECTION_ISLAND, 9, "iuce_injection_island.png", 89, -12, 11, -9, 23, -42));
+    private static final List<Shot> STORAGE_SHOTS = List.of(
+        new Shot(ModBlocks.SILO_TOWER, 17, "iuce_silo_tower.png", -40, 13, 14, -14, 13, 36),
+        new Shot(ModBlocks.TANK_FARM, 19, "iuce_tank_farm.png", 40, -24, 20, -22, 23, -36));
 
     private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
@@ -231,7 +238,7 @@ public final class GuideShots {
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
-                    if ((cracker || forming || shots == COMPLEX_SHOTS) && !controller.isFormed()) {
+                    if ((cracker || forming || shots == COMPLEX_SHOTS || shots == STORAGE_SHOTS) && !controller.isFormed()) {
                         throw new IllegalStateException(controller.describe().getString());
                     }
                     if (tower) {

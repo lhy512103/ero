@@ -260,6 +260,8 @@
     "iuce:builder_ii",
     "iuce:case_packer",
     "iuce:palletizer",
-    "iuce:order_board"
+    "iuce:order_board",
+    "iuce:silo_tower",
+    "iuce:tank_farm"
   ]
 }

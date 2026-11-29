@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,7 +66,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
@@ -191,7 +192,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         PlantControllerBlockEntity plant = controller();
         if (tab == MACHINE) {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
-            controller(g, id != null && (SCHEMATICS.contains(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
+            if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
+            else controller(g, id != null && (SCHEMATICS.contains(id) || multiblock.PlantBatch.ROUTED_PLANTS.contains(id)) ? id : null);
             return;
         }
         if (plant == null) return;
@@ -200,6 +202,40 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             case MATERIALS -> materials(g, plant);
             default -> build(g, plant, mouseX, mouseY);
         }
+    }
+
+    private void storage(GuiGraphicsExtractor g, String id) {
+        g.blit(RenderPipelines.GUI_TEXTURED, texture(id), leftPos + 8, topPos + 20, 0, 0, 160, 78, 160, 78);
+        var status = menu.status();
+        var label = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT));
+        text(g, label, 12, 24, status == MultiblockMenu.Status.IDLE ? GREEN : AMBER);
+        if (id.equals("silo_tower")) {
+            var item = BuiltInRegistries.ITEM.byId(menu.storageResource(0));
+            var stack = new ItemStack(item);
+            var name = menu.storageAmount(0) == 0 ? Component.translatable("message.iuce.silo.empty") : stack.getHoverName();
+            if (!stack.isEmpty() && menu.storageAmount(0) > 0) g.item(stack, leftPos + 15, topPos + 39);
+            text(g, name, 34, 43, TEXT);
+            storageGauge(g, 0, 13, 64, 119, LAMP_CYAN, name, "gui.iuce.bulk_storage.items");
+        } else {
+            for (int i = 0; i < logistics.BulkStorage.TANK_COUNT; i++) {
+                int x = 13 + 76 * (i % 2), y = 41 + 25 * (i / 2);
+                var fluid = BuiltInRegistries.FLUID.byId(menu.storageResource(i));
+                var name = menu.storageAmount(i) == 0 ? Component.translatable("message.iuce.tank.empty")
+                    : fluid.getFluidType().getDescription();
+                text(g, Component.translatable(i < 2 ? "gui.iuce.bulk_storage.gas" : "gui.iuce.bulk_storage.liquid", i % 2 + 1),
+                    x, y, TEXT);
+                storageGauge(g, i, x, y + 12, 68, i < 2 ? LAMP_AMBER : LAMP_CYAN, name, "gui.iuce.bulk_storage.fluid");
+            }
+        }
+    }
+
+    private void storageGauge(GuiGraphicsExtractor g, int index, int x, int y, int width, int color, Component name, String unit) {
+        long amount = menu.storageAmount(index), capacity = menu.storageCapacity(index);
+        inset(g, leftPos + x, topPos + y, width, 6, SCREEN_EDGE);
+        int filled = capacity == 0 ? 0 : (int) Math.min(width, (amount * width) / capacity);
+        if (filled > 0) g.fill(leftPos + x, topPos + y, leftPos + x + filled, topPos + y + 6, color);
+        text(g, Component.literal(compact(amount) + " / " + compact(capacity)), x, y + 8, DIM);
+        hit(x, y, width, 16, List.of(name, Component.translatable(unit, amount, capacity)));
     }
 
     /** Placement bar, a minute of run history as a line, and the stored energy as a pie. */
@@ -406,7 +442,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         text(g, text, x + (width - font.width(text)) / 2, y, color);
     }
 
-    private static String compact(int value) {
-        return value >= 10_000 ? String.format(Locale.ROOT, "%.1fk", value / 1000.0) : Integer.toString(value);
+    private static String compact(long value) {
+        if (value >= 1_000_000) return String.format(Locale.ROOT, "%.1fM", value / 1_000_000.0);
+        return value >= 10_000 ? String.format(Locale.ROOT, "%.1fk", value / 1000.0) : Long.toString(value);
     }
 }

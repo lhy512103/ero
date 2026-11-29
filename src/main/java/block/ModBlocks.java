@@ -198,6 +198,8 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> BLOWN_FILM_TOWER = BLOCKS.registerBlock("blown_film_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> EXTRUSION_LINE = BLOCKS.registerBlock("extrusion_line", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> INJECTION_ISLAND = BLOCKS.registerBlock("injection_island", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> SILO_TOWER = BLOCKS.registerBlock("silo_tower", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> TANK_FARM = BLOCKS.registerBlock("tank_farm", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<Block> GREENHOUSE_FILM = BLOCKS.registerBlock("greenhouse_film", Block::new,
         () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GLASS).noOcclusion());
     public static final DeferredBlock<PlantControllerBlock> POLYOLEFIN_COMPLEX = BLOCKS.registerBlock("polyolefin_complex", PlantControllerBlock::new, machineProperties());

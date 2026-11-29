@@ -4,6 +4,8 @@ import blockentity.EnergyHatchBlockEntity;
 import blockentity.HatchBlockEntity;
 import blockentity.PlantControllerBlockEntity;
 import init.ModMenus;
+import logistics.BulkStorage;
+import net.minecraft.core.registries.BuiltInRegistries;
 import item.MoldSlot;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +24,7 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
-    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY }
+    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE }
     public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER }
 
     private final Kind kind;
@@ -41,6 +43,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     /** Kinds of structure block shown in the side panel; per kind: stored, fitted, wrong. */
     public static final int KINDS = 24;
     private final DataSlot[] stored = new DataSlot[KINDS], fitted = new DataSlot[KINDS], wrong = new DataSlot[KINDS];
+    private final DataSlot[][] storageReadings = new DataSlot[BulkStorage.TANK_COUNT][];
     // panel buttons
     public static final int BUILD = 0, DISMANTLE = 1, SHORTER = 2, LONGER = 3;
     /** The store's slots, in panel coordinates on the materials page. */
@@ -81,7 +84,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
 
     private static Kind kindOf(BlockEntity target) {
         return switch (target) {
-            case PlantControllerBlockEntity plant -> plant.isMill() ? Kind.MILL : Kind.PLANT;
+            case PlantControllerBlockEntity plant -> plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL : Kind.PLANT;
             case HatchBlockEntity hatch -> hatch.isOutput() ? Kind.OUTPUT : Kind.INPUT;
             case EnergyHatchBlockEntity ignored -> Kind.ENERGY;
             default -> throw new IllegalArgumentException("Not a multiblock terminal: " + target);
@@ -140,10 +143,16 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             addDataSlot(wrong[i] = DataSlot.standalone());
         }
         addDataSlot(changeover);
+        if (kind == Kind.STORAGE) {
+            for (int i = 0; i < storageReadings.length; i++) {
+                var reading = storageReadings[i] = new DataSlot[5];
+                for (int j = 0; j < reading.length; j++) addDataSlot(reading[j] = DataSlot.standalone());
+            }
+        }
         updateReadings();
     }
 
-    public static boolean isController(Kind kind) { return kind == Kind.PLANT || kind == Kind.MILL; }
+    public static boolean isController(Kind kind) { return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE; }
     public static int height(Kind kind) { return isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT; }
     public static int inventoryY(Kind kind) { return height(kind) - 82; }
 
@@ -164,6 +173,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             length.set(PlantControllerBlockEntity.targetLength(plant.getBlockState()));
             long[] energy = plant.hatchEnergy();
             setEnergy(energy[0], energy[1]);
+            if (kind == Kind.STORAGE && plant.bulkStorage() != null) updateStorage(plant.bulkStorage());
             var store = plant.materials();
             kindCount.set(Math.min(KINDS, store.size()));
             int i = 0;
@@ -178,6 +188,36 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             parallel.set(hatch.parallel());
             setEnergy(hatch.getEnergyStorage().getEnergyStored(), hatch.getEnergyStorage().getMaxEnergyStored());
         }
+    }
+
+    private void updateStorage(BulkStorage storage) {
+        var silo = storage.silo();
+        if (silo != null) {
+            setStorageReading(0, BuiltInRegistries.ITEM.getId(silo.getResource().getItem()), silo.getAmount(), silo.getCapacity());
+        } else {
+            for (int i = 0; i < storage.tanks().size(); i++) {
+                var tank = storage.tanks().get(i);
+                setStorageReading(i, BuiltInRegistries.FLUID.getId(tank.getResource().getFluid()), tank.getAmount(), tank.getCapacity());
+            }
+        }
+    }
+
+    private void setStorageReading(int i, int id, long amount, long capacity) {
+        var reading = storageReadings[i];
+        reading[0].set(id);
+        reading[1].set((int) (amount & 0xffff));
+        reading[2].set((int) (amount >>> 16));
+        reading[3].set((int) (capacity & 0xffff));
+        reading[4].set((int) (capacity >>> 16));
+    }
+
+    public int storageResource(int i) { return storageReadings[i][0].get() & 0xffff; }
+    public long storageAmount(int i) { return storageNumber(i, 1); }
+    public long storageCapacity(int i) { return storageNumber(i, 3); }
+
+    private long storageNumber(int i, int part) {
+        var reading = storageReadings[i];
+        return (reading[part].get() & 0xffffL) | ((reading[part + 1].get() & 0xffffL) << 16);
     }
 
     private void setEnergy(long stored, long max) {

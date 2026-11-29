@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -82,6 +83,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     /** Above this many stored blocks the controller can only be broken while sneaking. */
     public static final int STORAGE_WARNING = 1000;
     private final multiblock.MaterialStorage materials = new multiblock.MaterialStorage(this::setChanged);
+    @Nullable private final logistics.BulkStorage bulkStorage;
     @Nullable private BlockState materialsFor;
     @Override public BlockPos position(){return worldPosition;}
     @Override public int shares(machine.utility.Utility u){return getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get()) && u==machine.utility.Utility.STEAM ? 64:0;}
@@ -123,6 +125,19 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     public PlantControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PLANT_CONTROLLER.get(), pos, state);
+        bulkStorage = logistics.BulkStorage.create(this, state);
+    }
+
+    @Nullable public logistics.BulkStorage bulkStorage() { return bulkStorage; }
+
+    public net.neoforged.neoforge.transfer.ResourceHandler<ItemResource> externalItems() {
+        var silo = bulkStorage == null ? null : bulkStorage.silo();
+        return formed && silo != null ? silo : materials();
+    }
+
+    @Nullable
+    public net.neoforged.neoforge.transfer.ResourceHandler<FluidResource> externalFluids() {
+        return formed && bulkStorage != null ? bulkStorage.fluids() : null;
     }
 
     public boolean isFormed() { return formed || (level != null && level.isClientSide() && getBlockState().getValue(PlantControllerBlock.FORMED)); }
@@ -158,6 +173,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scan = null;
         scanParts.clear();
         level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, false).setValue(PlantControllerBlock.LENGTH, nextLength), Block.UPDATE_ALL);
+        if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
         structureDirty = true;
     }
 
@@ -260,7 +276,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private void finishScan() {
         scan = null;
         scanParts.clear();
-        if (scanFailure == null) {
+        if (scanFailure == null && bulkStorage == null) {
             if (energyHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_energy_hatch");
             else if (inputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
             else if (outputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
@@ -268,7 +284,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if(scanFailure==null && screwSegments.contains("side_feed") && (screwSegments.indexOf("melting")<0 || screwSegments.indexOf("side_feed")<screwSegments.indexOf("melting"))) scanFailure=Component.translatable("message.iuce.plant.segment_order");
         if(scanFailure==null && getBlockState().is(ModBlocks.CARBIDE_FURNACE_PLANT.get()) && energyHatches.size()>4) scanFailure=Component.translatable("message.iuce.plant.too_many_hatches");
         formed = scanFailure == null;
-        if (formed) {
+        if (formed && bulkStorage != null) {
+            parallel = 0;
+        } else if (formed) {
             for (BlockPos pos : inputHatches) if (level.getBlockEntity(pos) instanceof HatchBlockEntity hatch) hatch.setController(worldPosition);
             int tier = Integer.MAX_VALUE;
             for (BlockPos pos : energyHatches) {
@@ -286,6 +304,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         BlockState state = getBlockState();
         if (state.getValue(PlantControllerBlock.FORMED) != formed) {
             level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, formed), Block.UPDATE_ALL);
+            if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
             state = getBlockState();
         }
         setFormedParts(state, formed);
@@ -294,6 +313,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     private void setFormedParts(BlockState controllerState, boolean value) {
         if (level == null || level.isClientSide()) return;
+        if (bulkStorage != null) return;
         boolean hide = value && PlantStructure.formedModel(controllerState) != null;
         Direction facing = controllerState.getValue(PlantControllerBlock.FACING);
         java.util.Set<BlockPos> own = new java.util.HashSet<>();
@@ -575,7 +595,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (!scan.step(level, StructureScan.BUDGET, this::visit)) return;   // a large structure takes several ticks
             finishScan();
         }
-        if (!formed) return;
+        if (!formed || bulkStorage != null) return;
         flare(server);
         if (industrial()!=null) { industrialTick(server);syncWorking();return; }
         if (pending.isEmpty()) {
@@ -947,11 +967,19 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         output.store("Mold", ItemResource.OPTIONAL_CODEC, getMold());
         var stored = materials.contents();
         if (!stored.isEmpty()) output.store("Materials", multiblock.MaterialStorage.CODEC, stored);
+        if (bulkStorage != null) {
+            var contents = bulkStorage.contents();
+            if (!contents.isEmpty()) output.store("BulkStorage", logistics.BulkStorage.Contents.CODEC, contents);
+        }
     }
 
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
+        if (bulkStorage != null) {
+            var contents = bulkStorage.contents();
+            if (!contents.isEmpty()) components.set(logistics.BulkStorage.COMPONENT.get(), contents);
+        }
         var stored = materials.contents();
         if (stored.isEmpty()) return;
         CompoundTag tag = new CompoundTag();
@@ -963,6 +991,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter components) {
         super.applyImplicitComponents(components);
+        if (bulkStorage != null) {
+            bulkStorage.restore(components.getOrDefault(logistics.BulkStorage.COMPONENT.get(), logistics.BulkStorage.Contents.EMPTY));
+        }
         var data = components.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         if (data == null) return;
         var nbt = data.copyTag().get("IuceMaterials");
@@ -986,6 +1017,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         ItemResource mold = input.read("Mold", ItemResource.OPTIONAL_CODEC).orElse(ItemResource.EMPTY);
         moldSlot.set(0, mold, mold.isEmpty() ? 0 : 1);
         materials.restore(input.read("Materials", multiblock.MaterialStorage.CODEC).orElse(Map.of()));
+        if (bulkStorage != null) {
+            bulkStorage.restore(input.read("BulkStorage", logistics.BulkStorage.Contents.CODEC).orElse(logistics.BulkStorage.Contents.EMPTY));
+        }
         materialsFor = null;
         clientWorking = input.getBooleanOr("Working", !pending.isEmpty());
         lastSyncedWorking = !pending.isEmpty();

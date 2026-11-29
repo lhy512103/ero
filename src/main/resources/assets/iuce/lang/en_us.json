@@ -1176,5 +1176,11 @@
   "gui.iuce.order_board.locked": "Earn one factory star to unlock orders.",
   "gui.iuce.order_board.complete": "Daily order delivered.",
   "gui.iuce.order_board.scrap": "Waste packaging returned: %s",
-  "gui.iuce.order_board.supply": "Load sealed cases into the left slot."
+  "gui.iuce.order_board.supply": "Load sealed cases into the left slot.",
+  "block.iuce.silo_tower": "Silo Tower",
+  "block.iuce.tank_farm": "Tank Farm",
+  "gui.iuce.bulk_storage.gas": "Gas vessel %s",
+  "gui.iuce.bulk_storage.liquid": "Liquid tank %s",
+  "gui.iuce.bulk_storage.items": "%s / %s items",
+  "gui.iuce.bulk_storage.fluid": "%s / %s mB"
 }

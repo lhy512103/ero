@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:bulk_silo",
+    "iuce:advanced_circuit",
+    "iuce:tank_shell",
+    "iuce:plant_frame",
+    "iuce:process_pipe"
+  ],
+  "result": {
+    "id": "iuce:silo_tower",
+    "count": 1
+  }
+}

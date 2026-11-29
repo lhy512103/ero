@@ -96,6 +96,8 @@ public class ModCreativeModeTabs {
         ModBlockItems.BLOWN_FILM_TOWER,
         ModBlockItems.EXTRUSION_LINE,
         ModBlockItems.INJECTION_ISLAND,
+        ModBlockItems.SILO_TOWER,
+        ModBlockItems.TANK_FARM,
         ModBlockItems.ORDER_BOARD,
         ModBlockItems.CHLOR_ALKALI_VCM_COMPLEX,
         ModBlockItems.MAIN_FEED_SEGMENT,
