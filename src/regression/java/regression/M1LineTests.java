@@ -145,7 +145,8 @@ final class M1LineTests {
     /** Carries a product tank into the next machine's input tank, the way a pump would. */
     private static int pump(ProcessMachineBlockEntity from, int fromTank, ProcessMachineBlockEntity to, int toTank,
                             Fluid fluid, int amount) {
-        return transfer(output(from, fromTank), input(to, toTank), fluid, amount);
+        var source = output(from, fromTank);
+        return source.isEmpty() ? 0 : transfer(source, input(to, toTank), fluid, amount);
     }
 
     /** A creative source touching the given spot: the machine there gets all the steam and cooling water it asks for. */
@@ -509,20 +510,30 @@ final class M1LineTests {
         give(reactor, reactor.def().catalystIndex(), new ItemStack(ModItems.POLYOLEFIN_CATALYST.get()));
         var card = new CardRequirement("pe_slurry", Map.of("comonomer", 3, "molecular_weight", 1));
         give(reactor, reactor.def().cardIndex(), ProcessCards.write(card));
-        input(reactor, 0).fill(ModFluids.chemical("ethylene"), 950);
-        input(reactor, 1).fill(solvent, 1000);
-        input(reactor, 2).fill(ModFluids.chemical("hydrogen"), 10);
-        input(reactor, 3).fill(ModFluids.chemical("hexene"), 50);
-        runBatch(reactor, 170);
-        moveFluid(helper, reactor, 0, flash, 0, "hdpe_film_slurry", 2000);
-        runBatch(flash, 80);
-        moveFluid(helper, flash, 0, centrifuge, 0, "hdpe_film_flashed_slurry", 2000);
-        runBatch(centrifuge, 110);
-        moveFluid(helper, centrifuge, 0, tower, 0, "hexane_mother_liquor", 1000);
-        runBatch(tower, 110);
-        check(helper, count(centrifuge, centrifuge.def().outputStart()) == 8,
-            "The hexene card must produce eight lots of film-grade wet powder");
-        check(helper, amount(output(tower, 0), solvent) == 980, "Exactly 20 mB of hexane must be lost");
+        var stages = List.of(reactor, flash, centrifuge, tower);
+        int ticksPerCharge = 600, charges = 48_000 / ticksPerCharge;
+        int makeup = 0, recovered = 0, wetPowder = 0;
+        for (int charge = 0; charge < charges; charge++) {
+            input(reactor, 0).fill(ModFluids.chemical("ethylene"), 950);
+            makeup += input(reactor, 1).fill(solvent, charge == 0 ? 1000 : 20);
+            input(reactor, 2).fill(ModFluids.chemical("hydrogen"), 10);
+            input(reactor, 3).fill(ModFluids.chemical("hexene"), 50);
+            for (int tick = 0; tick < ticksPerCharge; tick++) {
+                for (var stage : stages) poweredTick(stage);
+                pump(reactor, 0, flash, 0, ModFluids.chemical("hdpe_film_slurry"), 2000);
+                pump(flash, 0, centrifuge, 0, ModFluids.chemical("hdpe_film_flashed_slurry"), 2000);
+                pump(centrifuge, 0, tower, 0, ModFluids.chemical("hexane_mother_liquor"), 1000);
+            }
+            check(helper, input(reactor, 1).isEmpty(), "The reactor must consume its full solvent charge");
+            recovered += pump(tower, 0, reactor, 1, solvent, 1000);
+            wetPowder += count(centrifuge, centrifuge.def().outputStart());
+            centrifuge.getItemHandler().set(centrifuge.def().outputStart(), ItemResource.EMPTY, 0);
+            tower.getItemHandler().set(tower.def().outputStart(), ItemResource.EMPTY, 0);
+            check(helper, amount(input(reactor, 1), solvent) == 980 && output(tower, 0).isEmpty(),
+                "Charge " + (charge + 1) + " must return exactly 980 mB of hexane");
+        }
+        check(helper, makeup == charges * 20 + 980 && recovered == charges * 980 && wetPowder == charges * 8,
+            "Two days of slurry production must consume 20 mB of fresh hexane per charge and keep its circulating inventory");
         helper.succeed();
     }
 
@@ -742,34 +753,44 @@ final class M1LineTests {
         var rectifier = machine(helper, "vcm_rectifier", 6);
         utilityBus(helper, 1, 6);
         newRound(helper);
-        input(direct, 0).fill(ModFluids.chemical("ethylene"), 1000);
-        input(direct, 1).fill(ModFluids.chemical("chlorine"), 1000);
-        runBatch(direct, 250);
-        moveFluid(helper, direct, 0, column, 0, "crude_edc", 2000);
-        input(quench, 1).fill(ModFluids.chemical("process_water"), 800);
-        for (int round = 0; round < 2; round++) {
-            runBatch(column, 210);
-            moveFluid(helper, column, 0, furnace, 0, "purified_edc", 2000);
-            runBatch(furnace, 310);
-            moveFluid(helper, furnace, 0, quench, 0, "hot_vcm", 2000);
-            runBatch(quench, 130);
-            moveFluid(helper, quench, 0, rectifier, 0, "crude_ethylene_vcm", 1000);
-            moveFluid(helper, quench, 1, oxy, 1, "hydrogen_chloride", 500);
-            input(oxy, 0).fill(ModFluids.chemical("ethylene"), 500);
-            runBatch(oxy, 150);
-            moveFluid(helper, oxy, 0, column, 0, "crude_edc", 1000);
-            if (round == 0) {
-                input(direct, 0).fill(ModFluids.chemical("ethylene"), 500);
-                input(direct, 1).fill(ModFluids.chemical("chlorine"), 500);
-                runBatch(direct, 130);
-                moveFluid(helper, direct, 0, column, 0, "crude_edc", 1000);
+        var ethylene = ModFluids.chemical("ethylene");
+        var chlorine = ModFluids.chemical("chlorine");
+        var hcl = ModFluids.chemical("hydrogen_chloride");
+        var edc = ModFluids.chemical("crude_edc");
+        var purified = ModFluids.chemical("purified_edc");
+        var hot = ModFluids.chemical("hot_vcm");
+        var crudeVcm = ModFluids.chemical("crude_ethylene_vcm");
+        var water = ModFluids.chemical("process_water");
+        var stages = List.of(direct, oxy, column, furnace, quench, rectifier);
+        int ticksPerPair = 1000, pairs = 48_000 / ticksPerPair;
+        int freshChlorine = 0, recycledHcl = 0, directEdc = 0, recycledEdc = 0, crackedEdc = 0, vcm = 0, steam = 0;
+        for (int pair = 0; pair < pairs; pair++) {
+            int charge = pair == 0 ? 1000 : 500;
+            input(direct, 0).fill(ethylene, charge);
+            freshChlorine += input(direct, 1).fill(chlorine, charge);
+            input(oxy, 0).fill(ethylene, 500);
+            input(quench, 1).fill(water, pair == 0 ? 400 : 300);
+            for (int tick = 0; tick < ticksPerPair; tick++) {
+                for (var stage : stages) poweredTick(stage);
+                directEdc += pump(direct, 0, column, 0, edc, 2000);
+                crackedEdc += pump(column, 0, furnace, 0, purified, 2000);
+                pump(furnace, 0, quench, 0, hot, 2000);
+                pump(quench, 0, rectifier, 0, crudeVcm, 1000);
+                recycledHcl += pump(quench, 1, oxy, 1, hcl, 500);
+                pump(oxy, 1, quench, 1, water, 100);
             }
-            runBatch(rectifier, 140);
+            // Reserve the recovered EDC for the next pair; there is no external HCl feed.
+            recycledEdc += pump(oxy, 0, column, 0, edc, 1000);
+            check(helper, amount(input(column, 0), edc) == 1000 && input(oxy, 1).isEmpty() && output(quench, 1).isEmpty(),
+                "Pair " + (pair + 1) + " must carry forward exactly one EDC charge and no stranded HCl");
+            vcm += output(rectifier, 0).drain(950);
+            steam += output(quench, 2).drain(400);
+            rectifier.getItemHandler().set(rectifier.def().outputStart(), ItemResource.EMPTY, 0);
         }
-        check(helper, amount(output(rectifier, 0), ModFluids.chemical("vinyl_chloride")) == 1900,
-            "Every paired pass must finish 950 mB of vinyl chloride");
-        check(helper, amount(output(quench, 2), ModFluids.chemical("high_pressure_steam")) == 800,
-            "Quenching must recover high pressure steam");
+        check(helper, freshChlorine == 500 * (pairs + 1) && recycledHcl == 500 * pairs
+            && directEdc == 1000 * (pairs + 1) && recycledEdc == 1000 * pairs && crackedEdc == 2000 * pairs
+            && directEdc + recycledEdc == crackedEdc + 1000, "The two-day chlorine and EDC ledger must close");
+        check(helper, vcm == 950 * pairs && steam == 400 * pairs, "Each paired pass must recover 950 mB of VCM and 400 mB of steam");
         helper.succeed();
     }
 

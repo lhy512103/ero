@@ -10,6 +10,7 @@ import energy.EUEnergyStorageImpl;
 import init.ModFluids;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachines;
+import machine.process.ProcessCards;
 import machine.utility.UtilityNetwork;
 import machine.gas_power_plant.GasPowerPlantBlockEntity;
 import fluid.MachineTank;
@@ -19,6 +20,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import multiblock.PlantStructure;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import recipe.ProcessRecipe.CardRequirement;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -250,6 +253,60 @@ final class N3Tests {
         Map.of("ethylene", 300, "propylene", 150, "mixed_c4", 100, "pyrolysis_gasoline", 200, "hydrogen", 20,
             "methane", 150, "pyrolysis_fuel_oil", 80, "high_pressure_steam", 250, "spent_lye", 50).forEach((id, perBatch) ->
             helper.assertTrue(totals.getOrDefault(id, 0) == batches * perBatch, id + " yield during the game day"));
+        verifyCrackerOutlets(helper, totals);
         helper.succeed();
+    }
+
+    private static void verifyCrackerOutlets(GameTestHelper helper, Map<String, Integer> totals) {
+        var c4 = process(helper, new BlockPos(2, 40, 2), "butadiene_extractor", Map.of("mixed_c4", Math.min(100, totals.get("mixed_c4"))));
+        helper.assertTrue(c4.getOrDefault("butadiene", 0) == 45, "Mixed C4 must supply the butadiene extractor");
+        var aromatics = process(helper, new BlockPos(4, 40, 2), "aromatics_unit",
+            Map.of("pyrolysis_gasoline", Math.min(100, totals.get("pyrolysis_gasoline")), "hydrogen", Math.min(10, totals.get("hydrogen"))));
+        var styrene = process(helper, new BlockPos(6, 40, 2), "styrene_unit",
+            Map.of("benzene", aromatics.getOrDefault("benzene", 0), "ethylene", Math.min(55, totals.get("ethylene"))));
+        helper.assertTrue(styrene.getOrDefault("styrene", 0) == 100, "Pyrolysis gasoline and ethylene must feed the styrene route");
+        var brine = process(helper, new BlockPos(8, 40, 2), "neutralizer",
+            Map.of("spent_lye", Math.min(1000, totals.get("spent_lye")), "hydrogen_chloride", 250));
+        helper.assertTrue(brine.getOrDefault("brine", 0) == 1000, "The neutralizer must recover brine from spent lye");
+
+        var ppPos = new BlockPos(1, 45, 2);
+        helper.setBlock(ppPos, ProcessMachines.get("pp_loop_reactor").block().get());
+        helper.setBlock(ppPos.above(), ModBlocks.CREATIVE_UTILITY_SOURCE.get());
+        var pp = helper.getBlockEntity(ppPos, ProcessMachineBlockEntity.class);
+        pp.getTanks().getFirst().fill(ModFluids.chemical("propylene"), Math.min(1200, totals.get("propylene")));
+        pp.getItemHandler().set(pp.def().cardIndex(), ItemResource.of(ProcessCards.write(new CardRequirement("pp_bulk", Map.of("pp_grade", 1)))), 1);
+        pp.getItemHandler().set(pp.def().catalystIndex(), ItemResource.of(item.ModItems.POLYOLEFIN_CATALYST.get()), 1);
+        var energy = (EUEnergyStorageImpl) pp.getEnergyStorage();
+        for (int tick = 0; tick < 140; tick++) {
+            energy.setEnergy(energy.getMaxEnergyStored());
+            pp.tick();
+        }
+        helper.assertTrue(pp.getTanks().get(pp.getInputTankCount()).getAmount() == 1200, "Propylene must make polypropylene slurry");
+
+        BlockPos gasPos = new BlockPos(4, 45, 2);
+        helper.setBlock(gasPos, ModBlocks.GAS_POWER_PLANT.get());
+        var gasPower = helper.getBlockEntity(gasPos, GasPowerPlantBlockEntity.class);
+        for (String fuel : List.of("hydrogen", "methane", "pyrolysis_fuel_oil")) {
+            long before = gasPower.getEnergyStorage().getEnergyStored();
+            gasPower.getTank().fill(ModFluids.chemical(fuel), Math.min(2, totals.get(fuel)));
+            gasPower.tick();
+            helper.assertTrue(gasPower.getTank().isEmpty() && gasPower.getEnergyStorage().getEnergyStored() == before + 256,
+                fuel + " must go to the gas generator when unused by synthesis");
+        }
+
+        var steamPos = new BlockPos(8, 60, 2);
+        var steamState = ModBlocks.WASTE_HEAT_POWER_PLANT.get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
+        helper.setBlock(steamPos, steamState);
+        var steamPower = helper.getBlockEntity(steamPos, PlantControllerBlockEntity.class);
+        steamPower.assembleCreative();
+        var level = helper.getLevel();
+        var cells = PlantStructure.cells(steamPower.getBlockPos(), Direction.NORTH, steamState);
+        var steamHatch = cells.stream().filter(cell -> cell.part() == PlantStructure.Part.FLUID_IN).findFirst().orElseThrow();
+        var generator = cells.stream().filter(cell -> cell.part() == PlantStructure.Part.GENERATION).findFirst().orElseThrow();
+        var steamTank = ((PlantTankEntity) level.getBlockEntity(steamHatch.pos())).getTanks().getFirst();
+        steamTank.fill(ModFluids.chemical("high_pressure_steam"), Math.min(250, totals.get("high_pressure_steam")));
+        steamPower.tick();
+        helper.assertTrue(steamTank.isEmpty() && ((EnergyHatchBlockEntity) level.getBlockEntity(generator.pos())).storage().getEnergyStored() == 512,
+            "The waste heat plant must recover electricity from cracker steam");
     }
 }
