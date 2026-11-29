@@ -118,6 +118,7 @@ final class MachineTests {
         tests.put("silo_and_fluid_tank", MachineTests::siloAndTank);
         tests.put("metal_former_molds", MachineTests::molds);
         tests.put("factory_hub_rates_sustained_supply", MachineTests::factoryHub);
+        tests.put("n9_factory_hub_star_three", MachineTests::starThree);
         tests.put("underpowered_machine_slows_down", MachineTests::underpowered);
         tests.put("full_byproduct_slot_stops_machine", MachineTests::byproductBlocks);
         tests.put("conveyor_descends", MachineTests::conveyorDown);
@@ -864,6 +865,49 @@ final class MachineTests {
     }
 
     /** The hub counts minutes of sustained supply, forgives one missed minute, and awards the star. */
+    private static void starThree(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = factory.FactoryData.get(level);
+        var owner = java.util.UUID.randomUUID();
+        data.setStars(owner, 2);
+        var pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FACTORY_HUB.get());
+        var hub = helper.getBlockEntity(pos, blockentity.FactoryHubBlockEntity.class);
+        hub.setOwner(owner, "Test factory");
+        var products = factory.FactoryRating.candidates(2);
+        var plastic = products.stream().filter(factory.FactoryRating::isPlastic).limit(2).toList();
+        var others = products.stream().filter(i -> !factory.FactoryRating.isPlastic(i)).limit(7).toList();
+        check(helper, !hub.accepts(ItemResource.of(plastic.getFirst())), "Loose items must be rejected for the third star");
+        java.util.function.Consumer<java.util.List<net.minecraft.world.item.Item>> supply = list -> {
+            for (int i = 0; i < list.size(); i++) {
+                var variant = new net.minecraft.nbt.CompoundTag();
+                variant.putString("Product", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(list.get(i)).toString());
+                var pallet = new ItemStack(ModItems.PACKED_PALLET.get());
+                pallet.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(variant));
+                hub.getIntake().set(i, ItemResource.of(pallet), 1);
+            }
+            hub.tick();
+        };
+        var onePlastic = new java.util.ArrayList<>(others);
+        onePlastic.add(plastic.getFirst());
+        supply.accept(onePlastic);
+        hub.endMinute();
+        check(helper, hub.getProgressMinutes() == 0, "Eight products with only one plastic must not count");
+        var qualifying = new java.util.ArrayList<>(others.subList(0, 6));
+        qualifying.addAll(plastic);
+        supply.accept(qualifying);
+        hub.endMinute();
+        check(helper, hub.getProgressMinutes() == 1, "Two packed plastic products must qualify");
+        hub.endMinute(); // the first deliveries left one plastic kind with a pallet in stock
+        check(helper, hub.getProgressMinutes() == 0, "The third star requires consecutive minutes");
+        for (int minute = 0; minute < 8; minute++) {
+            supply.accept(qualifying);
+            hub.endMinute();
+        }
+        check(helper, data.stars(owner) == 3, "Eight minutes at 4,096 packed units per product must earn star three");
+        helper.succeed();
+    }
+
     private static void factoryHub(GameTestHelper helper) {
         var level = helper.getLevel();
         var data = factory.FactoryData.get(level);

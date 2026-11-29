@@ -39,5 +39,29 @@
             A.lamp(g, 9, 13, true);
         }), 'block/machine/plant/builder_ii.png');
     }
-    window.IUCELogistics = {paint};
+    function packages() {
+        for (const pallet of [false, true]) {
+            A.save(A.paint(g => {
+                const wood = [105, 80, 56], cardboard = [171, 131, 88], highlight = [213, 168, 107];
+                const base = pallet ? 13 : 12;
+                g.rect(2, 5, 13, base, dark);
+                g.rect(3, 6, 12, base - 1, cardboard);
+                g.rect(3, 5, 12, 6, highlight);
+                g.rect(10, 7, 12, base - 1, wood);
+                g.rect(7, 5, 8, base - 1, [229, 184, 126]);
+                g.rect(4, 8, 6, 10, [231, 226, 201]);
+                g.px(5, 9, wood);
+                if (pallet) {
+                    g.rect(3, 3, 12, 6, cardboard);
+                    g.rect(3, 3, 12, 3, highlight);
+                    g.rect(3, 7, 12, 7, purple);
+                    g.rect(3, 10, 12, 10, purple);
+                    g.rect(2, 12, 13, 12, steel);
+                    for (const x of [3, 7, 11]) g.rect(x, 13, x + 1, 14, wood);
+                }
+            }), 'item/component/' + (pallet ? 'packed_pallet' : 'packed_case') + '.png');
+        }
+    }
+
+    window.IUCELogistics = {paint, packages};
 })();

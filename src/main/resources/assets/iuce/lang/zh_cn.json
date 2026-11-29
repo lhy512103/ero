@@ -1160,5 +1160,11 @@
   "item.iuce.helmet_mold": "安全帽模具",
   "block.iuce.conveyor_iii": "传送带 III",
   "block.iuce.logistics_port_iii": "物流接口 III",
-  "block.iuce.builder_ii": "施工机 II"
+  "block.iuce.builder_ii": "施工机 II",
+  "item.iuce.packed_case": "货箱",
+  "item.iuce.packed_pallet": "货物托盘",
+  "tooltip.iuce.packed_contents": "内容物：%s × %s",
+  "gui.iuce.hub.packed_hint": "仅收包装货物，至少两种塑料制品。",
+  "block.iuce.case_packer": "装箱机",
+  "block.iuce.palletizer": "码垛机"
 }

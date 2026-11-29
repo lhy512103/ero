@@ -350,6 +350,8 @@ public class ModCreativeModeTabs {
         ModItems.HELMET_MOLD,
         ModItems.HARD_HAT,
         ModItems.RAINCOAT,
+        ModItems.PACKED_CASE,
+        ModItems.PACKED_PALLET,
         ModItems.ACTIVATED_ALUMINA, ModItems.SPENT_CATALYST, ModItems.LACTIDE, ModItems.TIN_CATALYST,
         ModItems.PLA_INJECTION_PELLET, ModItems.PLA_FILM_PELLET, ModItems.PROCESS_CARD
     );

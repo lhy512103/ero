@@ -71,7 +71,7 @@ public class FactoryHubBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hitResult) {
-        if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof FactoryHubBlockEntity hub) || !hub.accepts(stack.getItem())) {
+        if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof FactoryHubBlockEntity hub) || !hub.accepts(ItemResource.of(stack))) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         int moved;

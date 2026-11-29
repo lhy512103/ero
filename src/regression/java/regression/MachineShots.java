@@ -26,7 +26,8 @@ import java.util.Locale;
 public final class MachineShots {
     private MachineShots() {}
 
-    private static final List<String> MACHINES = List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
+    private static final boolean PACKING_ONLY = "machines:packing".equals(System.getProperty("iuce.guideShots"));
+    private static final List<String> MACHINES = PACKING_ONLY ? List.of("case_packer", "palletizer") : List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
         "smokehouse", "film_winder", "haul_off_cutter", "cnc_machining_center", "polymerization_reactor",
         "distillation_column", "lime_kiln", "fermenter", "additive_reactor", "catalyst_prep_tank", "dehydration_reactor",
         "depolymerization_reactor", "oligomerization_reactor", "vcm_converter", "neutralizer", "acetylene_generator",
@@ -38,7 +39,7 @@ public final class MachineShots {
         "compounding_extruder", "dehumidifying_dryer", "high_speed_mixer", "injection_molder", "plastic_granulator",
         "rubber_mixer");
     /** The older machines, opened from their own block; one screenshot each, as they have no tabs. */
-    private static final List<String> OLD = List.of("macerator", "compressor", "extractor", "metal_former",
+    private static final List<String> OLD = PACKING_ONLY ? List.of("factory_hub") : List.of("macerator", "compressor", "extractor", "metal_former",
         "electric_furnace", "induction_furnace", "generator", "batbox", "ore_washer", "electrolyzer", "planter",
         "industrial_workbench", "crate", "factory_hub");
     private static final int PER_MACHINE = 100, OPEN = 10, FIRST_PAGE = 40, PER_PAGE = 10;
@@ -120,9 +121,10 @@ public final class MachineShots {
                 int slot = 0;
                 for (ProcessRecipe.ItemInput input : recipe.items()) {
                     if (slot >= machine.def().itemsIn()) break;
-                    var item = input.ingredient().items().findFirst();
-                    if (item.isEmpty()) continue;
-                    handler.set(slot++, ItemResource.of(item.get().value()), Math.min(64, input.count() * 8));
+                    var sample = input.ingredient().display().resolveForFirstStack(
+                        net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+                    if (sample.isEmpty()) continue;
+                    handler.set(slot++, ItemResource.of(sample), Math.min(64, input.count() * 8));
                 }
                 // input tanks get the recipe's fluids, output tanks some of its products, so the gauges show
                 var tanks = machine.getTanks();

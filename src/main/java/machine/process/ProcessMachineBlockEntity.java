@@ -3,6 +3,8 @@ package machine.process;
 import fluid.MachineTank;
 import fluid.MachineTanksHandler;
 import fluid.MultiTankProvider;
+import block.ModBlockItems;
+import item.ModItems;
 import machine.PoweredMachineBlockEntity;
 import machine.utility.Utility;
 import machine.utility.UtilityConsumer;
@@ -160,17 +162,29 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     public boolean acceptsAutomationInput(int slot, ItemResource resource) {
         if (slot == def.catalystIndex()) return itemHandler.getAmountAsInt(slot) == 0 && isCatalyst(resource.toStack(1));
         if (def.id().equals("compounding_extruder") && (slot == 2) != resource.toStack(1).is(item.ModItems.CALCIUM_CARBONATE.get())) return false;
+        if (packsGoods() && packingSlot(resource) != slot) return false;
         return usesItem(resource);
     }
 
     @Override
     public int requestSlot(ItemResource resource) {
+        if (packsGoods()) return usesItem(resource) ? slotFor(resource, packingSlot(resource)) : -1;
         if (def.id().equals("compounding_extruder") && usesItem(resource))
             return resource.toStack(1).is(item.ModItems.CALCIUM_CARBONATE.get()) ? slotFor(resource, 2) : slotFor(resource, 0, 1);
         if (usesItem(resource)) return slotFor(resource, getInputSlots());
         int catalyst = def.catalystIndex();
         if (catalyst >= 0 && itemHandler.getAmountAsInt(catalyst) == 0 && isCatalyst(resource.toStack(1))) return catalyst;
         return -1;
+    }
+
+    private boolean packsGoods() {
+        return def.id().equals("case_packer") || def.id().equals("palletizer");
+    }
+
+    private int packingSlot(ItemResource resource) {
+        if (def.id().equals("case_packer")) return resource.is(ModBlockItems.CRATE.get()) ? 1 : 0;
+        if (resource.is(ModItems.PLASTIC_TRAY.get())) return 1;
+        return resource.is(ModItems.STRETCH_WRAP.get()) ? 2 : 0;
     }
 
     private boolean usesItem(ItemResource resource) {

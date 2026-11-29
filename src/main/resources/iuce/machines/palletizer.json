@@ -1,0 +1,10 @@
+{
+  "id": "palletizer",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 3,
+  "items_out": 1,
+  "fluids_in": [],
+  "fluids_out": [],
+  "base_time": 100
+}

@@ -257,6 +257,8 @@
 248. Added: Large forming plants make blown film, extruded profiles and injection-molded parts.
 249. Added: Wearable raincoats and hard hats provide factory workwear, with hard hats absorbing falling-block impacts.
 250. Added: Conveyor III and Logistics Port III increase transfer rates, and Builder II places 256 blocks per second.
+251. Added: The Case Packer seals 64 products in a case and the Palletizer wraps 64 matching cases onto one pallet.
+252. Added: Earn a third factory star by supplying eight packed products, including two plastics, for eight consecutive minutes.
 
 ### 中文
 
@@ -511,3 +513,5 @@
 248. 新增：可扩建的大型成型线生产吹塑膜、挤出型材和注塑件。
 249. 新增：可穿戴雨衣与安全帽，安全帽能抵挡坠落方块的冲击。
 250. 新增：三级传送带与物流接口提高运输速率，施工机 II 每秒可放置 256 块。
+251. 新增：装箱机把 64 件制品封装成一箱，码垛机把 64 箱同种制品码成一托。
+252. 新增：连续八分钟供应八种装箱制品且包含至少两种塑料制品，即可获得工厂三星。

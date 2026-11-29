@@ -95,7 +95,7 @@ TERMINAL = set(STATION.values()) | {
     "polyolefin_complex", "chlor_alkali_vcm_complex",
     "blown_film_tower", "extrusion_line", "injection_island",
     "greenhouse_film", "packaging_film", "bulk_bag", "stretch_wrap", "pvc_profile",
-    "hard_hat", "raincoat",
+    "hard_hat", "raincoat", "packed_pallet",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",
@@ -238,6 +238,17 @@ by_crafting_shape = defaultdict(list)
 by_process_input = defaultdict(list)
 process_paths = [p for p in glob.glob(RECIPES + "*/*.json")]
 process_paths += [p for p in glob.glob(ROOT + "/src/regression/resources/data/iuce/recipe/*/*.json")]
+
+
+def ingredient_items(ingredient):
+    if isinstance(ingredient, str):
+        return [ingredient]
+    if "children" in ingredient:
+        return list(dict.fromkeys(ref for child in ingredient["children"] for ref in ingredient_items(child)))
+    items = ingredient["items"]
+    return [items] if isinstance(items, str) else items
+
+
 for path in sorted(process_paths):
     name = os.path.relpath(path, RECIPES).replace("\\", "/")[:-5]
     if path.startswith(ROOT + "/src/regression/"):
@@ -254,10 +265,11 @@ for path in sorted(process_paths):
             errors.append("%s: unknown process machine %s" % (name, machine))
             continue
         capacity = definition.get("voltage", "LV")
-        items_in = [entry["item"] if isinstance(entry["item"], str) else entry["item"]["items"] for entry in data.get("items", [])]
+        item_entries = data.get("items", [])
+        items_in = [ref for entry in item_entries for ref in ingredient_items(entry["item"])]
         fluid_counts = [entry["amount"] for entry in data.get("fluids", [])]
-        if len(data.get("items", [])) > definition.get("items_in", 1):
-            errors.append("%s: %s has %d input slots, recipe wants %d" % (name, machine, definition.get("items_in", 1), len(items_in)))
+        if len(item_entries) > definition.get("items_in", 1):
+            errors.append("%s: %s has %d input slots, recipe wants %d" % (name, machine, definition.get("items_in", 1), len(item_entries)))
         for entry in data.get("items", []):
             if entry.get("count", 1) < 1:
                 errors.append("%s: item input count must be positive" % name)

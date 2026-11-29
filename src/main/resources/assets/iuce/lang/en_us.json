@@ -1160,5 +1160,11 @@
   "item.iuce.helmet_mold": "Helmet Mold",
   "block.iuce.conveyor_iii": "Conveyor III",
   "block.iuce.logistics_port_iii": "Logistics Port III",
-  "block.iuce.builder_ii": "Builder II"
+  "block.iuce.builder_ii": "Builder II",
+  "item.iuce.packed_case": "Packed Case",
+  "item.iuce.packed_pallet": "Packed Pallet",
+  "tooltip.iuce.packed_contents": "Contents: %s × %s",
+  "gui.iuce.hub.packed_hint": "Packed only • 2 plastics minimum",
+  "block.iuce.case_packer": "Case Packer",
+  "block.iuce.palletizer": "Palletizer"
 }

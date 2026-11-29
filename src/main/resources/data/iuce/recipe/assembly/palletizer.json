@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:case_packer",
+    "iuce:reinforced_rubber_belt",
+    "iuce:machine_housing",
+    "iuce:electric_motor",
+    "iuce:advanced_circuit"
+  ],
+  "result": {
+    "id": "iuce:palletizer",
+    "count": 1
+  }
+}

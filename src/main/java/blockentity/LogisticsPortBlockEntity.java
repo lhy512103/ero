@@ -145,7 +145,7 @@ public class LogisticsPortBlockEntity extends BlockEntity {
             return leftovers || !hatch.wants(resource) ? 0 : handler.insert(resource, amount, transaction);
         }
         if (target instanceof FactoryHubBlockEntity hub) {
-            return leftovers || !hub.accepts(resource.getItem()) ? 0 : handler.insert(resource, amount, transaction);
+            return leftovers || !hub.accepts(resource) ? 0 : handler.insert(resource, amount, transaction);
         }
         return leftovers ? handler.insert(resource, amount, transaction) : 0;
     }

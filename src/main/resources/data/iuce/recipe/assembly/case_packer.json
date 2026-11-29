@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:thermoformer",
+    "iuce:crate",
+    "iuce:machine_housing",
+    "iuce:electric_motor",
+    "iuce:circuit"
+  ],
+  "result": {
+    "id": "iuce:case_packer",
+    "count": 1
+  }
+}

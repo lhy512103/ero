@@ -1,0 +1,47 @@
+{
+  "type": "iuce:process",
+  "machine": "case_packer",
+  "time": 40,
+  "energy": 1920,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:plastic_tray",
+      "count": 64
+    },
+    {
+      "item": {
+        "neoforge:ingredient_type": "neoforge:compound",
+        "children": [
+          {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "iuce:crate",
+            "components": {
+              "!minecraft:container": {}
+            }
+          },
+          {
+            "neoforge:ingredient_type": "neoforge:components",
+            "items": "iuce:crate",
+            "components": {
+              "minecraft:container": []
+            }
+          }
+        ]
+      },
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:packed_case",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "Product": "iuce:plastic_tray"
+        }
+      }
+    }
+  ]
+}

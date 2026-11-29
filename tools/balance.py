@@ -63,7 +63,11 @@ for path in sorted(glob.glob(RES + "data/iuce/recipe/*/*.json")):
         for entry in data.get("items", []):
             ref = entry["item"]
             if isinstance(ref, dict):
-                ref = ref["items"] + "=" + json.dumps(ref.get("components", {}), sort_keys=True)
+                if "children" in ref:
+                    refs = {child["items"] for child in ref["children"]}
+                    ref = next(iter(refs)) if len(refs) == 1 else json.dumps(ref, sort_keys=True)
+                else:
+                    ref = ref["items"] + "=" + json.dumps(ref.get("components", {}), sort_keys=True)
             inputs[ref] = inputs.get(ref, 0) + entry.get("count", 1)
         for entry in data.get("fluids", []):
             inputs[entry["fluid"]] = inputs.get(entry["fluid"], 0) + entry["amount"]

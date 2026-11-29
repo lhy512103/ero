@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import factory.FactoryData;
 import factory.FactoryHubMenu;
 import factory.FactoryRating;
+import item.PackedGoodsItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,7 +36,7 @@ import java.util.UUID;
 /**
  * Factory hub: takes in products and rates the factory. Every minute it uses up the required
  * amount of each product it holds enough of; when enough different products were supplied the
- * minute counts. One missed minute is forgiven, a second one in a row starts the count over.
+ * minute counts. The first two ratings forgive one missed minute.
  * Stars belong to the player who placed the hub.
  */
 public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
@@ -53,7 +54,7 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
     /** Where hoppers, chutes, conveyors and pipes put products; emptied into {@link #stock} every tick. */
     private final ItemStacksResourceHandler intake = new ItemStacksResourceHandler(9) {
         @Override
-        public boolean isValid(int index, ItemResource resource) { return accepts(resource.getItem()); }
+        public boolean isValid(int index, ItemResource resource) { return accepts(resource); }
 
         @Override
         public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
@@ -98,8 +99,13 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     /** True when the item counts towards the owner's next star. */
-    public boolean accepts(Item item) {
-        return candidates(getStars()).contains(item);
+    public boolean accepts(ItemResource resource) {
+        int stars = getStars();
+        FactoryRating.Tier tier = FactoryRating.tier(stars);
+        if (tier == null || resource.isEmpty()) return false;
+        if (!tier.packedOnly()) return candidates(stars).contains(resource.getItem());
+        var contents = PackedGoodsItem.contents(resource.toStack(1));
+        return contents != null && candidates(stars).contains(contents.product());
     }
 
     public void tick() {
@@ -111,15 +117,18 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
             int amount = intake.getAmountAsInt(slot);
             if (amount <= 0) continue;
             ItemResource resource = intake.getResource(slot);
-            if (tier == null || !wanted.contains(resource.getItem())) {
+            var packageContents = tier != null && tier.packedOnly() ? PackedGoodsItem.contents(resource.toStack(1)) : null;
+            Item product = packageContents == null ? resource.getItem() : packageContents.product();
+            if (tier == null || !wanted.contains(product) || (tier.packedOnly() && packageContents == null)) {
                 // no longer asked for (the factory was promoted): hand it back
                 intake.set(slot, ItemResource.EMPTY, 0);
                 Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), resource.toStack(amount));
                 continue;
             }
-            int moved = Math.min(amount, tier.capacity() - getStock(resource.getItem()));
+            int units = packageContents == null ? 1 : packageContents.units();
+            int moved = Math.min(amount, (tier.capacity() - getStock(product)) / units);
             if (moved <= 0) continue;
-            stock.merge(resource.getItem(), moved, Integer::sum);
+            stock.merge(product, moved * units, Integer::sum);
             intake.set(slot, amount == moved ? ItemResource.EMPTY : resource, amount - moved);
         }
         if (tier != null && ++ticks >= MINUTE) {
@@ -136,14 +145,18 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
         FactoryRating.Tier tier = FactoryRating.tier(stars);
         if (tier == null) return;
         List<Item> wanted = candidates(stars);
-        int supplied = 0;
-        for (Item item : wanted) if (getStock(item) >= tier.rate()) supplied++;
-        if (supplied >= tier.kinds()) {
+        int supplied = 0, plastics = 0;
+        for (Item item : wanted) {
+            if (getStock(item) < tier.rate()) continue;
+            supplied++;
+            if (FactoryRating.isPlastic(item)) plastics++;
+        }
+        if (tier.enough(supplied, plastics)) {
             for (Item item : wanted) if (getStock(item) >= tier.rate()) stock.merge(item, -tier.rate(), Integer::sum);
             minutes++;
             misses = 0;
             if (minutes >= tier.minutes()) promote(server, stars + 1);
-        } else if (minutes > 0 && ++misses > 1) {
+        } else if (minutes > 0 && (tier.packedOnly() || ++misses > 1)) {
             minutes = 0;
             misses = 0;
         }

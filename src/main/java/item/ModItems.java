@@ -295,6 +295,10 @@ public class ModItems {
     public static final DeferredItem<Item> BULK_BAG = registerSimpleItem("bulk_bag");
     public static final DeferredItem<Item> STRETCH_WRAP = registerSimpleItem("stretch_wrap");
     public static final DeferredItem<Item> PVC_PROFILE = registerSimpleItem("pvc_profile");
+    public static final DeferredItem<PackedGoodsItem> PACKED_CASE = registerItem("packed_case",
+        properties -> new PackedGoodsItem(properties, 64));
+    public static final DeferredItem<PackedGoodsItem> PACKED_PALLET = registerItem("packed_pallet",
+        properties -> new PackedGoodsItem(properties, 4096));
     public static final DeferredItem<Item> HARD_HAT = registerItem("hard_hat",
         properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.HEAD, "hard_hat", 96));
     public static final DeferredItem<Item> RAINCOAT = registerItem("raincoat",

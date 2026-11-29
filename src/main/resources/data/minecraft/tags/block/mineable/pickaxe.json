@@ -257,6 +257,8 @@
     "iuce:injection_island",
     "iuce:conveyor_iii",
     "iuce:logistics_port_iii",
-    "iuce:builder_ii"
+    "iuce:builder_ii",
+    "iuce:case_packer",
+    "iuce:palletizer"
   ]
 }

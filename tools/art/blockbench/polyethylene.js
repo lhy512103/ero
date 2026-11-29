@@ -45,6 +45,8 @@
         ['open_mill', 0, 0, 'rollers', 'B7A1D4'],
         ['asphalt_mixer', 1, 0, 'agitator', 'D5A369'],
         ['xlpe_crosslinker', 0, 0, 'coil', 'E39A6A'],
+        ['case_packer', 0, 0, 'molder', 'BAA37C'],
+        ['palletizer', 0, 0, 'stacker', 'AEA0DF'],
     ];
     const ITEMS = [
         ['pe_cable_initiator', 'initiator', 'E1A973'],
@@ -200,6 +202,24 @@
             if (!idle) {
                 for (let x = 10 + frame; x < w - 10; x += 8) g.px(x, 15, glint);
             }
+        } else if (kind === 'stacker') {
+            const crane = idle ? center : center + 8 * ((frame % 7) - 3);
+            if (idle) {
+                g.rect(8, 3, w - 9, 4, shell);
+                g.rect(12, 4, 14, 24, metal);
+                g.rect(w - 15, 4, w - 13, 24, metal);
+                g.rect(center - 28, 24, center + 27, 25, shell);
+                for (const x of [center - 13, center, center + 13]) {
+                    g.rect(x - 4, 17, x + 4, 23, metal);
+                    g.rect(x - 3, 18, x + 3, 18, color);
+                }
+            }
+            g.rect(15, 6, w - 16, 14, chamberGlass);
+            g.rect(crane - 4, 6, crane + 5, 7, color);
+            g.rect(crane, 8, crane + 1, 11, shell);
+            g.rect(crane - 4, 11, crane + 5, 12, edge);
+            g.px(crane - 4, 13, glint);
+            g.px(crane + 5, 13, glint);
         } else if (kind === 'molder') {
             if (idle) {
                 g.rect(center - 24, 8, center + 24, 9, shell);

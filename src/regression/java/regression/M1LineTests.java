@@ -69,6 +69,7 @@ final class M1LineTests {
         tests.put("n5_synthetic_rubber", M1LineTests::syntheticRubber);
         tests.put("n6_vcm_chloride_loop", M1LineTests::vcmChlorideLoop);
         tests.put("n7_forming_lines", M1LineTests::formingLines);
+        tests.put("n9_cases_and_pallets", M1LineTests::packing);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -815,6 +816,38 @@ final class M1LineTests {
         check(helper, count(crosslinker, crosslinker.def().outputStart()) == 16
             && crosslinker.getItemHandler().getResource(crosslinker.def().outputStart()).is(ModItems.XLPE_INSULATION.get()),
             "Crosslinking cable-grade LDPE must yield sixteen insulation layers");
+        helper.succeed();
+    }
+
+    private static void packing(GameTestHelper helper) {
+        var casePacker = machine(helper, "case_packer", 1);
+        var palletizer = machine(helper, "palletizer", 2);
+        utilityBus(helper, 1, 2);
+        newRound(helper);
+        give(casePacker, 0, new ItemStack(ModItems.STEEL_PLATE.get(), 64));
+        var occupied = new ItemStack(ModBlocks.CRATE.get());
+        occupied.set(net.minecraft.core.component.DataComponents.CONTAINER,
+            net.minecraft.world.item.component.ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND))));
+        try (Transaction transaction = Transaction.openRoot()) {
+            check(helper, casePacker.getAutomationItemHandler().insert(1, ItemResource.of(occupied), 1, transaction) == 0,
+                "The packer must reject a case with existing contents");
+            check(helper, casePacker.getAutomationItemHandler().insert(1, ItemResource.of(ModItems.STEEL_PLATE.get()), 1, transaction) == 0,
+                "The empty crate slot must remain available when product backs up");
+        }
+        give(casePacker, 1, new ItemStack(ModBlocks.CRATE.get()));
+        runBatch(casePacker, 50);
+        var packed = casePacker.getItemHandler().getResource(casePacker.def().outputStart()).toStack(1);
+        var contents = item.PackedGoodsItem.contents(packed);
+        check(helper, contents != null && contents.product() == ModItems.STEEL_PLATE.get() && contents.units() == 64,
+            "One crate must hold 64 units of the selected product");
+        give(palletizer, 0, packed.copyWithCount(64));
+        give(palletizer, 1, new ItemStack(ModItems.PLASTIC_TRAY.get()));
+        give(palletizer, 2, new ItemStack(ModItems.STRETCH_WRAP.get()));
+        runBatch(palletizer, 110);
+        var pallet = palletizer.getItemHandler().getResource(palletizer.def().outputStart()).toStack(1);
+        var palletContents = item.PackedGoodsItem.contents(pallet);
+        check(helper, palletContents != null && palletContents.product() == ModItems.STEEL_PLATE.get() && palletContents.units() == 4096,
+            "The palletizer must use all 64 matching crates");
         helper.succeed();
     }
 

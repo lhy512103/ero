@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "iuce:greenhouse_film",
+    "iuce:foam_insulation_board",
+    "iuce:packaging_film",
+    "iuce:plastic_tray",
+    "iuce:pvc_profile"
+  ]
+}
