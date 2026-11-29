@@ -1522,7 +1522,7 @@
     }
 
     window.IUCEGui = {
-        G, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace, paintCrackerSeparation, paintCrackerPanel,
+        G, save, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace, paintCrackerSeparation, paintCrackerPanel,
         // for machine_screens.js, which paints the older machines' screens with the same parts
         parts: { save, sheet, rowsOf, panelCanvas, cutaway, drums, pipes, discAt, seg, roller,
             VD, VS, VL, METAL, METAL_L, METAL_D, HOLE, PELLET },

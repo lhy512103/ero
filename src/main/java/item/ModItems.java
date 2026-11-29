@@ -3,6 +3,7 @@ package item;
 import ero.Ero;
 import energy.EUVoltage;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -13,6 +14,11 @@ import java.util.function.Function;
 public class ModItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Ero.MOD_ID);
+
+    static {
+        ITEMS.addAlias(Identifier.fromNamespaceAndPath(Ero.MOD_ID, "bio_pe_pellet"),
+            Identifier.fromNamespaceAndPath(Ero.MOD_ID, "hdpe_injection_pellet"));
+    }
 
     // 锭 (Ingots)
     public static final DeferredItem<Item> TIN_INGOT = registerSimpleItem("tin_ingot");
@@ -216,7 +222,27 @@ public class ModItems {
     public static final DeferredItem<Item> POLYOLEFIN_CATALYST = registerSimpleItem("polyolefin_catalyst");
     public static final DeferredItem<Item> WET_PE_POWDER = registerSimpleItem("wet_pe_powder");
     public static final DeferredItem<Item> PE_POWDER = registerSimpleItem("pe_powder");
-    public static final DeferredItem<Item> BIO_PE_PELLET = registerSimpleItem("bio_pe_pellet");
+    public static final DeferredItem<Item> HDPE_INJECTION_PELLET = registerSimpleItem("hdpe_injection_pellet");
+    public static final DeferredItem<Item> PE_CABLE_INITIATOR = registerSimpleItem("pe_cable_initiator");
+    public static final DeferredItem<Item> HDPE_INJECTION_POWDER = registerSimpleItem("hdpe_injection_powder");
+    public static final DeferredItem<Item> HDPE_INJECTION_WET_POWDER = registerSimpleItem("hdpe_injection_wet_powder");
+    public static final DeferredItem<Item> HDPE_PIPE_PELLET = registerSimpleItem("hdpe_pipe_pellet");
+    public static final DeferredItem<Item> HDPE_PIPE_POWDER = registerSimpleItem("hdpe_pipe_powder");
+    public static final DeferredItem<Item> HDPE_PIPE_WET_POWDER = registerSimpleItem("hdpe_pipe_wet_powder");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_PELLET = registerSimpleItem("hdpe_blow_molding_pellet");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_POWDER = registerSimpleItem("hdpe_blow_molding_powder");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_WET_POWDER = registerSimpleItem("hdpe_blow_molding_wet_powder");
+    public static final DeferredItem<Item> HDPE_FILM_PELLET = registerSimpleItem("hdpe_film_pellet");
+    public static final DeferredItem<Item> HDPE_FILM_POWDER = registerSimpleItem("hdpe_film_powder");
+    public static final DeferredItem<Item> HDPE_FILM_WET_POWDER = registerSimpleItem("hdpe_film_wet_powder");
+    public static final DeferredItem<Item> HDPE_FILM_RAW_POWDER = registerSimpleItem("hdpe_film_raw_powder");
+    public static final DeferredItem<Item> LDPE_FILM_PELLET = registerSimpleItem("ldpe_film_pellet");
+    public static final DeferredItem<Item> LDPE_FILM_STRAND = registerSimpleItem("ldpe_film_strand");
+    public static final DeferredItem<Item> LDPE_CABLE_PELLET = registerSimpleItem("ldpe_cable_pellet");
+    public static final DeferredItem<Item> LDPE_CABLE_STRAND = registerSimpleItem("ldpe_cable_strand");
+    public static final DeferredItem<Item> LLDPE_FILM_PELLET = registerSimpleItem("lldpe_film_pellet");
+    public static final DeferredItem<Item> LLDPE_FILM_POWDER = registerSimpleItem("lldpe_film_powder");
+    public static final DeferredItem<Item> LLDPE_FILM_RAW_POWDER = registerSimpleItem("lldpe_film_raw_powder");
     public static final DeferredItem<Item> STRAND = registerSimpleItem("strand");
     public static final DeferredItem<Item> FILLED_PE_PELLET = registerSimpleItem("filled_pe_pellet");
     public static final DeferredItem<Item> RIGID_PVC_PELLET = registerSimpleItem("rigid_pvc_pellet");

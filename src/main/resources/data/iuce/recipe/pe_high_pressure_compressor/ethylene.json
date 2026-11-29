@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_high_pressure_compressor",
+  "time": 80,
+  "energy": 144000,
+  "fluids": [
+    {
+      "fluid": "iuce:compressed_ethylene",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:high_pressure_ethylene",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

@@ -9,7 +9,7 @@
         "neoforge:ingredient_type": "neoforge:components",
         "items": "iuce:strand",
         "components": {
-          "iuce:strand_product": "iuce:bio_pe_pellet"
+          "iuce:strand_product": "iuce:hdpe_injection_pellet"
         }
       },
       "count": 4
@@ -20,7 +20,7 @@
   ],
   "results": [
     {
-      "id": "iuce:bio_pe_pellet",
+      "id": "iuce:hdpe_injection_pellet",
       "count": 4
     }
   ]

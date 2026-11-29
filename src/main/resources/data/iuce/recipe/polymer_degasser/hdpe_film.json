@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "polymer_degasser",
+  "time": 75,
+  "energy": 12000,
+  "fluids": [
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:hdpe_film_raw_powder",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:hdpe_film_powder",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:initiator",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "iuce:pe_cable_initiator",
+    "count": 1
+  }
+}

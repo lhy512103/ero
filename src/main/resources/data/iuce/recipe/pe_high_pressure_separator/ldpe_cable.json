@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_high_pressure_separator",
+  "time": 70,
+  "energy": 35840,
+  "fluids": [
+    {
+      "fluid": "iuce:ldpe_cable_effluent",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ldpe_cable_melt",
+      "amount": 800
+    },
+    {
+      "fluid": "iuce:waxy_ethylene",
+      "amount": 200
+    }
+  ]
+}

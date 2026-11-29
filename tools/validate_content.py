@@ -110,6 +110,7 @@ TERMINAL = set(STATION.values()) | {
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
+    "hdpe_blow_molding_pellet",
     "generator", "geothermal_generator", "gas_power_plant", "industrial_workbench", "pump", "transformer", "ev_transformer", "chute", "conveyor", "factory_hub",
     "logistics_port", "silo", "fluid_tank", "configurator",
     "plant_controller", "plant_frame", "plant_drum", "item_input_hatch", "item_output_hatch", "energy_hatch",
@@ -401,6 +402,21 @@ for item in sorted({"iuce:" + name for name in all_items - NOT_CRAFTABLE - TEST_
     errors.append("unobtainable: " + item)
 
 used = {ref for _, inputs, _, _ in recipes for ref in inputs}
+pending_tags = [ref for ref in used if ref.startswith("#iuce:")]
+while pending_tags:
+    tag = pending_tags.pop()
+    path = RES + "data/iuce/tags/item/" + tag.removeprefix("#iuce:") + ".json"
+    if not os.path.isfile(path):
+        errors.append("unknown ingredient tag " + tag)
+        continue
+    for value in json.loads(read(path)).get("values", []):
+        ref = value if isinstance(value, str) else value["id"]
+        if ref in used:
+            continue
+        used.add(ref)
+        if ref.startswith("#iuce:"):
+            pending_tags.append(ref)
+
 # A process machine is an end in itself: it only has to be obtainable (checked above).
 for item in sorted(all_items - set(process_machines) - TEST_ONLY):
     if ("iuce:" + item) in used or item in TERMINAL or item.endswith("_block") or item.endswith("_ore"):

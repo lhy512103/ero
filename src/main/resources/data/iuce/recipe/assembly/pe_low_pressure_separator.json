@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:machine_casing",
+      "iuce:pe_high_pressure_separator",
+      "iuce:machine_casing"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:electric_motor",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:pe_low_pressure_separator",
+    "count": 1
+  }
+}

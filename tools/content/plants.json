@@ -126,7 +126,7 @@
           1
         ]
       ],
-      "carrier": "iuce:bio_pe_pellet",
+      "carrier": "iuce:hdpe_injection_pellet",
       "segments": [
         "main_feed",
         "melting",

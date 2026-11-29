@@ -85,6 +85,10 @@ public final class GuideShots {
             designShot(minecraft);
             return;
         }
+        if ("polyethylene".equals(System.getProperty("iuce.guideShots"))) {
+            polyethyleneShots(minecraft);
+            return;
+        }
         if (index >= pages.size()) {
             if (++settle > 20) minecraft.stop();
             return;
@@ -327,5 +331,58 @@ public final class GuideShots {
         } else if (settle == 34) {
             Screenshot.grab(minecraft.gameDirectory, "iuce_design_table.png", minecraft.getMainRenderTarget(), 1, message -> { });
         } else if (settle > 42) minecraft.stop();
+    }
+
+    private static void polyethyleneShots(Minecraft minecraft) {
+        var server = minecraft.getSingleplayerServer();
+        if (server == null || minecraft.player == null) { minecraft.stop(); return; }
+        var ids = List.of("pe_high_pressure_compressor", "pe_slurry_reactor", "fluidized_bed_reactor");
+        int step = settle / 42, phase = settle++ % 42;
+        if (step >= ids.size()) { minecraft.stop(); return; }
+        String id = ids.get(step);
+        if (phase == 0) {
+            var uuid = minecraft.player.getUUID();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                var level = player.level();
+                var pos = player.blockPosition().offset(2, 0, step - 1);
+                var block = machine.process.ProcessMachines.get(id).block().get();
+                level.setBlockAndUpdate(pos, block.defaultBlockState());
+                var be = (machine.process.ProcessMachineBlockEntity) level.getBlockEntity(pos);
+                if (be == null) return;
+                var storage = (energy.EUEnergyStorageImpl) be.getEnergyStorage();
+                storage.setEnergy(storage.getMaxEnergyStored());
+                level.setBlockAndUpdate(pos.below(), ModBlocks.CREATIVE_UTILITY_SOURCE.get().defaultBlockState());
+                String[] feeds = switch (step) {
+                    case 0 -> new String[] {"compressed_ethylene"};
+                    case 1 -> new String[] {"ethylene", "hexane", "hydrogen", "hexene"};
+                    default -> new String[] {"ethylene", "hexene", "hydrogen", "polymer_cycle_gas"};
+                };
+                for (int i = 0; i < feeds.length; i++) be.getTanks().get(i).fill(init.ModFluids.chemical(feeds[i]), 3000);
+                if (be.def().cardSlot()) {
+                    var inventory = be.getItemHandler();
+                    var catalyst = net.neoforged.neoforge.transfer.item.ItemResource.of(item.ModItems.POLYOLEFIN_CATALYST.get());
+                    inventory.set(be.def().catalystIndex(), catalyst, 1);
+                    var options = step == 1 ? java.util.Map.of("comonomer", 3, "molecular_weight", 1)
+                        : java.util.Map.of("comonomer", 3);
+                    var card = machine.process.ProcessCards.write(new recipe.ProcessRecipe.CardRequirement(
+                        step == 1 ? "pe_slurry" : "pe_gas", options));
+                    inventory.set(be.def().cardIndex(), net.neoforged.neoforge.transfer.item.ItemResource.of(card), 1);
+                }
+            });
+        } else if (phase == 10) {
+            var uuid = minecraft.player.getUUID();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                var pos = player.blockPosition().offset(2, 0, step - 1);
+                if (player.level().getBlockEntity(pos) instanceof machine.process.ProcessMachineBlockEntity machine) {
+                    player.openMenu(machine, pos);
+                }
+            });
+        } else if (phase == 32) {
+            Screenshot.grab(minecraft.gameDirectory, "iuce_" + id + ".png", minecraft.getMainRenderTarget(), 1, message -> { });
+        }
     }
 }

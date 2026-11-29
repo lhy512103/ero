@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "iuce:item/bio_pe_pellet",
+    "model": "iuce:item/hdpe_film_pellet",
     "tints": [
       {
         "type": "minecraft:dye",

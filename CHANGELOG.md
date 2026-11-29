@@ -249,6 +249,7 @@
 240. Added: Power plants can use cracked fuel oil, raffinate gas, and recovered high-pressure steam.
 241. Added: A stretchable Ethylene Cracker multiblock combines steam cracking and fractionation with an animated control panel.
 242. Improved: The Process Design Table previews card settings and products on an animated writing panel.
+243. Added: Tubular, slurry, and gas-phase polyethylene lines produce seven grades, with existing bio-based pellets converted to HDPE injection grade.
 
 ### 中文
 
@@ -495,3 +496,4 @@
 240. 新增：裂解燃料油、抽余碳四和回收的高压蒸汽可用于发电。
 241. 新增：带动态控制界面的伸缩式乙烯裂解联合装置，集成蒸汽裂解与精馏。
 242. 优化：工艺设计台采用动态写卡界面，可预览工艺选项和产物。
+243. 新增：管式、淤浆和气相聚乙烯产线共生产七个牌号，原生物基颗粒转为 HDPE 注塑级。

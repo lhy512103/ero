@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "strand_pelletizer",
+  "time": 80,
+  "energy": 1280,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:hdpe_film_pellet",
+      "count": 8
+    }
+  ],
+  "items": [
+    {
+      "item": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "items": "iuce:strand",
+        "components": {
+          "iuce:strand_product": "iuce:hdpe_film_pellet"
+        }
+      },
+      "count": 8
+    }
+  ]
+}

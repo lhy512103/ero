@@ -1,0 +1,16 @@
+{
+  "id": "pe_tubular_reactor",
+  "voltage": "EV",
+  "buffer": 128000,
+  "items_in": 1,
+  "items_out": 0,
+  "fluids_in": [
+    8000
+  ],
+  "fluids_out": [
+    8000
+  ],
+  "catalyst_slot": false,
+  "card_slot": false,
+  "base_time": 160
+}

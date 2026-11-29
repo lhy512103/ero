@@ -14,7 +14,7 @@
       "id": "iuce:strand",
       "count": 4,
       "components": {
-        "iuce:strand_product": "iuce:bio_pe_pellet"
+        "iuce:strand_product": "iuce:hdpe_injection_pellet"
       }
     }
   ]

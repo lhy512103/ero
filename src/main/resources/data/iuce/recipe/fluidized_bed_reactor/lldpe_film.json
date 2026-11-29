@@ -1,0 +1,45 @@
+{
+  "type": "iuce:process",
+  "machine": "fluidized_bed_reactor",
+  "time": 130,
+  "energy": 58240,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 900
+    },
+    {
+      "fluid": "iuce:hexene",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 10
+    },
+    {
+      "fluid": "iuce:polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:warm_polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:lldpe_film_raw_powder",
+      "count": 8
+    }
+  ],
+  "card": {
+    "family": "pe_gas",
+    "options": {
+      "comonomer": 3
+    }
+  },
+  "catalyst": {
+    "item": "iuce:polyolefin_catalyst"
+  }
+}

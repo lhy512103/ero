@@ -7,7 +7,7 @@ icon: iuce:strand
 
 聚合得到的是粉料或熔体，不能直接注塑或挤出。改性造粒把它们熔融塑化、加入色母或填料，再切成统一的颗粒。
 
-{flow: iuce:pe_powder -> @iuce:compounding_extruder -> iuce:strand -> @iuce:strand_pelletizer -> iuce:bio_pe_pellet}
+{flow: iuce:pe_powder -> @iuce:compounding_extruder -> iuce:strand -> @iuce:strand_pelletizer -> iuce:hdpe_injection_pellet}
 
 ## 单机流程
 

@@ -174,7 +174,31 @@ public class ModFluids {
         gas("naphtha_chilled_cracked_gas", 0xFFC8DEDB),
         gas("ethane_chilled_cracked_gas", 0xFFCCD5D1),
         gas("propane_chilled_cracked_gas", 0xFFC6D5C7),
-        gas("high_pressure_steam", 0xFFE1EBF1));
+        gas("high_pressure_steam", 0xFFE1EBF1),
+        gas("compressed_ethylene", 0xFFBFD5CF),
+        gas("high_pressure_ethylene", 0xFFD2DEC9),
+        gas("ethylene_recycle", 0xFFC5DFD2),
+        gas("waxy_ethylene", 0xFFD1C4A0),
+        liquid("hexane", 0xFFE4DAB6),
+        gas("butene", 0xFFD6D4BA),
+        liquid("hexene", 0xFFCFD5AD),
+        liquid("hexane_mother_liquor", 0xFFB8A58F),
+        gas("nitrogen", 0xFFCDDCE5),
+        gas("warm_polymer_cycle_gas", 0xFFCBAD91),
+        gas("cool_polymer_cycle_gas", 0xFFA0CFD3),
+        gas("polymer_cycle_gas", 0xFFB1CDC9),
+        liquid("hdpe_injection_slurry", 0xFF9CC79C),
+        liquid("hdpe_injection_flashed_slurry", 0xFF9CC79C),
+        liquid("hdpe_pipe_slurry", 0xFF8EAFD4),
+        liquid("hdpe_pipe_flashed_slurry", 0xFF8EAFD4),
+        liquid("hdpe_blow_molding_slurry", 0xFFCCAE78),
+        liquid("hdpe_blow_molding_flashed_slurry", 0xFFCCAE78),
+        liquid("hdpe_film_slurry", 0xFFAA9BCF),
+        liquid("hdpe_film_flashed_slurry", 0xFFAA9BCF),
+        liquid("ldpe_film_effluent", 0xFFB6D7D0),
+        liquid("ldpe_film_melt", 0xFFB6D7D0),
+        liquid("ldpe_cable_effluent", 0xFFD4A37C),
+        liquid("ldpe_cable_melt", 0xFFD4A37C));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

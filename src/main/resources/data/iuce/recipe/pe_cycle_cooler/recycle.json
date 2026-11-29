@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_cycle_cooler",
+  "time": 45,
+  "energy": 7200,
+  "fluids": [
+    {
+      "fluid": "iuce:warm_polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:cool_polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

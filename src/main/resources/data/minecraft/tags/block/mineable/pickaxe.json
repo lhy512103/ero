@@ -208,6 +208,19 @@
     "iuce:depropanizer",
     "iuce:quench_boiler",
     "iuce:styrene_unit",
-    "iuce:ethylene_cracker"
+    "iuce:ethylene_cracker",
+    "iuce:air_rectifier",
+    "iuce:fluidized_bed_reactor",
+    "iuce:pe_cycle_compressor",
+    "iuce:pe_cycle_cooler",
+    "iuce:pe_flash_drum",
+    "iuce:pe_high_pressure_compressor",
+    "iuce:pe_high_pressure_separator",
+    "iuce:pe_low_pressure_separator",
+    "iuce:pe_primary_compressor",
+    "iuce:pe_recycle_cooler",
+    "iuce:pe_slurry_reactor",
+    "iuce:pe_tubular_reactor",
+    "iuce:polymer_degasser"
   ]
 }

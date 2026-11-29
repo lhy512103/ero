@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * A machine whose process page is a picture of the machine itself, the way the vanilla brewing stand
@@ -232,11 +233,35 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
         return Map.copyOf(map);
     }
 
+    private static final Set<String> EQUIPMENT = Set.of(
+        "air_rectifier", "pe_primary_compressor", "pe_high_pressure_compressor", "pe_tubular_reactor",
+        "pe_high_pressure_separator", "pe_low_pressure_separator", "pe_recycle_cooler", "pe_slurry_reactor",
+        "pe_flash_drum", "pe_cycle_cooler", "pe_cycle_compressor", "fluidized_bed_reactor", "polymer_degasser");
+
+    /** Cutaway with the solid feeds on the upper rail and fluid manifolds either side. */
+    private static ProcessSchematic equipment(ProcessMachineDef def) {
+        int fIn = def.fluidsIn().size(), fOut = def.fluidsOut().size();
+        int left = 26 + 15 * fIn, right = 151 - 15 * fOut;
+        List<Box> tanks = new ArrayList<>();
+        for (int i = 0; i < fIn; i++) tanks.add(new Box(20 + 15 * i, 41, 11, 28));
+        for (int i = 0; i < fOut; i++) tanks.add(new Box(152 - 15 * (fOut - 1 - i), 41, 11, 28));
+        List<Pos> inputs = new ArrayList<>(), outputs = new ArrayList<>();
+        int x = 20;
+        for (int i = 0; i < def.itemsIn(); i++, x += 20) inputs.add(new Pos(x, 18));
+        Pos catalyst = def.catalystSlot() ? new Pos(x, 18) : null;
+        if (catalyst != null) x += 20;
+        Pos card = def.cardSlot() ? new Pos(x, 18) : null;
+        for (int i = 0; i < def.itemsOut(); i++) outputs.add(new Pos(147 - 20 * i, 18));
+        return new ProcessSchematic(def.id(), 8, inputs, outputs, catalyst, card, tanks,
+            new Pos(left + 4, 40), right - left - 7, 28, Mode.RIGHT, 8, false);
+    }
+
     /** Rows in the progress sheet. */
     public int rows() { return mode == Mode.PHASE ? frames : 1 + frames; }
 
     /** The schematic for {@code def}, or null if it has none or its slots no longer match the definition. */
     public static ProcessSchematic of(ProcessMachineDef def) {
+        if (EQUIPMENT.contains(def.id())) return equipment(def);
         ProcessSchematic s = ALL.get(def.id());
         if (s == null) return null;
         boolean fits = s.inputs.size() == def.itemsIn() && s.outputs.size() == def.itemsOut()

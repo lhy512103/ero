@@ -1,18 +1,105 @@
 {
-  "cycles": ["iuce:enzyme_preparation", "iuce:brine"],
+  "cycles": [
+    "iuce:enzyme_preparation",
+    "iuce:brine"
+  ],
   "loops": [
-    {"name":"PE slurry solvent recovery","recipes":["polymerization_reactor/pe_slurry","centrifuge/wet_pe_powder","dryer/pe_powder","solvent_recovery_tower/pe_wax"],"main":"iuce:solvent_naphtha","amount":1000,"loss":0.02},
+    {
+      "name": "PE slurry solvent recovery",
+      "recipes": [
+        "polymerization_reactor/pe_slurry",
+        "centrifuge/wet_pe_powder",
+        "dryer/pe_powder",
+        "solvent_recovery_tower/pe_wax"
+      ],
+      "main": "iuce:solvent_naphtha",
+      "amount": 1000,
+      "loss": 0.02
+    },
     {
       "name": "Chloralkali recombination",
-      "recipes": ["membrane_cell/electrolysis", "hcl_furnace/synthesis", "neutralizer/acid"],
-      "conserved": ["iuce:brine", "iuce:chlorine", "iuce:hydrogen", "iuce:hydrogen_chloride", "iuce:caustic_solution"]
+      "recipes": [
+        "membrane_cell/electrolysis",
+        "hcl_furnace/synthesis",
+        "neutralizer/acid"
+      ],
+      "conserved": [
+        "iuce:brine",
+        "iuce:chlorine",
+        "iuce:hydrogen",
+        "iuce:hydrogen_chloride",
+        "iuce:caustic_solution"
+      ]
     },
     {
       "name": "PLA mother liquor recovery",
-      "recipes": ["evaporator/recover_lactic_acid"],
+      "recipes": [
+        "evaporator/recover_lactic_acid"
+      ],
       "feed": "iuce:lactide_mother_liquor",
       "product": "iuce:lactic_acid",
       "recovery": 0.5
+    },
+    {
+      "name": "HDPE pipe hexane loop",
+      "recipes": [
+        "pe_slurry_reactor/homopolymer_1",
+        "pe_flash_drum/hdpe_pipe",
+        "centrifuge/hdpe_pipe",
+        "solvent_recovery_tower/hexane"
+      ],
+      "main": "iuce:hexane",
+      "amount": 1000,
+      "loss": 0.02
+    },
+    {
+      "name": "HDPE blow_molding hexane loop",
+      "recipes": [
+        "pe_slurry_reactor/butene_2",
+        "pe_flash_drum/hdpe_blow_molding",
+        "centrifuge/hdpe_blow_molding",
+        "solvent_recovery_tower/hexane"
+      ],
+      "main": "iuce:hexane",
+      "amount": 1000,
+      "loss": 0.02
+    },
+    {
+      "name": "HDPE injection hexane loop",
+      "recipes": [
+        "pe_slurry_reactor/hexene_3",
+        "pe_flash_drum/hdpe_injection",
+        "centrifuge/hdpe_injection",
+        "solvent_recovery_tower/hexane"
+      ],
+      "main": "iuce:hexane",
+      "amount": 1000,
+      "loss": 0.02
+    },
+    {
+      "name": "HDPE film hexane loop",
+      "recipes": [
+        "pe_slurry_reactor/hexene_1",
+        "pe_flash_drum/hdpe_film",
+        "centrifuge/hdpe_film",
+        "solvent_recovery_tower/hexane"
+      ],
+      "main": "iuce:hexane",
+      "amount": 1000,
+      "loss": 0.02
+    },
+    {
+      "name": "Polyethylene carrier gas recycle",
+      "recipes": [
+        "fluidized_bed_reactor/lldpe_film",
+        "pe_cycle_cooler/recycle",
+        "pe_cycle_compressor/recycle"
+      ],
+      "conserved": [
+        "iuce:warm_polymer_cycle_gas",
+        "iuce:cool_polymer_cycle_gas",
+        "iuce:polymer_cycle_gas"
+      ]
     }
   ]
 }

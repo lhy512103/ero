@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_tubular_reactor",
+  "time": 160,
+  "energy": 245760,
+  "fluids": [
+    {
+      "fluid": "iuce:high_pressure_ethylene",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ldpe_film_effluent",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:initiator",
+      "count": 1
+    }
+  ]
+}

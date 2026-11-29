@@ -1,0 +1,254 @@
+{
+  "machines": [
+    {
+      "id": "air_rectifier",
+      "name_en": "Air Rectifier",
+      "name_zh": "空气精馏机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 100,
+      "model": "column"
+    },
+    {
+      "id": "pe_primary_compressor",
+      "name_en": "Primary Ethylene Compressor",
+      "name_zh": "乙烯一次压缩机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 60,
+      "model": "box"
+    },
+    {
+      "id": "pe_high_pressure_compressor",
+      "name_en": "Ultra-high-pressure Compressor",
+      "name_zh": "超高压乙烯压缩机",
+      "voltage": "EV",
+      "buffer": 128000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 80,
+      "model": "box"
+    },
+    {
+      "id": "pe_tubular_reactor",
+      "name_en": "Tubular LDPE Reactor",
+      "name_zh": "管式低密度聚乙烯反应器",
+      "voltage": "EV",
+      "buffer": 128000,
+      "items_in": 1,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 160,
+      "model": "box"
+    },
+    {
+      "id": "pe_high_pressure_separator",
+      "name_en": "High-pressure PE Separator",
+      "name_zh": "聚乙烯高压分离器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 70,
+      "model": "column"
+    },
+    {
+      "id": "pe_low_pressure_separator",
+      "name_en": "Low-pressure PE Separator",
+      "name_zh": "聚乙烯低压分离器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 70,
+      "model": "column"
+    },
+    {
+      "id": "pe_recycle_cooler",
+      "name_en": "Ethylene Dewaxing Cooler",
+      "name_zh": "乙烯除蜡冷却器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 60,
+      "model": "box"
+    },
+    {
+      "id": "pe_slurry_reactor",
+      "name_en": "Polyethylene Slurry Reactor",
+      "name_zh": "聚乙烯淤浆反应器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000,
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": true,
+      "card_slot": true,
+      "base_time": 160,
+      "model": "tank"
+    },
+    {
+      "id": "pe_flash_drum",
+      "name_en": "Polyethylene Flash Drum",
+      "name_zh": "聚乙烯闪蒸罐",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 70,
+      "model": "column"
+    },
+    {
+      "id": "pe_cycle_cooler",
+      "name_en": "Polymer Recycle Gas Cooler",
+      "name_zh": "聚合循环气冷却器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 45,
+      "model": "box"
+    },
+    {
+      "id": "pe_cycle_compressor",
+      "name_en": "Polymer Recycle Gas Compressor",
+      "name_zh": "聚合循环气压缩机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 45,
+      "model": "box"
+    },
+    {
+      "id": "fluidized_bed_reactor",
+      "name_en": "Fluidized-bed Polymerization Reactor",
+      "name_zh": "流化床聚合反应器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000,
+        8000,
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": true,
+      "card_slot": true,
+      "base_time": 130,
+      "model": "tank"
+    },
+    {
+      "id": "polymer_degasser",
+      "name_en": "Polymer Degassing Bin",
+      "name_zh": "聚合物脱气仓",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 75,
+      "model": "tank"
+    }
+  ]
+}

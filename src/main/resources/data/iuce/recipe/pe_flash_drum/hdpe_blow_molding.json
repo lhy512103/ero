@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_flash_drum",
+  "time": 70,
+  "energy": 17920,
+  "fluids": [
+    {
+      "fluid": "iuce:hdpe_blow_molding_slurry",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hdpe_blow_molding_flashed_slurry",
+      "amount": 2000
+    }
+  ]
+}
