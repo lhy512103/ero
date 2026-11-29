@@ -231,7 +231,7 @@ public final class LogisticsManager {
             ResourceHandler<ItemResource> handler = source.handler();
             if (handler == null) continue;
             boolean storage = source.isStorage();
-            int budget = (source.getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get()) ? 4096 : RATE) * INTERVAL;
+            int budget = source.itemRate() * INTERVAL;
             for (int index = 0; index < handler.size() && budget > 0; index++) {
                 ItemResource resource = handler.getResource(index);
                 long stored = handler.getAmountAsLong(index);
@@ -279,7 +279,7 @@ public final class LogisticsManager {
         ResourceHandler<FluidResource> from = source.fluidHandler();
         if (from == null) return 0;
         long total = 0;
-        int budget = (source.getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get()) ? 64000 : FLUID_RATE) * INTERVAL;
+        int budget = source.fluidRate() * INTERVAL;
         int first = machine && source.getLevel().getBlockEntity(source.targetPos()) instanceof fluid.MultiTankProvider tanks
             ? tanks.getInputTankCount() : 0;   // a machine only gives away what is in its output tanks
         for (int index = first; index < from.size() && budget > 0; index++) {

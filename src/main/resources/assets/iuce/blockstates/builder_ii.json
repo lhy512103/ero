@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,running=false": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=north,running=true": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=east,running=false": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=east,running=true": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=south,running=false": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=south,running=true": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=west,running=false": {
+      "model": "iuce:block/builder_ii"
+    },
+    "facing=west,running=true": {
+      "model": "iuce:block/builder_ii"
+    }
+  }
+}

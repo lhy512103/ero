@@ -52,6 +52,9 @@ public class ConveyorBlock extends Block {
     /** Blocks per tick the belt asks for (ground friction makes the real speed about 1.5 blocks per second). */
     public static final double SPEED = 0.125;
     private final java.util.Map<Level, java.util.Map<BlockPos,Long>> nextUnit = new java.util.WeakHashMap<>();
+    private record Throughput(long tick, int units) {}
+    private final Map<Level, Map<BlockPos, Throughput>> fastTransfers = new java.util.WeakHashMap<>();
+
     private static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 4, 16);
     private static final Map<Direction, VoxelShape> RAMPS = new EnumMap<>(Direction.class);
     private static final Map<Direction, VoxelShape> DOWN_RAMPS = new EnumMap<>(Direction.class);
@@ -157,6 +160,10 @@ public class ConveyorBlock extends Block {
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         refreshAround(level, pos);
+        var access = nextUnit.get(level);
+        if (access != null) access.remove(pos);
+        var fast = fastTransfers.get(level);
+        if (fast != null) fast.remove(pos);
     }
 
     @Override
@@ -177,7 +184,9 @@ public class ConveyorBlock extends Block {
             entity.setDeltaMovement(motion.add(facing.getStepX() * 0.03, 0, facing.getStepZ() * 0.03));
             return;
         }
-        double speed = state.is(ModBlocks.CONVEYOR_II.get()) ? 0.25 : SPEED;
+        boolean tier3 = state.is(ModBlocks.CONVEYOR_III.get());
+        boolean tier2 = state.is(ModBlocks.CONVEYOR_II.get());
+        double speed = tier3 ? 0.42 : tier2 ? 0.25 : SPEED;
         boolean alongX = facing.getAxis() == Direction.Axis.X;
         double along = alongX ? entity.getX() - pos.getX() : entity.getZ() - pos.getZ();
         if (facing.getAxisDirection() == Direction.AxisDirection.NEGATIVE) along = 1 - along;
@@ -207,9 +216,13 @@ public class ConveyorBlock extends Block {
             var target = level.getCapability(Capabilities.Item.BLOCK, pos.relative(facing), facing.getOpposite());
             if (target != null) {
                 ItemStack stack = item.getItem();
-                var access = nextUnit.computeIfAbsent(level, l -> new java.util.HashMap<>());
-                if (state.is(ModBlocks.CONVEYOR_II.get()) && access.getOrDefault(pos,0L)>level.getGameTime()) {
-                    item.setDeltaMovement(0,motion.y,0);
+                long tick = level.getGameTime();
+                var access = tier2 ? nextUnit.computeIfAbsent(level, l -> new java.util.HashMap<>()) : null;
+                var fast = tier3 ? fastTransfers.computeIfAbsent(level, l -> new java.util.HashMap<>()) : null;
+                Throughput previous = fast == null ? null : fast.get(pos);
+                int used = previous != null && previous.tick() == tick ? previous.units() : 0;
+                if (used >= 2 || (access != null && access.getOrDefault(pos, 0L) > tick)) {
+                    item.setDeltaMovement(0, motion.y, 0);
                     return;
                 }
                 int moved;
@@ -217,7 +230,10 @@ public class ConveyorBlock extends Block {
                     moved = target.insert(ItemResource.of(stack), stack.getCount(), transaction);
                     transaction.commit();
                 }
-                if (moved>0 && state.is(ModBlocks.CONVEYOR_II.get())) access.put(pos.immutable(),level.getGameTime()+2);
+                if (moved > 0) {
+                    if (access != null) access.put(pos.immutable(), tick + 2);
+                    if (fast != null) fast.put(pos.immutable(), new Throughput(tick, used + 1));
+                }
                 if (moved >= stack.getCount()) {
                     item.discard();
                 } else {

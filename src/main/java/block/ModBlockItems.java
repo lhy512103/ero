@@ -87,6 +87,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> LAMP = registerBlockItem(ModBlocks.LAMP);
     public static final DeferredItem<BlockItem> CONVERTER = registerBlockItem(ModBlocks.CONVERTER);
     public static final DeferredItem<BlockItem> BUILDER = registerBlockItem(ModBlocks.BUILDER);
+    public static final DeferredItem<BlockItem> BUILDER_II = registerBlockItem(ModBlocks.BUILDER_II);
     public static final DeferredItem<BlockItem> BATBOX = registerBlockItem(ModBlocks.BATBOX);
     public static final DeferredItem<BlockItem> CESU = registerBlockItem("cesu", ModBlocks.CESU, p -> p.rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> MFE = registerBlockItem("mfe", ModBlocks.MFE, p -> p.rarity(Rarity.UNCOMMON));
@@ -112,7 +113,9 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> PVC_FLOORING = registerBlockItem(ModBlocks.PVC_FLOORING);
     public static final DeferredItem<BlockItem> FOAM_INSULATION_BOARD = registerBlockItem(ModBlocks.FOAM_INSULATION_BOARD);
     public static final DeferredItem<BlockItem> CONVEYOR_II = registerBlockItem(ModBlocks.CONVEYOR_II);
+    public static final DeferredItem<BlockItem> CONVEYOR_III = registerBlockItem(ModBlocks.CONVEYOR_III);
     public static final DeferredItem<BlockItem> LOGISTICS_PORT_II = registerBlockItem(ModBlocks.LOGISTICS_PORT_II);
+    public static final DeferredItem<BlockItem> LOGISTICS_PORT_III = registerBlockItem(ModBlocks.LOGISTICS_PORT_III);
     public static final DeferredItem<BlockItem> BULK_SILO = registerBlockItem(ModBlocks.BULK_SILO);
     public static final DeferredItem<BlockItem> GAS_TANK = registerBlockItem(ModBlocks.GAS_TANK);
     public static final DeferredItem<BlockItem> FLUID_PIPE = registerBlockItem(ModBlocks.FLUID_PIPE);

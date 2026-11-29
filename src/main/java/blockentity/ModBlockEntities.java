@@ -100,7 +100,7 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<LogisticsPortBlockEntity>> LOGISTICS_PORT =
         BLOCK_ENTITIES.register("logistics_port", () ->
-            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get())
+            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get())
         );
 
     public static final Supplier<BlockEntityType<CrateBlockEntity>> CRATE = BLOCK_ENTITIES.register("crate", () -> new BlockEntityType<>(CrateBlockEntity::new, false, ModBlocks.CRATE.get()));
@@ -151,7 +151,7 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<BuilderBlockEntity>> BUILDER =
         BLOCK_ENTITIES.register("builder", () ->
-            new BlockEntityType<>(BuilderBlockEntity::new, false, ModBlocks.BUILDER.get())
+            new BlockEntityType<>(BuilderBlockEntity::new, false, ModBlocks.BUILDER.get(), ModBlocks.BUILDER_II.get())
         );
 
     public static final Supplier<BlockEntityType<BatboxBlockEntity>> BATBOX =

@@ -106,7 +106,8 @@ final class MachineTests {
         tests.put("storage_save_load", MachineTests::storageSaveLoad);
         tests.put("pump_fills_from_water", MachineTests::pump);
         tests.put("machine_output_blocked", MachineTests::outputBlocked);
-        tests.put("builder_completes_structure", MachineTests::builder);
+        tests.put("builder_completes_structure", helper -> builder(helper, false));
+        tests.put("builder_ii_completes_structure", helper -> builder(helper, true));
         tests.put("pipe_network_fluids_channels_rest", MachineTests::networkExtras);
         tests.put("rolling_mill_molds_and_hatch_tiers", MachineTests::rollingMill);
         tests.put("repair_bench_lamp_converter", MachineTests::utilities);
@@ -1241,7 +1242,7 @@ final class MachineTests {
     }
 
     /** The builder fills in the shell from its own stock, asks the network only for what is missing, then stops. */
-    private static void builder(GameTestHelper helper) {
+    private static void builder(GameTestHelper helper, boolean advanced) {
         var level = helper.getLevel();
         BlockPos controllerPos = new BlockPos(0, 1, 2);
         helper.setBlock(new BlockPos(0, 1, 1), ModBlocks.ITEM_INPUT_HATCH.get());
@@ -1257,7 +1258,7 @@ final class MachineTests {
             "The blueprint's chosen length must decide the shape of the shell");
         check(helper, controller.describe() != null && controller.missing().size() == 158, "A 9-long mill with three hatches lacks 158 casing blocks");
 
-        helper.setBlock(new BlockPos(1, 1, 2), ModBlocks.BUILDER.get());
+        helper.setBlock(new BlockPos(1, 1, 2), advanced ? ModBlocks.BUILDER_II.get() : ModBlocks.BUILDER.get());
         var machine = helper.getBlockEntity(new BlockPos(1, 1, 2), blockentity.BuilderBlockEntity.class);
         var casing = ItemResource.of(new ItemStack(ModBlocks.PLANT_CASING.get()));
         check(helper, machine.controller() == controller, "The builder must find the controller next to it");
@@ -1271,7 +1272,8 @@ final class MachineTests {
 
         for (int slot = 0; slot < 3; slot++) put(machine.getItemHandler(), slot, new ItemStack(ModBlocks.PLANT_CASING.get(), 64));
         for (int i = 0; i < 5; i++) machine.tick();
-        check(helper, controller.missing().size() == 154, "One round places four blocks, missing " + controller.missing().size());
+        int expected = advanced ? 64 : 4;
+        check(helper, controller.missing().size() == 158 - expected, "One round must place " + expected + " blocks");
         for (int i = 0; i < 400; i++) {
             energy(machine).setEnergy(4000);
             machine.tick();

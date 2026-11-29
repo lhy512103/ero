@@ -47,6 +47,18 @@ public class LogisticsPortBlockEntity extends BlockEntity {
         super(ModBlockEntities.LOGISTICS_PORT.get(), pos, state);
     }
 
+    public int itemRate() {
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_III.get())) return 65_536;
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get())) return 4_096;
+        return LogisticsManager.RATE;
+    }
+
+    public int fluidRate() {
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_III.get())) return 1_024_000;
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get())) return 64_000;
+        return LogisticsManager.FLUID_RATE;
+    }
+
     public int getMode() { return mode; }
     @Nullable public Item getFilter() { return filter; }
     public int getChannel() { return channel; }

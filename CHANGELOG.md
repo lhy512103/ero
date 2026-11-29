@@ -256,6 +256,7 @@
 247. Added: New forming machines produce plastic packaging, reinforced rubber belts, asphalt and XLPE-insulated cables.
 248. Added: Large forming plants make blown film, extruded profiles and injection-molded parts.
 249. Added: Wearable raincoats and hard hats provide factory workwear, with hard hats absorbing falling-block impacts.
+250. Added: Conveyor III and Logistics Port III increase transfer rates, and Builder II places 256 blocks per second.
 
 ### 中文
 
@@ -509,3 +510,4 @@
 247. 新增：成型设备可生产塑料包装、增强橡胶输送带、沥青路面与交联聚乙烯绝缘导线。
 248. 新增：可扩建的大型成型线生产吹塑膜、挤出型材和注塑件。
 249. 新增：可穿戴雨衣与安全帽，安全帽能抵挡坠落方块的冲击。
+250. 新增：三级传送带与物流接口提高运输速率，施工机 II 每秒可放置 256 块。

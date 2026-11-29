@@ -1157,5 +1157,8 @@
   "item.iuce.pvc_profile": "PVC Profile",
   "item.iuce.hard_hat": "Hard Hat",
   "item.iuce.raincoat": "Raincoat",
-  "item.iuce.helmet_mold": "Helmet Mold"
+  "item.iuce.helmet_mold": "Helmet Mold",
+  "block.iuce.conveyor_iii": "Conveyor III",
+  "block.iuce.logistics_port_iii": "Logistics Port III",
+  "block.iuce.builder_ii": "Builder II"
 }

@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:logistics_port_ii",
+    "iuce:advanced_circuit",
+    "iuce:insulated_ev_cable",
+    "iuce:machine_housing",
+    "iuce:insulated_hv_cable"
+  ],
+  "result": {
+    "id": "iuce:logistics_port_iii",
+    "count": 1
+  }
+}

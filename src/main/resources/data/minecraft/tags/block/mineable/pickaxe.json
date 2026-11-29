@@ -254,6 +254,9 @@
     "iuce:xlpe_crosslinker",
     "iuce:blown_film_tower",
     "iuce:extrusion_line",
-    "iuce:injection_island"
+    "iuce:injection_island",
+    "iuce:conveyor_iii",
+    "iuce:logistics_port_iii",
+    "iuce:builder_ii"
   ]
 }

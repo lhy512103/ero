@@ -138,7 +138,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> FOAM_INSULATION_BOARD = BLOCKS.registerBlock("foam_insulation_board", Block::new,
         () -> metalBlockProperties().get());
     public static final DeferredBlock<ConveyorBlock> CONVEYOR_II = BLOCKS.registerBlock("conveyor_ii", ConveyorBlock::new, () -> machineProperties().get().noOcclusion());
+    public static final DeferredBlock<ConveyorBlock> CONVEYOR_III = BLOCKS.registerBlock("conveyor_iii", ConveyorBlock::new, () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<LogisticsPortBlock> LOGISTICS_PORT_II = BLOCKS.registerBlock("logistics_port_ii", LogisticsPortBlock::new, () -> machineProperties().get().noOcclusion());
+    public static final DeferredBlock<LogisticsPortBlock> LOGISTICS_PORT_III = BLOCKS.registerBlock("logistics_port_iii", LogisticsPortBlock::new, () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<StorageBlock> BULK_SILO = BLOCKS.registerBlock("bulk_silo", p -> new StorageBlock(p, false), () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<StorageBlock> GAS_TANK = BLOCKS.registerBlock("gas_tank", p -> new StorageBlock(p, true), () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = BLOCKS.registerBlock("fluid_pipe", FluidPipeBlock::new, () -> machineProperties().get().noOcclusion());
@@ -230,6 +232,8 @@ public class ModBlocks {
     public static final DeferredBlock<MachineBlock> CONVERTER = BLOCKS.registerBlock("converter",
         p -> new MachineBlock(p, blockentity.ConverterBlockEntity::new, ModBlockEntities.CONVERTER), machineProperties());
     public static final DeferredBlock<BuilderBlock> BUILDER = BLOCKS.registerBlock("builder",
+        BuilderBlock::new, machineProperties());
+    public static final DeferredBlock<BuilderBlock> BUILDER_II = BLOCKS.registerBlock("builder_ii",
         BuilderBlock::new, machineProperties());
     public static final DeferredBlock<MachineBlock> BATBOX = BLOCKS.registerBlock("batbox",
         p -> new MachineBlock(p, BatboxBlockEntity::new, ModBlockEntities.BATBOX), machineProperties());

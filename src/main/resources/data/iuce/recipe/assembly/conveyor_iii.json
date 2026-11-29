@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:conveyor_ii",
+    "iuce:reinforced_rubber_belt",
+    "iuce:electric_motor",
+    "iuce:machine_housing",
+    "iuce:insulated_hv_cable"
+  ],
+  "result": {
+    "id": "iuce:conveyor_iii",
+    "count": 1
+  }
+}

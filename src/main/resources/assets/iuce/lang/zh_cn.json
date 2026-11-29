@@ -1157,5 +1157,8 @@
   "item.iuce.pvc_profile": "PVC 型材",
   "item.iuce.hard_hat": "安全帽",
   "item.iuce.raincoat": "雨衣",
-  "item.iuce.helmet_mold": "安全帽模具"
+  "item.iuce.helmet_mold": "安全帽模具",
+  "block.iuce.conveyor_iii": "传送带 III",
+  "block.iuce.logistics_port_iii": "物流接口 III",
+  "block.iuce.builder_ii": "施工机 II"
 }
