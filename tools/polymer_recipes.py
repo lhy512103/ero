@@ -138,7 +138,96 @@ def gas_phase():
             yield from solid_finishing(resin)
 
 
+def polypropylene():
+    for index, grade in enumerate(("homopolymer", "random"), 1):
+        resin = "pp_" + grade
+        ethylene = (("ethylene", 50),) if grade == "random" else ()
+        make_up = 950 if ethylene else 1000
+        yield batch("pp_loop_reactor", grade, 130, 384,
+                    feed=(("propylene", make_up + 200), *ethylene),
+                    products=((resin + "_slurry", 1200),), catalyst="polyolefin_catalyst",
+                    card=("pp_bulk", {"pp_grade": index}), utilities=("cooling_water",))
+        yield batch("pp_flash_drum", resin, 65, 224,
+                    feed=((resin + "_slurry", 1200),), products=(("recovered_propylene", 200),),
+                    outputs=((resin + "_raw_powder", 8),))
+        yield batch("fluidized_bed_reactor", resin, 120, 448,
+                    feed=(("propylene", make_up), *ethylene, ("hydrogen", 10), ("polymer_cycle_gas", 500)),
+                    products=(("warm_polymer_cycle_gas", 500),), outputs=((resin + "_raw_powder", 8),),
+                    card=("pp_gas", {"pp_grade": index}), catalyst="polyolefin_catalyst")
+        yield batch("polymer_degasser", resin, 70, 160,
+                    feed=(("nitrogen", 100),), inputs=((resin + "_raw_powder", 8),),
+                    outputs=((resin + "_powder", 8),))
+        yield from solid_finishing(resin)
+    yield batch("pp_recovery_compressor", "propylene", 60, 288,
+                feed=(("recovered_propylene", 200),), products=(("propylene", 200),))
+    yield batch("pp_flash_drum", "combined_feed", 65, 224,
+                feed=(("pp_combined_slurry", 1200),),
+                products=(("pp_combined_bed_feed", 1000), ("recovered_propylene", 200)))
+    yield batch("pp_loop_reactor", "impact_precursor", 130, 384,
+                feed=(("propylene", 1200),), products=(("pp_combined_slurry", 1200),),
+                catalyst="polyolefin_catalyst", card=("pp_combined", {"pp_grade": 3}), utilities=("cooling_water",))
+    yield batch("fluidized_bed_reactor", "pp_impact", 150, 480,
+                feed=(("pp_combined_bed_feed", 1000), ("ethylene", 100), ("hydrogen", 10), ("polymer_cycle_gas", 500)),
+                products=(("warm_polymer_cycle_gas", 500),),
+                outputs=(("pp_impact_raw_powder", 10),), card=("pp_combined", {"pp_grade": 3}),
+                catalyst="polyolefin_catalyst")
+    yield batch("polymer_degasser", "pp_impact", 80, 176,
+                feed=(("nitrogen", 100),), inputs=(("pp_impact_raw_powder", 10),), outputs=(("pp_impact_powder", 8),))
+    yield from solid_finishing("pp_impact")
+
+
+def styrenics():
+    yield batch("styrene_stirred_reactor", "prepolymer", 110, 256,
+                feed=(("styrene", 1000),), products=(("styrene_prepolymer", 1000),),
+                utilities=("cooling_water",))
+    yield batch("styrene_stirred_reactor", "polymer", 120, 320,
+                feed=(("styrene_prepolymer", 1000),), products=(("gpps_melt", 1000),),
+                utilities=("cooling_water",))
+    yield batch("vacuum_devolatilizer", "gpps_strand", 90, 288,
+                feed=(("gpps_melt", 1000),), products=(("styrene", 100),), outputs=(("gpps_strand", 8),))
+    yield batch("strand_pelletizer", "gpps_pellet", 80, 16, inputs=(("gpps_strand", 8),),
+                outputs=(("gpps_pellet", 8),), utilities=("cooling_water",))
+    yield batch("styrene_suspension_reactor", "eps", 130, 320,
+                feed=(("styrene", 1000), ("deionized_water", 500), ("pentane", 100)),
+                inputs=(("dispersant", 1), ("initiator", 1)), products=(("eps_suspension", 500),),
+                utilities=("cooling_water",))
+    yield batch("centrifuge", "eps", 100, 96, feed=(("eps_suspension", 500),),
+                products=(("process_water", 500),), outputs=(("eps_wet_beads", 8),))
+    yield batch("dryer", "eps", 95, 24, inputs=(("eps_wet_beads", 8),), outputs=(("eps_beads", 8),),
+                utilities=("steam",))
+    yield batch("pentane_separator", "pentane", 70, 144,
+                feed=(("naphtha", 80),), products=(("pentane", 60), ("refinery_gas", 20)))
+
+
+def synthetic_rubber():
+    yield batch("emulsion_reactor", "sbr_prepolymer", 120, 320,
+                feed=(("butadiene", 750), ("styrene", 250), ("deionized_water", 500)),
+                inputs=(("dispersant", 1), ("initiator", 1)), products=(("sbr_prepolymer", 1500),),
+                utilities=("cooling_water",))
+    yield batch("emulsion_reactor", "sbr_latex", 130, 352,
+                feed=(("sbr_prepolymer", 1500),), products=(("sbr_latex", 1500),),
+                utilities=("cooling_water",))
+    yield batch("vacuum_devolatilizer", "sbr_latex", 75, 256,
+                feed=(("sbr_latex", 1500),), products=(("degassed_sbr_latex", 1400), ("butadiene", 100)))
+    yield batch("coagulation_tank", "sbr", 90, 24,
+                feed=(("degassed_sbr_latex", 1400),), inputs=(("minecraft:bone_meal", 1),),
+                products=(("process_water", 400),), outputs=(("sbr_coagulum", 8),))
+    yield batch("dewatering_extruder", "sbr", 90, 256,
+                inputs=(("sbr_coagulum", 8),), products=(("process_water", 100),),
+                outputs=(("sbr_dewatered_crumb", 8),))
+    yield batch("dryer", "sbr", 100, 24, inputs=(("sbr_dewatered_crumb", 8),),
+                outputs=(("sbr_dry_crumb", 8),), utilities=("steam",))
+    yield batch("rubber_baler", "sbr", 80, 256,
+                inputs=(("sbr_dry_crumb", 8),), outputs=(("sbr_bale", 2),))
+    yield batch("rubber_mixer", "sbr_compound", 90, 48,
+                inputs=(("sbr_bale", 1), ("sulfur", 1), ("carbon_black", 1)),
+                outputs=(("rubber_compound", 8),))
+
+
 def recipes():
     yield from high_pressure()
     yield from slurry()
     yield from gas_phase()
+    yield from polypropylene()
+    yield from styrenics()
+    yield from synthetic_rubber()

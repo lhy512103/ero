@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "pp_recovery_compressor",
+  "time": 60,
+  "energy": 17280,
+  "fluids": [
+    {
+      "fluid": "iuce:recovered_propylene",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propylene",
+      "amount": 200
+    }
+  ]
+}

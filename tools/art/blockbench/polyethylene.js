@@ -1,4 +1,4 @@
-// Blockbench authoring source for the Stage 3 polyethylene machines and grades.
+// Blockbench authoring source for the Stage 3 polymer machines and grades.
 (function () {
     const A = window.IUCEArt;
     const {G} = window.IUCEGui;
@@ -20,6 +20,16 @@
         ['pe_cycle_compressor', 1, 1, 'rotor', 'A9A6D0'],
         ['fluidized_bed_reactor', 4, 1, 'bed', 'A7C7AE'],
         ['polymer_degasser', 1, 0, 'bed', 'C2B0D5'],
+        ['pp_loop_reactor', 2, 1, 'coil', 'D9AB72'],
+        ['pp_flash_drum', 1, 2, 'column', 'D7C98D'],
+        ['pp_recovery_compressor', 1, 1, 'rotor', 'C7CE9A'],
+        ['styrene_stirred_reactor', 1, 1, 'agitator', 'B7BBDE'],
+        ['styrene_suspension_reactor', 3, 1, 'agitator', 'D4C5B1'],
+        ['vacuum_devolatilizer', 1, 2, 'exchanger', '96C4BB'],
+        ['emulsion_reactor', 3, 1, 'agitator', 'BD9CCE'],
+        ['dewatering_extruder', 0, 1, 'rotor', '85B6C6'],
+        ['rubber_baler', 0, 0, 'press', 'C58A64'],
+        ['pentane_separator', 1, 2, 'column', 'D4BE88'],
     ];
     const ITEMS = [
         ['pe_cable_initiator', 'initiator', 'E1A973'],
@@ -43,6 +53,23 @@
         ['lldpe_film_pellet', 'pellet', '93C4C4'],
         ['lldpe_film_powder', 'powder', '93C4C4'],
         ['lldpe_film_raw_powder', 'raw', '93C4C4'],
+        ['gpps_strand', 'strand', 'CCD4E0'],
+        ['gpps_pellet', 'pellet', 'CCD4E0'],
+        ['eps_wet_beads', 'wet', 'D0DAED'],
+        ['eps_beads', 'pellet', 'DBE4E9'],
+        ['sbr_coagulum', 'wet', 'CFB69D'],
+        ['sbr_dewatered_crumb', 'raw', 'BA9987'],
+        ['sbr_dry_crumb', 'powder', 'AF9078'],
+        ['sbr_bale', 'bale', 'D1B19C'],
+        ['pp_homopolymer_raw_powder', 'raw', 'C8B784'],
+        ['pp_homopolymer_powder', 'powder', 'C8B784'],
+        ['pp_homopolymer_pellet', 'pellet', 'C8B784'],
+        ['pp_random_raw_powder', 'raw', 'BCABC9'],
+        ['pp_random_powder', 'powder', 'BCABC9'],
+        ['pp_random_pellet', 'pellet', 'BCABC9'],
+        ['pp_impact_raw_powder', 'raw', '9CB0C5'],
+        ['pp_impact_powder', 'powder', '9CB0C5'],
+        ['pp_impact_pellet', 'pellet', '9CB0C5'],
     ];
 
     function pipe(g, x0, x1, y, color) {
@@ -109,6 +136,18 @@
                     g.px(x, y, glint);
                     g.px(x + 1, y + 1, color);
                 }
+            }
+        } else if (kind === 'press') {
+            const platen = frame < 0 ? 6 : 6 + Math.round(9 * Math.sin(Math.PI * frame / 8));
+            if (idle) {
+                g.rect(center - 20, 22, center + 20, 25, metal);
+                for (const x of [center - 18, center + 16]) g.rect(x, 2, x + 2, 21, shell);
+                g.rect(center - 12, 17, center + 12, 21, dark(color, 0.24));
+            } else {
+                g.rect(center - 3, 1, center + 3, platen, shell);
+                g.rect(center - 14, platen, center + 14, platen + 2, edge);
+                g.rect(center - 12, platen + 3, center + 12, 21, color);
+                g.rect(center - 12, platen + 3, center + 12, platen + 3, glint);
             }
         } else {
             if (idle) {
@@ -198,6 +237,15 @@
             g.rect(5, 2, 10, 4, shell); g.rect(5, 2, 10, 2, edge);
             g.rect(6, 7, 9, 9, bright); g.rect(6, 10, 9, 12, shadow);
             g.px(6, 5, edge);
+        } else if (kind === 'bale') {
+            g.rect(3, 6, 12, 12, rim);
+            g.rect(4, 5, 12, 10, color);
+            g.rect(5, 4, 11, 5, bright);
+            g.rect(4, 11, 12, 11, shadow);
+            for (const x of [5, 10]) {
+                g.rect(x, 5, x, 12, [69, 78, 82]);
+                g.px(x, 5, [153, 164, 166]);
+            }
         } else if (kind === 'strand') {
             for (let i = 0; i < 3; i++) {
                 for (let x = 3; x <= 12; x++) {

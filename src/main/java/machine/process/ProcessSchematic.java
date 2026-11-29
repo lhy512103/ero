@@ -236,7 +236,9 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     private static final Set<String> EQUIPMENT = Set.of(
         "air_rectifier", "pe_primary_compressor", "pe_high_pressure_compressor", "pe_tubular_reactor",
         "pe_high_pressure_separator", "pe_low_pressure_separator", "pe_recycle_cooler", "pe_slurry_reactor",
-        "pe_flash_drum", "pe_cycle_cooler", "pe_cycle_compressor", "fluidized_bed_reactor", "polymer_degasser");
+        "pe_flash_drum", "pe_cycle_cooler", "pe_cycle_compressor", "fluidized_bed_reactor", "polymer_degasser",
+        "pp_loop_reactor", "pp_flash_drum", "pp_recovery_compressor", "styrene_stirred_reactor", "styrene_suspension_reactor",
+        "vacuum_devolatilizer", "emulsion_reactor", "dewatering_extruder", "rubber_baler", "pentane_separator");
 
     /** Cutaway with the solid feeds on the upper rail and fluid manifolds either side. */
     private static ProcessSchematic equipment(ProcessMachineDef def) {

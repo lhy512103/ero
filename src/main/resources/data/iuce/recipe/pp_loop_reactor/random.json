@@ -1,0 +1,34 @@
+{
+  "type": "iuce:process",
+  "machine": "pp_loop_reactor",
+  "time": 130,
+  "energy": 49920,
+  "fluids": [
+    {
+      "fluid": "iuce:propylene",
+      "amount": 1150
+    },
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 50
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pp_random_slurry",
+      "amount": 1200
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "card": {
+    "family": "pp_bulk",
+    "options": {
+      "pp_grade": 2
+    }
+  },
+  "catalyst": {
+    "item": "iuce:polyolefin_catalyst"
+  }
+}

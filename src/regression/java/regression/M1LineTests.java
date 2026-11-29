@@ -64,6 +64,9 @@ final class M1LineTests {
         tests.put("n4_gas_recycle", M1LineTests::gasRecycle);
         tests.put("n4_ldpe_routes", M1LineTests::ldpeRoutes);
         tests.put("n4_legacy_polyethylene", M1LineTests::legacyPolyethylene);
+        tests.put("n5_polypropylene_combined", M1LineTests::polypropyleneCombined);
+        tests.put("n5_styrenics", M1LineTests::styrenics);
+        tests.put("n5_synthetic_rubber", M1LineTests::syntheticRubber);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -620,6 +623,111 @@ final class M1LineTests {
                                   ProcessMachineBlockEntity to, int toTank, String fluid, int expected) {
         int moved = pump(from, fromTank, to, toTank, ModFluids.chemical(fluid), expected);
         check(helper, moved == expected, "Expected " + expected + " mB of " + fluid + ", transferred " + moved);
+    }
+
+    private static void polypropyleneCombined(GameTestHelper helper) {
+        var loop = machine(helper, "pp_loop_reactor", 1);
+        var flash = machine(helper, "pp_flash_drum", 2);
+        var bed = machine(helper, "fluidized_bed_reactor", 3);
+        var compressor = machine(helper, "pp_recovery_compressor", 4);
+        var degasser = machine(helper, "polymer_degasser", 5);
+        utilityBus(helper, 1, 5);
+        newRound(helper);
+        var card = ProcessCards.write(new CardRequirement("pp_combined", Map.of("pp_grade", 3)));
+        for (var m : List.of(loop, bed)) {
+            give(m, m.def().cardIndex(), card.copy());
+            give(m, m.def().catalystIndex(), new ItemStack(ModItems.POLYOLEFIN_CATALYST.get()));
+        }
+        input(loop, 0).fill(ModFluids.chemical("propylene"), 1200);
+        runBatch(loop, 140);
+        moveFluid(helper, loop, 0, flash, 0, "pp_combined_slurry", 1200);
+        runBatch(flash, 75);
+        moveFluid(helper, flash, 1, compressor, 0, "recovered_propylene", 200);
+        runBatch(compressor, 70);
+        moveFluid(helper, compressor, 0, loop, 0, "propylene", 200);
+        moveFluid(helper, flash, 0, bed, 0, "pp_combined_bed_feed", 1000);
+        input(bed, 1).fill(ModFluids.chemical("ethylene"), 100);
+        input(bed, 2).fill(ModFluids.chemical("hydrogen"), 10);
+        input(bed, 3).fill(ModFluids.chemical("polymer_cycle_gas"), 500);
+        runBatch(bed, 160);
+        moveItem(helper, bed, degasser, ModItems.PP_IMPACT_RAW_POWDER.get(), 10);
+        input(degasser, 0).fill(ModFluids.chemical("nitrogen"), 100);
+        runBatch(degasser, 90);
+        check(helper, count(degasser, degasser.def().outputStart()) == 8, "Combined PP must degas to impact-grade powder");
+        helper.succeed();
+    }
+
+    private static void styrenics(GameTestHelper helper) {
+        var first = machine(helper, "styrene_stirred_reactor", 1);
+        var second = machine(helper, "styrene_stirred_reactor", 2);
+        var vacuum = machine(helper, "vacuum_devolatilizer", 3);
+        var suspension = machine(helper, "styrene_suspension_reactor", 4);
+        var centrifuge = machine(helper, "centrifuge", 5);
+        var dryer = machine(helper, "dryer", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        input(first, 0).fill(ModFluids.chemical("styrene"), 1000);
+        runBatch(first, 120);
+        moveFluid(helper, first, 0, second, 0, "styrene_prepolymer", 1000);
+        runBatch(second, 130);
+        moveFluid(helper, second, 0, vacuum, 0, "gpps_melt", 1000);
+        runBatch(vacuum, 100);
+        check(helper, count(vacuum, vacuum.def().outputStart()) == 8, "Vacuum unit must draw eight GPPS strands");
+        moveFluid(helper, vacuum, 0, suspension, 0, "styrene", 100);
+        input(suspension, 0).fill(ModFluids.chemical("styrene"), 900);
+        input(suspension, 1).fill(ModFluids.chemical("deionized_water"), 500);
+        input(suspension, 2).fill(ModFluids.chemical("pentane"), 100);
+        give(suspension, 0, new ItemStack(ModItems.DISPERSANT.get()));
+        give(suspension, 1, new ItemStack(ModItems.INITIATOR.get()));
+        runBatch(suspension, 140);
+        moveFluid(helper, suspension, 0, centrifuge, 0, "eps_suspension", 500);
+        runBatch(centrifuge, 110);
+        moveItem(helper, centrifuge, dryer, ModItems.EPS_WET_BEADS.get(), 8);
+        runBatch(dryer, 105);
+        check(helper, count(dryer, dryer.def().outputStart()) == 8, "Suspension route must finish eight expandable beads");
+        helper.succeed();
+    }
+
+    private static void syntheticRubber(GameTestHelper helper) {
+        var reactor = machine(helper, "emulsion_reactor", 1);
+        var vacuum = machine(helper, "vacuum_devolatilizer", 2);
+        var coagulator = machine(helper, "coagulation_tank", 3);
+        var dewaterer = machine(helper, "dewatering_extruder", 4);
+        var dryer = machine(helper, "dryer", 5);
+        var baler = machine(helper, "rubber_baler", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        input(reactor, 0).fill(ModFluids.chemical("butadiene"), 750);
+        input(reactor, 1).fill(ModFluids.chemical("styrene"), 250);
+        input(reactor, 2).fill(ModFluids.chemical("deionized_water"), 500);
+        give(reactor, 0, new ItemStack(ModItems.DISPERSANT.get()));
+        give(reactor, 1, new ItemStack(ModItems.INITIATOR.get()));
+        runBatch(reactor, 130);
+        moveFluid(helper, reactor, 0, reactor, 0, "sbr_prepolymer", 1500);
+        runBatch(reactor, 140);
+        moveFluid(helper, reactor, 0, vacuum, 0, "sbr_latex", 1500);
+        runBatch(vacuum, 85);
+        moveFluid(helper, vacuum, 0, coagulator, 0, "degassed_sbr_latex", 1400);
+        give(coagulator, 0, new ItemStack(Items.BONE_MEAL));
+        runBatch(coagulator, 100);
+        moveItem(helper, coagulator, dewaterer, ModItems.SBR_COAGULUM.get(), 8);
+        runBatch(dewaterer, 100);
+        moveItem(helper, dewaterer, dryer, ModItems.SBR_DEWATERED_CRUMB.get(), 8);
+        runBatch(dryer, 110);
+        moveItem(helper, dryer, baler, ModItems.SBR_DRY_CRUMB.get(), 8);
+        runBatch(baler, 90);
+        check(helper, count(baler, baler.def().outputStart()) == 2, "The emulsion line must finish two SBR bales");
+        helper.succeed();
+    }
+
+    private static void moveItem(GameTestHelper helper, ProcessMachineBlockEntity from, ProcessMachineBlockEntity to,
+                                 net.minecraft.world.item.Item expectedItem, int expectedCount) {
+        int slot = from.def().outputStart();
+        var resource = from.getItemHandler().getResource(slot);
+        check(helper, resource.is(expectedItem) && count(from, slot) == expectedCount,
+            "Expected " + expectedCount + " units of " + expectedItem);
+        give(to, 0, resource.toStack(expectedCount));
+        from.getItemHandler().set(slot, ItemResource.EMPTY, 0);
     }
 
     private static void drip(GameTestHelper helper) {

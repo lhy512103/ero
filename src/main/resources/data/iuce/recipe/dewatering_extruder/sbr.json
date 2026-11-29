@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "dewatering_extruder",
+  "time": 90,
+  "energy": 23040,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 100
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:sbr_coagulum",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:sbr_dewatered_crumb",
+      "count": 8
+    }
+  ]
+}

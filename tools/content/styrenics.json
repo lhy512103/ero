@@ -1,0 +1,196 @@
+{
+  "machines": [
+    {
+      "id": "pp_loop_reactor",
+      "name_en": "Polypropylene Loop Reactor",
+      "name_zh": "聚丙烯环管反应器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": true,
+      "card_slot": true,
+      "base_time": 130,
+      "model": "box"
+    },
+    {
+      "id": "pp_flash_drum",
+      "name_en": "Polypropylene Flash Drum",
+      "name_zh": "聚丙烯闪蒸罐",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 65,
+      "model": "column"
+    },
+    {
+      "id": "pp_recovery_compressor",
+      "name_en": "Propylene Recovery Compressor",
+      "name_zh": "丙烯回收压缩机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 60,
+      "model": "box"
+    },
+    {
+      "id": "styrene_stirred_reactor",
+      "name_en": "Styrene Stirred Reactor",
+      "name_zh": "苯乙烯搅拌反应釜",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 120,
+      "model": "tank"
+    },
+    {
+      "id": "styrene_suspension_reactor",
+      "name_en": "Styrene Suspension Reactor",
+      "name_zh": "苯乙烯悬浮聚合釜",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 2,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 130,
+      "model": "tank"
+    },
+    {
+      "id": "vacuum_devolatilizer",
+      "name_en": "Vacuum Devolatilizer",
+      "name_zh": "真空脱挥器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 90,
+      "model": "box"
+    },
+    {
+      "id": "emulsion_reactor",
+      "name_en": "Emulsion Polymerization Reactor",
+      "name_zh": "乳液聚合釜",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 2,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 130,
+      "model": "tank"
+    },
+    {
+      "id": "dewatering_extruder",
+      "name_en": "Dewatering Extruder",
+      "name_zh": "脱水挤压机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 90,
+      "model": "box"
+    },
+    {
+      "id": "rubber_baler",
+      "name_en": "Rubber Baler",
+      "name_zh": "橡胶压块机",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 80,
+      "model": "box"
+    },
+    {
+      "id": "pentane_separator",
+      "name_en": "Pentane Fractionator",
+      "name_zh": "戊烷分离塔",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ],
+      "catalyst_slot": false,
+      "card_slot": false,
+      "base_time": 70,
+      "model": "column"
+    }
+  ]
+}

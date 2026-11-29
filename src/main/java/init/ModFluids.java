@@ -198,7 +198,19 @@ public class ModFluids {
         liquid("ldpe_film_effluent", 0xFFB6D7D0),
         liquid("ldpe_film_melt", 0xFFB6D7D0),
         liquid("ldpe_cable_effluent", 0xFFD4A37C),
-        liquid("ldpe_cable_melt", 0xFFD4A37C));
+        liquid("ldpe_cable_melt", 0xFFD4A37C),
+        gas("recovered_propylene", 0xFFC6D59F),
+        liquid("pp_homopolymer_slurry", 0xFFD4C495),
+        liquid("pp_random_slurry", 0xFFBFB9D3),
+        liquid("pp_combined_slurry", 0xFFCFBA89),
+        liquid("pp_combined_bed_feed", 0xFFBC9C65),
+        liquid("styrene_prepolymer", 0xFFC4B2D0),
+        liquid("gpps_melt", 0xFFD2C6D4),
+        liquid("pentane", 0xFFE2D8A6),
+        liquid("eps_suspension", 0xFFCBD5D8),
+        liquid("sbr_prepolymer", 0xFFC7B8B3),
+        liquid("sbr_latex", 0xFFD4C3B3),
+        liquid("degassed_sbr_latex", 0xFFDECEC1));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

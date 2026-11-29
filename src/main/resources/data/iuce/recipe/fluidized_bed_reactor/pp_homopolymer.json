@@ -1,0 +1,41 @@
+{
+  "type": "iuce:process",
+  "machine": "fluidized_bed_reactor",
+  "time": 120,
+  "energy": 53760,
+  "fluids": [
+    {
+      "fluid": "iuce:propylene",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 10
+    },
+    {
+      "fluid": "iuce:polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:warm_polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_homopolymer_raw_powder",
+      "count": 8
+    }
+  ],
+  "card": {
+    "family": "pp_gas",
+    "options": {
+      "pp_grade": 1
+    }
+  },
+  "catalyst": {
+    "item": "iuce:polyolefin_catalyst"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "emulsion_reactor",
+  "time": 130,
+  "energy": 45760,
+  "fluids": [
+    {
+      "fluid": "iuce:sbr_prepolymer",
+      "amount": 1500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:sbr_latex",
+      "amount": 1500
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

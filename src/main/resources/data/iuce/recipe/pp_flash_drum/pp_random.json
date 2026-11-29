@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "pp_flash_drum",
+  "time": 65,
+  "energy": 14560,
+  "fluids": [
+    {
+      "fluid": "iuce:pp_random_slurry",
+      "amount": 1200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:recovered_propylene",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_random_raw_powder",
+      "count": 8
+    }
+  ]
+}

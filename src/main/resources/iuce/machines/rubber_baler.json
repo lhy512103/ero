@@ -1,0 +1,12 @@
+{
+  "id": "rubber_baler",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 1,
+  "items_out": 1,
+  "fluids_in": [],
+  "fluids_out": [],
+  "catalyst_slot": false,
+  "card_slot": false,
+  "base_time": 80
+}

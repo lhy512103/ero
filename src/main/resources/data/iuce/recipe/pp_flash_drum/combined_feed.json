@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "pp_flash_drum",
+  "time": 65,
+  "energy": 14560,
+  "fluids": [
+    {
+      "fluid": "iuce:pp_combined_slurry",
+      "amount": 1200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pp_combined_bed_feed",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:recovered_propylene",
+      "amount": 200
+    }
+  ]
+}

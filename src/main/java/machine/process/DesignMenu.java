@@ -28,9 +28,11 @@ public class DesignMenu extends AbstractContainerMenu {
     private final DataSlot selection = DataSlot.standalone();
 
     private static List<ProcessRecipe> choices(Level level) {
-        return ((ServerLevel)level).recipeAccess().recipeMap().byType(ModRecipes.PROCESS_TYPE.get()).stream()
+        var choices = new java.util.LinkedHashMap<ProcessRecipe.CardRequirement, ProcessRecipe>();
+        ((ServerLevel)level).recipeAccess().recipeMap().byType(ModRecipes.PROCESS_TYPE.get()).stream()
             .filter(h -> h.value().card().isPresent()).sorted(Comparator.comparing(h -> h.id().toString()))
-            .map(RecipeHolder::value).toList();
+            .map(RecipeHolder::value).forEach(recipe -> choices.putIfAbsent(recipe.card().orElseThrow(), recipe));
+        return List.copyOf(choices.values());
     }
 
     public static void sendChoices(Level level, RegistryFriendlyByteBuf buf) {
