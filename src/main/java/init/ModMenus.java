@@ -75,6 +75,8 @@ public class ModMenus {
 
     public static final Supplier<MenuType<multiblock.MultiblockMenu>> MULTIBLOCK =
         MENUS.register("multiblock", () -> IMenuTypeExtension.create(multiblock.MultiblockMenu::new));
+    public static final Supplier<MenuType<factory.OrderBoardMenu>> ORDER_BOARD =
+        MENUS.register("order_board", () -> IMenuTypeExtension.create(factory.OrderBoardMenu::new));
 
     public static final Supplier<MenuType<StorageMenu>> STORAGE =
         MENUS.register("storage", () -> IMenuTypeExtension.create(

@@ -31,9 +31,9 @@ items: iuce:factory_hub
 - 中枢的每一面都接受滑槽、传送带、漏斗和其他模组的管道。
 - 三星交付使用封箱或整托。装箱机将 64 件同种产品装进空塑料箱。码垛机用托盘、缠绕膜和压缩空气把同种货物的 64 箱码成一托，刚好供三星的一个品种用一分钟。
 
-{recipe: iuce:assembly/case_packer}
+{recipe: iuce:case_packer}
 
-{recipe: iuce:assembly/palletizer}
+{recipe: iuce:palletizer}
 - 中枢会一直加载自己所在的区块；把产线的末端放在同一个区块里，评级期间可以离开去做别的。
 
 > [!TIP]
@@ -41,3 +41,9 @@ items: iuce:factory_hub
 
 > [!NOTE]
 > 星级属于放下中枢的玩家，换个位置重新放不会丢。
+
+## 每日订单
+
+一星后可在订单板交付每日订单。订单按主世界日期轮换，界面列出要交付的封箱品种、数量和点数。把货送进左槽，再点击交付。包装类订单会往右槽退回废旧包装，清出空间后可以继续交付。点数跟随工厂所有者。
+
+{recipe: iuce:order_board}

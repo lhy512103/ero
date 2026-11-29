@@ -112,6 +112,7 @@ TERMINAL = set(STATION.values()) | {
     "mulch_film_pe", "mulch_film_pla", "mulched_farmland", "waste_film", "drip_pipe",
     "fluid_pipe", "bronze_fluid_pipe", "conveyor_ii", "logistics_port_ii", "bulk_silo", "gas_tank",
     "conveyor_iii", "logistics_port_iii", "builder_ii",
+    "order_board", "waste_packaging",
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
@@ -409,6 +410,9 @@ for path in sorted(glob.glob(RES + "iuce/plants/batches/*.json")):
         for ref in inputs + outputs:
             check_id(ref, name)
         recipes.append((name, inputs, outputs, "iuce:" + plant))
+
+# The fixed daily orders return packaging without a crafting recipe.
+recipes.append(("daily_order", ["iuce:order_board", "iuce:packed_case"], ["iuce:waste_packaging"], None))
 
 # reachability: what can be made starting from ores, world sources and vanilla items
 have = {"iuce:" + block for block in blocks if block.endswith("_ore")} | {"iuce:" + name for name in WORLD_SOURCES}

@@ -96,6 +96,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.BLOWN_FILM_TOWER,
         ModBlockItems.EXTRUSION_LINE,
         ModBlockItems.INJECTION_ISLAND,
+        ModBlockItems.ORDER_BOARD,
         ModBlockItems.CHLOR_ALKALI_VCM_COMPLEX,
         ModBlockItems.MAIN_FEED_SEGMENT,
         ModBlockItems.MELTING_SEGMENT,
@@ -352,6 +353,7 @@ public class ModCreativeModeTabs {
         ModItems.RAINCOAT,
         ModItems.PACKED_CASE,
         ModItems.PACKED_PALLET,
+        ModItems.WASTE_PACKAGING,
         ModItems.ACTIVATED_ALUMINA, ModItems.SPENT_CATALYST, ModItems.LACTIDE, ModItems.TIN_CATALYST,
         ModItems.PLA_INJECTION_PELLET, ModItems.PLA_FILM_PELLET, ModItems.PROCESS_CARD
     );

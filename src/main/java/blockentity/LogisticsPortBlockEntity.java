@@ -121,7 +121,8 @@ public class LogisticsPortBlockEntity extends BlockEntity {
     /** True when the block behind is plain storage rather than something that asks for specific items. */
     public boolean isStorage() {
         BlockEntity target = level == null ? null : level.getBlockEntity(targetPos());
-        return !(target instanceof MachineBlockEntity) && !(target instanceof FactoryHubBlockEntity) && !(target instanceof HatchBlockEntity);
+        return !(target instanceof MachineBlockEntity) && !(target instanceof FactoryHubBlockEntity)
+            && !(target instanceof OrderBoardBlockEntity) && !(target instanceof HatchBlockEntity);
     }
 
     /**
@@ -146,6 +147,9 @@ public class LogisticsPortBlockEntity extends BlockEntity {
         }
         if (target instanceof FactoryHubBlockEntity hub) {
             return leftovers || !hub.accepts(resource) ? 0 : handler.insert(resource, amount, transaction);
+        }
+        if (target instanceof OrderBoardBlockEntity board) {
+            return leftovers || !board.accepts(resource.toStack()) ? 0 : handler.insert(resource, amount, transaction);
         }
         return leftovers ? handler.insert(resource, amount, transaction) : 0;
     }

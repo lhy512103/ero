@@ -1166,5 +1166,15 @@
   "tooltip.iuce.packed_contents": "Contents: %s × %s",
   "gui.iuce.hub.packed_hint": "Packed only • 2 plastics minimum",
   "block.iuce.case_packer": "Case Packer",
-  "block.iuce.palletizer": "Palletizer"
+  "block.iuce.palletizer": "Palletizer",
+  "block.iuce.order_board": "Order Board",
+  "item.iuce.waste_packaging": "Waste Packaging",
+  "message.iuce.order_board.owner": "This board belongs to another factory.",
+  "gui.iuce.order_board.deliver": "Deliver",
+  "gui.iuce.order_board.quantity": "%s sealed cases  •  +%s points",
+  "gui.iuce.order_board.points": "Factory points: %s",
+  "gui.iuce.order_board.locked": "Earn one factory star to unlock orders.",
+  "gui.iuce.order_board.complete": "Daily order delivered.",
+  "gui.iuce.order_board.scrap": "Waste packaging returned: %s",
+  "gui.iuce.order_board.supply": "Load sealed cases into the left slot."
 }

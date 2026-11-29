@@ -908,6 +908,51 @@ final class MachineTests {
         helper.succeed();
     }
 
+    static void orderBoard(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = factory.FactoryData.get(level);
+        var owner = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var clock = level.dimensionType().defaultClock().orElseThrow();
+        long time = level.clockManager().getTotalTicks(clock);
+        try {
+            level.clockManager().setTotalTicks(clock, 0);
+            var pos = new BlockPos(1, 1, 1);
+            helper.setBlock(pos, ModBlocks.ORDER_BOARD.get());
+            var board = helper.getBlockEntity(pos, blockentity.OrderBoardBlockEntity.class);
+            board.setOwner(owner.getUUID());
+            check(helper, board.status() == 0, "Daily orders unlock after the first star");
+            data.setStars(owner.getUUID(), 1);
+            var order = factory.FactoryOrder.DAILY.get(board.orderIndex());
+            var variant = new net.minecraft.nbt.CompoundTag();
+            variant.putString("Product", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(order.product().get().asItem()).toString());
+            var cases = new ItemStack(ModItems.PACKED_CASE.get(), order.cases());
+            cases.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(variant));
+            var capability = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,
+                helper.absolutePos(pos), net.minecraft.core.Direction.UP);
+            check(helper, capability != null, "Order board must expose a delivery capability");
+            try (var tx = Transaction.openRoot()) {
+                check(helper, capability.insert(ItemResource.of(cases), cases.getCount(), tx) == cases.getCount(),
+                    "Automation must accept the requested sealed cases");
+                tx.commit();
+            }
+            var scrap = ItemResource.of(ModItems.WASTE_PACKAGING.get());
+            board.inventory().set(1, scrap, 64);
+            check(helper, !board.deliver(owner) && board.inventory().getAmountAsInt(0) == cases.getCount() && board.points() == 0,
+                "A backed-up scrap slot must preserve the goods and points");
+            board.inventory().set(1, ItemResource.EMPTY, 0);
+            check(helper, board.deliver(owner) && board.points() == order.points()
+                && board.inventory().getAmountAsInt(0) == 0 && board.inventory().getAmountAsInt(1) == order.scrap(),
+                "One accepted delivery must consume cases, award points and return scrap");
+            check(helper, board.status() == 2 && !board.deliver(owner), "The same factory cannot claim twice on one day");
+            level.clockManager().setTotalTicks(clock, 24000);
+            check(helper, board.status() == 1 && board.orderIndex() == 1, "Tomorrow rotates the fixed order pool");
+        } finally {
+            level.clockManager().setTotalTicks(clock, time);
+            data.setStars(owner.getUUID(), 0);
+        }
+        helper.succeed();
+    }
+
     private static void factoryHub(GameTestHelper helper) {
         var level = helper.getLevel();
         var data = factory.FactoryData.get(level);

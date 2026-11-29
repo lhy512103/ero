@@ -151,6 +151,8 @@ public class ModBlocks {
         ConveyorBlock::new, () -> machineProperties().get().destroyTime(1.0f).noOcclusion());
     public static final DeferredBlock<FactoryHubBlock> FACTORY_HUB = BLOCKS.registerBlock("factory_hub",
         FactoryHubBlock::new, machineProperties());
+    public static final DeferredBlock<OrderBoardBlock> ORDER_BOARD = BLOCKS.registerBlock("order_board",
+        OrderBoardBlock::new, machineProperties());
     public static final DeferredBlock<PneumaticPipeBlock> PNEUMATIC_PIPE = BLOCKS.registerBlock("pneumatic_pipe",
         PneumaticPipeBlock::new, () -> machineProperties().get().destroyTime(1.0f).noOcclusion());
     public static final DeferredBlock<LogisticsPortBlock> LOGISTICS_PORT = BLOCKS.registerBlock("logistics_port",

@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_casing",
+    "iuce:circuit",
+    "iuce:crate",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "iuce:order_board",
+    "count": 1
+  }
+}

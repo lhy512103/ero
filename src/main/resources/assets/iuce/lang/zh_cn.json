@@ -1166,5 +1166,15 @@
   "tooltip.iuce.packed_contents": "内容物：%s × %s",
   "gui.iuce.hub.packed_hint": "仅收包装货物，至少两种塑料制品。",
   "block.iuce.case_packer": "装箱机",
-  "block.iuce.palletizer": "码垛机"
+  "block.iuce.palletizer": "码垛机",
+  "block.iuce.order_board": "订单板",
+  "item.iuce.waste_packaging": "废旧包装",
+  "message.iuce.order_board.owner": "这块订单板属于其他工厂。",
+  "gui.iuce.order_board.deliver": "交付订单",
+  "gui.iuce.order_board.quantity": "%s 个封箱 · 奖励 %s 点",
+  "gui.iuce.order_board.points": "工厂点数 %s",
+  "gui.iuce.order_board.locked": "达到工厂一星后解锁订单。",
+  "gui.iuce.order_board.complete": "今日订单已交付。",
+  "gui.iuce.order_board.scrap": "退回废旧包装 %s 件",
+  "gui.iuce.order_board.supply": "将封箱货物放入左侧槽位。"
 }

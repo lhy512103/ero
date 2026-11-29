@@ -64,6 +64,7 @@ public final class RegressionTests {
         TESTS.put("upgrade_install_and_stacking", RegressionTests::upgrades);
         TESTS.put("multiblock_panels", RegressionTests::multiblockPanels);
         MachineTests.register(TESTS);
+        TESTS.put("n9_daily_orders", MachineTests::orderBoard);
         ProcessMachineTests.register(TESTS);
         M1LineTests.register(TESTS);
         StressTests.register(TESTS);

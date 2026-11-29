@@ -105,6 +105,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> BOILER = registerBlockItem(ModBlocks.BOILER);
     public static final DeferredItem<BlockItem> TOY_BRICK = registerBlockItem(ModBlocks.TOY_BRICK);
     public static final DeferredItem<BlockItem> CRATE = registerBlockItem(ModBlocks.CRATE);
+    public static final DeferredItem<BlockItem> ORDER_BOARD = registerBlockItem(ModBlocks.ORDER_BOARD);
     public static final DeferredItem<BlockItem> ROCK_SALT_ORE = registerBlockItem(ModBlocks.ROCK_SALT_ORE);
     public static final DeferredItem<BlockItem> LIMESTONE = registerBlockItem(ModBlocks.LIMESTONE);
     public static final DeferredItem<BlockItem> OIL_SHALE = registerBlockItem(ModBlocks.OIL_SHALE);
