@@ -244,6 +244,7 @@
 235. Fixed: A formed large machine no longer loses its model at some camera angles or distances, where its real geometry overhung the fixed render bounds used for culling.
 236. Added: An HV Steam Cracking Furnace with animated controls and separate cracked gas outputs for naphtha, ethane, and propane.
 237. Fixed: Multiblock hatches face the right way when placed and formed fluid and gas connections sit flush with the casing.
+238. Fixed: Formed multiblock models stay visible when their controller is outside the camera view.
 
 ### 中文
 
@@ -485,3 +486,4 @@
 235. 修复：大型机器成型后的整机模型不再在某些视角或距离下消失，此前它的真实几何会探出用于裁剪判断的固定渲染范围。
 236. 新增：带动态工艺界面的 HV 蒸汽裂解炉，分别产出石脑油、乙烷与丙烷裂解气。
 237. 修复：多方块仓口可按朝向放置，流体和气体仓的成型接管口与外壳齐平。
+238. 修复：控制器离开视野时，成型的多方块整机仍能正常显示。

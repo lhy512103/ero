@@ -70,7 +70,11 @@ public final class GuideShots {
             return;
         }
         if ("industrial".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft);
+            industrialShots(minecraft, SHOTS);
+            return;
+        }
+        if ("tower".equals(System.getProperty("iuce.guideShots"))) {
+            industrialShots(minecraft, TOWER_SHOTS);
             return;
         }
         if (index >= pages.size()) {
@@ -116,18 +120,23 @@ public final class GuideShots {
         new Shot(ModBlocks.WASTE_HEAT_POWER_PLANT, 0, "iuce_waste_heat_power_plant.png", 104, 22, 16, -14, 24, 45),
         new Shot(ModBlocks.COKE_OVEN_BATTERY, 21, "iuce_coke_oven_battery.png", -156, -22, 18, -14, 24, -45),
         new Shot(ModBlocks.TWIN_SCREW_EXTRUDER, 21, "iuce_twin_screw_extruder.png", 156, 16, 10, -10, 20, 45));
+    private static final List<Shot> TOWER_SHOTS = List.of(
+        new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 49, "iuce_tower_high_look_up.png", -32, 0, 33, -4, -38, 0),
+        new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 33, "iuce_tower_mid_look_up.png", 0, 0, 20, -5, -28, 0),
+        new Shot(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER, 17, "iuce_tower_flush_ports.png", 32, 0, 2, -6, 24, 5));
 
-    private static void industrialShots(Minecraft minecraft) {
+    private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
         if (server == null || minecraft.player == null) { minecraft.stop(); return; }
         settle++;
         int index = (settle - 1) / 150, step = (settle - 1) % 150;
-        if (index >= SHOTS.size()) {
+        if (index >= shots.size()) {
             minecraft.options.hideGui = false;
             minecraft.stop();
             return;
         }
-        Shot shot = SHOTS.get(index);
+        Shot shot = shots.get(index);
+        boolean tower = shots == TOWER_SHOTS;
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
             if (index == 0) industrialOrigin = minecraft.player.blockPosition();
@@ -138,7 +147,7 @@ public final class GuideShots {
                 var player = server.getPlayerList().getPlayer(uuid);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 for (int x = -10; x <= 10; x++) {
                     for (int z = -12; z <= 40; z++) {
@@ -146,7 +155,7 @@ public final class GuideShots {
                         level.getChunkAt(floor);
                         level.setBlockAndUpdate(floor, Blocks.SMOOTH_STONE.defaultBlockState());
                         level.setBlockAndUpdate(origin.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState());
-                        for (int y = 0; y <= 22; y++) {
+                        for (int y = 0; y < (tower ? shot.length() : 23); y++) {
                             BlockPos air = origin.offset(x, y, z);
                             if (!level.getBlockState(air).isAir()) level.setBlockAndUpdate(air, Blocks.AIR.defaultBlockState());
                         }
@@ -155,7 +164,7 @@ public final class GuideShots {
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
                 if (shot.length() > 0) state = state.setValue(PlantControllerBlock.LENGTH, shot.length());
                 for (var cell : PlantStructure.cells(origin, Direction.NORTH, state)) {
-                    var part = cell.part().sample(Direction.NORTH);
+                    var part = cell.sample(Direction.NORTH);
                     if (part.is(ModBlocks.PLANT_CASING.get())) part = ModBlocks.PLANT_CASING.get().joinedState(level, cell.pos());
                     level.setBlockAndUpdate(cell.pos(), part);
                 }
@@ -175,16 +184,26 @@ public final class GuideShots {
             var playerPos = industrialOrigin;
             server.execute(() -> {
                 var level = server.overworld();
-                int height = Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
+                int height = tower ? 200 : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
                 if (shot.length() > 0) state = state.setValue(PlantControllerBlock.LENGTH, shot.length());
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
+                    if (tower) {
+                        if (!controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
+                        if (shot.length() == 17) {
+                            BlockPos pipePos = origin.west().north();
+                            var pipe = ModBlocks.PROCESS_PIPE.get();
+                            level.setBlockAndUpdate(pipePos, pipe.joinedState(pipe.defaultBlockState(), level, pipePos));
+                        }
+                    }
                 }
             });
         } else if (step == 124) {
+            if (tower) System.out.println("[GuideShots] " + shot.file() + " from " + minecraft.player.position()
+                + " pitch=" + minecraft.player.getXRot() + " yaw=" + minecraft.player.getYRot());
             Screenshot.grab(minecraft.gameDirectory, shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
         }
     }
