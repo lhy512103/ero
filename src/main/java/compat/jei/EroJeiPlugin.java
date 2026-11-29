@@ -25,6 +25,8 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.slf4j.Logger;
@@ -261,7 +263,7 @@ public class EroJeiPlugin implements IModPlugin {
      * 导致 {@code isModNameFormatOverrideActive()} 返回 false，JEI 会为物品额外添加一次模组名，
      * 与 Minecraft/NeoForge 已添加的模组名重复。
      * <p>
-     * 这里通过反射将 {@code ModIdFormatConfig.cachedOverride} 设置为非空格式字符串，
+     * 这里通过反射将 {@code ModIdFormatConfig.cachedOverride} 设置为非空格式，
      * 使 {@code isModNameFormatOverrideActive()} 返回 true，从而让 JEI 跳过为物品添加模组名。
      */
     private void forceModNameOverride(IJeiRuntime rt) {
@@ -274,8 +276,9 @@ public class EroJeiPlugin implements IModPlugin {
             // ModIdFormatConfig.cachedOverride (private)
             Field overrideField = config.getClass().getDeclaredField("cachedOverride");
             overrideField.setAccessible(true);
-            // §9§o = 蓝色斜体，匹配 JEI 默认 modNameFormat；%MODNAME% 占位符会被替换为实际模组名
-            overrideField.set(config, "§9§o%MODNAME%");
+            Object format = overrideField.getType() == String.class ? "§9§o%MODNAME%"
+                : Component.literal("%MODNAME%").withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC);
+            overrideField.set(config, format);
         } catch (Exception e) {
             LOGGER.error("[Ero JEI] 强制设置模组名覆盖失败，JEI 中可能仍会重复显示模组名", e);
         }

@@ -268,6 +268,7 @@
 259. Fixed: Processing recipes load correctly on dedicated servers.
 260. Added: ME couplers keep a configurable stock at logistics ports and request crafting for shortages.
 261. Fixed: Tank farm gauges and readouts no longer overlap.
+262. Fixed: The mod name tooltip override works with current JEI versions.
 
 ### 中文
 
@@ -533,3 +534,4 @@
 259. 修复：专用服务器可正常读取加工配方。
 260. 新增：ME 耦合器可为物流接口维持设定库存，并自动申请合成缺货物品。
 261. 修复：罐区面板的仪表和读数不再重叠。
+262. 修复：模组名提示可兼容新版 JEI。
