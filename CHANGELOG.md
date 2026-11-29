@@ -248,6 +248,7 @@
 239. Added: Eleven animated machines separate all three cracked gases and make butadiene, aromatics, and styrene.
 240. Added: Power plants can use cracked fuel oil, raffinate gas, and recovered high-pressure steam.
 241. Added: A stretchable Ethylene Cracker multiblock combines steam cracking and fractionation with an animated control panel.
+242. Improved: The Process Design Table previews card settings and products on an animated writing panel.
 
 ### 中文
 
@@ -493,3 +494,4 @@
 239. 新增：十一台带动态工艺界面的机器，可处理三路裂解气并生产丁二烯、芳烃和苯乙烯。
 240. 新增：裂解燃料油、抽余碳四和回收的高压蒸汽可用于发电。
 241. 新增：带动态控制界面的伸缩式乙烯裂解联合装置，集成蒸汽裂解与精馏。
+242. 优化：工艺设计台采用动态写卡界面，可预览工艺选项和产物。

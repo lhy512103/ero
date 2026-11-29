@@ -81,6 +81,10 @@ public final class GuideShots {
             industrialShots(minecraft, CRACKER_SHOTS);
             return;
         }
+        if ("design".equals(System.getProperty("iuce.guideShots"))) {
+            designShot(minecraft);
+            return;
+        }
         if (index >= pages.size()) {
             if (++settle > 20) minecraft.stop();
             return;
@@ -295,5 +299,33 @@ public final class GuideShots {
             String[] names = {"plant", "mill", "input", "output", "energy", "hub"};
             Screenshot.grab(minecraft.gameDirectory, "panel_" + names[step] + ".png", minecraft.getMainRenderTarget(), 1, message -> { });
         }
+    }
+
+    private static void designShot(Minecraft minecraft) {
+        var server = minecraft.getSingleplayerServer();
+        if (server == null || minecraft.player == null) { minecraft.stop(); return; }
+        if (++settle == 1) {
+            var uuid = minecraft.player.getUUID();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                player.setGameMode(GameType.CREATIVE);
+                var level = player.level();
+                var pos = player.blockPosition().offset(2, 0, 0);
+                var table = ModBlocks.PROCESS_DESIGN_TABLE.get();
+                level.setBlockAndUpdate(pos, table.defaultBlockState());
+                player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                    (id, inventory, user) -> new machine.process.DesignMenu(id, inventory, pos), table.getName()), buf -> {
+                        buf.writeBlockPos(pos);
+                        machine.process.DesignMenu.sendChoices(level, buf);
+                    });
+                if (player.containerMenu instanceof machine.process.DesignMenu design && design.selected() != null) {
+                    design.getSlot(0).set(new net.minecraft.world.item.ItemStack(item.ModItems.PROCESS_CARD.get()));
+                    design.getSlot(1).set(machine.process.ProcessCards.write(design.selected().card().orElseThrow()));
+                }
+            });
+        } else if (settle == 34) {
+            Screenshot.grab(minecraft.gameDirectory, "iuce_design_table.png", minecraft.getMainRenderTarget(), 1, message -> { });
+        } else if (settle > 42) minecraft.stop();
     }
 }
