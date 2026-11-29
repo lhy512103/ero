@@ -1,9 +1,6 @@
 package recipe.cache;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -12,6 +9,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import recipe.MachineRecipe;
 import recipe.ModRecipes;
+import recipe.RecipeHelper;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -67,23 +65,12 @@ public class MachineRecipeCache {
     }
 
     /**
-     * 获取 RecipeManager（从服务端或集成服务器）
-     */
-    private static RecipeManager getRecipeManager() {
-        MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
-        if (server != null) {
-            return server.getRecipeManager();
-        }
-        return null;
-    }
-
-    /**
      * 惰性初始化缓存
      */
     private Object recipeMapIdentity;
 
     private void initCacheIfNeeded() {
-        initCacheIfNeeded(getRecipeManager());
+        initCacheIfNeeded(RecipeHelper.getRecipeManager(null));
     }
 
     private void initCacheIfNeeded(RecipeManager recipeManager) {
@@ -140,7 +127,7 @@ public class MachineRecipeCache {
      */
     public MachineRecipe findRecipe(Level level, ItemStack input) {
         if (input.isEmpty()) return null;
-        initCacheIfNeeded(recipe.RecipeHelper.getRecipeManager(level));
+        initCacheIfNeeded(RecipeHelper.getRecipeManager(level));
 
         // 快速路径：按 Item 查找
         List<RecipeHolder<MachineRecipe>> candidates = itemIndex.get(input.getItem());
@@ -172,7 +159,7 @@ public class MachineRecipeCache {
      */
     public MachineRecipe findRecipe(Level level, ItemStack input1, ItemStack input2) {
         if (input1.isEmpty() || input2.isEmpty()) return null;
-        initCacheIfNeeded(recipe.RecipeHelper.getRecipeManager(level));
+        initCacheIfNeeded(RecipeHelper.getRecipeManager(level));
 
         // 快速路径：按 input1 的 Item 查找
         List<RecipeHolder<MachineRecipe>> candidates = itemIndex.get(input1.getItem());

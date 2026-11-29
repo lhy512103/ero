@@ -265,6 +265,7 @@
 256. Added: The astronomical clock tower schedules factory shifts, sends redstone signals, and plays hourly chimes.
 257. Added: ME couplers connect multiblock hatches, factory hubs, and order boards to Applied Energistics 2.
 258. Fixed: Unused animation strips no longer interfere with block texture loading.
+259. Fixed: Processing recipes load correctly on dedicated servers.
 
 ### 中文
 
@@ -527,3 +528,4 @@
 256. 新增：天文钟楼可调度工厂班次、输出红石信号，并用乐谱卷整点报时。
 257. 新增：ME 耦合器可以将多方块仓口、工厂中枢和订单板接入应用能源网络。
 258. 修复：移除影响方块贴图加载的废旧动画条。
+259. 修复：专用服务器可正常读取加工配方。
