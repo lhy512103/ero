@@ -37,6 +37,10 @@ public final class GuideShots {
             client.guide.GuideRecipeChecks.register();
             return;
         }
+        if ("structure-interactions".equals(System.getProperty("iuce.guideShots"))) {
+            compat.jei.StructureChecks.register();
+            return;
+        }
         NeoForge.EVENT_BUS.addListener(GuideShots::tick);
     }
 

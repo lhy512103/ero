@@ -136,6 +136,12 @@ public final class GuideStructure {
         return min < max ? new int[]{min, max, defaultLength(controller), PlantStructure.growsUpward(state) ? 8 : 4} : null;
     }
 
+    /** Whether the adjustable dimension is the height instead of the depth. */
+    public static boolean growsUpward(String name) {
+        Block controller = controllerOf(name);
+        return controller != null && PlantStructure.growsUpward(controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false));
+    }
+
     /** Input: a machine name and a length. Output: whether the machine can be built at that length. */
     public static boolean buildable(String name, int length) {
         Block controller = controllerOf(name);

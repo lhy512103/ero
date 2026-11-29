@@ -269,6 +269,9 @@
 260. Added: ME couplers keep a configurable stock at logistics ports and request crafting for shortages.
 261. Fixed: Tank farm gauges and readouts no longer overlap.
 262. Fixed: The mod name tooltip override works with current JEI versions.
+263. Improved: Each large machine has one JEI structure page where you can change its size and see the matching materials.
+264. Improved: JEI structure previews show the machine name and their buttons play a click sound.
+265. Fixed: Large material counts fit inside their slots.
 
 ### 中文
 
@@ -535,3 +538,6 @@
 260. 新增：ME 耦合器可为物流接口维持设定库存，并自动申请合成缺货物品。
 261. 修复：罐区面板的仪表和读数不再重叠。
 262. 修复：模组名提示可兼容新版 JEI。
+263. 优化：每台大型机器只占一个 JEI 结构页，可在页内切换尺寸并查看对应材料。
+264. 优化：JEI 结构预览显示机器名称，操作按钮时播放点击声。
+265. 修复：大型结构的材料数量显示在各自格内。
