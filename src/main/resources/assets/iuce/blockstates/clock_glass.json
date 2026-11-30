@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "formed=false": {
       "model": "iuce:block/clock_glass"
+    },
+    "formed=true": {
+      "model": "iuce:block/plant_empty"
     }
   }
 }

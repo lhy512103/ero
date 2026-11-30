@@ -272,6 +272,13 @@
 263. Improved: Each large machine has one JEI structure page where you can change its size and see the matching materials.
 264. Improved: JEI structure previews show the machine name and their buttons play a click sound.
 265. Fixed: Large material counts fit inside their slots.
+266. Improved: The nine newest large machines have detailed assembled models that fill exactly the space of their structure.
+267. Added: Over forty structure blocks such as column shells, tank walls, furnace walls, pipe racks and floodlights build the new large machines.
+268. Improved: Silo towers, tank farms and the astronomical clock tower show an assembled model once formed.
+269. Improved: The 52 newest process machines have redrawn steel fronts and flat metal diagrams that match their function.
+270. Improved: Conveyor III, Logistics Port III, Builder II, the ME coupler, order board, packing crate and new building materials have redrawn models and textures.
+271. Improved: Polymer pellets, rubber goods, molds, formed products, the hard hat and the raincoat have redrawn icons and worn textures.
+272. Improved: The Process Design Table, ME coupler and order board screens use the flat metal panel style.
 
 ### 中文
 
@@ -541,3 +548,10 @@
 263. 优化：每台大型机器只占一个 JEI 结构页，可在页内切换尺寸并查看对应材料。
 264. 优化：JEI 结构预览显示机器名称，操作按钮时播放点击声。
 265. 修复：大型结构的材料数量显示在各自格内。
+266. 优化：最新的九台大型机器成型后显示精细的整机模型，占位与结构完全一致。
+267. 新增：塔节、储罐壁板、炉膛壁板、管廊支架、泛光灯等四十余种结构方块，用于搭建新的大型机器。
+268. 优化：筒仓塔、罐区和天文钟楼成型后显示整机模型。
+269. 优化：最新的 52 台工艺机器重绘了钢壳正面，以及与功能对应的金属风格示意图。
+270. 优化：三级传送带、三级物流接口、施工机 II、ME 耦合器、订单板、打包箱和新建材重绘了模型与贴图。
+271. 优化：聚合物粒料、橡胶制品、模具、成型制品、安全帽和雨衣重绘了图标与穿戴贴图。
+272. 优化：工艺设计台、ME 耦合器和订单板界面改用金属面板风格。

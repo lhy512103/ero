@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "minecraft:iron_ingot",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:pipe_rack",
+    "count": 4
+  }
+}

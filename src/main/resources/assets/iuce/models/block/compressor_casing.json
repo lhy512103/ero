@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/compressor_casing",
+    "particle": "iuce:block/structure/compressor_casing"
+  }
+}

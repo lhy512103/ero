@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/tie_bar",
+    "end": "iuce:block/structure/tie_bar_end",
+    "particle": "iuce:block/structure/tie_bar"
+  }
+}

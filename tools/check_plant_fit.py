@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Checks that a formed plant model and its block layout occupy the same cells.
+
+    python -I tools/check_plant_fit.py [model ...]
+
+For each tools/models/<model>.bbmodel the boxes of its meshes and cubes are mapped onto the layout grid
+(cell i spans x (i - w//2)*16 .. +16, depth d spans z d*16 .. +16, layer y spans y*16 .. +16).
+Reports cells the model reaches that the layout leaves empty (clipping into the player's blocks) and
+layout cells the model never touches (blocks left floating once the model replaces them).
+Stretching plants are checked at their minimum length.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export_plant_model import SETTINGS, collect_groups  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+TOL = 1.5  # px a face may stand proud of its cell (flanges, nameplates) without counting as a clip
+PLANTS = ROOT / "src/main/resources/iuce/plants"
+MODELS = ROOT / "tools/models"
+
+
+ALIAS = {"rolling_mill": "mill", "ore_processing_plant": "ore"}
+
+
+def layout_for(model):
+    model = ALIAS.get(model, model)
+    base, _, tail = model.rpartition("_")
+    if tail.isdigit() and (PLANTS / f"{base}.json").exists():
+        d = json.loads((PLANTS / f"{base}.json").read_text(encoding="utf-8"))
+        return d["layouts"][tail]
+    d = json.loads((PLANTS / f"{model}.json").read_text(encoding="utf-8"))
+    if d.get("layers"):
+        return d["layers"]
+    key = str(d.get("minimum") or 0)
+    return d["layouts"].get(key) or next(iter(d["layouts"].values()))
+
+
+def surfaces(model):
+    """Yields (element name, sample points, centroid): points spread over every face at most 2 px apart."""
+    m = json.loads((MODELS / f"{model}.bbmodel").read_text(encoding="utf-8"))
+    groups = {g["uuid"]: g for g in m.get("groups", []) if isinstance(g, dict)}
+    paths, _ = collect_groups(m.get("outliner", []), groups)
+    for e in m["elements"]:
+        if e.get("export", True) is False:
+            continue
+        polys = []
+        if "vertices" in e:
+            o = e.get("origin", [0, 0, 0])
+            pts = {k: [v[i] + o[i] for i in range(3)] for k, v in e["vertices"].items()}
+            for f in e.get("faces", {}).values():
+                if f.get("texture") is None or len(f["vertices"]) < 3:
+                    continue
+                polys.append([pts[k] for k in f["vertices"]])
+            allp = list(pts.values())
+        elif "from" in e:
+            a, b = e["from"], e["to"]
+            c = [[x, y, z] for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]
+            for axis in range(3):
+                for v in (a[axis], b[axis]):
+                    q = [p for p in c if p[axis] == v]
+                    polys.append([q[0], q[1], q[3], q[2]])
+            allp = c
+        else:
+            continue
+        if not allp:
+            continue
+        cen = [sum(p[i] for p in allp) / len(allp) for i in range(3)]
+        samples = []
+        for poly in polys:
+            for k in range(1, len(poly) - 1):
+                A, B, C = poly[0], poly[k], poly[k + 1]
+                L = max(sum((B[i] - A[i]) ** 2 for i in range(3)), sum((C[i] - A[i]) ** 2 for i in range(3)),
+                        sum((C[i] - B[i]) ** 2 for i in range(3))) ** 0.5
+                n = max(1, int(L / 2) + 1)
+                for s in range(n + 1):
+                    for t in range(n + 1 - s):
+                        u, v = s / n, t / n
+                        samples.append([A[i] + (B[i] - A[i]) * u + (C[i] - A[i]) * v for i in range(3)])
+        section = next((g for g in ("tail", "bay", "stand") if g in paths.get(e["uuid"], [])), "head")
+        yield e.get("name", "?"), samples, cen, section
+
+
+def cell(c, centre):
+    """Cell index of a coordinate; points on a grid line go to the side the element body lies on."""
+    if abs(c / 16 - round(c / 16)) < 1e-3:
+        c += 0.01 if centre > c else -0.01
+    return int(c // 16)
+
+
+def check(model):
+    layers = layout_for(model)
+    h, dep, w = len(layers), len(layers[0]), len(layers[0][0])
+    half = w // 2
+    touched, clip = set(), {}
+    st = SETTINGS.get(model, {}).get("stretch")
+
+    def filled(i, d, y):
+        return 0 <= y < h and 0 <= d < dep and 0 <= i < w and layers[y][d][i] != "."
+
+    def shifts(section):
+        if section in ("head", "tail") or not st:
+            return [0]
+        first, last = st["bay_first"], dep - st["bay_last"]
+        def stand(d):
+            lo, every = st["stand_first"], st["stand_every"]
+            hi = dep - 1 - st["stand_last"]
+            return d == lo or d == hi or (lo < d < hi and (d - lo) % every == 0)
+        return [(d - first) * 16 for d in range(first, last) if stand(d) == (section == "stand")]
+
+    for name, samples, cen, section in surfaces(model):
+        for dz in shifts(section):
+            for p in samples:
+                q = [p[0], p[1], p[2] + dz]
+                i, y, d = cell(q[0], cen[0]) + half, cell(q[1], cen[1]), cell(q[2], cen[2] + dz)
+                if filled(i, d, y):
+                    touched.add((i, d, y))
+                    continue
+                near = any(filled(cell(q[0] + s * TOL * (a == 0), cen[0]) + half, cell(q[1] + s * TOL * (a == 1), cen[1]),
+                                  cell(q[2] + s * TOL * (a == 2), cen[2] + dz)) for a in range(3) for s in (-1, 1))
+                if not near:
+                    clip.setdefault((i, d, y), name)
+    walls = touched | set(clip)
+    reach, todo = set(), [(i, d, y) for y in range(-1, h + 1) for d in range(-1, dep + 1) for i in range(-1, w + 1)
+                          if y in (-1, h) or d in (-1, dep) or i in (-1, w)]
+    while todo:
+        c = todo.pop()
+        if c in reach or c in walls:
+            continue
+        i, d, y = c
+        if not (-1 <= i <= w and -1 <= d <= dep and -1 <= y <= h):
+            continue
+        reach.add(c)
+        todo += [(i + 1, d, y), (i - 1, d, y), (i, d + 1, y), (i, d - 1, y), (i, d, y + 1), (i, d, y - 1)]
+    touched |= {(i, d, y) for y in range(h) for d in range(dep) for i in range(w)
+                if layers[y][d][i] != "." and (i, d, y) not in reach}
+    gaps = [(i, d, y) for y in range(h) for d in range(dep) for i in range(w)
+            if layers[y][d][i] != "." and (i, d, y) not in touched]
+    print(f"{model}: {w}x{dep}x{h}, clipping {len(clip)} cells, floating {len(gaps)} cells")
+    for (i, d, y), name in sorted(clip.items(), key=lambda kv: (kv[0][2], kv[0][1], kv[0][0]))[:12]:
+        print(f"  clip  x{i} d{d} y{y} by {name}")
+    for i, d, y in gaps[:12]:
+        print(f"  float x{i} d{d} y{y} '{layers[y][d][i]}'")
+    return not clip and not gaps
+
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or sorted(p.stem for p in MODELS.glob("*.bbmodel"))
+    ok = True
+    for n in names:
+        try:
+            ok &= check(n)
+        except (KeyError, FileNotFoundError) as ex:
+            print(f"{n}: skipped ({ex})")
+    sys.exit(0 if ok else 1)

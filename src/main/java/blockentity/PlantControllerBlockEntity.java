@@ -332,7 +332,6 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     private void setFormedParts(BlockState controllerState, boolean value) {
         if (level == null || level.isClientSide()) return;
-        if (bulkStorage != null || clock != null) return;
         boolean hide = value && PlantStructure.formedModel(controllerState) != null;
         Direction facing = controllerState.getValue(PlantControllerBlock.FACING);
         java.util.Set<BlockPos> own = new java.util.HashSet<>();

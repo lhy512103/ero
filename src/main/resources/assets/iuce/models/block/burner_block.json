@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "iuce:block/structure/burner_block",
+    "top": "iuce:block/structure/furnace_wall_top",
+    "bottom": "iuce:block/structure/furnace_wall_top",
+    "particle": "iuce:block/structure/burner_block"
+  }
+}

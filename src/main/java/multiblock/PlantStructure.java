@@ -24,10 +24,17 @@ public final class PlantStructure {
         FLUID_IN, FLUID_OUT, MAINTENANCE, GENERATION, HV, SEGMENT,
         GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, PIPE_UP, PIPE_ALONG, PIPE_ACROSS,
         STAIRS_BACK, STAIRS_FRONT, STAIRS_RIGHT, STAIRS_LEFT, GAS_OUT, ELECTRODE,
-        LADDER_BACK, LADDER_FRONT, LADDER_RIGHT, LADDER_LEFT, EV, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS;
+        LADDER_BACK, LADDER_FRONT, LADDER_RIGHT, LADDER_LEFT, EV, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS,
+        // Structure-block library for the large plants.
+        COLUMN_SHELL, COLUMN_MANWAY, COLUMN_HEAD, COLUMN_SKIRT, REACTOR_JACKET, AGITATOR_DRIVE, EXCHANGER_SHELL, COMPRESSOR_CASING,
+        COUPLING_GUARD, FURNACE_WALL, RADIANT_COIL, BURNER_BLOCK, FURNACE_PEEPHOLE, CONVECTION_BANK, STACK_SEGMENT, TANK_WALL,
+        TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK,
+        INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME,
+        BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE,
+        COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT;
 
         /** Layout symbol of each part, in declaration order. */
-        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123";
+        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:";
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -57,6 +64,50 @@ public final class PlantStructure {
                 case CLOCK_MASONRY -> ModBlocks.CLOCK_MASONRY.get().defaultBlockState();
                 case CLOCK_BRASS -> ModBlocks.CLOCK_BRASS.get().defaultBlockState();
                 case CLOCK_GLASS -> ModBlocks.CLOCK_GLASS.get().defaultBlockState();
+                case COLUMN_SHELL -> ModBlocks.COLUMN_SHELL.get().defaultBlockState();
+                case COLUMN_MANWAY -> ModBlocks.COLUMN_MANWAY.get().defaultBlockState();
+                case COLUMN_HEAD -> ModBlocks.COLUMN_HEAD.get().defaultBlockState();
+                case COLUMN_SKIRT -> ModBlocks.COLUMN_SKIRT.get().defaultBlockState();
+                case REACTOR_JACKET -> ModBlocks.REACTOR_JACKET.get().defaultBlockState();
+                case AGITATOR_DRIVE -> ModBlocks.AGITATOR_DRIVE.get().defaultBlockState();
+                case EXCHANGER_SHELL -> ModBlocks.EXCHANGER_SHELL.get().defaultBlockState();
+                case COMPRESSOR_CASING -> ModBlocks.COMPRESSOR_CASING.get().defaultBlockState();
+                case COUPLING_GUARD -> ModBlocks.COUPLING_GUARD.get().defaultBlockState();
+                case FURNACE_WALL -> ModBlocks.FURNACE_WALL.get().defaultBlockState();
+                case RADIANT_COIL -> ModBlocks.RADIANT_COIL.get().defaultBlockState();
+                case BURNER_BLOCK -> ModBlocks.BURNER_BLOCK.get().defaultBlockState();
+                case FURNACE_PEEPHOLE -> ModBlocks.FURNACE_PEEPHOLE.get().defaultBlockState();
+                case CONVECTION_BANK -> ModBlocks.CONVECTION_BANK.get().defaultBlockState();
+                case STACK_SEGMENT -> ModBlocks.STACK_SEGMENT.get().defaultBlockState();
+                case TANK_WALL -> ModBlocks.TANK_WALL.get().defaultBlockState();
+                case TANK_ROOF -> ModBlocks.TANK_ROOF.get().defaultBlockState();
+                case SPIRAL_STAIR -> ModBlocks.SPIRAL_STAIR.get().defaultBlockState();
+                case SILO_HOPPER -> ModBlocks.SILO_HOPPER.get().defaultBlockState();
+                case BUCKET_ELEVATOR -> ModBlocks.BUCKET_ELEVATOR.get().defaultBlockState();
+                case BUND_WALL -> ModBlocks.BUND_WALL.get().defaultBlockState();
+                case STEEL_COLUMN -> ModBlocks.STEEL_COLUMN.get().defaultBlockState();
+                case CROSS_BRACING -> ModBlocks.CROSS_BRACING.get().defaultBlockState();
+                case PIPE_RACK -> ModBlocks.PIPE_RACK.get().defaultBlockState();
+                case INSULATED_PIPE -> ModBlocks.INSULATED_PIPE.get().defaultBlockState();
+                case VALVE_STATION -> ModBlocks.VALVE_STATION.get().defaultBlockState();
+                case HAZARD_PLATE -> ModBlocks.HAZARD_PLATE.get().defaultBlockState();
+                case LOUVER_VENT -> ModBlocks.LOUVER_VENT.get().defaultBlockState();
+                case FILM_DIE_BLOCK -> ModBlocks.FILM_DIE_BLOCK.get().defaultBlockState();
+                case BUBBLE_CAGE -> ModBlocks.BUBBLE_CAGE.get().defaultBlockState();
+                case NIP_ROLL -> ModBlocks.NIP_ROLL.get().defaultBlockState();
+                case COLLAPSING_FRAME -> ModBlocks.COLLAPSING_FRAME.get().defaultBlockState();
+                case BARREL_HEATER -> ModBlocks.BARREL_HEATER.get().defaultBlockState();
+                case COOLING_TROUGH -> ModBlocks.COOLING_TROUGH.get().defaultBlockState();
+                case HAUL_OFF -> ModBlocks.HAUL_OFF.get().defaultBlockState();
+                case PLATEN -> ModBlocks.PLATEN.get().defaultBlockState();
+                case TIE_BAR -> ModBlocks.TIE_BAR.get().defaultBlockState();
+                case HOPPER_DRYER -> ModBlocks.HOPPER_DRYER.get().defaultBlockState();
+                case ARCHED_WINDOW -> ModBlocks.ARCHED_WINDOW.get().defaultBlockState();
+                case CORNICE -> ModBlocks.CORNICE.get().defaultBlockState();
+                case COPPER_ROOF -> ModBlocks.COPPER_ROOF.get().defaultBlockState();
+                case CLOCK_FACE -> ModBlocks.CLOCK_FACE.get().defaultBlockState();
+                case FLOODLIGHT -> ModBlocks.FLOODLIGHT.get().defaultBlockState();
+                case AVIATION_LIGHT -> ModBlocks.AVIATION_LIGHT.get().defaultBlockState();
                 case SEGMENT -> ModBlocks.MELTING_SEGMENT.get().defaultBlockState();
                 case INPUT -> ModBlocks.ITEM_INPUT_HATCH.get().defaultBlockState();
                 case OUTPUT -> ModBlocks.ITEM_OUTPUT_HATCH.get().defaultBlockState();
@@ -103,7 +154,8 @@ public final class PlantStructure {
                     || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
                 case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
                 case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV,
-                     GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS ->
+                     GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS,
+                     COLUMN_SHELL, COLUMN_MANWAY, COLUMN_HEAD, COLUMN_SKIRT, REACTOR_JACKET, AGITATOR_DRIVE, EXCHANGER_SHELL, COMPRESSOR_CASING, COUPLING_GUARD, FURNACE_WALL, RADIANT_COIL, BURNER_BLOCK, FURNACE_PEEPHOLE, CONVECTION_BANK, STACK_SEGMENT, TANK_WALL, TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK, INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME, BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE, COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT ->
                     state.is(sample(facing).getBlock());
                 case STAIRS_BACK, STAIRS_FRONT, STAIRS_RIGHT, STAIRS_LEFT -> state.is(ModBlocks.STEEL_STAIRS.get())
                     && state.getValue(StairBlock.FACING) == climb(facing);
@@ -160,7 +212,7 @@ public final class PlantStructure {
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;

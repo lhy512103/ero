@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/cornice",
+    "end": "iuce:block/clock_masonry",
+    "particle": "iuce:block/structure/cornice"
+  }
+}

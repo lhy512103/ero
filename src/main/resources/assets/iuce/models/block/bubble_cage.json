@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/bubble_cage",
+    "particle": "iuce:block/structure/bubble_cage"
+  },
+  "render_type": "minecraft:cutout"
+}

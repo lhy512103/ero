@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/bucket_elevator",
+    "end": "iuce:block/structure/bucket_elevator_top",
+    "particle": "iuce:block/structure/bucket_elevator"
+  }
+}

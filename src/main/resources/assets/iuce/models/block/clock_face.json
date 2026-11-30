@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/clock_face",
+    "particle": "iuce:block/structure/clock_face"
+  }
+}

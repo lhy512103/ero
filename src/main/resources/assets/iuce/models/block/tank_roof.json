@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "iuce:block/structure/tank_roof_side",
+    "top": "iuce:block/structure/tank_roof",
+    "bottom": "iuce:block/structure/tank_wall_top",
+    "particle": "iuce:block/structure/tank_roof_side"
+  }
+}

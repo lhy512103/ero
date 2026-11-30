@@ -77,7 +77,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<ToyBrickBlock> TOY_BRICK = BLOCKS.registerBlock("toy_brick", ToyBrickBlock::new, () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<CrateBlock> CRATE = BLOCKS.registerBlock("crate", CrateBlock::new, metalBlockProperties());
-    public static final DeferredBlock<CrateBlock> PACKING_CRATE = BLOCKS.registerBlock("packing_crate", CrateBlock::new, metalBlockProperties());
+    public static final DeferredBlock<CrateBlock> PACKING_CRATE = BLOCKS.registerBlock("packing_crate", CrateBlock::new, () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<Block> ROCK_SALT_ORE = BLOCKS.registerSimpleBlock("rock_salt_ore", oreProperties());
     public static final DeferredBlock<Block> LIMESTONE = BLOCKS.registerSimpleBlock("limestone", softStoneProperties());
     public static final DeferredBlock<Block> OIL_SHALE = BLOCKS.registerSimpleBlock("oil_shale", softStoneProperties());
@@ -186,6 +186,51 @@ public class ModBlocks {
         p -> new ProcessPipeBlock(p, false), () -> machineProperties().get().noOcclusion());
     public static final DeferredBlock<ConnectedStructureBlock> TANK_SHELL = BLOCKS.registerBlock("tank_shell",
         p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.TANK_SHELL.get())), machineProperties());
+    // Structure-block library for the large plants.
+    public static final DeferredBlock<StructureBlock> COLUMN_SHELL = BLOCKS.registerBlock("column_shell", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COLUMN_MANWAY = BLOCKS.registerBlock("column_manway", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COLUMN_HEAD = BLOCKS.registerBlock("column_head", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COLUMN_SKIRT = BLOCKS.registerBlock("column_skirt", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> REACTOR_JACKET = BLOCKS.registerBlock("reactor_jacket", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> AGITATOR_DRIVE = BLOCKS.registerBlock("agitator_drive", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> EXCHANGER_SHELL = BLOCKS.registerBlock("exchanger_shell", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COMPRESSOR_CASING = BLOCKS.registerBlock("compressor_casing", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COUPLING_GUARD = BLOCKS.registerBlock("coupling_guard", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> FURNACE_WALL = BLOCKS.registerBlock("furnace_wall", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> RADIANT_COIL = BLOCKS.registerBlock("radiant_coil", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> BURNER_BLOCK = BLOCKS.registerBlock("burner_block", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> FURNACE_PEEPHOLE = BLOCKS.registerBlock("furnace_peephole", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> CONVECTION_BANK = BLOCKS.registerBlock("convection_bank", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> STACK_SEGMENT = BLOCKS.registerBlock("stack_segment", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> TANK_WALL = BLOCKS.registerBlock("tank_wall", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> TANK_ROOF = BLOCKS.registerBlock("tank_roof", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> SPIRAL_STAIR = BLOCKS.registerBlock("spiral_stair", p -> new StructureBlock(p, Block.box(0, 0, 0, 16, 14, 16)), () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> SILO_HOPPER = BLOCKS.registerBlock("silo_hopper", StructureBlock::new, () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> BUCKET_ELEVATOR = BLOCKS.registerBlock("bucket_elevator", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> BUND_WALL = BLOCKS.registerBlock("bund_wall", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> STEEL_COLUMN = BLOCKS.registerBlock("steel_column", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> CROSS_BRACING = BLOCKS.registerBlock("cross_bracing", StructureBlock::new, () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> PIPE_RACK = BLOCKS.registerBlock("pipe_rack", StructureBlock::new, () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> INSULATED_PIPE = BLOCKS.registerBlock("insulated_pipe", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> VALVE_STATION = BLOCKS.registerBlock("valve_station", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> HAZARD_PLATE = BLOCKS.registerBlock("hazard_plate", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> LOUVER_VENT = BLOCKS.registerBlock("louver_vent", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> FILM_DIE_BLOCK = BLOCKS.registerBlock("film_die_block", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> BUBBLE_CAGE = BLOCKS.registerBlock("bubble_cage", StructureBlock::new, () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> NIP_ROLL = BLOCKS.registerBlock("nip_roll", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COLLAPSING_FRAME = BLOCKS.registerBlock("collapsing_frame", StructureBlock::new, () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<StructureBlock> BARREL_HEATER = BLOCKS.registerBlock("barrel_heater", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COOLING_TROUGH = BLOCKS.registerBlock("cooling_trough", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> HAUL_OFF = BLOCKS.registerBlock("haul_off", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> PLATEN = BLOCKS.registerBlock("platen", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> TIE_BAR = BLOCKS.registerBlock("tie_bar", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> HOPPER_DRYER = BLOCKS.registerBlock("hopper_dryer", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> ARCHED_WINDOW = BLOCKS.registerBlock("arched_window", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> CORNICE = BLOCKS.registerBlock("cornice", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> COPPER_ROOF = BLOCKS.registerBlock("copper_roof", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> CLOCK_FACE = BLOCKS.registerBlock("clock_face", StructureBlock::new, () -> metalBlockProperties().get());
+    public static final DeferredBlock<StructureBlock> FLOODLIGHT = BLOCKS.registerBlock("floodlight", StructureBlock::new, () -> metalBlockProperties().get().lightLevel(state -> 15));
+    public static final DeferredBlock<StructureBlock> AVIATION_LIGHT = BLOCKS.registerBlock("aviation_light", p -> new StructureBlock(p, Block.box(4, 0, 4, 12, 11, 12)), () -> metalBlockProperties().get().noOcclusion().lightLevel(state -> 12));
     public static final DeferredBlock<PlantControllerBlock> PLANT_CONTROLLER = BLOCKS.registerBlock("plant_controller",
         PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> TWIN_SCREW_EXTRUDER = BLOCKS.registerBlock("twin_screw_extruder", PlantControllerBlock::new, machineProperties());
@@ -204,9 +249,9 @@ public class ModBlocks {
     public static final DeferredBlock<ClockTowerBlock> ASTRONOMICAL_CLOCK_TOWER =
         BLOCKS.registerBlock("astronomical_clock_tower", ClockTowerBlock::new, machineProperties());
     public static final DeferredBlock<MeCouplerBlock> ME_COUPLER = BLOCKS.registerBlock("me_coupler", MeCouplerBlock::new, machineProperties());
-    public static final DeferredBlock<Block> CLOCK_MASONRY = BLOCKS.registerBlock("clock_masonry", Block::new, metalBlockProperties());
-    public static final DeferredBlock<Block> CLOCK_BRASS = BLOCKS.registerBlock("clock_brass", Block::new, metalBlockProperties());
-    public static final DeferredBlock<Block> CLOCK_GLASS = BLOCKS.registerBlock("clock_glass", Block::new,
+    public static final DeferredBlock<StructureBlock> CLOCK_MASONRY = BLOCKS.registerBlock("clock_masonry", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> CLOCK_BRASS = BLOCKS.registerBlock("clock_brass", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> CLOCK_GLASS = BLOCKS.registerBlock("clock_glass", StructureBlock::new,
         () -> machineProperties().get().sound(net.minecraft.world.level.block.SoundType.GLASS).lightLevel(state -> 8));
     public static final DeferredBlock<Block> GREENHOUSE_FILM = BLOCKS.registerBlock("greenhouse_film", Block::new,
         () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GLASS).noOcclusion());

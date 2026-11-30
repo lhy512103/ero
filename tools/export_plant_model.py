@@ -34,6 +34,8 @@ PAD = 8
 SETTINGS = {
     **{f"blown_film_tower_{height}": {
         "offset": (0.0, 0.0, 0.0),
+        "tile": True,
+        "emissive": ("glow",),
         "spinners": {
             "film_bubble": {"axis": "y", "speed": 0.2, "translucent": True},
             "winder_front": {"axis": "x", "speed": 1.3},
@@ -82,6 +84,16 @@ SETTINGS = {
         "emissive": ("glow",),
         "stretch": {"base_length": 17, "bay_first": 2, "bay_last": 2, "stand_first": 3, "stand_every": 2, "stand_last": 3},
     },
+    "extrusion_line": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
+                       "stretch": {"base_length": 17, "bay_first": 5, "bay_last": 8,
+                                   "stand_first": 5, "stand_every": 4, "stand_last": 11}},
+    "polyolefin_complex": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "chlor_alkali_vcm_complex": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    **{"silo_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
+       for h in (17, 33, 49, 65)},
+    "tank_farm": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "astronomical_clock_tower": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "injection_island": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "bio_ethylene_plant": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "waste_heat_power_plant": {"offset": (0.0, 0.0, 0.0), "tile": True},
     "ethylene_cracker": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),

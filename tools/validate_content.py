@@ -107,6 +107,13 @@ TERMINAL = set(STATION.values()) | {
     "gas_output_hatch",
     # structural building blocks: multiblock parts that also serve for building
     "steel_grating", "steel_stairs", "steel_handrail", "steel_ladder", "process_pipe", "furnace_shell", "tank_shell", "graphite_electrode",
+    # structure-block library for the large plants
+    "column_shell", "column_manway", "column_head", "column_skirt", "reactor_jacket", "agitator_drive", "exchanger_shell", "compressor_casing",
+    "coupling_guard", "furnace_wall", "radiant_coil", "burner_block", "furnace_peephole", "convection_bank", "stack_segment", "tank_wall",
+    "tank_roof", "spiral_stair", "silo_hopper", "bucket_elevator", "bund_wall", "steel_column", "cross_bracing", "pipe_rack",
+    "insulated_pipe", "valve_station", "hazard_plate", "louver_vent", "film_die_block", "bubble_cage", "nip_roll", "collapsing_frame",
+    "barrel_heater", "cooling_trough", "haul_off", "platen", "tie_bar", "hopper_dryer", "arched_window", "cornice",
+    "copper_roof", "clock_face", "floodlight", "aviation_light",
     "generation_hatch",
     "maintenance_hatch",
     "mulch_film_pe", "mulch_film_pla", "mulched_farmland", "waste_film", "drip_pipe",
