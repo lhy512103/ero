@@ -1408,67 +1408,11 @@
         return [...columns, ...equipment].join(', ');
     }
 
-    function crackerPanel(frame) {
-        const g = new G(120, 42);
-        const pipe = [111, 145, 158], shell = [111, 128, 135], shade = [35, 53, 61];
-        const cuts = [[116, 202, 224], [207, 228, 165], [229, 189, 107], [174, 156, 233], [217, 149, 112]];
-        if (frame < 0) {
-            g.rect(0, 0, 119, 41, VD);
-            g.grain(1, 1, 118, 40, [24, 37, 44], 33, 0.13);
-            g.bevel(1, 1, 118, 40, [94, 108, 113], [42, 53, 59]);
-            g.rect(6, 34, 113, 35, [60, 83, 90]);
-            g.rect(7, 20, 111, 21, pipe);
-            for (const x of [8, 17, 26]) {
-                g.rect(x, 19, x + 6, 32, [107, 80, 64]);
-                g.bevel(x, 19, x + 6, 32, [174, 123, 86], [62, 47, 45]);
-                g.rect(x + 1, 24, x + 5, 30, [49, 37, 34]);
-                g.rect(x + 2, 11, x + 3, 18, pipe);
-            }
-            g.rect(35, 16, 46, 27, shell);
-            g.bevel(35, 16, 46, 27, pipe, shade);
-            g.rect(37, 19, 44, 24, shade);
-            for (const x of [38, 41, 43]) g.rect(x, 19, x, 24, pipe);
-            roller(g, 53, 22, 5, 0);
-            g.rect(60, 16, 67, 27, shade); g.bevel(60, 16, 67, 27, pipe, shade);
-            for (const x of [62, 64, 66]) g.rect(x, 18, x, 25, [103, 151, 172]);
-            for (const [i, y] of [12, 7, 10, 15, 17].entries()) {
-                const x = 72 + 7 * i;
-                g.rect(x, y, x + 4, 32, shell);
-                g.bevel(x, y, x + 4, 32, pipe, shade);
-                for (let r = y + 4; r < 30; r += 4) g.rect(x + 1, r, x + 3, r, shade);
-                g.px(x + 2, y + 1, cuts[i]);
-            }
-            g.rect(110, 13, 112, 33, pipe);
-            g.rect(109, 12, 113, 13, shell);
-        } else {
-            for (const x of [8, 17, 26]) {
-                g.px(x + 2, 28 - (frame + x) % 3, HOT[2]);
-                g.px(x + 3, 30 - frame % 2, HOT[1]);
-                g.px(x + 4, 29, HOT[3]);
-            }
-            roller(g, 53, 22, 5, frame * Math.PI / 6);
-            for (const x of [38, 41, 43, 62, 64, 66]) g.px(x, 19 + (x + frame) % 6, cuts[0]);
-            for (const [i, y] of [12, 7, 10, 15, 17].entries()) {
-                g.px(74 + 7 * i, y + 3 + (frame * 2 + i * 3) % (28 - y), cuts[i]);
-            }
-            g.px(111, 11 - frame % 3, HOT[2]);
-            g.px(111 + (frame % 2), 12, HOT[3]);
-        }
-        return g;
-    }
-
-    function paintCrackerPanel() {
-        const root = 'gui/machine/schematic/ethylene_cracker';
-        return [save(crackerPanel(-1), root + '.png'),
-            save(sheet(rowsOf(6, crackerPanel)), root + '_progress.png')].join(', ');
-    }
-
     function paintSchematics() {
         const S = 'gui/process/schematic/';
         return [
             paintCrackingFurnace(),
             paintCrackerSeparation(),
-            paintCrackerPanel(),
             save(extruderBack(), S + 'single_screw_extruder.png'),
             save(sheet([extruderMelt(), ...rowsOf(6, extruderScrew)]), S + 'single_screw_extruder_progress.png'),
             save(coolingBack(), S + 'cooling_tank.png'),
@@ -1522,7 +1466,7 @@
     }
 
     window.IUCEGui = {
-        G, save, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace, paintCrackerSeparation, paintCrackerPanel,
+        G, save, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace, paintCrackerSeparation,
         // for machine_screens.js, which paints the older machines' screens with the same parts
         parts: { save, sheet, rowsOf, panelCanvas, cutaway, drums, pipes, discAt, seg, roller,
             VD, VS, VL, METAL, METAL_L, METAL_D, HOLE, PELLET },
