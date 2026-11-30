@@ -31,6 +31,9 @@ public final class GuideShots {
     private static int ticks, settle = -1, index, part;
     private static boolean started;
     private static BlockPos industrialOrigin;
+    private static final boolean REDRAW_STORAGE = "redraw-storage".equals(System.getProperty("iuce.guideShots"));
+    private static final boolean REDRAW = REDRAW_STORAGE || "redraw".equals(System.getProperty("iuce.guideShots"));
+    private static int redrawStage, sceneTick;
 
     public static void register() {
         if ("recipe-interactions".equals(System.getProperty("iuce.guideShots"))) {
@@ -74,31 +77,35 @@ public final class GuideShots {
             return;
         }
         if ("industrial".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, SHOTS);
+            if (industrialShots(minecraft, SHOTS)) minecraft.stop();
             return;
         }
         if ("tower".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, TOWER_SHOTS);
+            if (industrialShots(minecraft, TOWER_SHOTS)) minecraft.stop();
             return;
         }
         if ("cracker".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, CRACKER_SHOTS);
+            if (industrialShots(minecraft, CRACKER_SHOTS)) minecraft.stop();
             return;
         }
         if ("forming_plants".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, FORMING_SHOTS);
+            if (industrialShots(minecraft, FORMING_SHOTS)) minecraft.stop();
             return;
         }
         if ("complexes".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, COMPLEX_SHOTS);
+            if (industrialShots(minecraft, COMPLEX_SHOTS)) minecraft.stop();
             return;
         }
         if ("bulk_storage".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, STORAGE_SHOTS);
+            if (industrialShots(minecraft, STORAGE_SHOTS)) minecraft.stop();
             return;
         }
         if ("clock_tower".equals(System.getProperty("iuce.guideShots"))) {
-            industrialShots(minecraft, CLOCK_SHOTS);
+            if (industrialShots(minecraft, CLOCK_SHOTS)) minecraft.stop();
+            return;
+        }
+        if (REDRAW) {
+            redrawShots(minecraft);
             return;
         }
         if ("design".equals(System.getProperty("iuce.guideShots"))) {
@@ -180,15 +187,15 @@ public final class GuideShots {
         new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower.png", 0, 33, 29, -41, 5, 35),
         new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower_look_up.png", 56, -13, 4, -20, -48, -26));
 
-    private static void industrialShots(Minecraft minecraft, List<Shot> shots) {
+    /** Builds and captures one machine of {@code shots} every 150 ticks; true once the list is done. */
+    private static boolean industrialShots(Minecraft minecraft, List<Shot> shots) {
         var server = minecraft.getSingleplayerServer();
-        if (server == null || minecraft.player == null) { minecraft.stop(); return; }
+        if (server == null || minecraft.player == null) return true;
         settle++;
         int index = (settle - 1) / 150, step = (settle - 1) % 150;
         if (index >= shots.size()) {
             minecraft.options.hideGui = false;
-            minecraft.stop();
-            return;
+            return true;
         }
         Shot shot = shots.get(index);
         boolean tower = shots == TOWER_SHOTS;
@@ -198,7 +205,9 @@ public final class GuideShots {
         boolean film = forming && shot.controller().get() == ModBlocks.BLOWN_FILM_TOWER.get();
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
-            if (index == 0) industrialOrigin = minecraft.player.blockPosition();
+            if (REDRAW) {
+                if (industrialOrigin == null) industrialOrigin = minecraft.player.blockPosition().offset(0, 0, 700);
+            } else if (index == 0) industrialOrigin = minecraft.player.blockPosition();
             var playerPos = industrialOrigin;
             minecraft.setScreen(null);
             minecraft.options.hideGui = true;
@@ -269,14 +278,14 @@ public final class GuideShots {
             if (tower) System.out.println("[GuideShots] " + shot.file() + " from " + minecraft.player.position()
                 + " pitch=" + minecraft.player.getXRot() + " yaw=" + minecraft.player.getYRot());
             Screenshot.grab(minecraft.gameDirectory, shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
-        } else if (step == 129 && (clock && index == 0 || shots == STORAGE_SHOTS)) {
+        } else if (step == 129 && (clock && index == 0 || shots == STORAGE_SHOTS || REDRAW && shots != CRACKER_SHOTS || REDRAW && index == 0)) {
             var playerId = minecraft.player.getUUID();
             var start = industrialOrigin;
             server.execute(() -> {
                 var player = server.getPlayerList().getPlayer(playerId);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = clock ? 180 : Math.min(level.getMaxY() - 32, Math.max(start.getY() + 28, 120));
+                int height = cracker ? 260 : forming ? 170 : clock ? 180 : Math.min(level.getMaxY() - 32, Math.max(start.getY() + 28, 120));
                 var origin = new BlockPos(start.getX() + shot.dx(), height, start.getZ() + 8);
                 if (!(level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity plant)) return;
                 player.setGameMode(GameType.CREATIVE);
@@ -300,10 +309,11 @@ public final class GuideShots {
                 }
                 multiblock.MultiblockMenu.open(player, plant);
             });
-        } else if (step == 145 && (clock && index == 0 || shots == STORAGE_SHOTS)
+        } else if (step == 145 && (clock && index == 0 || shots == STORAGE_SHOTS || REDRAW)
             && minecraft.screen instanceof client.gui.MultiblockScreen) {
             Screenshot.grab(minecraft.gameDirectory, "panel_" + shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
         }
+        return false;
     }
 
     /** {@code -PguideShots=hand}: puts the guide book in the player's hand and captures first/third person views. */
@@ -479,6 +489,187 @@ public final class GuideShots {
             });
         } else if (phase == 32) {
             Screenshot.grab(minecraft.gameDirectory, "iuce_" + id + ".png", minecraft.getMainRenderTarget(), 1, message -> { });
+        }
+    }
+
+    /** Where process machine {@code i} stands in the redraw yard: rows of 13, each row a step higher and further back. */
+    private static BlockPos machineCell(BlockPos yard, int i) {
+        return yard.offset(i % 13 - 6, i / 13, 16 + i / 13);
+    }
+
+    /**
+     * {@code -PguideShots=redraw}: every stage three multiblock unformed, formed and with its panel open, then one
+     * yard holding the belts, ports, crates, consoles, building materials and all process machines, the workwear
+     * on the player and every console and process machine screen, all in a single launch.
+     */
+    private static void redrawShots(Minecraft minecraft) {
+        var lists = REDRAW_STORAGE ? List.of(STORAGE_SHOTS, CLOCK_SHOTS)
+            : List.of(FORMING_SHOTS, COMPLEX_SHOTS, STORAGE_SHOTS, CLOCK_SHOTS, CRACKER_SHOTS);
+        if (REDRAW_STORAGE && redrawStage >= lists.size()) { minecraft.stop(); return; }
+        if (redrawStage < lists.size()) {
+            if (industrialShots(minecraft, lists.get(redrawStage))) {
+                if (minecraft.getSingleplayerServer() == null) { minecraft.stop(); return; }
+                redrawStage++;
+                settle = 0;
+            }
+            return;
+        }
+        var server = minecraft.getSingleplayerServer();
+        if (server == null || minecraft.player == null || industrialOrigin == null) { minecraft.stop(); return; }
+        var uuid = minecraft.player.getUUID();
+        var yard = new BlockPos(industrialOrigin.getX(), 150, industrialOrigin.getZ() - 80);
+        var machines = new ArrayList<>(machine.process.ProcessMachines.all());
+        int t = ++sceneTick;
+        java.util.function.BiConsumer<double[], float[]> look = (at, angle) -> server.execute(() -> {
+            var player = server.getPlayerList().getPlayer(uuid);
+            if (player != null) player.teleportTo(server.overworld(), yard.getX() + at[0], yard.getY() + at[1], yard.getZ() + at[2],
+                Set.of(), angle[0], angle[1], true);
+        });
+        java.util.function.Consumer<String> grab = name ->
+            Screenshot.grab(minecraft.gameDirectory, name + ".png", minecraft.getMainRenderTarget(), 1, message -> { });
+        Runnable run = () -> server.execute(() -> {
+            var level = server.overworld();
+            for (int i = 0; i < machines.size(); i++) {
+                var pos = machineCell(yard, i);
+                var state = level.getBlockState(pos);
+                if (state.hasProperty(block.MachineBlock.RUNNING)) level.setBlock(pos, state.setValue(block.MachineBlock.RUNNING, true), 2);
+            }
+        });
+        if (t == 1) {
+            minecraft.setScreen(null);
+            minecraft.options.hideGui = true;
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                var level = server.overworld();
+                for (int x = -10; x <= 16; x++) for (int z = -10; z <= 24; z++) {
+                    level.getChunkAt(yard.offset(x, -1, z));
+                    level.setBlockAndUpdate(yard.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState());
+                    for (int y = 0; y < 8; y++) level.setBlockAndUpdate(yard.offset(x, y, z), Blocks.AIR.defaultBlockState());
+                }
+                var belt = ModBlocks.CONVEYOR_III.get().defaultBlockState();
+                Object[][] belts = {
+                    {0, 0, 0, Direction.EAST}, {1, 0, 0, Direction.EAST}, {2, 0, 0, Direction.EAST}, {3, 0, 0, Direction.EAST},
+                    {4, 0, 0, Direction.SOUTH}, {4, 0, 1, Direction.SOUTH}, {4, 0, 2, Direction.SOUTH},
+                    {4, 0, 3, Direction.WEST}, {3, 0, 3, Direction.WEST}, {2, 0, 3, Direction.WEST},
+                    {1, 1, 3, Direction.WEST}, {0, 1, 3, Direction.WEST}, {-1, 0, 3, Direction.WEST}, {-2, 0, 3, Direction.WEST},
+                    {-3, 0, 3, Direction.SOUTH}, {-3, 0, 4, Direction.SOUTH}};
+                for (var b : belts) level.setBlockAndUpdate(yard.offset((int) b[0], (int) b[1], (int) b[2]),
+                    belt.setValue(block.ConveyorBlock.FACING, (Direction) b[3]));
+                for (var b : belts) {
+                    var pos = yard.offset((int) b[0], (int) b[1], (int) b[2]);
+                    level.setBlockAndUpdate(pos, block.ConveyorBlock.shaped(level, pos, belt.setValue(block.ConveyorBlock.FACING, (Direction) b[3])));
+                }
+                level.setBlockAndUpdate(yard.offset(-5, 0, 7), ModBlocks.PROCESS_DESIGN_TABLE.get().defaultBlockState());
+                level.setBlockAndUpdate(yard.offset(-3, 0, 7), ModBlocks.BUILDER_II.get().defaultBlockState());
+                level.setBlockAndUpdate(yard.offset(-2, 0, 7), ModBlocks.ME_COUPLER.get().defaultBlockState());
+                level.setBlockAndUpdate(yard.offset(-1, 0, 7), ModBlocks.ORDER_BOARD.get().defaultBlockState());
+                if (level.getBlockEntity(yard.offset(-1, 0, 7)) instanceof blockentity.OrderBoardBlockEntity board) board.setOwner(uuid);
+                var crate = ModBlocks.PACKING_CRATE.get().defaultBlockState();
+                level.setBlockAndUpdate(yard.offset(1, 0, 7), crate);
+                level.setBlockAndUpdate(yard.offset(2, 0, 7), crate.setValue(block.CrateBlock.OPEN, true));
+                level.setBlockAndUpdate(yard.offset(4, 0, 7), crate);
+                level.setBlockAndUpdate(yard.offset(4, 1, 7), crate.setValue(block.CrateBlock.STACKED, true));
+                var port = ModBlocks.LOGISTICS_PORT_III.get().defaultBlockState();
+                level.setBlockAndUpdate(yard.offset(7, 0, 7), Blocks.IRON_BLOCK.defaultBlockState());
+                level.setBlockAndUpdate(yard.offset(7, 0, 6), port.setValue(block.LogisticsPortBlock.FACING, Direction.SOUTH));
+                level.setBlockAndUpdate(yard.offset(7, 1, 7), port.setValue(block.LogisticsPortBlock.FACING, Direction.DOWN));
+                level.setBlockAndUpdate(yard.offset(6, 0, 7), port.setValue(block.LogisticsPortBlock.FACING, Direction.EAST));
+                for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) {
+                    level.setBlockAndUpdate(yard.offset(8 + i, -1, j), ModBlocks.ASPHALT_ROAD.get().defaultBlockState());
+                    level.setBlockAndUpdate(yard.offset(11 + i, -1, j), ModBlocks.PVC_FLOORING.get().defaultBlockState());
+                    level.setBlockAndUpdate(yard.offset(8 + i, j, 4), ModBlocks.FOAM_INSULATION_BOARD.get().defaultBlockState());
+                    level.setBlockAndUpdate(yard.offset(11 + i, j, 4), ModBlocks.GREENHOUSE_FILM.get().defaultBlockState());
+                }
+                for (int i = 0; i < machines.size(); i++) {
+                    level.setBlockAndUpdate(machineCell(yard, i), machines.get(i).block().get().defaultBlockState());
+                }
+                server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "time set day");
+                player.setGameMode(GameType.SPECTATOR);
+            });
+            look.accept(new double[] {2.5, 6, -6}, new float[] {0, 32});
+        } else if (t == 40) { grab.accept("redraw_yard");
+        } else if (t == 42) { look.accept(new double[] {1, 3.2, -2.2}, new float[] {0, 38});
+        } else if (t == 70) { grab.accept("redraw_belts");
+        } else if (t == 72) { look.accept(new double[] {-2.5, 2.4, 6}, new float[] {-150, 40});
+        } else if (t == 100) { grab.accept("redraw_belt_curve");
+        } else if (t == 102) { look.accept(new double[] {-1.5, 1.6, 4}, new float[] {0, 16});
+        } else if (t == 130) { grab.accept("redraw_consoles");
+        } else if (t == 132) { look.accept(new double[] {4.5, 1.8, 3.6}, new float[] {0, 14});
+        } else if (t == 160) { grab.accept("redraw_crates_ports");
+        } else if (t == 162) { look.accept(new double[] {11, 3.5, -4}, new float[] {0, 28});
+        } else if (t == 190) { grab.accept("redraw_materials");
+        } else if (t == 192) { look.accept(new double[] {-2.5, 2.6, 11.5}, new float[] {0, 6});
+        } else if (t == 220) { grab.accept("redraw_machines_left");
+        } else if (t == 222) { look.accept(new double[] {3.5, 2.6, 11.5}, new float[] {0, 6});
+        } else if (t == 250) { grab.accept("redraw_machines_right");
+        } else if (t == 252) { run.run();
+        } else if (t == 262) { grab.accept("redraw_machines_right_running");
+        } else if (t == 264) { look.accept(new double[] {-2.5, 2.6, 11.5}, new float[] {0, 6}); run.run();
+        } else if (t == 284) { grab.accept("redraw_machines_left_running");
+        } else if (t == 286) {
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                player.setGameMode(GameType.CREATIVE);
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(item.ModItems.HARD_HAT.get()));
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(item.ModItems.RAINCOAT.get()));
+            });
+            look.accept(new double[] {0.5, 0, -6.5}, new float[] {20, 4});
+            minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        } else if (t == 316) { grab.accept("redraw_wear_front");
+        } else if (t == 318) { minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        } else if (t == 334) { grab.accept("redraw_wear_back");
+        } else if (t == 336) {
+            minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            minecraft.options.hideGui = false;
+            look.accept(new double[] {-1.5, 0, 5.5}, new float[] {0, 20});
+        } else if (t == 346) {
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                if (player == null) return;
+                var level = player.level();
+                var pos = yard.offset(-5, 0, 7);
+                player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                    (id, inventory, user) -> new machine.process.DesignMenu(id, inventory, pos), ModBlocks.PROCESS_DESIGN_TABLE.get().getName()), buf -> {
+                        buf.writeBlockPos(pos);
+                        machine.process.DesignMenu.sendChoices(level, buf);
+                    });
+                if (player.containerMenu instanceof machine.process.DesignMenu design && design.selected() != null) {
+                    design.getSlot(0).set(new net.minecraft.world.item.ItemStack(item.ModItems.PROCESS_CARD.get()));
+                    design.getSlot(1).set(machine.process.ProcessCards.write(design.selected().card().orElseThrow()));
+                }
+            });
+        } else if (t == 371) { grab.accept("redraw_screen_design_table");
+        } else if (t == 374) {
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                var pos = yard.offset(-2, 0, 7);
+                if (player != null && player.level().getBlockEntity(pos) instanceof blockentity.MeCouplerBlockEntity coupler) player.openMenu(coupler, pos);
+            });
+        } else if (t == 394) { grab.accept("redraw_screen_me_coupler");
+        } else if (t == 396) {
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                var pos = yard.offset(-1, 0, 7);
+                if (player != null && player.level().getBlockEntity(pos) instanceof blockentity.OrderBoardBlockEntity board) player.openMenu(board, pos);
+            });
+        } else if (t == 416) { grab.accept("redraw_screen_order_board");
+        } else if (t >= 420) {
+            int k = (t - 420) / 16, phase = (t - 420) % 16;
+            if (k >= machines.size()) {
+                minecraft.stop();
+                return;
+            }
+            if (phase == 0) {
+                var cell = machineCell(yard, k);
+                server.execute(() -> {
+                    var player = server.getPlayerList().getPlayer(uuid);
+                    if (player == null) return;
+                    player.teleportTo(server.overworld(), cell.getX() + 0.5, cell.getY(), cell.getZ() - 1.5, Set.of(), 0, 0, true);
+                    if (player.level().getBlockEntity(cell) instanceof machine.process.ProcessMachineBlockEntity be) player.openMenu(be, cell);
+                });
+            } else if (phase == 13) grab.accept("redraw_screen_" + machines.get(k).def().id());
         }
     }
 }
