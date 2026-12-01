@@ -279,6 +279,7 @@
 270. Improved: Conveyor III, Logistics Port III, Builder II, the ME coupler, order board, packing crate and new building materials have redrawn models and textures.
 271. Improved: Polymer pellets, rubber goods, molds, formed products, the hard hat and the raincoat have redrawn icons and worn textures.
 272. Improved: The Process Design Table, ME coupler and order board screens use the flat metal panel style.
+273. Improved: Multiblock controller, silo tower, tank farm, astronomical clock tower, order board and Process Design Table screens are redrawn to match the process machine screens.
 
 ### 中文
 
@@ -555,3 +556,4 @@
 270. 优化：三级传送带、三级物流接口、施工机 II、ME 耦合器、订单板、打包箱和新建材重绘了模型与贴图。
 271. 优化：聚合物粒料、橡胶制品、模具、成型制品、安全帽和雨衣重绘了图标与穿戴贴图。
 272. 优化：工艺设计台、ME 耦合器和订单板界面改用金属面板风格。
+273. 优化：多方块控制器、筒仓塔、罐区、天文钟楼、订单板和工艺设计台界面按小机器界面风格重绘。

@@ -35,12 +35,12 @@ public final class OrderBoardScreen extends MachineScreen<OrderBoardMenu> {
         text(graphics, Component.translatable("gui.iuce.order_board.quantity", order.cases(), order.points()),
             39, 37, 0xFF97C9BC);
         var points = Component.translatable("gui.iuce.order_board.points", menu.points());
-        text(graphics, points, 184 - font.width(points), 51, LABEL);
+        text(graphics, points, 184 - font.width(points), 51, 0xFF97C9BC);
         var message = Component.translatable(switch (menu.status()) {
             case 0 -> "gui.iuce.order_board.locked";
             case 2 -> "gui.iuce.order_board.complete";
             default -> order.scrap() > 0 ? "gui.iuce.order_board.scrap" : "gui.iuce.order_board.supply";
         }, order.scrap());
-        text(graphics, message, 12, 84, LABEL);
+        text(graphics, message, 12, 85, 0xFFE1F6EF);
     }
 }

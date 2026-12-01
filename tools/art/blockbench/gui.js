@@ -241,6 +241,25 @@
             g.rect(6, 1, 9, 3, STEEL[3]); g.rect(6, 3, 9, 3, STEEL[1]); g.px(6, 1, STEEL[4]);
             return g;
         },
+        // the multiblock controllers' store and build tabs
+        store: () => {
+            const g = new G(16, 16), WOOD = [176, 132, 82];
+            g.rect(2, 4, 13, 13, WOOD);
+            for (const y of [7, 10]) g.rect(3, y, 12, y, dark(WOOD, 0.3));
+            g.rect(2, 4, 13, 4, light(WOOD, 0.3)); g.rect(2, 13, 13, 13, dark(WOOD, 0.35));
+            g.rect(2, 4, 2, 13, light(WOOD, 0.2)); g.rect(13, 4, 13, 13, dark(WOOD, 0.3));
+            for (const [x, y] of [[3, 5], [12, 5], [3, 12], [12, 12]]) g.px(x, y, STEEL[3]);
+            outline(g, [70, 46, 22]);
+            return g;
+        },
+        build: () => {
+            const g = new G(16, 16);
+            for (let k = 0; k < 9; k++) { g.px(4 + k, 13 - k, [150, 106, 62]); g.px(5 + k, 13 - k, [112, 76, 42]); }
+            g.rect(8, 2, 14, 5, STEEL[3]); g.rect(8, 2, 14, 2, STEEL[4]); g.rect(8, 5, 14, 5, STEEL[1]);
+            g.rect(7, 3, 7, 4, STEEL[2]);
+            outline(g, FRAME[0]);
+            return g;
+        },
         energy: () => {
             const g = new G(16, 16);
             pattern(g, LIGHTNING, 2, 1, (x, y) => mix([255, 236, 120], [214, 150, 30], y / 13));

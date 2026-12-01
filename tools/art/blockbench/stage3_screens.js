@@ -6,7 +6,7 @@
     const A = window.IUCEArt, Gui = window.IUCEGui;
     const {G} = Gui;
     const {dark, light} = A;
-    const {plate, pipeH, tray, IRON, RIM, SHELL, SHADE, MARK, BODY, GLASS, WALL, FEED, PRODUCT, HEAT} = window.IUCEProcessSchematics.parts;
+    const {plate, pipeH, tray, IRON, RIM, SHELL, SHADE, MARK, BODY, GLASS, WALL, FEED, PRODUCT, HEAT, KRAFT} = window.IUCEProcessSchematics.parts;
     const LIP = [234, 234, 234], VIOLET = [150, 128, 214], TEAL = [70, 163, 154], CARD = [226, 228, 226];
     const DIR = 'gui/machine/schematic/';
 
@@ -47,29 +47,26 @@
         return Gui.save(g, DIR + 'me_coupler.png');
     }
 
-    // Today's order on the readout, the points and the notice on pale strips, and a hatch each for the
-    // cases going out and the packaging coming back.
+    // The order readout on the dock's body plate: the product in its seat, the case count and the points
+    // below a divider; the conveyor runs from the cases going out to the packaging coming back under the
+    // deliver key, and the notice sits on a dark strip at the foot.
     function orders() {
         const g = new G(196, 81);
-        plate(g, 5, 1, 190, 80, BODY);
-        screen(g, 9, 4, 186, 30);
+        plate(g, 4, 0, 191, 80, BODY);
+        plate(g, 14, 0, 181, 2, dark(KRAFT, 0.35)); g.rect(15, 1, 180, 1, KRAFT);
+        screen(g, 9, 5, 186, 43);
         g.rect(13, 8, 34, 29, WALL);
         g.rect(13, 8, 34, 8, MARK); g.rect(13, 8, 13, 29, MARK);
-        g.rect(36, 6, 36, 28, WALL);
-        plate(g, 8, 32, 187, 44);
-        for (const [x, c] of [[12, PRODUCT], [22, PRODUCT], [32, HEAT]]) {
-            g.rect(x, 35, x + 6, 42, [246, 244, 236]);
-            g.rect(x, 42, x + 6, 42, [196, 194, 184]);
-            g.rect(x + 1, 37, x + 4, 37, MARK); g.rect(x + 1, 39, x + 3, 39, [150, 154, 160]);
-            g.rect(x + 4, 40, x + 5, 41, c);
-            g.rect(x + 2, 34, x + 4, 35, IRON);
+        g.rect(10, 32, 185, 32, WALL);
+        for (const x of [13, 19, 25]) {
+            g.rect(x, 35, x + 4, 40, KRAFT);
+            g.rect(x, 35, x + 4, 35, light(KRAFT, 0.3)); g.rect(x, 40, x + 4, 40, dark(KRAFT, 0.3));
+            g.rect(x + 2, 35, x + 2, 40, dark(KRAFT, 0.2));
         }
-        plate(g, 8, 67, 187, 79);
-        seat(g, 20, 49, FEED);
-        seat(g, 160, 49, HEAT);
-        pipeH(g, 40, 51, 56); pipeH(g, 144, 155, 56);
-        for (const x of [44, 148]) { g.px(x, 56, MARK); g.px(x + 1, 57, MARK); g.px(x + 1, 56, MARK); g.px(x + 2, 56, MARK); }
-        rivets(g, [[7, 3], [188, 3], [7, 65], [188, 65]]);
+        pipeH(g, 38, 52, 57); pipeH(g, 144, 158, 57);
+        for (const x of [42, 148]) { g.px(x, 57, MARK); g.px(x + 1, 57, MARK); g.px(x + 2, 57, MARK); g.px(x + 3, 57, MARK); g.px(x + 2, 56, MARK); g.px(x + 2, 58, MARK); }
+        screen(g, 9, 67, 186, 77);
+        rivets(g, [[6, 3], [189, 3], [6, 64], [189, 64]]);
         return Gui.save(g, DIR + 'order_board.png');
     }
 
@@ -110,23 +107,21 @@
         g.px(head, y + 4, HEAT);
         return g;
     }
-    // Blank and template cards on the left, the plotter between them and the recipe readout.
+    // The plotter as a machine: the selector readout between the arrow keys on the top plate, the blank and
+    // template cards fed by pipe into the plotter's window, and the recipe readout beside it.
     function designTable() {
         const g = new G(176, 89);
-        plate(g, 27, 2, 148, 20, BODY);
+        plate(g, 4, 1, 171, 21, BODY);
         screen(g, 30, 5, 145, 17);
-        plate(g, 6, 22, 169, 73, BODY);
-        seat(g, 16, 28, [246, 248, 250]);
-        seat(g, 16, 53, PRODUCT);
-        pipeH(g, 36, 43, 36); pipeH(g, 36, 43, 61);
-        g.rect(45, 25, 79, 26, dark(TEAL, 0.35)); g.rect(45, 25, 79, 25, TEAL);
+        plate(g, 4, 23, 171, 73, BODY);
+        plate(g, 42, 20, 82, 24, dark(TEAL, 0.35)); g.rect(43, 21, 81, 21, TEAL);
+        pipeH(g, 36, 42, 36); pipeH(g, 36, 42, 61);
         screen(g, 45, 30, 79, 66);
         g.draw(bed(), 45, 30);
-        tray(g, 46, 78, 69);
-        pipeH(g, 81, 85, 47);
-        screen(g, 87, 26, 164, 70);
-        g.rect(89, 47, 162, 47, WALL); g.rect(89, 59, 162, 59, WALL);
-        rivets(g, [[8, 24], [167, 24], [8, 71], [167, 71]]);
+        pipeH(g, 81, 86, 47);
+        screen(g, 89, 27, 164, 70);
+        g.rect(89, 47, 164, 47, WALL); g.rect(89, 59, 164, 59, WALL);
+        rivets(g, [[6, 25], [169, 25], [6, 71], [169, 71], [6, 3], [169, 3]]);
         const sheet = new G(35, 37 * 9);
         sheet.draw(plot(-1), 0, 0);
         for (let f = 0; f < 8; f++) sheet.draw(plot(f), 0, 37 * (f + 1));
