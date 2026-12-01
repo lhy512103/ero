@@ -30,10 +30,10 @@ import java.util.Map;
 
 /**
  * The JEI page of one industrial multiblock, in the look of the machine pages: on the light panel
- * the energy gauge, the batch's inputs, the run in an arrow window with the tools the plant keeps
+ * the energy gauge, the batch's inputs, the run in a progress picture with the tools the plant keeps
  * under it, the products, and the extruder segments the batch needs along the bottom. Inputs,
  * products and kept parts are marked like the machine pages' slots; the energy and time of a batch
- * are the tooltips of the gauge and the arrow. The waste heat power plant makes power rather than
+ * are the tooltips of the gauge and the progress picture. The waste heat power plant makes power rather than
  * things, so its product side is a second gauge filling up.
  * <p>
  * The ore processing plant and the rolling mill run the macerator, ore washer, electric furnace and
@@ -49,7 +49,17 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     private static final int PAD = RecipePage.PAD, TOP = PAD + 2, GAUGE_W = 7, ARROW_W = 22, ARROW_H = 16;
     private static final int POWER = 512, STEAM = 64;
-    private static final Identifier ARROW = Identifier.fromNamespaceAndPath("iuce", "textures/gui/process/progress/" + ProgressStyle.ARROW.id() + ".png");
+    /** The progress picture of each plant, in the styles of the process machines (all 22 x 16). */
+    private static ProgressStyle style(String name) {
+        return switch (name) {
+            case "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "atmospheric_distillation_tower",
+                 "ethylene_cracker" -> ProgressStyle.SMOKE;
+            case "blown_film_tower" -> ProgressStyle.WINDER;
+            case "extrusion_line" -> ProgressStyle.SAW;
+            case "injection_island" -> ProgressStyle.PRESS;
+            default -> ProgressStyle.WAVE;
+        };
+    }
 
     /** Where a batch's parts go on the page (item positions), and the page's size. */
     private record Layout(int rows, int[][] inputs, int[][] outputs, int[][] tools, int[][] segments,
@@ -223,9 +233,10 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         RecipePage.panel(g, getWidth(), getHeight());
         MachineScreen.energyGauge(g, page.gaugeX, TOP, GAUGE_W, page.gaugeH(), power(batch) ? 1f : 1f - part * 0.75f);
         if (power(batch)) MachineScreen.energyGauge(g, page.outX - 1, TOP, GAUGE_W, page.gaugeH(), part);
-        ProgressStyle arrow = ProgressStyle.ARROW;
-        ProcessRecipePage.window(g, ARROW, page.arrowX, page.arrowY, arrow.width(), arrow.height(), arrow.mode(), arrow.frames(),
-            part, 0, true);
+        ProgressStyle style = style(name);
+        Identifier sheet = Identifier.fromNamespaceAndPath("iuce", "textures/gui/process/progress/" + style.id() + ".png");
+        ProcessRecipePage.window(g, sheet, page.arrowX, page.arrowY, style.width(), style.height(), style.mode(), style.frames(),
+            part, (int) (now / 120 % 1000), true);
         RecipePage.slots(g, marks(batch));
     }
 

@@ -280,6 +280,9 @@
 271. Improved: Polymer pellets, rubber goods, molds, formed products, the hard hat and the raincoat have redrawn icons and worn textures.
 272. Improved: The Process Design Table, ME coupler and order board screens use the flat metal panel style.
 273. Improved: Multiblock controller, silo tower, tank farm, astronomical clock tower, order board and Process Design Table screens are redrawn to match the process machine screens.
+274. Improved: Nine refinery machines that only showed an arrow now have process diagrams with animated progress.
+275. Improved: Large machine JEI pages use the same animated progress pictures as process machines.
+276. Removed: The coloured outlines around recipe slots in JEI and the guide.
 
 ### 中文
 
@@ -557,3 +560,6 @@
 271. 优化：聚合物粒料、橡胶制品、模具、成型制品、安全帽和雨衣重绘了图标与穿戴贴图。
 272. 优化：工艺设计台、ME 耦合器和订单板界面改用金属面板风格。
 273. 优化：多方块控制器、筒仓塔、罐区、天文钟楼、订单板和工艺设计台界面按小机器界面风格重绘。
+274. 优化：九台原本只显示箭头的炼油设备换上了带动画进度的工艺示意图。
+275. 优化：大型机器的 JEI 配方页改用与工艺机器相同的动画进度图。
+276. 移除：JEI 和指南配方里槽位周围的彩色边框。
