@@ -3,6 +3,7 @@ title: 改性造粒
 category: plastic
 order: 6
 icon: iuce:strand
+items: iuce:hdpe_injection_pellet, iuce:strand
 ---
 
 聚合得到的是粉料或熔体，不能直接注塑或挤出。改性造粒把它们熔融塑化、加入色母或填料，再切成统一的颗粒。

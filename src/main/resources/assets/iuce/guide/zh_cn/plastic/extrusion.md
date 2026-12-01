@@ -3,6 +3,7 @@ title: 挤出
 category: plastic
 order: 8
 icon: iuce:pvc_pipe
+items: iuce:pvc_pipe, iuce:rigid_pvc_pellet
 ---
 
 挤出线连续生产管材、薄膜、滴灌带和绝缘电线。核心是单螺杆挤出机，换模头就换产品。

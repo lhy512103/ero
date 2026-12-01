@@ -3,7 +3,7 @@ title: 聚苯乙烯与丁苯橡胶
 category: plastic
 order: 6
 icon: iuce:sbr_bale
-items: iuce:styrene_stirred_reactor, iuce:styrene_suspension_reactor, iuce:emulsion_reactor
+items: iuce:styrene_stirred_reactor, iuce:styrene_suspension_reactor, iuce:emulsion_reactor, iuce:dewatering_extruder, iuce:gpps_pellet, iuce:rubber_baler, iuce:vacuum_devolatilizer
 ---
 
 ## 通用聚苯乙烯和可发珠粒

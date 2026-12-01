@@ -3,7 +3,7 @@ title: 乙烯法氯乙烯
 category: plastic
 order: 7
 icon: iuce:vcm_rectifier
-items: iuce:ethylene_chlorinator, iuce:oxychlorination_reactor, iuce:edc_cracking_furnace
+items: iuce:ethylene_chlorinator, iuce:oxychlorination_reactor, iuce:edc_cracking_furnace, iuce:edc_distillation_column, iuce:edc_quench_boiler, iuce:vcm_rectifier
 ---
 
 {flow: ~iuce:ethylene -> @iuce:ethylene_chlorinator -> @iuce:edc_distillation_column -> @iuce:edc_cracking_furnace -> @iuce:edc_quench_boiler -> @iuce:vcm_rectifier}

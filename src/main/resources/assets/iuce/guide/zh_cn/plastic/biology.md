@@ -3,6 +3,7 @@ title: 生物路线
 category: plastic
 order: 1
 icon: iuce:wet_mill
+items: iuce:aspergillus_culture, iuce:lactic_culture, iuce:yeast_culture, iuce:enzyme_preparation, iuce:bagasse, iuce:distillers_grains
 ---
 
 生物路线把作物变成糖液，再发酵成乙醇、脱水成乙烯。它同时也是菌种和酶的来源，聚乳酸和天然橡胶都离不开它。

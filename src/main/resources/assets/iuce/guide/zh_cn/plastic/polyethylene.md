@@ -3,7 +3,7 @@ title: 聚乙烯三条路线
 category: plastic
 order: 4
 icon: iuce:ldpe_film_pellet
-items: iuce:pe_tubular_reactor, iuce:pe_slurry_reactor, iuce:fluidized_bed_reactor
+items: iuce:pe_tubular_reactor, iuce:pe_slurry_reactor, iuce:fluidized_bed_reactor, iuce:air_rectifier, iuce:pe_cable_initiator, iuce:pe_cycle_compressor, iuce:pe_flash_drum, iuce:pe_high_pressure_compressor, iuce:pe_high_pressure_separator, iuce:pe_low_pressure_separator, iuce:pe_primary_compressor, iuce:polymer_degasser
 ---
 
 裂解乙烯和生物乙烯都能接入这三条路线。原有溶剂油产线继续产出 HDPE 注塑级。

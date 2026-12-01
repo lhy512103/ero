@@ -3,7 +3,7 @@ title: 选矿联合厂
 category: machines
 order: 200
 icon: iuce:plant_controller
-items: iuce:plant_controller, iuce:plant_casing, iuce:item_input_hatch, iuce:item_output_hatch, iuce:energy_hatch
+items: iuce:plant_controller, iuce:plant_casing, iuce:item_input_hatch, iuce:item_output_hatch, iuce:energy_hatch, iuce:plant_drum, iuce:plant_frame
 ---
 
 第一台大机器。它把 **打粉 → 洗矿 → 熔炼** 三步合成一步：矿石进去，金属锭和伴生金属粒出来，中间的粗粉、纯净粉不落地。

@@ -3,7 +3,7 @@ title: 工厂中枢与评级
 category: start
 order: 50
 icon: iuce:factory_hub
-items: iuce:factory_hub
+items: iuce:factory_hub, iuce:case_packer, iuce:order_board, iuce:palletizer
 ---
 
 工厂中枢给你的工厂打星。它要的不是一次交多少，而是**持续供应**：产线能不能自己一直转下去。

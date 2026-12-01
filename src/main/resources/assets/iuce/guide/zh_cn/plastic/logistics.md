@@ -3,6 +3,7 @@ title: 物流第二层
 category: plastic
 order: 11
 icon: iuce:logistics_port_ii
+items: iuce:bulk_silo, iuce:conveyor_ii, iuce:logistics_port_ii, iuce:rubber_belt
 ---
 
 塑料工业的物料量远大于前期，人工搬运和一级物流都跟不上。物流第二层用橡胶传送带做出更快的输送线和更大的料仓。

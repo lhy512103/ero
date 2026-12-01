@@ -3,7 +3,7 @@ title: 欢迎
 category: start
 order: 0
 icon: iuce:guide
-items: iuce:guide
+items: iuce:guide, iuce:tin_ingot
 ---
 
 {hero: 工业升级 | 从一把锤子开始，搭起自己的产线}

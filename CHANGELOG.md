@@ -283,6 +283,8 @@
 274. Improved: Nine refinery machines that only showed an arrow now have process diagrams with animated progress.
 275. Improved: Large machine JEI pages use the same animated progress pictures as process machines.
 276. Removed: The coloured outlines around recipe slots in JEI and the guide.
+277. Added: Guide pages for polyolefin grades, PVC and rubber products, films and pipes, molds and dies, molded goods, packing, intermediates, building materials, multiblock parts, Logistics III and metals.
+278. Improved: Pressing G on almost every stage 3 machine, product and intermediate now opens its guide page.
 
 ### 中文
 
@@ -563,3 +565,5 @@
 274. 优化：九台原本只显示箭头的炼油设备换上了带动画进度的工艺示意图。
 275. 优化：大型机器的 JEI 配方页改用与工艺机器相同的动画进度图。
 276. 移除：JEI 和指南配方里槽位周围的彩色边框。
+277. 新增：聚烯烃牌号、PVC 与橡胶制品、薄膜管材、模具模头、成型制品、包装出货、化工中间品、建材工装、大型机器部件、物流第三层和金属的指南页面。
+278. 优化：阶段 3 的机器、产品和中间品几乎都能按 G 跳到对应指南页面。

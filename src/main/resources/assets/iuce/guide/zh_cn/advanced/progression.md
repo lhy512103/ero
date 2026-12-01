@@ -3,7 +3,7 @@ title: 发展路线
 category: advanced
 order: 10
 icon: iuce:advanced_circuit
-items: iuce:circuit, iuce:advanced_circuit, iuce:machine_casing, iuce:machine_casing_2
+items: iuce:circuit, iuce:advanced_circuit, iuce:machine_casing, iuce:machine_casing_2, iuce:energium_dust
 ---
 
 每个阶段的机器都要用上一个阶段的产物。卡住的时候，看看是哪一条产线还没搭。

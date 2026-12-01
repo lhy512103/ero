@@ -3,6 +3,7 @@ title: 生物基聚乙烯
 category: plastic
 order: 3
 icon: iuce:hdpe_injection_pellet
+items: iuce:pe_powder
 ---
 
 生物基聚乙烯沿用溶剂油路线，造粒后得到 HDPE 注塑级，仍可用于原有的管材、薄膜、滴灌带和电线护套配方。专用牌号见[聚乙烯三条路线](plastic/polyethylene)。
