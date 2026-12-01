@@ -57,6 +57,15 @@
         ['xlpe_crosslinker', 2, false, false, 1, 0, 0, 'tunnel', 'E39A6A'],
         ['case_packer', 2, false, false, 1, 0, 0, 'case', 'BAA37C'],
         ['palletizer', 3, false, false, 1, 0, 0, 'arm', 'AEA0DF'],
+        ['atmospheric_column_small', 0, false, false, 0, 1, 4, 'column', 'CDB98A'],
+        ['vacuum_column', 0, false, false, 0, 1, 2, 'column', 'B9C4A0'],
+        ['gas_processing_unit', 0, false, false, 0, 1, 3, 'column', 'A8C8DA'],
+        ['three_phase_separator', 0, false, false, 0, 1, 3, 'separator', 'C9B58C'],
+        ['desalter', 0, false, false, 0, 2, 2, 'separator', '9FBFD0'],
+        ['fired_heater', 0, false, false, 0, 2, 1, 'furnace', 'E39A6A'],
+        ['delayed_coker', 0, false, false, 1, 1, 2, 'drum', 'B8A08A'],
+        ['carbon_black_reactor', 0, false, false, 1, 1, 0, 'furnace', '8E8A86'],
+        ['retort_furnace', 1, false, false, 1, 0, 1, 'furnace', 'C98E6A'],
     ].map(([id, ii, cat, card, io, fi, fo, inner, tint]) =>
         ({id, ii, cat, card, io, fi, fo, inner, tint: A.hex(tint)}));
 
@@ -1045,6 +1054,9 @@
         cast_film_line: 'hopper', extrusion_blow_molder: 'hopper', bead_foamer: 'relief', calender: 'motor',
         thermoformer: 'ram', internal_mixer: 'ram', open_mill: 'motor', asphalt_mixer: 'hopper',
         xlpe_crosslinker: 'stack', case_packer: 'lamp', palletizer: 'lamp',
+        atmospheric_column_small: 'condenser', vacuum_column: 'condenser', gas_processing_unit: 'condenser',
+        three_phase_separator: 'relief', desalter: 'relief', fired_heater: 'stack', delayed_coker: 'relief',
+        carbon_black_reactor: 'stack', retort_furnace: 'stack',
     };
     const TOP_W = {condenser: 30, fins: 30, motor: 18, relief: 12, hopper: 16, ram: 10, stack: 8, lamp: 6};
     // the centre of a clear stretch of the cap, as near the middle of the body as the slots allow
@@ -1216,7 +1228,8 @@
     }
 
     window.IUCEProcessSchematics = {MACHINES, INNER, TOPS, geo, drawBase, sheet, write, all, one, preview,
-        // for stage3_blocks.js, which paints the three console screens with the same parts
-        parts: {plate, pipeH, pipeV, tray, box, disc, line,
-            IRON, RIM, SHELL, SHADE, PIPE, MARK, BODY, GLASS, DEEP, WALL, FEED, PRODUCT, HEAT, WHITE, KRAFT}};
+        // for stage3_screens.js and console_screens.js, which paint the console and multiblock screens with the same parts
+        parts: {plate, pipeH, pipeV, tray, tubeV, box, disc, ring, wheel, line, chamber, casing, tankBank, seat,
+            FITTINGS, TOP_W, IRON, RIM, SHELL, SHADE, PIPE, MARK, BODY, GLASS, DEEP, WALL, FEED, PRODUCT, HEAT,
+            WATER, GAS, STEAM, WARM, COLD, COPPER, COOL, PELLET, WHITE, KRAFT, BRICK}};
 })();
