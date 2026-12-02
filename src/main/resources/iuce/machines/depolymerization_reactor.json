@@ -2,7 +2,8 @@
   "id": "depolymerization_reactor",
   "voltage": "MV",
   "buffer": 16000,
-  "items_in": 0,
+  "items_in": 1,
+  "equipment_schematic": true,
   "items_out": 1,
   "fluids_in": [
     8000

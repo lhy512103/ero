@@ -118,9 +118,14 @@ final class IntegratedPlantTests {
         for(var part:List.of(PlantStructure.Part.FLUID_OUT,PlantStructure.Part.GAS_OUT))
             if(hatches.containsKey(part))tankOut.addAll(((PlantTankEntity)level.getBlockEntity(hatches.get(part))).getTanks());
         var energy=((EnergyHatchBlockEntity)level.getBlockEntity(hatches.get(PlantStructure.Part.HV))).storage();
+        if (id.equals("twin_screw_extruder")) {
+            level.setBlockAndUpdate(machine.getBlockPos().north(), ModBlocks.CREATIVE_UTILITY_SOURCE.get().defaultBlockState());
+        }
         int tested=0;
         for(var recipe:PlantBatch.all(id)){
-            if(id.equals("twin_screw_extruder") && (recipe.id().equals("soft_pvc_pellet") || recipe.id().startsWith("color_") && !recipe.id().equals("color_masterbatch")))continue;
+            if(id.equals("twin_screw_extruder") && (recipe.id().equals("soft_pvc_pellet")
+                || recipe.id().startsWith("color_") && !recipe.id().equals("color_masterbatch")
+                || recipe.id().endsWith("_recycled_blend")))continue;
             int index=0;
             var secondFeed = recipe.feeds() > 1
                 ? ((HatchBlockEntity)level.getBlockEntity(hatches.get(PlantStructure.Part.SECOND_FEED))).getInventory()

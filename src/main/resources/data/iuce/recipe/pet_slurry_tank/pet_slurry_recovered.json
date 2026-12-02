@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "pet_slurry_tank",
+  "time": 100,
+  "energy": 32000,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_glycol",
+      "amount": 660
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pet_slurry",
+      "amount": 1800
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:pet_recovered_monomer",
+      "count": 6
+    }
+  ]
+}

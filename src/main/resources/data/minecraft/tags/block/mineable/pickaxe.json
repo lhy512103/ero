@@ -396,6 +396,25 @@
     "iuce:paint_mixer",
     "iuce:plating_tank",
     "iuce:surface_pretreater",
-    "iuce:ultrasonic_welder"
+    "iuce:ultrasonic_welder",
+    "iuce:recycling_center",
+    "iuce:wpc_floor",
+    "iuce:wpc_railing",
+    "iuce:trash_bin",
+    "iuce:traffic_barrier",
+    "iuce:air_classifier",
+    "iuce:bag_opener",
+    "iuce:color_sorter",
+    "iuce:eddy_current_separator",
+    "iuce:float_sink_tank",
+    "iuce:friction_washer",
+    "iuce:hot_wash_tank",
+    "iuce:magnetic_separator",
+    "iuce:nir_sorter",
+    "iuce:pet_glycolysis_reactor",
+    "iuce:pyrolysis_furnace",
+    "iuce:pyrolysis_oil_hydrotreater",
+    "iuce:trommel_screen",
+    "iuce:sorting_station"
   ]
 }

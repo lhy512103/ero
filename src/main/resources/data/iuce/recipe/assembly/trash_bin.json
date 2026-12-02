@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:mixed_plastic",
+      "minecraft:oak_planks",
+      "iuce:mixed_plastic"
+    ],
+    [
+      "iuce:mixed_plastic",
+      "iuce:iron_stick",
+      "iuce:mixed_plastic"
+    ]
+  ],
+  "result": {
+    "id": "iuce:trash_bin",
+    "count": 1
+  }
+}

@@ -131,8 +131,13 @@ public class ModBlockEntities {
                 ModBlocks.POLYESTER_COMPLEX.get(), ModBlocks.SSP_TOWER.get(),
                 ModBlocks.BIAXIAL_ORIENTATION_LINE.get(), ModBlocks.SPINNING_TOWER.get(),
                 ModBlocks.COATING_LINE.get(),
+                ModBlocks.RECYCLING_CENTER.get(),
                 ModBlocks.SILO_TOWER.get(), ModBlocks.TANK_FARM.get(), ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get())
         );
+
+    public static final Supplier<BlockEntityType<SortingStationBlockEntity>> SORTING_STATION =
+        BLOCK_ENTITIES.register("sorting_station", () ->
+            new BlockEntityType<>(SortingStationBlockEntity::new, false, ModBlocks.SORTING_STATION.get()));
 
     public static final Supplier<BlockEntityType<HatchBlockEntity>> ITEM_HATCH =
         BLOCK_ENTITIES.register("item_hatch", () ->
@@ -335,3 +340,4 @@ public class ModBlockEntities {
         BLOCK_ENTITIES.register(modEventBus);
     }
 }
+    // Sorting stations are standalone so their two outputs can be exposed on separate sides.

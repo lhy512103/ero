@@ -3,6 +3,7 @@ from polymer_recipes import batch, item
 from stage4_engineering import recipes as engineering_recipes
 from stage4_forming import recipes as forming_recipes
 from stage4_finishing import recipes as finishing_recipes
+from stage4_recycling import recipes as recycling_recipes
 
 
 def assembly(name, *rows):
@@ -72,6 +73,7 @@ def recipes():
     yield from engineering_recipes(assembly)
     yield from forming_recipes(assembly)
     yield from finishing_recipes(assembly)
+    yield from recycling_recipes(assembly)
 
 
 def monomers():

@@ -273,7 +273,9 @@ public class ModFluids {
         liquid("nickel_plating_bath", 0xFFB5D0A9),
         liquid("copper_nickel_bath", 0xFF87AAC0),
         liquid("chrome_finish_bath", 0xFFC6B4DB),
-        liquid("spent_plating_bath", 0xFF7F9492));
+        liquid("spent_plating_bath", 0xFF7F9492),
+        liquid("plastic_pyrolysis_oil", 0xFF5F4938),
+        gas("plastic_offgas", 0xFFB4B5A4));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

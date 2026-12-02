@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "pyrolysis_oil_hydrotreater",
+  "time": 130,
+  "energy": 87360,
+  "fluids": [
+    {
+      "fluid": "iuce:plastic_pyrolysis_oil",
+      "amount": 700
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 150
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:naphtha",
+      "amount": 720
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

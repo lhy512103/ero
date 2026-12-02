@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "bag_opener",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:wpc_railing",
+      "count": 3
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:mixed_plastic",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "iuce:process",
+  "machine": "float_sink_tank",
+  "time": 110,
+  "energy": 42240,
+  "fluids": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 250
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:rigid_plastic_flakes",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:dirty_pe_flakes",
+      "count": 14
+    },
+    {
+      "id": "iuce:mixed_plastic",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "ssp_reactor",
+  "time": 800,
+  "energy": 614400,
+  "fluids": [
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:aldehyde_nitrogen",
+      "amount": 1000
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:clear_pet_flakes",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_bottle_chip",
+      "count": 6
+    }
+  ]
+}

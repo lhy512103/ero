@@ -1352,6 +1352,237 @@
       "fluids_in": [],
       "fluids_out": [],
       "equipment_schematic": true
+    },
+    {
+      "id": "bag_opener",
+      "name_en": "Bag Opener",
+      "name_zh": "破袋机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "trommel_screen",
+      "name_en": "Trommel Screen",
+      "name_zh": "滚筒筛",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "magnetic_separator",
+      "name_en": "Magnetic Separator",
+      "name_zh": "磁选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "eddy_current_separator",
+      "name_en": "Eddy Current Separator",
+      "name_zh": "涡电流分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "air_classifier",
+      "name_en": "Air Classifier",
+      "name_zh": "风选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nir_sorter",
+      "name_en": "Near-Infrared Sorter",
+      "name_zh": "近红外分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 1,
+      "items_out": 3,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "color_sorter",
+      "name_en": "Color Sorter",
+      "name_zh": "颜色分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 3,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "float_sink_tank",
+      "name_en": "Float-Sink Tank",
+      "name_zh": "浮选槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "friction_washer",
+      "name_en": "Friction Washer",
+      "name_zh": "摩擦清洗机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "hot_wash_tank",
+      "name_en": "Hot Wash Tank",
+      "name_zh": "热洗槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pyrolysis_furnace",
+      "name_en": "Pyrolysis Furnace",
+      "name_zh": "热解炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pyrolysis_oil_hydrotreater",
+      "name_en": "Pyrolysis Oil Hydrotreater",
+      "name_zh": "裂解油精制装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_glycolysis_reactor",
+      "name_en": "PET Glycolysis Reactor",
+      "name_zh": "PET 醇解釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
     }
   ]
 }

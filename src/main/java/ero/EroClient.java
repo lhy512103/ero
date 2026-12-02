@@ -102,6 +102,7 @@ public class EroClient {
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
         event.register(ModMenus.FACTORY_HUB.get(), client.gui.FactoryHubScreen::new);
         event.register(ModMenus.ORDER_BOARD.get(), client.gui.OrderBoardScreen::new);
+        event.register(ModMenus.SORTING_STATION.get(), client.gui.SortingStationScreen::new);
         event.register(ModMenus.MULTIBLOCK.get(), client.gui.MultiblockScreen::new);
         event.register(ModMenus.ORE_WASHER.get(), OreWasherScreen::new);
         event.register(ModMenus.ELECTROLYZER.get(), ElectrolyzerScreen::new);

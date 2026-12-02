@@ -24,6 +24,7 @@ final class Stage4Tests {
         tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
+        tests.put("p7_recycling_generations", Stage4Tests::sorting);
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
@@ -157,6 +158,31 @@ final class Stage4Tests {
                 "Each length must use the stretchable model");
         }
         test.assertTrue(!multiblock.PlantStructure.buildable(base, 96), "The increment buttons must skip layouts that do not exist");
+        test.succeed();
+    }
+
+    private static void sorting(GameTestHelper test) {
+        var machine = new BlockPos(1, 1, 1);
+        test.setBlock(machine, ModBlocks.SORTING_STATION.get());
+        var station = test.getBlockEntity(machine, blockentity.SortingStationBlockEntity.class);
+        var inv = station.getItemHandler();
+        var fresh = ItemResource.of(ModItems.RECYCLED_PE_1.get());
+        var exhausted = ItemResource.of(ModItems.RECYCLED_PE_2.get());
+        inv.set(blockentity.SortingStationBlockEntity.INPUT, fresh, 5);
+        station.tick();
+        test.assertTrue(inv.getResource(blockentity.SortingStationBlockEntity.LEFT).equals(fresh),
+            "First-generation pellets must go to the physical-recycling outlet");
+        inv.set(blockentity.SortingStationBlockEntity.INPUT, exhausted, 7);
+        station.tick();
+        test.assertTrue(inv.getResource(blockentity.SortingStationBlockEntity.RIGHT).equals(exhausted),
+            "Second-generation pellets must go to the chemical-recycling outlet by default");
+        inv.set(0, exhausted, 1);
+        inv.set(blockentity.SortingStationBlockEntity.INPUT, exhausted, 7);
+        station.tick();
+        test.assertTrue(inv.getResource(blockentity.SortingStationBlockEntity.LEFT + 1).equals(exhausted),
+            "A filter can direct second-generation pellets to the low-grade product line");
+        test.assertTrue(inv.getAmountAsInt(blockentity.SortingStationBlockEntity.INPUT) == 0,
+            "The sorting operation must remove goods from its input");
         test.succeed();
     }
 }

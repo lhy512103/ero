@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:glass",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:electric_motor",
+      "iuce:nir_sorter",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_ev_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:color_sorter",
+    "count": 1
+  }
+}

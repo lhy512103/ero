@@ -22,7 +22,8 @@ def compile_plants(root):
                                     fluids=definition.get("fluids", {}), products=definition.get("products", {}),
                                     tools=definition.get("tools", {}), energy=definition["energy"],
                                     time=definition["time"], segments=definition.get("segments", []), **{
-                                        key: definition[key] for key in ("height", "utilities", "card", "feeds") if key in definition
+                                        key: definition[key] for key in ("height", "utilities", "card", "feeds", "outlets")
+                                        if key in definition
                                     }))
                 continue
             items, fluids, tools = Counter(), Counter(), {}

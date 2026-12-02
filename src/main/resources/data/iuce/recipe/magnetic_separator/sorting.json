@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "magnetic_separator",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:screened_plastic",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:demagnetized_plastic",
+      "count": 19
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 1
+    }
+  ]
+}

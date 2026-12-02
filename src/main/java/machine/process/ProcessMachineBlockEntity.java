@@ -640,7 +640,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     @Override
     protected void saveExtra(ValueOutput output) {
         output.putInt("Mold", mold);
-        output.putInt("ProcessLayout", 2);
+        output.putInt("ProcessLayout", 3);
         for (int i = 0; i < tanks.size(); i++) tanks.get(i).save(output, "tank" + i);
         if (current != null) output.putString("recipe", current.id().identifier().toString());
     }
@@ -671,6 +671,12 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
         if (input.getIntOr("ProcessLayout",0) < 2 && def.id().equals("strand_pelletizer")) {
             for (int slot = def.slotCount()-1; slot > 0; slot--) itemHandler.set(slot,itemHandler.getResource(slot-1),itemHandler.getAmountAsInt(slot-1));
             itemHandler.set(0,ItemResource.EMPTY,0);
+        }
+        if (input.getIntOr("ProcessLayout", 0) < 3 && def.id().equals("depolymerization_reactor")) {
+            for (int slot = def.slotCount() - 1; slot > 0; slot--) {
+                itemHandler.set(slot, itemHandler.getResource(slot - 1), itemHandler.getAmountAsInt(slot - 1));
+            }
+            itemHandler.set(0, ItemResource.EMPTY, 0);
         }
         // the recipe is looked up again on the first tick; progress is kept if it is still the one that runs
         savedRecipe = input.getString("recipe").map(Identifier::tryParse).orElse(null);

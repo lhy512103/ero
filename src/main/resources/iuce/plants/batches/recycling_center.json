@@ -1,0 +1,38 @@
+[
+  {
+    "id": "recover_packaging",
+    "inputs": {
+      "iuce:waste_packaging": 20
+    },
+    "outputs": {
+      "iuce:recycled_pe_1": 7,
+      "iuce:recycled_pp_1": 6,
+      "iuce:recycled_pet_1": 3,
+      "iuce:recycled_ps_1": 2,
+      "iuce:mixed_plastic": 1,
+      "minecraft:iron_nugget": 1
+    },
+    "fluids": {
+      "iuce:process_water": 500
+    },
+    "products": {
+      "iuce:waste_water": 420
+    },
+    "tools": {},
+    "energy": 120000,
+    "time": 340,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "outlets": {
+      "iuce:recycled_pe_1": 0,
+      "iuce:recycled_pp_1": 0,
+      "iuce:recycled_pet_1": 1,
+      "iuce:recycled_ps_1": 1,
+      "minecraft:iron_nugget": 1,
+      "iuce:mixed_plastic": 2
+    }
+  }
+]

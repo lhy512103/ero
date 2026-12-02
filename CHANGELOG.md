@@ -297,6 +297,9 @@
 288. Added: The Biaxial Orientation Line and Spinning Tower combine multiple processing steps in expandable structures.
 289. Added: Coating, plating, printing and welding machines make finished housings, trim, packaging and sealed tanks.
 290. Added: Electric fans and RC cars can be assembled at the industrial workbench.
+291. Added: Sorting and washing equipment recovers first- and second-generation plastic pellets from waste.
+292. Added: The Recycling Center separates mixed waste for pyrolysis, and clean PET flakes can return to bottle production.
+293. Added: A programmable sorting station routes items to two outlets, and recycled plastic can become floors, railings, bins and traffic barriers.
 
 ### 中文
 
@@ -591,3 +594,6 @@
 288. 新增：双向拉伸线与纺丝塔可扩建，并能在一台设备中完成多道工序。
 289. 新增：涂装、电镀、印刷和焊接设备可加工外壳、饰件、包装和密封储罐。
 290. 新增：工业工作台可以装配电风扇和遥控车。
+291. 新增：分选和清洗设备可以把废塑料加工成一代和二代再生粒料。
+292. 新增：综合回收站可分出混合塑料供热解，透明 PET 瓶片可回到瓶用产线。
+293. 新增：分流站可用规则将物品送往两侧，再生塑料可以制成地板、护栏、垃圾桶和隔离墩。

@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "pet_glycolysis_reactor",
+  "time": 170,
+  "energy": 103360,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_glycol",
+      "amount": 400
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_flakes",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_recovered_monomer",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "iuce:block/trash_bin"
+    }
+  }
+}

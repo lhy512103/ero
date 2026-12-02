@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "eddy_current_separator",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:demagnetized_plastic",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:metal_free_plastic",
+      "count": 19
+    },
+    {
+      "id": "iuce:aluminium_foil",
+      "count": 1
+    }
+  ]
+}

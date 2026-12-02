@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "air_classifier",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:metal_free_plastic",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:rigid_plastic_flakes",
+      "count": 19
+    },
+    {
+      "id": "iuce:dirty_pe_flakes",
+      "count": 1
+    }
+  ]
+}

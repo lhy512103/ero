@@ -59,6 +59,8 @@ public final class EUCapabilityRegistry {
         // 工厂中枢：只进不出
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.FACTORY_HUB.get(), (hub, direction) -> hub.getIntake());
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.ORDER_BOARD.get(), (board, direction) -> board.automation());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SORTING_STATION.get(),
+            (station, direction) -> station.getAutomationItemHandler(direction));
         // 料仓与储罐
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SILO.get(), (silo, direction) -> silo.getInventory());
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.FLUID_TANK.get(), (tank, direction) -> tank.getTank());

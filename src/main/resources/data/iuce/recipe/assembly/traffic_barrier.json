@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:recycled_ps_2",
+      "minecraft:oak_planks",
+      "iuce:recycled_ps_2"
+    ],
+    [
+      "iuce:recycled_ps_2",
+      "iuce:iron_stick",
+      "iuce:recycled_ps_2"
+    ]
+  ],
+  "result": {
+    "id": "iuce:traffic_barrier",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "bag_opener",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:waste_packaging",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:mixed_plastic_flakes",
+      "count": 20
+    }
+  ]
+}

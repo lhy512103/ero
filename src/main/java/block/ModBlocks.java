@@ -251,6 +251,14 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> BIAXIAL_ORIENTATION_LINE = BLOCKS.registerBlock("biaxial_orientation_line", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> SPINNING_TOWER = BLOCKS.registerBlock("spinning_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> COATING_LINE = BLOCKS.registerBlock("coating_line", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> RECYCLING_CENTER = BLOCKS.registerBlock("recycling_center", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<MachineBlock> SORTING_STATION = BLOCKS.registerBlock("sorting_station",
+        p -> new MachineBlock(p, blockentity.SortingStationBlockEntity::new, ModBlockEntities.SORTING_STATION), machineProperties());
+    public static final DeferredBlock<Block> WPC_FLOOR = BLOCKS.registerBlock("wpc_floor", Block::new, metalBlockProperties());
+    public static final DeferredBlock<Block> WPC_RAILING = BLOCKS.registerBlock("wpc_railing", net.minecraft.world.level.block.FenceBlock::new,
+        () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<Block> TRASH_BIN = BLOCKS.registerBlock("trash_bin", Block::new, metalBlockProperties());
+    public static final DeferredBlock<Block> TRAFFIC_BARRIER = BLOCKS.registerBlock("traffic_barrier", Block::new, metalBlockProperties());
     public static final DeferredBlock<Block> FRP_GRATING = BLOCKS.registerBlock("frp_grating",
         p -> new StructureBlock(p, Block.box(0, 0, 0, 16, 2, 16)), () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<Block> PLASTIC_FLOAT = BLOCKS.registerBlock("plastic_float", Block::new, metalBlockProperties());

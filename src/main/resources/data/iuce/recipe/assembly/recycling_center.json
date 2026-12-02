@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:nir_sorter",
+      "iuce:plant_casing",
+      "iuce:bag_opener"
+    ],
+    [
+      "iuce:friction_washer",
+      "iuce:energy_hatch_iv",
+      "iuce:filter_segment"
+    ]
+  ],
+  "result": {
+    "id": "iuce:recycling_center",
+    "count": 1
+  }
+}

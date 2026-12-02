@@ -187,6 +187,12 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> BIAXIAL_ORIENTATION_LINE = registerBlockItem(ModBlocks.BIAXIAL_ORIENTATION_LINE);
     public static final DeferredItem<BlockItem> SPINNING_TOWER = registerBlockItem(ModBlocks.SPINNING_TOWER);
     public static final DeferredItem<BlockItem> COATING_LINE = registerBlockItem(ModBlocks.COATING_LINE);
+    public static final DeferredItem<BlockItem> RECYCLING_CENTER = registerBlockItem(ModBlocks.RECYCLING_CENTER);
+    public static final DeferredItem<BlockItem> SORTING_STATION = registerBlockItem(ModBlocks.SORTING_STATION);
+    public static final DeferredItem<BlockItem> WPC_FLOOR = registerBlockItem(ModBlocks.WPC_FLOOR);
+    public static final DeferredItem<BlockItem> WPC_RAILING = registerBlockItem(ModBlocks.WPC_RAILING);
+    public static final DeferredItem<BlockItem> TRASH_BIN = registerBlockItem(ModBlocks.TRASH_BIN);
+    public static final DeferredItem<BlockItem> TRAFFIC_BARRIER = registerBlockItem(ModBlocks.TRAFFIC_BARRIER);
     public static final DeferredItem<BlockItem> SEALED_STORAGE_TANK = registerBlockItem(ModBlocks.SEALED_STORAGE_TANK);
     public static final DeferredItem<BlockItem> FRP_GRATING = registerBlockItem(ModBlocks.FRP_GRATING);
     public static final DeferredItem<BlockItem> PLASTIC_FLOAT = registerBlockItem(ModBlocks.PLASTIC_FLOAT);

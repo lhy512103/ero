@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:logistics_port_iii",
+      "iuce:advanced_circuit",
+      "iuce:logistics_port_iii"
+    ],
+    [
+      "iuce:nir_sorter",
+      "iuce:machine_casing",
+      "iuce:conveyor_iii"
+    ]
+  ],
+  "result": {
+    "id": "iuce:sorting_station",
+    "count": 1
+  }
+}

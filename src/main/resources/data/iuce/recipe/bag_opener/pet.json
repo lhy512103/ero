@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "bag_opener",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_bottle",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:dirty_pet_flakes",
+      "count": 8
+    }
+  ]
+}

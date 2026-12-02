@@ -22,12 +22,13 @@ import recipe.InputStatus;
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
                          Map<String,Integer> fluids, Map<String,Integer> products, Map<String,Integer> tools,
                          long energy, int time, List<String> segments, int height, List<String> utilities,
-                         ProcessRecipe.CardRequirement card, int feeds) {
+                         ProcessRecipe.CardRequirement card, int feeds, Map<String, Integer> outlets) {
     public static final Set<String> ROUTED_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex");
     public static final Set<String> CARD_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex", "twin_screw_extruder");
 
     public PlantBatch {
         utilities = utilities == null ? List.of() : List.copyOf(utilities);
+        outlets = outlets == null ? Map.of() : Map.copyOf(outlets);
     }
 
     public ProcessRecipe designPreview(String plant) {
@@ -147,7 +148,13 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
                     stack.set(DataComponents.DYE,color);
                     stack.set(DataComponents.DYED_COLOR,new net.minecraft.world.item.component.DyedItemColor(color.getTextureDiffuseColor()));
                 }
-                if(!insert(ports.out,stack,batches*entry.getValue(),tx))return false;
+                var destinations = ports.out;
+                if (outlets.containsKey(entry.getKey())) {
+                    int index = outlets.get(entry.getKey());
+                    if (index < 0 || index >= destinations.size()) return false;
+                    destinations = List.of(destinations.get(index));
+                }
+                if(!insert(destinations,stack,batches*entry.getValue(),tx))return false;
             }
             if(commit)tx.commit();
             return true;
