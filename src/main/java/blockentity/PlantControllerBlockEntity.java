@@ -666,7 +666,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         }
         oldStationColumn = end;
         if (end == width) {
-            int depth = oldStationDepth == 33 ? 113 : oldStationDepth == 25 ? 73 : 41;
+            int depth = oldStationDepth == 33 ? 129 : oldStationDepth == 25 ? 97 : 65;
             oldStationDepth = oldStationColumn = 0;
             if (updateController) {
                 server.setBlockAndUpdate(worldPosition, getBlockState().setValue(PlantControllerBlock.FORMED, false)

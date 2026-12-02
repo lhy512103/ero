@@ -152,7 +152,7 @@ public final class GuideShots {
             minecraft.getFramerateLimitTracker().onInputReceived();
             if (industrialShots(minecraft, STATION_SHOTS)) {
                 if (!client.FormedPlantMeshes.hasBuffers()) throw new IllegalStateException("No live plant mesh before disconnect");
-                var texture = minecraft.getTextureManager().getTexture(client.PlantModel.get("fission_power_plant_113").texture).getTexture();
+                var texture = minecraft.getTextureManager().getTexture(client.PlantModel.get("fission_power_plant_129").texture).getTexture();
                 minecraft.disconnectFromWorld(net.minecraft.network.chat.Component.literal("Plant renderer regression"));
                 if (!texture.isClosed()) throw new IllegalStateException("Plant texture survived world exit");
                 if (client.FormedPlantMeshes.hasBuffers() || client.StructureProjection.hasBuffers())
@@ -316,13 +316,13 @@ public final class GuideShots {
         new Shot(ModBlocks.SPINNING_TOWER, 33, "stage4_spinning.png", 336, 26, 26, -26, 16, 44),
         new Shot(ModBlocks.COATING_LINE, 33, "stage4_coating.png", 448, 28, 19, -13, 24, 45),
         new Shot(ModBlocks.RECYCLING_CENTER, 33, "stage4_recycling.png", 560, 27, 18, -14, 23, 45),
-        new Shot(ModBlocks.FISSION_POWER_PLANT, 113, "stage4_fission.png", 1430, 86, 71, -54, 24, 38),
+        new Shot(ModBlocks.FISSION_POWER_PLANT, 129, "stage4_fission.png", 1430, 150, 118, -92, 26, 38),
         new Shot(ModBlocks.AURORA_TOWER, 97, "stage4_aurora.png", 784, 54, 62, -54, 11, 45),
         new Shot(ModBlocks.CONTAINER_DOCK, 65, "stage4_dock.png", 896, 46, 39, 4, 30, 55));
     private static final List<Shot> STATION_SHOTS = List.of(
-        new Shot(ModBlocks.FISSION_POWER_PLANT, 41, "station_coastal.png", 0, 32, 30, -22, 25, 37),
-        new Shot(ModBlocks.FISSION_POWER_PLANT, 73, "station_inland.png", 460, 55, 49, -36, 25, 37),
-        new Shot(ModBlocks.FISSION_POWER_PLANT, 113, "station_regional.png", 920, 86, 71, -54, 24, 38));
+        new Shot(ModBlocks.FISSION_POWER_PLANT, 65, "station_coastal.png", 0, 62, 52, -40, 27, 37),
+        new Shot(ModBlocks.FISSION_POWER_PLANT, 97, "station_inland.png", 460, 104, 86, -64, 27, 37),
+        new Shot(ModBlocks.FISSION_POWER_PLANT, 129, "station_regional.png", 920, 150, 118, -92, 26, 38));
     private static final List<Shot> AURORA_SHOT = List.of(
         new Shot(ModBlocks.AURORA_TOWER, 97, "stage4_aurora.png", 0, 54, 62, -54, 11, 45));
 
@@ -350,7 +350,7 @@ public final class GuideShots {
                 if (industrialOrigin == null) industrialOrigin = minecraft.player.blockPosition().offset(0, 0, 700);
             } else if (index == 0) industrialOrigin = minecraft.player.blockPosition().offset(0,0,stage4 ? 300 : 0);
             var playerPos = industrialOrigin;
-            if (shots == STATION_SHOTS && shot.length() == 113) {
+            if (shots == STATION_SHOTS && shot.length() == 129) {
                 previousFrameCap = minecraft.options.framerateLimit().get();
                 previousVsync = minecraft.options.enableVsync().get();
                 minecraft.options.framerateLimit().set(260);
@@ -497,12 +497,12 @@ public final class GuideShots {
         } else if (shots == STATION_SHOTS && step == 58) {
             if (!client.FormedPlantMeshes.hasBuffers()) return waitForStation("visible formed mesh");
             stationTexture = minecraft.getTextureManager().getTexture(client.PlantModel.get("fission_power_plant_"+shot.length()).texture).getTexture();
-            if (shot.length()==113) startFrames();
+            if (shot.length()==129) startFrames();
             uploadsBefore = client.FormedPlantMeshes.uploads();
             drawsBefore = client.FormedPlantMeshes.submissions();
         } else if (shots == STATION_SHOTS && step == 65) {
             if (!client.FormedPlantMeshes.hasBuffers()) return waitForStation("visible formed mesh");
-            if (shot.length()==113 && !finishFrames("formed")) return waitForStation("formed sample");
+            if (shot.length()==129 && !finishFrames("formed")) return waitForStation("formed sample");
             long draws = client.FormedPlantMeshes.submissions()-drawsBefore;
             long uploads = client.FormedPlantMeshes.uploads()-uploadsBefore;
             if (draws <= 0 || uploads != 0) throw new IllegalStateException("Static plant mesh was not reused");
@@ -510,10 +510,10 @@ public final class GuideShots {
                 +" draws="+draws+" reuploads="+uploads);
             drawsBefore = client.FormedPlantMeshes.submissions();
             init.ClientOptions.SHOW_FORMED_MODELS.set(false);
-        } else if (shots == STATION_SHOTS && shot.length()==113 && step == 68) {
+        } else if (shots == STATION_SHOTS && shot.length()==129 && step == 68) {
             startFrames();
         } else if (shots == STATION_SHOTS && step == 70) {
-            if (shot.length()==113 && !finishFrames("disabled")) return waitForStation("disabled sample");
+            if (shot.length()==129 && !finishFrames("disabled")) return waitForStation("disabled sample");
             if (!stationTexture.isClosed()) throw new IllegalStateException("Disabling world models retained the atlas");
             stationTexture = null;
             if (client.FormedPlantMeshes.hasBuffers() || client.FormedPlantMeshes.submissions()!=drawsBefore)
@@ -526,9 +526,10 @@ public final class GuideShots {
             server.execute(() -> {
                 var player=server.getPlayerList().getPlayer(id);
                 var pos=projectionOrigin;
-                double x = shot.length() == 113 ? 32 : shot.length() == 73 ? 14 : -9;
-                double z = shot.length() == 113 ? 85 : shot.length() == 73 ? 53 : 15;
-                int h = shot.length() == 113 ? 69 : shot.length() == 73 ? 46 : 33;
+                // straight down into the main cooling tower, or the vent stack on the coastal site
+                double x = shot.length() == 129 ? 63 : shot.length() == 97 ? 44 : -12;
+                double z = shot.length() == 129 ? 42 : shot.length() == 97 ? 66 : 18;
+                int h = shot.length() == 129 ? 102 : shot.length() == 97 ? 86 : 61;
                 player.teleportTo(server.overworld(),pos.getX()+x, pos.getY()+h, pos.getZ()+z,Set.of(),0,88,true);
             });
         } else if (station && step == 105) {
@@ -536,8 +537,8 @@ public final class GuideShots {
             var id=minecraft.player.getUUID();
             server.execute(() -> {
                 var pos=projectionOrigin;
-                double x = shot.length() == 113 ? 31 : shot.length() == 73 ? 13 : -9;
-                double z = shot.length() == 113 ? 61 : shot.length() == 73 ? 34 : 3;
+                double x = shot.length() == 129 ? 62 : shot.length() == 97 ? 44 : -22;
+                double z = shot.length() == 129 ? 9 : shot.length() == 97 ? 40 : 12;
                 server.getPlayerList().getPlayer(id).teleportTo(server.overworld(),pos.getX()+x, pos.getY()+1.2,
                     pos.getZ()+z,Set.of(),0,-13,true);
             });

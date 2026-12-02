@@ -3,7 +3,30 @@ import json
 from collections import Counter, defaultdict
 from math import floor
 
-SITES = [(43, 41, 25, 3, "ι"), (75, 73, 44, 5, "κ"), (115, 113, 67, 11, "λ")]
+# (width, depth, outlets, generation hatch); the height follows the tallest part of each model
+SITES = [(81, 65, 3, "ι"), (141, 97, 5, "κ"), (201, 129, 11, "λ")]
+
+# Element names come from tools/art/blockbench/fission_sites.js: <building>_<wall|fascia|parapet|plinth>,
+# roof_/glazing_/louver_/door_<building>, and named site parts. Each maps to the station block it is built of.
+WALLS = {"turbine": "Д", "admin": "Д", "training_centre": "Д", "fuel_building": "Д"}
+NAMED = [("glow_aviation", ":"), ("glow_lamp", ";"), ("glow", ";"), ("port", "П"),
+         ("containment", "Б"), ("hatch_door", "b"),
+         ("cooling_tower", "ξ"), ("tower_leg", "ξ"), ("tower_fill", "ξ"), ("basin_curb", "Г"), ("basin", "Г"),
+         ("intake", "Г"), ("water_tank", "0"),
+         ("stack_lattice", "#"), ("stack_platform", "g"), ("stack", "Ч"),
+         ("transformer", "Ш"), ("insulator", "π"), ("pylon_brace", "#"), ("pylon", "9"), ("gantry", "9"),
+         ("roof", "И"), ("glazing", "З"), ("door", "З"), ("louver", "+"), ("hall_rib", "9"),
+         ("paving", "П"), ("lawn", "Ф"), ("road", "Л"), ("fence", "f"), ("tree", "Ц"), ("lamp", "9"),
+         ("cw", "p"), ("steam_line", "%")]
+
+
+def material(name):
+    for suffix, sym in (("_fascia", "Ж"), ("_parapet", "Ж"), ("_plinth", "Г")):
+        if name.endswith(suffix):
+            return sym
+    if name.endswith("_wall"):
+        return next((sym for key, sym in WALLS.items() if name.startswith(key)), "Г")
+    return next((sym for key, sym in NAMED if name.startswith(key)), "Г")
 
 
 def clip(vertices, axis, boundary, sign):
@@ -48,17 +71,18 @@ def surfaces(mesh):
                         yield (x, y, z), element["name"]
 
 
-def build(models, symbol):
+def build(models):
     data = {"base_y": 0, "minimum": SITES[0][1], "maximum": SITES[-1][1], "repeat_start": 0,
             "repeat_size": 1, "tiers": [], "layouts": {}}
-    for width, depth, height, outputs, generator in SITES:
+    for width, depth, outputs, generator in SITES:
         mesh = json.loads((models / f"fission_power_plant_{depth}.bbmodel").read_text(encoding="utf8"))
         counts = defaultdict(Counter)
         for (x, y, z), name in surfaces(mesh):
             i = x + width // 2
-            if not (0 <= i < width and 0 <= z < depth and 0 <= y < height):
+            if not (0 <= i < width and 0 <= z < depth and 0 <= y):
                 raise ValueError(f"{depth}: {name} outside foundation at {i},{y},{z}")
-            counts[y, z, i][symbol("fission_power_plant", name) or "C"] += 1
+            counts[y, z, i][material(name)] += 1
+        height = max(y for y, _, _ in counts) + 1
         layers = [[["."] * width for _ in range(depth)] for _ in range(height)]
         for (y, z, i), materials in counts.items():
             layers[y][z][i] = materials.most_common(1)[0][0]

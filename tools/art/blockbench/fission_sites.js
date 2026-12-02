@@ -1,201 +1,332 @@
-// Load after core.js, plants.js and stage4_plants.js. Dimensions below are Minecraft blocks.
-// The controller is on the front apron, at the middle of the x axis.
+// The three fission power stations, modelled as real nuclear sites. Load after core.js, plants.js and
+// stage4_plants.js; IUCEPlants.build('fission_power_plant_<depth>') for depth 65, 97 or 129.
+// Dimensions below are Minecraft blocks: x runs across from the controller (cell 0 at x 0..1), z runs back
+// from the front gate row at z 0, y up from the ground. Surfaces tile one texel per Blockbench pixel, so the
+// cladding ribs, lift joints and window mullions stay crisp at any building size.
 (function () {
-    const {BUILD, TEXTURES, helpers:H} = window.IUCEPlants;
-    const {mix} = window.IUCEArt;
-    const fixed = Object.fromEntries(['north','south','east','west','up','down'].map(k => [k,true]));
-    const px = p => p.map(v => v*16);
-    function panel(name,a,b,material,omit) {
-        H.box(H.shape(name,false),px(a),px(b),material,omit || [],fixed);
-    }
-    function pipe(name,points,r,tex) {
-        H.sweep(name,points.map(px),r*16,tex,{seg:8, noTile:true,cap:false});
-    }
-    TEXTURES.station_facade = [128,64,t => {
-        t.each((x,y) => {
-            const top=y<37;
-            let c=top ? mix([134,153,160],[186,198,199],(x%4)/4) : mix([55,77,86],[90,111,116],(x%4)/4);
-            if(y>=14 && y<24) c=(x%16<2||y===19)?[53,68,74]:mix([43,69,79],[132,162,166],(24-y)/12);
-            if(y===35||y===36) c=[202,150,84];
-            if(x%32===0 || y===54) c=mix(c,[45,52,56],0.36);
-            t.px(x,y,c);
+    const {BUILD, TEXTURES, helpers: H} = window.IUCEPlants;
+    const {mix, light, dark, rng} = window.IUCEArt;
+    const P = v => v * 16;
+    const px = p => p.map(P);
+    // world-tiled box; tex is a name or {all, up, ...}; skip lists faces left out
+    const block = (name, a, b, tex, skip) => H.box(H.shape(name, false), px(a), px(b), tex, skip || []);
+    const pipe = (name, pts, r, tex, opt) => H.sweep(name, pts.map(px), P(r), tex, Object.assign({seg: 10, cap: false}, opt || {}));
+    const vtube = (name, x, z, r, y0, y1, tex, opt) => H.tube(name, P(x), P(z), P(r), P(y0), P(y1), tex, Object.assign({seg: 24}, opt || {}));
+
+    // ---------------------------------------------------------------- materials
+    const noise = (t, seed, lo, hi) => { const r = rng(seed); t.each((x, y) => t.px(x, y, mix(lo, hi, 0.35 + r() * 0.3))); };
+    TEXTURES.concrete_warm = [32, 32, t => {
+        noise(t, 901, [188, 184, 172], [212, 208, 196]);
+        t.each((x, y) => { if (y % 16 === 0) t.px(x, y, [168, 164, 152]); if (y % 16 === 1) t.tint(x, y, [255, 255, 255], 0.18); });
+        for (let y = 4; y < 32; y += 8) for (let x = 4; x < 32; x += 8) t.px(x, y, [160, 156, 146]);
+    }];
+    TEXTURES.containment_wall = [32, 32, t => {
+        noise(t, 902, [214, 212, 204], [232, 230, 222]);
+        t.each((x, y) => {
+            if (y % 32 === 0) t.px(x, y, [182, 180, 172]);
+            if (y % 32 === 1) t.tint(x, y, [255, 255, 255], 0.25);
+            if (x % 16 === 0) t.tint(x, y, [0, 0, 0], 0.05);
         });
     }];
-    TEXTURES.station_roof = [128,64,t => t.each((x,y) => {
-        const a=(x%8===0?0.44:x%8===1?0.9:0.65)+(y%31===0?-0.17:0);
-        t.px(x,y,mix([72,83,88],[166,174,173],a));
+    TEXTURES.dome_shell = [32, 32, t => {
+        noise(t, 903, [222, 222, 216], [240, 240, 234]);
+        t.each((x, y) => { if (x % 16 === 0) t.px(x, y, [196, 196, 190]); });
+    }];
+    TEXTURES.cladding = [32, 32, t => t.each((x, y) => {
+        const k = x % 4, c = k === 0 ? [242, 243, 244] : k === 1 ? [226, 228, 230] : k === 2 ? [214, 216, 219] : [186, 190, 194];
+        t.px(x, y, y % 32 === 31 ? dark(c, 0.06) : c);
     })];
-    TEXTURES.station_paving = [64,64,t => t.each((x,y) => {
-        const seam=x===0||y===0;
-        const a=seam?0.12:0.45+((x*29+y*17+x*y)%13)/90;
-        t.px(x,y,mix([87,92,92],[146,149,143],a));
+    TEXTURES.cladding_navy = [32, 16, t => t.each((x, y) => {
+        const k = x % 4, base = [30, 62, 112];
+        t.px(x, y, k === 0 ? light(base, 0.22) : k === 3 ? dark(base, 0.28) : base);
     })];
-    TEXTURES.station_teal = [32,16,t => t.each((x,y) => t.px(x,y,mix([36,76,85],[68,114,123],.2+.5*(1-y/16))))];
-    TEXTURES.station_glass = [64,16,t => t.each((x,y) => t.px(x,y,x%8===0 || y===8 ? [43,61,71] : mix([51,78,96],[133,172,179],1-y/16)))];
-    function surface(name,x,z,profile,tex,inside=false) {
-        const mesh=H.shape(name,true), sides=36;
-        const point=(i,[height,r])=>px([x+r*Math.cos(i*2*Math.PI/sides),height,z+r*Math.sin(i*2*Math.PI/sides)]);
-        for(let j=1;j<profile.length;j++) for(let i=0;i<sides;i++){
-            const from=profile[j-1],to=profile[j];
-            const face=[point(i,from),point(i,to),point(i+1,to),point(i+1,from)];
-            const u=16*(i%4), v=16*((j-1)%4);
-            mesh.face(inside?face.reverse():face,tex,[[u,v+16],[u,v],[u+16,v],[u+16,v+16]]);
+    TEXTURES.cladding_grey = [32, 32, t => t.each((x, y) => {
+        const k = x % 4, base = [146, 152, 158];
+        t.px(x, y, k === 0 ? light(base, 0.2) : k === 3 ? dark(base, 0.22) : base);
+    })];
+    TEXTURES.glazing = [32, 16, t => t.each((x, y) => {
+        let c = mix([58, 102, 140], [138, 186, 210], 1 - y / 16);
+        if ((x + y * 2) % 23 < 2) c = light(c, 0.3);
+        if (x % 8 === 0 || y === 0 || y === 15) c = [70, 78, 86];
+        t.px(x, y, c);
+    })];
+    TEXTURES.louver = [16, 16, t => t.each((x, y) => t.px(x, y, y % 3 === 0 ? [96, 102, 108] : y % 3 === 1 ? [168, 172, 176] : [132, 138, 144]))];
+    TEXTURES.roof_seam = [32, 32, t => {
+        noise(t, 904, [118, 124, 130], [134, 140, 146]);
+        t.each((x, y) => { if (x % 8 === 0) t.px(x, y, [162, 168, 172]); if (x % 8 === 1) t.px(x, y, [96, 100, 106]); });
+    }];
+    TEXTURES.parapet = [32, 16, t => t.each((x, y) => t.px(x, y, y < 3 ? [238, 238, 236] : y === 3 ? [150, 150, 148] : [214, 214, 210]))];
+    TEXTURES.asphalt = [32, 32, t => { const r = rng(905); t.each((x, y) => { const v = r(); t.px(x, y, v > 0.93 ? [96, 98, 100] : mix([50, 52, 55], [66, 68, 71], v)); }); }];
+    TEXTURES.lane_white = [16, 16, t => t.rect(0, 0, 15, 15, [236, 236, 232])];
+    TEXTURES.lane_yellow = [16, 16, t => t.rect(0, 0, 15, 15, [232, 186, 52])];
+    TEXTURES.paving_slab = [32, 32, t => {
+        noise(t, 906, [170, 170, 164], [188, 188, 182]);
+        t.each((x, y) => { if (x % 32 === 0 || y % 32 === 0) t.px(x, y, [140, 140, 134]); });
+    }];
+    TEXTURES.lawn = [32, 32, t => { const r = rng(907); t.each((x, y) => { const v = r(); t.px(x, y, v > 0.9 ? [124, 170, 86] : mix([78, 122, 58], [98, 144, 70], v)); }); }];
+    TEXTURES.foliage = [32, 32, t => { const r = rng(908); t.each((x, y) => { const v = r(); t.px(x, y, v > 0.85 ? [92, 150, 70] : v < 0.12 ? [34, 66, 32] : mix([46, 92, 44], [66, 118, 56], v)); }); }];
+    TEXTURES.bark = [16, 16, t => t.each((x, y) => t.px(x, y, x % 4 === 0 ? [74, 54, 40] : [104, 78, 56]))];
+    TEXTURES.tower_concrete = [32, 32, t => {
+        noise(t, 909, [168, 166, 158], [186, 184, 176]);
+        t.each((x, y) => { if (y % 16 === 0) t.px(x, y, [150, 148, 140]); });
+        for (let x = 3; x < 32; x += 11) for (let y = 2; y < 32; y += 7) t.tint(x, y, [90, 90, 84], 0.25);
+    }];
+    TEXTURES.tower_inner = [32, 32, t => noise(t, 910, [112, 110, 104], [132, 130, 124])];
+    TEXTURES.stripe_red = [16, 16, t => t.each((x, y) => t.px(x, y, y < 8 ? [204, 54, 44] : [240, 238, 234]))];
+    TEXTURES.stack_white = [16, 16, t => t.each((x, y) => t.px(x, y, x % 8 === 0 ? [208, 208, 204] : [234, 234, 230]))];
+    TEXTURES.aviation_red = [16, 16, t => t.each((x, y) => t.px(x, y, (x + y) % 5 === 0 ? [255, 160, 150] : [240, 40, 32]))];
+    TEXTURES.window_warm = [16, 16, t => t.each((x, y) => t.px(x, y, x % 8 === 0 || y % 8 === 0 ? [60, 62, 66] : [255, 226, 150]))];
+    TEXTURES.transformer_tank = [32, 32, t => t.each((x, y) => t.px(x, y, x % 4 === 0 ? [66, 82, 74] : x % 4 === 3 ? [48, 60, 54] : [88, 106, 96]))];
+    TEXTURES.galvanized = [16, 16, t => { const r = rng(911); t.each((x, y) => t.px(x, y, mix([150, 156, 160], [186, 190, 194], r()))); }];
+    TEXTURES.fence = [16, 16, t => t.each((x, y) => t.px(x, y, (x + y) % 4 === 0 || (x - y + 16) % 4 === 0 ? [150, 156, 160] : [0, 0, 0, 0]))];
+    TEXTURES.water_deep = [32, 32, t => { const r = rng(912); t.each((x, y) => t.px(x, y, mix([38, 84, 118], [62, 116, 150], r() * 0.6 + (y % 8 === 0 ? 0.3 : 0)))); }];
+
+    // ---------------------------------------------------------------- the round shells
+    // A surface of revolution through [height, radius] points, 1 tile per block around and up.
+    function surface(name, x, z, profile, tex, inside, sides) {
+        const mesh = H.shape(name, true), n = sides || 48;
+        const [W, Ht] = TEXTURES[tex];
+        const point = (i, [h, r]) => px([x + r * Math.cos(i * 2 * Math.PI / n), h, z + r * Math.sin(i * 2 * Math.PI / n)]);
+        for (let j = 1; j < profile.length; j++) for (let i = 0; i < n; i++) {
+            const a = profile[j - 1], b = profile[j];
+            // the panel's texture span must stay inside its own tile, or the atlas neighbour bleeds in
+            const around = Math.min(W, 2 * Math.PI * Math.max(a[1], b[1]) / n * 16);
+            const u0 = Math.min((i * around) % W, W - around), u1 = u0 + around, v0 = Ht - Math.min(Ht, (b[0] - a[0]) * 16);
+            const face = [point(i, a), point(i + 1, a), point(i + 1, b), point(i, b)];
+            const uv = [[u0, Ht], [u1, Ht], [u1, v0], [u0, v0]];
+            if (inside) { face.reverse(); uv.reverse(); }
+            mesh.face(face, tex, uv);
         }
     }
-    function hall(name,x0,z0,x1,z1,h) {
-        panel(name,[x0,0.85,z0],[x1,h,z1],{all:'station_facade',up:'station_roof'},['down']);
-        panel('roof_coping',[x0-.25,h,z0-.25],[x1+.25,h+.35,z1+.25],'frame');
-        const mid=(x0+x1)/2;
-        panel('roof_monitor',[mid-1.6,h+.35,z0+1.5],[mid+1.6,h+1.25,z1-1.5],{all:'grating',up:'station_roof'});
-        // Clerestory, blue enamel fascia and ventilator banks read at long distance.
-        panel('clerestory',[mid-1.7,h+.56,z0+1.6],[mid+1.7,h+1.03,z1-1.6],'station_glass');
-        panel('fascia',[x0-.21,h-.9,z0-.2],[x1+.21,h-.44,z1+.2],'station_teal');
-        if (name === 'turbine_hall') {
-            for(let z=z0+3;z+1.5<z1;z+=5)
-                panel('roof_vent',[x0+1.5,h+.35,z],[x0+3.4,h+1.0,z+1.55],{all:'grating',up:'frame'});
-            panel('service_gantry',[x1-.1,3.7,z0+2],[x1+1.2,4.05,z1-2],'grating');
-            pipe('walkway_rail',[[x1+1.1,4.7,z0+2],[x1+1.1,4.7,z1-2]],.07,'orange');
-            for(let z=z0+2;z<=z1-2;z+=3)
-                panel('walkway_post',[x1+.98,4.0,z],[x1+1.12,4.7,z+.14],'frame');
+    // Containment: a skirt, a ribbed concrete cylinder with four buttresses, a ring girder and a dome
+    // with its crane hatch and aviation light; an equipment hatch and a personnel lock on the front.
+    function containment(name, x, z, r, wall, rise) {
+        H.band(name + '_base', P(x), P(z), P(r - 0.5), P(r + 1.6), P(0.85), P(3), 'concrete_warm', 48);
+        vtube(name, x, z, r, 3, wall, 'containment_wall', {seg: 48});
+        H.band(name + '_ring_girder', P(x), P(z), P(r - 0.3), P(r + 0.7), P(wall - 1.5), P(wall + 0.2), 'concrete_warm', 48);
+        const dome = [];
+        for (let j = 0; j <= 12; j++) { const a = j * Math.PI / 24; dome.push([wall + rise * Math.sin(a), r * Math.cos(a) + 0.02]); }
+        surface(name + '_dome', x, z, dome, 'dome_shell', false, 48);
+        block(name + '_dome_hatch', [x - 1.2, wall + rise - 0.3, z - 1.2], [x + 1.2, wall + rise + 0.6, z + 1.2], 'cladding_grey');
+        block('glow_aviation', [x - 0.3, wall + rise + 0.6, z - 0.3], [x + 0.3, wall + rise + 1.1, z + 0.3], 'aviation_red');
+        for (let k = 0; k < 4; k++) {
+            const a = Math.PI / 4 + k * Math.PI / 2, bx = x + Math.cos(a) * (r + 0.6), bz = z + Math.sin(a) * (r + 0.6);
+            block(name + '_buttress', [bx - 1, 3, bz - 1], [bx + 1, wall - 1.5, bz + 1], 'concrete_warm');
         }
-        for(let z=z0+2;z<z1-1;z+=4) for(const x of [x0-.17,x1])
-            panel('hall_rib',[x,1,z],[x+.17,h,z+.23],'concrete');
-        panel('equipment_hatch',[mid-1.7,.88,z0-.16],[mid+1.7,4,z0],'door');
+        for (let y = 10; y < wall - 3; y += 9) H.band(name + '_tendon', P(x), P(z), P(r - 0.1), P(r + 0.18), P(y), P(y + 0.35), 'concrete_warm', 48);
+        // equipment hatch and personnel lock, set into the front of the wall
+        const fz = z - r;
+        block(name + '_hatch_frame', [x - 3.5, 3, fz - 1.4], [x + 3.5, 11, fz + 1.2], 'concrete_warm');
+        block('hatch_door', [x - 2.6, 3.4, fz - 1.5], [x + 2.6, 10.2, fz - 1.4], 'cladding_grey');
+        block(name + '_hatch_band', [x - 3.5, 9.6, fz - 1.5], [x + 3.5, 10.2, fz - 1.4], 'stripe_red');
     }
-    function dome(x,z,r,spring,top) {
-        surface('containment',x,z,[[.88,r],[2,r+.2],[spring,r]],'concrete');
-        const arc=[];
-        for(let j=0;j<=10;j++){
-            const angle=j*Math.PI/20;
-            arc.push([spring+(top-spring)*Math.sin(angle),r*Math.cos(angle)]);
+    // A clad building: concrete plinth, white ribbed walls, a navy fascia, window bands, a parapet and a
+    // standing-seam roof with louvre boxes. bands: heights (above ground) of the window strips.
+    function building(name, x0, z0, x1, z1, h, bands, opt) {
+        opt = opt || {};
+        const wall = opt.wall || 'cladding';
+        block(name + '_plinth', [x0, 0.85, z0], [x1, 2, z1], 'concrete_warm', ['down']);
+        block(name + '_wall', [x0 + 0.1, 2, z0 + 0.1], [x1 - 0.1, h - 2, z1 - 0.1], wall, ['down', 'up']);
+        block(name + '_fascia', [x0, h - 2, z0], [x1, h - 0.4, z1], opt.band || 'cladding_navy', ['down']);
+        block(name + '_parapet', [x0 - 0.15, h - 0.4, z0 - 0.15], [x1 + 0.15, h, z1 + 0.15], 'parapet', []);
+        block('roof_' + name, [x0 + 0.4, h - 0.6, z0 + 0.4], [x1 - 0.4, h - 0.3, z1 - 0.4], 'roof_seam', ['down']);
+        for (const y of bands || []) {
+            block('glazing_' + name, [x0, y, z0], [x1, y + 1.4, z1], 'glazing', ['up', 'down']);
         }
-        surface('containment_dome',x,z,arc,'dome');
-        for(const y of [2.4,spring-.8]) surface('containment_band',x,z,[[y,r+.09],[y+.45,r+.09]],'frame');
-        // The crane service enclosure occupies the lower skirt below the dome.
-        panel('drive_enclosure',[x-2.75,1,z+r-.9],[x+2.75,5.4,z+r+1.3],{all:'station_facade',up:'cabinet_top'});
-        panel('equipment_hatch',[x-2,1,z-r-.5],[x+2,4.7,z-r+.5],'door');
+        if (opt.louvres) for (let z = z0 + 3; z + 2 < z1 - 2; z += 6)
+            block('louver_' + name, [(x0 + x1) / 2 - 1.5, h - 0.3, z], [(x0 + x1) / 2 + 1.5, h + 1.2, z + 2.4], {all: 'louver', up: 'cladding_grey'});
+        if (opt.door) block('door_' + name, [opt.door - 2.5, 2, z0 - 0.15], [opt.door + 2.5, 7, z0], 'cladding_grey');
     }
-    function coolingTower(x,z,r,top) {
-        const toe=3.6;
-        const curve=[[toe,r*.91],[top*.2,r*.82],[top*.34,r*.70],[top*.50,r*.61],
-            [top*.67,r*.56],[top*.79,r*.545],[top*.90,r*.554],[top,r*.58]];
-        surface('cooling_tower_shell',x,z,curve,'concrete');
-        surface('cooling_tower_lining',x,z,curve.map(([y,radius])=>[y,radius-.35]),'concrete',true);
-        H.annulus('cooling_tower_rim',x*16,z*16,(r*.58-.35)*16,r*.58*16,top*16,true,'concrete',36);
-        H.tube('basin',x*16,z*16,r*16,.88*16,1.2*16,'concrete',{seg:36,cap:'water',noTile:true});
-        H.band('basin_curb',x*16,z*16,(r-.55)*16,r*16,1.2*16,1.65*16,'concrete',36);
-        for(let k=0;k<24;k++){
-            const angle=k*2*Math.PI/24;
-            for(const sign of [-1,1]) {
-                const a=angle+sign*.115;
-                pipe('intake_pier',[[x+(r-.45)*Math.cos(angle),1.4,z+(r-.45)*Math.sin(angle)],
-                    [x+(r*.91-.15)*Math.cos(a),toe+.2,z+(r*.91-.15)*Math.sin(a)]],.26,'concrete');
+    // Turbine hall with a raised crane bay: lower side aisles and a taller centre nave with a clerestory.
+    function turbineHall(x0, z0, x1, z1, h) {
+        const aisle = Math.min(6, (x1 - x0) / 4);
+        building('turbine_aisle_w', x0, z0, x0 + aisle, z1, h * 0.62, [h * 0.3], {});
+        building('turbine_aisle_e', x1 - aisle, z0, x1, z1, h * 0.62, [h * 0.3], {});
+        building('turbine_hall', x0 + aisle, z0, x1 - aisle, z1, h, [h * 0.3, h * 0.72], {louvres: true, door: (x0 + x1) / 2});
+        // gable end ribs show the crane-bay frame from the front
+        for (let x = x0 + aisle + 3; x < x1 - aisle - 1; x += 4) block('hall_rib', [x, 2, z0 - 0.35], [x + 0.4, h - 2, z0 + 0.1], 'cladding_grey');
+    }
+    // Vent stack on a lattice: white tube with red and white bands at the top and aviation lights.
+    function ventStack(x, z, h, r) {
+        vtube('stack', x, z, r, 0.85, h - 6, 'stack_white', {seg: 16});
+        vtube('stack_band', x, z, r + 0.05, h - 6, h, 'stripe_red', {seg: 16, noTile: false});
+        H.annulus('stack_lip', P(x), P(z), P(r - 0.2), P(r + 0.05), P(h), true, 'cladding_grey', 16);
+        for (let k = 0; k < 4; k++) {
+            const a = k * Math.PI / 2 + Math.PI / 4, lx = x + Math.cos(a) * (r + 2.5), lz = z + Math.sin(a) * (r + 2.5);
+            H.strut('stack_lattice', px([lx, 0.85, lz]), px([x + Math.cos(a) * r, h * 0.62, z + Math.sin(a) * r]), 5);
+        }
+        for (const y of [h * 0.35, h * 0.62]) H.band('stack_platform', P(x), P(z), P(r), P(r + 1.4), P(y), P(y + 0.25), 'galvanized', 16);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; block('glow_aviation', [x + Math.cos(a) * (r + 0.1) - 0.25, h - 0.8, z + Math.sin(a) * (r + 0.1) - 0.25], [x + Math.cos(a) * (r + 0.1) + 0.25, h - 0.3, z + Math.sin(a) * (r + 0.1) + 0.25], 'aviation_red'); }
+    }
+    // Natural-draught cooling tower: a hyperbolic concrete shell on raking X columns over a ring basin,
+    // a lining, a red-and-white band and aviation lights at the lip, the spray fill visible through the legs.
+    function coolingTower(x, z, r, h) {
+        const leg = Math.max(4, h * 0.07), throat = 0.58, top = 0.64;
+        const prof = t => r * (throat + (1 - throat) * Math.pow(Math.max(0, 0.76 - t) / 0.76, 1.45) + (top - throat) * Math.pow(Math.max(0, t - 0.78) / 0.22, 2));
+        const pts = []; for (let j = 0; j <= 14; j++) { const t = j / 14; pts.push([leg + t * (h - leg), prof(t)]); }
+        surface('cooling_tower', x, z, pts, 'tower_concrete', false, 56);
+        surface('cooling_tower_inner', x, z, pts.map(([y, rr]) => [y, rr - 0.5]), 'tower_inner', true, 56);
+        H.annulus('cooling_tower_lip', P(x), P(z), P(prof(1) - 0.5), P(prof(1) + 0.02), P(h), true, 'tower_concrete', 56);
+        surface('cooling_tower_band', x, z, [[h - 5, prof((h - 5 - leg) / (h - leg)) + 0.06], [h, prof(1) + 0.06]], 'stripe_red', false, 56);
+        H.annulus('cooling_tower_sill', P(x), P(z), P(prof(0) - 0.5), P(prof(0) + 0.3), P(leg), false, 'tower_concrete', 56);
+        const n = Math.round(r * 1.2);
+        for (let k = 0; k < n; k++) {
+            const a = k * 2 * Math.PI / n, b = a + Math.PI / n, rr = prof(0) - 0.1;
+            for (const c of [a - Math.PI / n * 0.5, a + Math.PI / n * 0.5]) {
+                H.strut('tower_leg', px([x + Math.cos(c) * (r + 0.5), 1.2, z + Math.sin(c) * (r + 0.5)]), px([x + Math.cos(b - Math.PI / n * 0.5) * rr, leg, z + Math.sin(b - Math.PI / n * 0.5) * rr]), 6);
             }
         }
-        for(const offset of [-.55,0,.55]){
-            const dz=r*Math.sqrt(.8-offset*offset);
-            panel('distribution_launder',[x+offset*r-.22,2.55,z-dz],[x+offset*r+.22,2.95,z+dz],'cast');
+        H.tube('basin', P(x), P(z), P(r + 1.5), P(0.85), P(1.2), 'water_deep', {seg: 56, cap: 'water_deep', noTile: true});
+        H.band('basin_curb', P(x), P(z), P(r + 1.5), P(r + 2.2), P(0.85), P(1.8), 'concrete_warm', 56);
+        // spray fill deck inside the legs
+        H.band('tower_fill', P(x), P(z), P(1), P(prof(0) - 0.8), P(2.2), P(2.6), 'galvanized', 40);
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; block('glow_aviation', [x + Math.cos(a) * prof(1) - 0.3, h + 0.02, z + Math.sin(a) * prof(1) - 0.3], [x + Math.cos(a) * prof(1) + 0.3, h + 0.5, z + Math.sin(a) * prof(1) + 0.3], 'aviation_red'); }
+    }
+    // Main transformer: tank, radiator banks, conservator drum and three bushings.
+    function transformer(x, z, w) {
+        block('transformer', [x, 0.85, z], [x + w, 4.2, z + w * 0.7], {all: 'transformer_tank', up: 'cladding_grey'});
+        for (const dx of [-1, w]) block('transformer_radiator', [x + dx, 1, z + 0.5], [x + dx + 1, 3.8, z + w * 0.7 - 0.5], 'transformer_tank');
+        pipe('transformer_conservator', [[x + 0.6, 5.2, z + w * 0.55], [x + w - 0.6, 5.2, z + w * 0.55]], 0.55, 'cladding_grey', {cap: 'cladding_grey'});
+        for (const f of [0.25, 0.5, 0.75]) {
+            H.tube('insulator', P(x + w * f), P(z + w * 0.25), P(0.28), P(4.2), P(7), 'ceramic', {seg: 8, cap: 'copper'});
         }
     }
-    function canals(x0,z0,x1,z1) {
-        panel('basin',[x0,.84,z0],[x1,1.06,z1],{all:'concrete',up:'water'});
-        for(const x of [x0,x1-.5]) panel('basin_curb',[x,1.06,z0],[x+.5,1.4,z1],'concrete');
-        for(let x=x0+2;x<x1-1;x+=3) panel('intake_screen',[x,1.1,z0+1],[x+.5,2.4,z0+3],'grating');
+    // Lattice transmission pylon with two cross-arms; the lines are left to the switchyard gantries.
+    function pylon(x, z, h) {
+        const b = h * 0.13;
+        for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) H.strut('pylon', px([x + sx * b, 0.85, z + sz * b]), px([x + sx * 0.5, h, z + sz * 0.5]), 3);
+        for (let y = h * 0.2; y < h; y += h * 0.18) {
+            const k = b * (1 - y / h) + 0.5 * y / h;
+            for (const [a, c] of [[[-k, -k], [k, -k]], [[k, -k], [k, k]], [[k, k], [-k, k]], [[-k, k], [-k, -k]]])
+                H.strut('pylon_brace', px([x + a[0], y, z + a[1]]), px([x + c[0], y, z + c[1]]), 2);
+        }
+        for (const y of [h * 0.7, h * 0.86]) block('pylon_arm', [x - h * 0.24, y, z - 0.3], [x + h * 0.24, y + 0.6, z + 0.3], 'galvanized');
+        for (const y of [h * 0.7, h * 0.86]) for (const dx of [-h * 0.22, h * 0.22])
+            H.tube('insulator', P(x + dx), P(z), P(0.2), P(y - 1.6), P(y), 'ceramic', {seg: 6});
     }
-    // An enclosed service bridge on paired trestles, with a glazed inspection strip.
-    function bridge(x0,x1,y,z) {
-        panel('pipe_rack',[x0,y,z-1],[x1,y+1.6,z+1],'station_teal');
-        panel('bridge_glazing',[x0,y+.45,z-1.04],[x1,y+1.15,z-1],'station_glass');
-        for(let x=x0+2;x<x1;x+=7){
-            for(const dz of [-.86,.68])panel('frame',[x-.17,.85,z+dz],[x+.17,y,z+dz+.18],'frame');
-            pipe('brace',[[x,.95,z-.8],[x,y-.1,z+.8]],.1,'orange');
-        }
+    // Switchyard gantry bay: two lattice legs and a beam, with insulator strings hanging from it.
+    function gantry(x0, x1, z, h) {
+        for (const x of [x0, x1]) for (const dz of [-0.6, 0.6]) H.strut('gantry', px([x, 0.85, z + dz]), px([x, h, z + dz]), 3);
+        for (const dz of [-0.6, 0.6]) H.strut('gantry', px([x0, h, z + dz]), px([x1, h, z + dz]), 3);
+        for (let x = x0 + 2; x < x1 - 1; x += 3) H.tube('insulator', P(x), P(z), P(0.18), P(h - 1.8), P(h), 'ceramic', {seg: 6});
     }
-    function yard(x0,z,count,pitch) {
-        const end=x0+(count-1)*pitch+2.4;
-        const posts=[x0,end];
-        if(count>3) posts.splice(1,0,(x0+end)/2);
-        for(const x of posts) {
-            for(const dz of [-.2,.65]) {
-                pipe('yard_frame',[[x-.5,1,z+dz],[x,6.9,z+dz]],.13,'frame');
-                pipe('yard_frame',[[x+.5,1,z+dz],[x,6.9,z+dz]],.13,'frame');
-            }
-        }
-        for(const dz of [-.2,.65]){
-            pipe('yard_frame',[[x0,6.8,z+dz],[end,6.8,z+dz]],.15,'frame');
-            pipe('yard_frame',[[x0,6.0,z+dz],[end,6.0,z+dz]],.1,'frame');
-            for(let x=x0;x+1.8<=end;x+=2)pipe('yard_brace',[[x,6.0,z+dz],[x+1.8,6.8,z+dz]],.075,'frame');
-        }
-        for(let i=0;i<count;i++){
-            const x=x0+i*pitch;
-            panel('transformer',[x,1,z],[x+2.4,3.5,z+4],{all:'grating',up:'cabinet_top'});
-            for(const dx of [.45,1.2,1.95])
-                H.tube('insulator',(x+dx)*16,(z+1.1)*16,3,56,82,'ceramic',{seg:8,noTile:true});
-        }
+    function tree(x, z, h) {
+        vtube('tree_trunk', x, z, 0.25, 0.85, h * 0.45, 'bark', {seg: 6});
+        block('tree_crown', [x - h * 0.22, h * 0.4, z - h * 0.22], [x + h * 0.22, h * 0.85, z + h * 0.22], 'foliage');
+        block('tree_crown', [x - h * 0.14, h * 0.85, z - h * 0.14], [x + h * 0.14, h, z + h * 0.14], 'foliage');
     }
-    function site(w,d,outlets) {
-        const left=-(w>>1),right=left+w;
-        panel('service_yard',[left,0,1],[right,.85,d],'station_paving',['down']);
-        const row=[...'.'.repeat(w)], mid=w>>1;
-        for(const [offset,c] of [[-3,'L'],[-2,'I'],[-1,'M'],[0,'@'],[1,'O'],[2,'Q'],[3,'R']])row[mid+offset]=c;
-        for(let i=0;i<outlets;i++)row[2+i*2]='S';
-        for(let i=0;i<w;i++) if(row[i]==='.')panel('service_yard',[left+i,0,0],[left+i+1,.85,1],'station_paving',['down']);
-        H.ports(w,'north',0,{0:row.join('')});
-        for(let z=6;z<d;z+=14){
-            for(const x of [left+2.3,right-2.8]){
-                panel('yard_light',[x,.85,z],[x+.17,4.5,z+.17],'frame');
-                panel('yard_light_head',[x-.35,4.4,z-.13],[x+.45,4.65,z+.25],{all:'cast',down:'ceramic'});
-            }
-        }
-        for(let i=0;i<4;i++)panel('crosswalk',[5+i*.65,.86,1.3],[5.36+i*.65,.91,3.8],'ceramic');
-        // A perimeter road and a marked service lane leave open space between the buildings.
-        for(const x of [left+.6,right-2.3]) panel('road',[x,.85,1.3],[x+1.7,.91,d-.5],'frame');
-        for(let x=left+3;x<right-2;x+=5)
-            panel('road_marking',[x,.86,2],[x+2,.91,2.14],'ceramic');
+    function lamp(x, z) {
+        vtube('lamp_post', x, z, 0.09, 0.85, 6, 'galvanized', {seg: 6});
+        block('lamp_arm', [x, 5.8, z - 0.08], [x + 1.2, 6, z + 0.08], 'galvanized');
+        block('glow_lamp', [x + 0.8, 5.55, z - 0.2], [x + 1.4, 5.8, z + 0.2], 'window_warm');
     }
-    BUILD.fission_power_plant_41=()=>{
-        site(43,41,3);
-        dome(-9,15,8.25,15,25);
-        hall('turbine_hall',2,7,17,27,8);
-        hall('control_house',-18,27,-4,37,5);
-        canals(0,31,19,39);
-        yard(-17,3,3,3);
-        pipe('steam_line',[[-2,7,15],[3,7,15]],.65,'insul');
-        pipe('cooling_water',[[11,3,27],[11,3,34],[11,1.05,34]],.65,'blue');
+    // Ground: paving everywhere, an asphalt ring road with lane lines, lawns and the controller row.
+    function site(w, d, outlets, lawns) {
+        const left = -(w >> 1), right = left + w;
+        const row = [...'.'.repeat(w)], mid = w >> 1;
+        for (const [offset, c] of [[-3, 'L'], [-2, 'I'], [-1, 'M'], [0, '@'], [1, 'O'], [2, 'Q'], [3, 'R']]) row[mid + offset] = c;
+        for (let i = 0; i < outlets; i++) row[2 + i * 2] = 'S';
+        for (let i = 0; i < w; i++) if (row[i] === '.') block('paving', [left + i, 0, 0], [left + i + 1, 0.85, 1], 'paving_slab', ['down']);
+        H.ports(w, 'north', 0, {0: row.join('')});
+        block('paving', [left, 0, 1], [right, 0.85, d], 'paving_slab', ['down']);
+        for (const [x0, z0, x1, z1] of lawns) block('lawn', [x0, 0.85, z0], [x1, 0.9, z1], 'lawn', ['down']);
+        // ring road with centre line
+        const road = (x0, z0, x1, z1) => {
+            block('road', [x0, 0.85, z0], [x1, 0.92, z1], 'asphalt', ['down']);
+            if (x1 - x0 > z1 - z0) for (let x = x0 + 1; x + 2 < x1; x += 5) block('road_line', [x, 0.92, (z0 + z1) / 2 - 0.08], [x + 2.5, 0.94, (z0 + z1) / 2 + 0.08], 'lane_white', ['down']);
+            else for (let z = z0 + 1; z + 2 < z1; z += 5) block('road_line', [(x0 + x1) / 2 - 0.08, 0.92, z], [(x0 + x1) / 2 + 0.08, 0.94, z + 2.5], 'lane_white', ['down']);
+        };
+        road(left + 1, 3, right - 1, 7);
+        road(left + 1, 7, left + 5, d - 2);
+        road(right - 5, 7, right - 1, d - 2);
+        road(left + 5, d - 6, right - 5, d - 2);
+        for (let z = 12; z < d - 4; z += 14) { lamp(left + 5.3, z); lamp(right - 6.5, z); }
+        // perimeter fence along the sides and back
+        for (const [a, b] of [[[left, 1], [left + 0.1, d]], [[right - 0.1, 1], [right, d]], [[left, d - 0.1], [right, d]]])
+            block('fence', [a[0], 0.85, a[1]], [b[0], 3, b[1]], 'fence', ['up', 'down']);
+        return {left, right};
+    }
+
+    // ---------------------------------------------------------------- three sites
+    // Coastal single-unit station: no cooling tower, a seawater intake basin and pump house behind.
+    BUILD.fission_power_plant_65 = () => {
+        const w = 81, d = 65;
+        const {left, right} = site(w, d, 3, [[left0(w) + 6, 9, -12, 20], [8, 9, 34, 15]]);
+        containment('containment', -22, 32, 12, 34, 10);
+        building('aux_building', -38, 18, -27, 48, 18, [8, 13], {wall: 'concrete_warm', band: 'cladding_grey'});
+        building('fuel_building', -18, 45, -8, 56, 16, [9], {wall: 'cladding', band: 'cladding_navy'});
+        turbineHall(-6, 20, 22, 48, 26);
+        building('admin', 26, 9, 36, 17, 12, [4, 8], {door: 31});
+        ventStack(-12, 18, 58, 1.6);
+        for (const z of [24, 34]) transformer(26, z, 5);
+        gantry(31, 36, 22, 12); gantry(31, 36, 40, 12);
+        pylon(30, 48, 30);
+        // seawater intake: open basin, screen house and pump house, with the circulating water line
+        block('intake_basin_curb', [-20, 0.85, 54], [26, 2, 62], 'concrete_warm', ['down']);
+        block('intake_water', [-19, 1.2, 55], [25, 1.6, 61], 'water_deep', ['down']);
+        building('pump_house', 10, 50, 22, 56, 10, [5], {wall: 'cladding_grey', band: 'cladding_navy'});
+        pipe('cw_pipe', [[8, 3, 48], [8, 3, 52], [10, 3, 52]], 0.9, 'cladding_grey');
+        pipe('cw_pipe', [[16, 3, 48], [16, 3, 50]], 0.9, 'cladding_grey');
+        pipe('steam_line', [[-10, 16, 32], [-6, 16, 32]], 1.0, 'cladding');
+        for (const z of [10, 13, 16]) tree(left + 8, z, 6);
+        for (const x of [14, 18, 22]) tree(x, 11, 6);
     };
-    BUILD.fission_power_plant_73=()=>{
-        site(75,73,5);
-        dome(-20,28,10.5,18,29);
-        hall('turbine_hall',-4,15,28,34,12);
-        hall('control_house',4,4,24,12,6);
-        hall('pump_house',-30,49,-8,59,6);
-        coolingTower(14,53,14.5,44);
-        yard(-32,7,5,4);
-        bridge(-11,-3.8,6.5,25);
-        pipe('steam_line',[[-10,8,28],[-3,8,28]],.8,'insul');
-        pipe('cooling_water',[[17,3,34],[17,3,39],[14,3,39],[14,1.2,40]],.9,'blue');
-        pipe('header',[[-8,3,53],[.5,3,53],[.5,1.3,53]],.65,'insul');
+    const left0 = w => -(w >> 1);
+
+    // Inland single-unit station: one tall cooling tower, the unit on the west, switchyard north-east.
+    BUILD.fission_power_plant_97 = () => {
+        const w = 141, d = 97;
+        const L = left0(w);
+        const {right} = site(w, d, 5, [[L + 6, 9, -20, 22], [10, 9, 44, 16], [L + 6, 76, -26, 90]]);
+        containment('containment', -36, 42, 15, 44, 13);
+        building('aux_building', -56, 24, -40, 62, 24, [10, 17], {wall: 'concrete_warm', band: 'cladding_grey'});
+        building('fuel_building', -32, 59, -18, 72, 20, [11], {});
+        turbineHall(-16, 26, 18, 64, 32);
+        building('admin', 50, 9, 66, 22, 16, [5, 10], {door: 58});
+        ventStack(-22, 22, 74, 2);
+        for (const x of [22, 30, 38]) transformer(x, 30, 5);
+        gantry(22, 46, 24, 14); gantry(22, 46, 38, 14);
+        pylon(right - 13, 32, 44);
+        coolingTower(44, 66, 23, 84);
+        building('pump_house', -6, 70, 10, 80, 12, [6], {wall: 'cladding_grey'});
+        pipe('cw_pipe', [[0, 3, 64], [0, 3, 75], [-6, 3, 75]], 1.1, 'cladding_grey');
+        pipe('cw_pipe', [[10, 3, 75], [21, 3, 75]], 1.1, 'cladding_grey');
+        pipe('cw_return', [[14, 6, 60], [24, 6, 60], [24, 6, 66], [21, 6, 66]], 0.9, 'cladding_grey');
+        pipe('steam_line', [[-21, 20, 40], [-16, 20, 40]], 1.2, 'cladding');
+        for (let k = 0; k < 4; k++) { block('water_tank', [-52 + k * 7, 0.85, 78], [-47 + k * 7, 8, 83], {all: 'stack_white', up: 'cladding_grey'}); }
+        for (let x = L + 8; x < -22; x += 5) tree(x, 13, 7);
+        for (let x = 12; x < 46; x += 6) tree(x, 12.5, 7);
     };
-    BUILD.fission_power_plant_113=()=>{
-        site(115,113,11);
-        dome(-30,39,14,22,38);
-        dome(-29,75,11.5,18,31);
-        hall('turbine_hall',-5,26,17,72,16);
-        hall('control_house',-6,8,21,21,9);
-        hall('service_building',-48,9,-21,17,6);
-        hall('pump_house',-5,82,12,100,7);
-        canals(-48,92,-12,108);
-        coolingTower(36,41,17,57);
-        coolingTower(32,85,19.5,67);
-        yard(24,8,6,4.8);
-        yard(24,16,5,4.8);
-        bridge(-18,-4.8,9.5,32);
-        bridge(-19,-4.8,8,69);
-        for(const [z,start] of [[39,-16.5],[69,-19]])
-            pipe('steam_line',[[start,9,z],[-4.5,9,z]],1.05,'insul');
-        pipe('cooling_water',[[17,4,40],[21,4,40],[21,1.3,40]],1,'blue');
-        pipe('cooling_water',[[9,4,72],[9,4,79],[16,4,79],[16,1.3,79]],1,'blue');
-        pipe('header',[[-5,3,96],[-17,3,96],[-17,1.05,96]],.8,'insul');
+
+    // Two-unit station: twin containments and turbine halls, a shared stack, two cooling towers of different
+    // heights, a large switchyard with pylons leaving east, and the administration front.
+    BUILD.fission_power_plant_129 = () => {
+        const w = 201, d = 129;
+        const L = left0(w);
+        site(w, d, 11, [[L + 6, 9, -30, 22], [34, 8, 94, 11], [L + 6, 112, -20, 122]]);
+        for (const [tag, z] of [['a', 40], ['b', 84]]) {
+            containment('containment_' + tag, -50, z, 16, 46, 14);
+            building('aux_building_' + tag, -76, z - 16, -66, z + 16, 26, [11, 19], {wall: 'concrete_warm', band: 'cladding_grey'});
+            turbineHall(-28, z - 15, 10, z + 15, 34);
+            pipe('steam_line', [[-34, 22, z], [-28, 22, z]], 1.3, 'cladding');
+            for (const dz of [-8, 0, 8]) transformer(13, z + dz - 2, 5.5);
+        }
+        building('fuel_building', -44, 58, -30, 66, 22, [12], {});
+        ventStack(-68, 62, 96, 2.3);
+        building('admin', -24, 9, 6, 20, 18, [5, 10, 14], {door: -9});
+        building('training_centre', 10, 9, 30, 19, 12, [5, 9], {wall: 'cladding_grey', band: 'cladding_navy', door: 20});
+        // switchyard between the halls and the towers, the lines leaving on pylons at the back
+        for (let z = 24; z < 108; z += 14) gantry(22, 32, z, 16);
+        pylon(10, 118, 46); pylon(26, 118, 46);
+        coolingTower(63, 42, 28, 100);
+        coolingTower(64, 99, 21, 86);
+        building('pump_house', -24, 108, -6, 118, 12, [6], {wall: 'cladding_grey'});
+        pipe('cw_pipe', [[10, 3, 30], [18, 3, 30], [18, 3, 36], [35, 3, 36]], 1.3, 'cladding_grey');
+        pipe('cw_pipe', [[10, 3, 92], [18, 3, 92], [18, 3, 104], [43, 3, 104]], 1.3, 'cladding_grey');
+        pipe('cw_return', [[-6, 6, 113], [36, 6, 113], [36, 6, 102], [43, 6, 102]], 1.0, 'cladding_grey');
+        for (let k = 0; k < 6; k++) block('water_tank', [-60 + k * 7, 0.85, 110], [-55 + k * 7, 9, 116], {all: 'stack_white', up: 'cladding_grey'});
+        for (let x = L + 8; x < -30; x += 5) tree(x, 13.5, 8);
+        for (let x = 36; x < 92; x += 6) tree(x, 9.5, 7);
     };
-    return 'station designs loaded';
+    return 'fission stations loaded';
 })();

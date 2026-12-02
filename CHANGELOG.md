@@ -322,6 +322,7 @@
 313. Fixed: Turning off a pinned construction preview now clears it immediately, even while aiming at its controller.
 314. Fixed: Overlapping surfaces on assembled large machines no longer flicker.
 315. Added: Twelve fission station building blocks such as containment concrete, curtain glazing, and turbine hall cladding, all merging seamlessly with their neighbours like the cooling tower shell.
+316. Improved: The three fission stations are redesigned after real nuclear plants and grow to 81×65×58, 141×97×85, and 201×129×101 blocks.
 
 ### 中文
 
@@ -641,3 +642,4 @@
 313. 修复：关闭固定的搭建预览后，即使继续瞄准控制器也会立即停止投影。
 314. 修复：成型后大型机器模型的重叠表面不再闪烁。
 315. 新增：安全壳混凝土、幕墙玻璃、汽机厂房压型板等十二种裂变电站建筑方块，与冷却塔壳体一样相邻时无缝连接。
+316. 优化：三座裂变电站参照真实核电站重新设计，尺寸扩大到 81×65×58、141×97×85 和 201×129×101 格。

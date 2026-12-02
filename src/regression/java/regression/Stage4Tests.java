@@ -339,7 +339,7 @@ final class Stage4Tests {
         var pos = new BlockPos(3, 40, 3);
         var origin = test.absolutePos(pos);
         var station = ModBlocks.FISSION_POWER_PLANT.get().defaultBlockState().setValue(block.PlantControllerBlock.LEGACY, false);
-        int[] depths = {41, 73, 113}, widths = {43, 75, 115}, heights = {25, 44, 67}, circuits = {3, 5, 11};
+        int[] depths = {65, 97, 129}, widths = {81, 141, 201}, heights = {58, 85, 101}, circuits = {3, 5, 11};
         for (int i = 0; i < depths.length; i++) {
             var state = station.setValue(block.PlantControllerBlock.LENGTH, depths[i]);
             for (var facing : net.minecraft.core.Direction.Plane.HORIZONTAL) {
@@ -365,7 +365,7 @@ final class Stage4Tests {
             net.minecraft.util.ProblemReporter.DISCARDING,level.registryAccess(),tag));
         for (int tick = 0; tick < 14; tick++) controller.tick();
         test.assertTrue(!test.getBlockState(wing).getValue(block.PlantCasingBlock.FORMED)
-            && test.getBlockState(pos).getValue(block.PlantControllerBlock.LENGTH)==41,
+            && test.getBlockState(pos).getValue(block.PlantControllerBlock.LENGTH)==65,
             "Loading a legacy station must restore the outer hidden blocks before rebuilding");
         test.succeed();
     }
@@ -379,7 +379,7 @@ final class Stage4Tests {
         var coolant = test.getBlockEntity(coolantPos, blockentity.PlantTankEntity.class);
         var steam = test.getBlockEntity(steamPos, blockentity.PlantTankEntity.class);
         var hatches = java.util.List.of(ModBlocks.GENERATION_HATCH_IV, ModBlocks.GENERATION_HATCH_ZPM, ModBlocks.GENERATION_HATCH_UV);
-        int[] dimensions = {41, 73, 113}, ratings = {393216, 10485760, 92274688}, units = {3, 5, 11};
+        int[] dimensions = {65, 97, 129}, ratings = {393216, 10485760, 92274688}, units = {3, 5, 11};
         for (int i = 0; i < dimensions.length; i++) {
             var outputs = new java.util.ArrayList<blockentity.EnergyHatchBlockEntity>();
             for (int outlet = 0; outlet < units[i]; outlet++) {
