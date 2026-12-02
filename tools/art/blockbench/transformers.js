@@ -5,8 +5,8 @@
 (function () {
     const A = window.IUCEArt;
     const { mix, light, dark, STEEL, FRAME, GLASS, COPPER } = A;
-    const EV = [150, 72, 196];
-    const ARC = [[250, 246, 255], [196, 170, 255], [120, 96, 230]];
+    let EV = [150, 72, 196];
+    let ARC = [[250, 246, 255], [196, 170, 255], [120, 96, 230]];
     const PORCELAIN = [[120, 112, 104], [178, 170, 160], [222, 216, 206], [246, 242, 234]];
     const DIR = 'block/machine/transformer/';
 
@@ -108,12 +108,17 @@
         for (let x = 4; x <= 11; x++) g.px(x, 13, (x >> 1) % 2 === 0 ? EV : FRAME[0]);
     }
 
-    function all() {
+    // all('iv', colour, arc) repaints the same faces in another tier's colour
+    function all(id, colour, arc) {
+        id = id || 'ev';
+        const keep = [EV, ARC];
+        if (colour) EV = colour;
+        if (arc) ARC = arc;
         const out = [];
-        out.push(A.save(A.paint(g => front(g, 0, false)), DIR + 'ev_transformer_front.png'));
-        out.push(A.save(A.paint((g, f) => front(g, f, true), 8), DIR + 'ev_transformer_front_active.png', 2));
-        out.push(A.save(A.paint(side), DIR + 'ev_transformer_side.png'));
-        out.push(A.save(A.paint(top), DIR + 'ev_transformer_top.png'));
+        out.push(A.save(A.paint(g => front(g, 0, false)), DIR + id + '_transformer_front.png'));
+        out.push(A.save(A.paint((g, f) => front(g, f, true), 8), DIR + id + '_transformer_front_active.png', 2));
+        out.push(A.save(A.paint(side), DIR + id + '_transformer_side.png'));
+        out.push(A.save(A.paint(top), DIR + id + '_transformer_top.png'));
         return out.join('\n');
     }
 
