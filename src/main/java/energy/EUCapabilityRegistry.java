@@ -87,6 +87,7 @@ public final class EUCapabilityRegistry {
         registerCable(event, ModBlockEntities.GLASS_CABLE.get());
         registerCable(event, ModBlockEntities.SINGULAR_CABLE.get());
         registerCable(event, ModBlockEntities.INSULATED_IV_CABLE.get());
+        registerCable(event, ModBlockEntities.STATION_BUSBAR.get());
 
         // 充电电池物品能量能力
         registerBatteryItems(event);

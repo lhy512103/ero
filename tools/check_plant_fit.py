@@ -33,7 +33,15 @@ def layout_for(model, length=None):
         return d["layouts"][tail]
     d = json.loads((PLANTS / f"{model}.json").read_text(encoding="utf-8"))
     if d.get("layers"):
-        return d["layers"]
+        layers = d["layers"]
+        if length is None or length == d["minimum"]:
+            return layers
+        if not d["minimum"] <= length <= d["maximum"]:
+            raise ValueError(f"{model}: unsupported length {length}")
+        extra, start, size = length - d["minimum"], d["repeat_start"], d["repeat_size"]
+        indices = [i if i < start else start + (i - start) % size if i < start + extra else i - extra
+                   for i in range(length)]
+        return [layers[i] for i in indices] if d.get("axis") == "y" else [[rows[i] for i in indices] for rows in layers]
     key = str(length if length is not None else d.get("minimum") or 0)
     if length is not None:
         return d["layouts"][key]

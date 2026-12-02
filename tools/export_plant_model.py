@@ -24,6 +24,7 @@ import json
 import sys
 from pathlib import Path
 from PIL import Image
+from plant_faces import trim_coplanar
 
 ROOT = Path(__file__).resolve().parents[1]
 SCALE = 1.0 / 16.0
@@ -92,6 +93,12 @@ SETTINGS = {
     **{"silo_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
        for h in (17, 33, 49, 65)},
     # Stage 4
+    **{name: {"offset": (0, 0, 0), "emissive": ("glow",)}
+       for name in ("ssp_tower", "spinning_tower_33", "spinning_tower_41", "spinning_tower_49",
+                    "aurora_tower", "container_dock")},
+    "coating_line": {"offset": (0, 0, 0),
+                     "stretch": {"base_length": 33, "bay_first": 9, "bay_last": 8,
+                                 "stand_first": 9, "stand_every": 4, "stand_last": 11}},
     "polyester_complex": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
                           "spinners": {**{f"agitator_{k}": {"axis": "y", "speed": 0.8} for k in (1, 2, 3)},
                                        "agitator_mix": {"axis": "y", "speed": 1.0},
@@ -365,7 +372,9 @@ def export(name):
         "boxes": boxes,
     }
     if quads:
-        out["quads"] = quads
+        out["quads"] = trim_coplanar(quads)
+    if name.startswith("fission_power_plant_"):
+        out["unit_spacing"] = int(name.rsplit("_", 1)[1])
     if "stretch" in settings:
         out["stretch"] = settings["stretch"]
     model_out.parent.mkdir(parents=True, exist_ok=True)

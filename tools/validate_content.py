@@ -84,7 +84,7 @@ for plant, batches in compile_plants(ROOT).items():
             raise SystemExit("Stale integrated plant batches: " + plant)
 
 TERMINAL = set(STATION.values()) | {
-    "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "vacuum_segment", "filter_segment",
+    "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "station_busbar", "vacuum_segment", "filter_segment",
     "polyester_complex", "ssp_tower", "bottled_water", "pet_film_chip", "pet_industrial_chip",
     "abs_general_pellet", "abs_high_impact_pellet", "abs_plating_pellet", "pa66_chip", "pc_optical_pellet",
     "pmma_pellet", "pmma_sheet", "silicone_seal",

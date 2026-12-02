@@ -1270,6 +1270,7 @@
   "block.iuce.iv_transformer": "IV 变压器",
   "block.iuce.energy_hatch_iv": "IV 能源仓",
   "block.iuce.insulated_iv_cable": "IV 绝缘导线",
+  "block.iuce.station_busbar": "电站汇流母线",
   "block.iuce.vacuum_segment": "真空脱挥段",
   "block.iuce.filter_segment": "过滤段",
   "item.iuce.iv_conductor": "IV 导线芯",

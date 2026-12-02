@@ -259,9 +259,11 @@ public class ModBlocks {
     public static final DeferredBlock<StructureBlock> GANTRY_RAIL = BLOCKS.registerBlock("gantry_rail", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> CONTAINER_WALL = BLOCKS.registerBlock("container_wall", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> ESTERIFIER_SHELL = BLOCKS.registerBlock("esterifier_shell", StructureBlock::new, metalBlockProperties());
-    public static final DeferredBlock<StructureBlock> VACUUM_HEADER = BLOCKS.registerBlock("vacuum_header", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<ProcessPipeBlock> VACUUM_HEADER = BLOCKS.registerBlock("vacuum_header", ProcessPipeBlock::new,
+        () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<StructureBlock> SSP_HOPPER = BLOCKS.registerBlock("ssp_hopper", StructureBlock::new, metalBlockProperties());
-    public static final DeferredBlock<StructureBlock> STRETCH_ROLL = BLOCKS.registerBlock("stretch_roll", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<PlantDrumBlock> STRETCH_ROLL = BLOCKS.registerBlock("stretch_roll", PlantDrumBlock::new,
+        () -> metalBlockProperties().get().noOcclusion());
     public static final DeferredBlock<StructureBlock> TENTER_RAIL = BLOCKS.registerBlock("tenter_rail", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> TENTER_HOOD = BLOCKS.registerBlock("tenter_hood", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> SPIN_BEAM = BLOCKS.registerBlock("spin_beam", StructureBlock::new, metalBlockProperties());
@@ -476,6 +478,8 @@ public class ModBlocks {
         p -> new CableBlock(p, EUVoltage.EV, 0.25F, ModBlockEntities.INSULATED_EV_CABLE), cableProperties());
     public static final DeferredBlock<CableBlock> INSULATED_IV_CABLE = BLOCKS.registerBlock("insulated_iv_cable",
         p -> new CableBlock(p, EUVoltage.IV, 0.25F, ModBlockEntities.INSULATED_IV_CABLE), cableProperties());
+    public static final DeferredBlock<CableBlock> STATION_BUSBAR = BLOCKS.registerBlock("station_busbar",
+        p -> new CableBlock(p, EUVoltage.UEV, 0.375F, ModBlockEntities.STATION_BUSBAR), cableProperties());
 
     // 橡胶树 (Rubber Tree)
     public static final DeferredBlock<RubberWood> RUBBER_WOOD = BLOCKS.registerBlock("rubber_wood",

@@ -36,7 +36,12 @@ public class EnergyHatchBlockEntity extends MachineBlockEntity implements Energy
         };
         long capacity = generation ? voltage.getMaxVoltage() * 160L : 20_000L * tierFactor;
         if (state.is(ModBlocks.GENERATION_HATCH.get())) capacity = 80_000;
-        storage = new EUEnergyStorageImpl(capacity, voltage);
+        long rate = voltage.getMaxVoltage();
+        if (generation && !state.is(ModBlocks.GENERATION_HATCH.get())) {
+            rate = multiblock.FissionCycle.unitOutput(voltage);
+            capacity = rate * 160;
+        }
+        storage = new EUEnergyStorageImpl(capacity, rate, voltage);
         parallel = 16 * tierFactor;
     }
 

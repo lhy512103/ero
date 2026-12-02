@@ -1,5 +1,7 @@
 package multiblock;
 
+import java.util.List;
+
 import blockentity.EnergyHatchBlockEntity;
 import blockentity.HatchBlockEntity;
 import blockentity.PlantControllerBlockEntity;
@@ -44,9 +46,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot thermalLoad = DataSlot.standalone(), coolantLevel = DataSlot.standalone(), steamLevel = DataSlot.standalone();
     private final DataSlot unloading = DataSlot.standalone();
     private final DataSlot clockMinute = DataSlot.standalone(), shiftStart = DataSlot.standalone(), shiftEnd = DataSlot.standalone();
-    // Data slots travel as 16-bit values, so EU readings are split into two halves.
-    private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
-    private final DataSlot capacityLow = DataSlot.standalone(), capacityHigh = DataSlot.standalone();
+    private final DataSlot[] energyWords = new DataSlot[4], capacityWords = new DataSlot[4];
+    private final DataSlot hatchTier = DataSlot.standalone(), generator = DataSlot.standalone();
     /** Kinds of structure block shown in the side panel; per kind: stored, fitted, wrong. */
     public static final int KINDS = 24;
     private final DataSlot[] stored = new DataSlot[KINDS], fitted = new DataSlot[KINDS], wrong = new DataSlot[KINDS];
@@ -149,10 +150,13 @@ public final class MultiblockMenu extends AbstractContainerMenu {
         addDataSlot(progress);
         addDataSlot(parallel);
         addDataSlot(length);
-        addDataSlot(energyLow);
-        addDataSlot(energyHigh);
-        addDataSlot(capacityLow);
-        addDataSlot(capacityHigh);
+        for (int offset = 0; offset < 4; offset += 2) {
+            for (var words : List.of(energyWords, capacityWords)) {
+                addDataSlot(words[offset] = DataSlot.standalone());
+                addDataSlot(words[offset + 1] = DataSlot.standalone());
+            }
+        }
+        if (kind == Kind.ENERGY) { addDataSlot(hatchTier); addDataSlot(generator); }
         addDataSlot(kindCount);
         for (int i = 0; i < KINDS; i++) {
             addDataSlot(stored[i] = DataSlot.standalone());
@@ -242,6 +246,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 i++;
             }
         } else if (target instanceof EnergyHatchBlockEntity hatch) {
+            hatchTier.set(hatch.storage().getVoltage().ordinal());
+            generator.set(EnergyHatchBlockEntity.generates(hatch.getBlockState()) ? 1 : 0);
             parallel.set(hatch.parallel());
             setEnergy(hatch.getEnergyStorage().getEnergyStored(), hatch.getEnergyStorage().getMaxEnergyStored());
         }
@@ -278,11 +284,10 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     }
 
     private void setEnergy(long stored, long max) {
-        int value = (int) Math.min(stored, Integer.MAX_VALUE), limit = (int) Math.min(max, Integer.MAX_VALUE);
-        energyLow.set(value & 0xFFFF);
-        energyHigh.set(value >>> 16);
-        capacityLow.set(limit & 0xFFFF);
-        capacityHigh.set(limit >>> 16);
+        for (int i=0;i<4;i++) {
+            energyWords[i].set((int)(stored >>> (i*16)) & 0xffff);
+            capacityWords[i].set((int)(max >>> (i*16)) & 0xffff);
+        }
     }
 
     @Override
@@ -349,8 +354,15 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public int progress() { return progress.get(); }
     public int parallel() { return parallel.get(); }
     public int length() { return length.get(); }
-    public int energy() { return energyHigh.get() << 16 | energyLow.get() & 0xFFFF; }
-    public int capacity() { return capacityHigh.get() << 16 | capacityLow.get() & 0xFFFF; }
+    private static long reading(DataSlot[] words) {
+        long value = 0;
+        for (int i=0;i<words.length;i++) value |= (words[i].get() & 0xffffL) << (i*16);
+        return value;
+    }
+    public long energy() { return reading(energyWords); }
+    public long capacity() { return reading(capacityWords); }
+    public energy.EUVoltage hatchVoltage() { return energy.EUVoltage.values()[hatchTier.get()]; }
+    public boolean generator() { return generator.get()!=0; }
     public int clockMinute() { return clockMinute.get(); }
     public int shiftStart() { return shiftStart.get(); }
     public int shiftEnd() { return shiftEnd.get(); }

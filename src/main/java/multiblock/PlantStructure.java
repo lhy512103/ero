@@ -38,6 +38,10 @@ public final class PlantStructure {
 
         /** Layout symbol of each part, in declaration order. */
         public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:_(ικλμνξοπρσαβγδεζηθΛΞΨΩΦ";
+        private static final Part[] BY_SYMBOL = new Part[SYMBOLS.chars().max().orElseThrow()+1];
+        static {
+            for (Part part : values()) BY_SYMBOL[SYMBOLS.charAt(part.ordinal())] = part;
+        }
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -76,9 +80,9 @@ public final class PlantStructure {
                 case GANTRY_RAIL -> ModBlocks.GANTRY_RAIL.get().defaultBlockState();
                 case CONTAINER_WALL -> ModBlocks.CONTAINER_WALL.get().defaultBlockState();
                 case ESTERIFIER_SHELL -> ModBlocks.ESTERIFIER_SHELL.get().defaultBlockState();
-                case VACUUM_HEADER -> ModBlocks.VACUUM_HEADER.get().defaultBlockState();
+                case VACUUM_HEADER -> ModBlocks.VACUUM_HEADER.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,facing.getAxis());
                 case SSP_HOPPER -> ModBlocks.SSP_HOPPER.get().defaultBlockState();
-                case STRETCH_ROLL -> ModBlocks.STRETCH_ROLL.get().defaultBlockState();
+                case STRETCH_ROLL -> ModBlocks.STRETCH_ROLL.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,facing.getClockWise().getAxis());
                 case TENTER_RAIL -> ModBlocks.TENTER_RAIL.get().defaultBlockState();
                 case TENTER_HOOD -> ModBlocks.TENTER_HOOD.get().defaultBlockState();
                 case SPIN_BEAM -> ModBlocks.SPIN_BEAM.get().defaultBlockState();
@@ -246,12 +250,13 @@ public final class PlantStructure {
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex", "biaxial_orientation_line", "recycling_center", "fission_power_plant");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex", "biaxial_orientation_line", "recycling_center", "fission_power_plant", "ssp_tower", "coating_line", "aurora_tower", "container_dock");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;
         String id = industrialId(state);
         if (id == null) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? "rolling_mill" : "ore_processing_plant";
+        if (id.equals("spinning_tower")) return id + "_" + length(state);
         if (!MODELLED.contains(id)) return null;
         var tier = tier(state);
         return tier == null ? id : id + "_" + tier.height();
@@ -320,7 +325,7 @@ public final class PlantStructure {
                     for(int x=0;x<row.length();x++) {
                         char symbol=row.charAt(x);
                         if(symbol=='.'||symbol=='@') continue;
-                        Part part = Part.values()[Part.SYMBOLS.indexOf(symbol)];
+                        Part part = Part.BY_SYMBOL[symbol];
                         int across = x - row.length() / 2;
                         Direction outward = depth == layer.size() - 1 ? facing.getOpposite() : facing;
                         if (atmosphericTower && part == Part.GAS_OUT) outward = Direction.UP;
@@ -338,9 +343,20 @@ public final class PlantStructure {
             for(int x=0;x<row.length();x++) {
                 char symbol=row.charAt(x);
                 if(symbol=='.'||symbol=='@') continue;
-                Part part=Part.values()[Part.SYMBOLS.indexOf(symbol)];
+                Part part=Part.BY_SYMBOL[symbol];
                 Direction outward = depth == length - 1 ? facing.getOpposite() : facing;
                 cells.add(new Cell(at(origin, facing, depth, x - row.length() / 2, y + d.base_y()), part, outward));
+            }
+        }
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) {
+            var unit = List.copyOf(cells);
+            int wings = FissionCycle.units(length) / 2;
+            Direction across = facing.getClockWise();
+            for (int index = -wings; index <= wings; index++) {
+                if (index == 0) continue;
+                int offset = index * length;
+                cells.add(new Cell(origin.relative(across, offset), Part.CASING, facing));
+                for (Cell cell : unit) cells.add(new Cell(cell.pos().relative(across, offset), cell.part(), cell.portFacing()));
             }
         }
         return List.copyOf(cells);
@@ -353,8 +369,10 @@ public final class PlantStructure {
             return BoundingBox.fromCorners(at(origin,facing,0,-r,d.base_y()),at(origin,facing,base.size()-1,r,d.base_y()+d.maximum()-1));
         }
         int max=d.maximum()>0?d.maximum():state.is(ModBlocks.MILL_CONTROLLER.get())?17:length(state);
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) max = length(state);
         var layers=d.layersAt(max);
         int radius=layers.getFirst().getFirst().length()/2;
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) radius += FissionCycle.units(max) / 2 * max;
         return BoundingBox.fromCorners(at(origin,facing,0,-radius,d.base_y()),at(origin,facing,max-1,radius,d.base_y()+layers.size()-1));
     }
 }

@@ -1,6 +1,7 @@
 package client.gui;
 
 import blockentity.PlantControllerBlockEntity;
+import energy.EUVoltage;
 import client.StructureProjection;
 import multiblock.MultiblockMenu;
 import multiblock.MultiblockMenu.Kind;
@@ -388,7 +389,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         hit(8, 52, cw, ch, List.of(Component.translatable("gui.iuce.multiblock.uptime", running * 100 / history.length)));
 
         // energy pie
-        int energy = menu.energy(), capacity = menu.capacity();
+        long energy = menu.energy(), capacity = menu.capacity();
         float share = capacity > 0 ? (float) energy / capacity : 0f;
         int r = 17, ox = leftPos + 150, oy = topPos + 73;
         for (int dy = -r; dy <= r; dy++) {
@@ -523,13 +524,16 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     }
 
     private void energyHatch(GuiGraphicsExtractor g) {
-        int energy = menu.energy(), capacity = menu.capacity();
+        long energy = menu.energy(), capacity = menu.capacity();
         int percent = capacity > 0 ? (int) (energy * 100L / capacity) : 0;
         display(g, 8, 20, 120, 46);
         line(g, 0, Component.translatable("gui.iuce.multiblock.charge", percent), percent > 0 ? GREEN : AMBER);
         line(g, 1, Component.translatable("gui.iuce.multiblock.stored", compact(energy), compact(capacity)), TEXT);
-        line(g, 2, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
-        line(g, 3, Component.translatable("gui.iuce.multiblock.voltage", menu.parallel() >= 64 ? "HV" : "MV"), DIM);
+        var voltage = menu.hatchVoltage();
+        long rate = voltage == EUVoltage.HV ? voltage.getMaxVoltage() : multiblock.FissionCycle.unitOutput(voltage);
+        line(g, 2, menu.generator() ? Component.literal(compact(rate) + " EU/t")
+            : Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
+        line(g, 3, Component.translatable("gui.iuce.multiblock.voltage", voltage.getName()), DIM);
         energy(g, 133, 21, 12, 54, energy, capacity);
         lamp(g, 154, 23, 12, percent > 0 ? LAMP_GREEN : LAMP_AMBER);
     }

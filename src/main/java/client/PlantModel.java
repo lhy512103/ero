@@ -108,7 +108,11 @@ public final class PlantModel {
     /** Corners of everything the model draws at its base length, in blocks. */
     public final Vector3f min = new Vector3f(Float.MAX_VALUE), max = new Vector3f(-Float.MAX_VALUE);
 
-    private PlantModel(Identifier texture, Map<String, Section> sections, Stretch stretch) {
+    public final int unitSpacing, wingUnits;
+
+    private PlantModel(Identifier texture, Map<String, Section> sections, Stretch stretch, int unitSpacing) {
+        this.unitSpacing = unitSpacing;
+        this.wingUnits = unitSpacing == 0 ? 0 : multiblock.FissionCycle.units(unitSpacing) / 2;
         this.texture = texture;
         this.sections = sections;
         this.stretch = stretch;
@@ -120,6 +124,8 @@ public final class PlantModel {
                 for (Quad quad : spinner.quads()) extend(quad, spinner.pivot().x, spinner.pivot().y, spinner.pivot().z);
             }
         }
+        min.x -= wingUnits * unitSpacing;
+        max.x += wingUnits * unitSpacing;
     }
 
     private void extend(Quad quad, float dx, float dy, float dz) {
@@ -246,7 +252,8 @@ public final class PlantModel {
                     GsonHelper.getAsInt(s, "stand_every"), GsonHelper.getAsInt(s, "stand_last"));
             }
             return Optional.of(new PlantModel(
-                Identifier.fromNamespaceAndPath("iuce", "textures/entity/" + name + ".png"), Map.copyOf(sections), stretch));
+                Identifier.fromNamespaceAndPath("iuce", "textures/entity/" + name + ".png"), Map.copyOf(sections), stretch,
+                GsonHelper.getAsInt(root, "unit_spacing", 0)));
         } catch (Exception e) {
             return Optional.empty();
         }

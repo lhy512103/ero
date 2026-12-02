@@ -114,6 +114,11 @@ def logistics():
 
 
 def power():
+    name, busbars = assembly("station_busbar", ("porcelain_insulator", "refined_steel_ingot", "porcelain_insulator"),
+                             ("iv_conductor", "iv_conductor", "iv_conductor"),
+                             ("copper_plate", "copper_plate", "copper_plate"))
+    busbars["result"]["count"] = 4
+    yield name, busbars
     yield assembly("fission_power_plant", ("reactor_casing", "energy_hatch_iv", "reactor_casing"),
                    ("advanced_circuit", "fission_controller", "advanced_circuit"),
                    ("steel_plate", "bronze_rotor", "steel_plate"))

@@ -288,6 +288,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INSULATED_HV_CABLE = registerBlockItem(ModBlocks.INSULATED_HV_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_EV_CABLE = registerBlockItem(ModBlocks.INSULATED_EV_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_IV_CABLE = registerBlockItem(ModBlocks.INSULATED_IV_CABLE);
+    public static final DeferredItem<BlockItem> STATION_BUSBAR = registerBlockItem(ModBlocks.STATION_BUSBAR);
 
     // 橡胶树 (Rubber Tree)
     public static final DeferredItem<BlockItem> RUBBER_WOOD = registerBlockItem(ModBlocks.RUBBER_WOOD);

@@ -316,6 +316,7 @@
     "iuce:iv_transformer",
     "iuce:energy_hatch_iv",
     "iuce:insulated_iv_cable",
+    "iuce:station_busbar",
     "iuce:vacuum_segment",
     "iuce:filter_segment",
     "iuce:ammonia_converter",

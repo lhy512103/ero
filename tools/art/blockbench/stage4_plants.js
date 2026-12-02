@@ -498,13 +498,37 @@
         const tx = px(-56), tz = pz(212), R0 = n(54), H = n(200);
         const prof = d => R0 * (0.62 + 0.38 * ((d / H - 0.72) / 0.72) ** 2);
         box(shape('basin', false), [tx - R0 - 4, 16, tz - R0 - 4], [tx + R0 + 4, 22, tz + R0 + 4], {all: 'concrete', up: 'water'}, ['down']);
+        const toe = prof(24);
+        const ring = shape('cooling_tower_shell', true), lining = shape('cooling_tower_lining', true);
+        const lip = shape('cooling_tower_rim', false);
+        const segments = 48, courses = 24, wall = Math.max(2, n(2));
+        function vertex(k, j, inset) {
+            const a = k * Math.PI * 2 / segments, radius = prof(24 + H * j / courses) - inset;
+            return [tx + Math.cos(a) * radius, 40 + H * j / courses, tz + Math.sin(a) * radius];
+        }
+        const uv = [[0, 0], [16, 0], [16, 16], [0, 16]];
+        for (let k = 0; k < segments; k++) {
+            for (let j = 0; j < courses; j++) {
+                ring.face([vertex(k,j,0), vertex(k,j+1,0), vertex(k+1,j+1,0), vertex(k+1,j,0)], 'concrete', uv);
+                lining.face([vertex(k+1,j,wall), vertex(k+1,j+1,wall), vertex(k,j+1,wall), vertex(k,j,wall)], 'concrete', uv);
+            }
+            lip.face([vertex(k,courses,0), vertex(k,courses,wall), vertex(k+1,courses,wall), vertex(k+1,courses,0)], 'concrete', uv);
+            lip.face([vertex(k,0,wall), vertex(k,0,0), vertex(k+1,0,0), vertex(k+1,0,wall)], 'concrete', uv);
+        }
+        band('basin_foundation', tx, tz, R0 - n(8), R0 + n(2), 18, 25, 'concrete', 48);
+        band('intake_ring_beam', tx, tz, toe - wall - 1, toe + 1, 37, 41, 'concrete', 48);
         for (let k = 0; k < 16; k++) {
             const a = k / 16 * Math.PI * 2;
-            strut('tower_leg', [tx + Math.cos(a) * (R0 - 2), 22, tz + Math.sin(a) * (R0 - 2)], [tx + Math.cos(a + 0.2) * prof(24), 40, tz + Math.sin(a + 0.2) * prof(24)], 2.4);
+            const foot = [tx + Math.cos(a) * (R0 - 3), 24, tz + Math.sin(a) * (R0 - 3)];
+            for (const offset of [-0.16, 0.16]) {
+                sweep('intake_pier', [foot, [tx + Math.cos(a+offset)*(toe-1),39,tz + Math.sin(a+offset)*(toe-1)]],
+                    n(2.4), 'concrete', {seg: 6, cap: false, open: true});
+            }
         }
-        sweep('cooling_tower', [[tx, 40, tz], [tx, 40 + H, tz]], d => prof(d + 24), 'concrete', {seg: 40, cap: false, open: true});
-        sweep('cooling_tower_inner', [[tx, 40 + H, tz], [tx, 40, tz]], d => prof(H - d + 24) - 2, 'cast', {seg: 40, cap: false, open: true});
-        annulus('cooling_tower_lip', tx, tz, prof(H + 24) - 2, prof(H + 24), 40 + H, true, 'concrete', 40);
+        for (let lane = -3; lane <= 3; lane++) {
+            const dx = lane * toe / 4, dz = Math.sqrt((toe-wall)**2 - dx**2);
+            box(shape('distribution_launder', false), [tx+dx-1.5,31,tz-dz], [tx+dx+1.5,34,tz+dz], 'cast');
+        }
         const fy = 40 + H - 6, reach = prof(H + 18) - 1;
         hbeam(fr, [tx - reach, fy - 4, tz], [tx + reach, fy - 4, tz], 4);
         hbeam(fr, [tx, fy - 4, tz - reach], [tx, fy - 4, tz + reach], 4);

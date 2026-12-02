@@ -1270,6 +1270,7 @@
   "block.iuce.iv_transformer": "IV Transformer",
   "block.iuce.energy_hatch_iv": "IV Energy Hatch",
   "block.iuce.insulated_iv_cable": "Insulated IV Cable",
+  "block.iuce.station_busbar": "Power Station Busbar",
   "block.iuce.vacuum_segment": "Vacuum Devolatilization Segment",
   "block.iuce.filter_segment": "Screen-Changer Segment",
   "item.iuce.iv_conductor": "IV Conductor",

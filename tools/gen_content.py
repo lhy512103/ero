@@ -236,10 +236,23 @@ for name, recipe in packing_recipes(ROOT):
 
 for name, _, _, _ in STRUCTURE_PARTS:
     model = "iuce:block/" + name
-    write(MAIN + "assets/iuce/blockstates/" + name + ".json", {"variants": {"": {"model": model}}})
-    write(MAIN + "assets/iuce/models/block/" + name + ".json", {
-        "parent": "minecraft:block/cube_all", "textures": {"all": "iuce:block/structure/" + name},
-    })
+    texture = "iuce:block/structure/" + name
+    template = {"vacuum_header": "process_pipe", "stretch_roll": "plant_drum"}.get(name)
+    blockstates = MAIN + "assets/iuce/blockstates/"
+    models = MAIN + "assets/iuce/models/block/"
+    if template:
+        states = load(ROOT + "/" + blockstates + template + ".json")
+        parents = {entry["apply"]["model"].split("/")[-1] for entry in states["multipart"]}
+        for entry in states["multipart"]:
+            entry["apply"]["model"] = entry["apply"]["model"].replace(template, name)
+        write(blockstates + name + ".json", states)
+        for parent in sorted(parents | {template}):
+            write(models + parent.replace(template, name) + ".json", {
+                "parent": "iuce:block/" + parent, "textures": {"particle": texture, "side": texture},
+            })
+    else:
+        write(blockstates + name + ".json", {"variants": {"": {"model": model}}})
+        write(models + name + ".json", {"parent": "minecraft:block/cube_all", "textures": {"all": texture}})
     write(MAIN + "assets/iuce/items/" + name + ".json", {"model": {"type": "minecraft:model", "model": model}})
     write(MAIN + "data/iuce/loot_table/blocks/" + name + ".json", loot_table({"id": name}))
 

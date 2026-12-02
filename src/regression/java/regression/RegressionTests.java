@@ -167,6 +167,10 @@ public final class RegressionTests {
         meter.setData(4, (short) (40000 & 0xFFFF));
         meter.setData(5, (short) (40000 >>> 16));
         check(helper, meter.energy() == 40000, "Synced EU halves must rebuild the full reading");
+        meter.setData(8, 2);
+        meter.setData(10, 3);
+        check(helper, meter.energy() == (2L << 32) + 40000 && meter.capacity() == (3L << 32) + 80000,
+            "Large generator hatches must sync energy and capacity beyond 32 bits independently");
         helper.setBlock(pos, ModBlocks.MILL_CONTROLLER.get());
         var mill = new multiblock.MultiblockMenu(4, player.getInventory(), helper.getBlockEntity(pos, blockentity.PlantControllerBlockEntity.class));
         check(helper, !mill.getSlot(0).mayPlace(new ItemStack(Items.IRON_INGOT)) && mill.getSlot(0).getMaxStackSize() == 1,

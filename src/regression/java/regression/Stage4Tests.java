@@ -32,6 +32,7 @@ final class Stage4Tests {
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
         tests.put("p8_boat_and_rope", Stage4Tests::boatAndRope);
         tests.put("p9_fission_scale", Stage4Tests::fissionScale);
+        tests.put("p9_fission_busbar", Stage4Tests::stationBusbar);
         tests.put("p9_aurora_planter", Stage4Tests::auroraPlanter);
         tests.put("p8_diving_gear_recipes", Stage4Tests::divingGearRecipes);
         tests.put("p10_container_round_trip", Stage4Tests::dockRoundTrip);
@@ -281,28 +282,66 @@ final class Stage4Tests {
         var coolant = test.getBlockEntity(coolantPos, blockentity.PlantTankEntity.class);
         var steam = test.getBlockEntity(steamPos, blockentity.PlantTankEntity.class);
         var hatches = java.util.List.of(ModBlocks.GENERATION_HATCH_IV, ModBlocks.GENERATION_HATCH_ZPM, ModBlocks.GENERATION_HATCH_UV);
-        int[] dimensions = {17, 25, 33}, ratings = {8192, 131072, 524288};
+        int[] dimensions = {17, 25, 33}, ratings = {393216, 10485760, 92274688}, units = {3, 5, 11};
         for (int i = 0; i < dimensions.length; i++) {
-            test.setBlock(powerPos, hatches.get(i).get());
-            var output = test.getBlockEntity(powerPos, blockentity.EnergyHatchBlockEntity.class);
+            var outputs = new java.util.ArrayList<blockentity.EnergyHatchBlockEntity>();
+            for (int outlet = 0; outlet < units[i]; outlet++) {
+                var pos = powerPos.above(outlet);
+                test.setBlock(pos, hatches.get(i).get());
+                outputs.add(test.getBlockEntity(pos, blockentity.EnergyHatchBlockEntity.class));
+            }
             var fuel = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(1);
             var waste = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(1);
-            fuel.set(0, ItemResource.of(ModItems.FUEL_ROD.get()), 1);
+            fuel.set(0, ItemResource.of(ModItems.FUEL_ROD.get()), units[i]);
             var cycle = new multiblock.FissionCycle();
-            cycle.tick(dimensions[i], output, java.util.List.of(fuel), java.util.List.of(waste),
+            cycle.tick(dimensions[i], outputs, java.util.List.of(fuel), java.util.List.of(waste),
                 java.util.List.of(coolant), java.util.List.of(steam));
             test.assertTrue(cycle.generated() == ratings[i] / 8, "Dry operation must derate the plant");
-            test.assertTrue(fuel.getAmountAsInt(0) == 0, "Starting a cycle must consume one fuel rod");
+            test.assertTrue(fuel.getAmountAsInt(0) == 0, "Starting a cycle must consume one rod per generating unit");
             var water = coolant.getTanks().getFirst();
             var vapor = steam.getTanks().getFirst();
-            int expectedFlow = ratings[i] / 8192 * 2;
+            int expectedFlow = ratings[i] / (8192 * 16) * 2;
             water.fill(ModFluids.chemical("process_water"), expectedFlow);
-            cycle.tick(dimensions[i], output, java.util.List.of(fuel), java.util.List.of(waste),
+            cycle.tick(dimensions[i], outputs, java.util.List.of(fuel), java.util.List.of(waste),
                 java.util.List.of(coolant), java.util.List.of(steam));
             test.assertTrue(cycle.generated() == ratings[i], "The cooled plant must supply its rated output at " + dimensions[i]);
+            for (var output : outputs) test.assertTrue(output.storage().getEnergyStored() == ratings[i] / units[i] * 9L / 8,
+                "Each generator outlet must share the dry and cooled charges");
             test.assertTrue(water.isEmpty() && vapor.getAmount() == expectedFlow, "The coolant must leave as piped steam");
             vapor.drain(expectedFlow);
+            for (int tick = 2; tick < 2400; tick++) {
+                outputs.forEach(out -> out.storage().clearEnergy());
+                cycle.tick(dimensions[i], outputs, List.of(fuel), List.of(waste), List.of(coolant), List.of(steam));
+            }
+            test.assertTrue(waste.getResource(0).is(ModItems.SPENT_FUEL_ROD.get()) && waste.getAmountAsInt(0) == units[i],
+                "Each unit must discharge its spent rod after 2400 generating ticks");
         }
+        test.succeed();
+    }
+
+    private static void stationBusbar(GameTestHelper test) {
+        var origin = new BlockPos(3, 2, 3);
+        test.setBlock(origin, ModBlocks.GENERATION_HATCH_UV.get());
+        var generator = test.getBlockEntity(origin, blockentity.EnergyHatchBlockEntity.class);
+        var transformers = new java.util.ArrayList<machine.transformer.IvTransformerBlockEntity>();
+        for (int height = 1; height <= 16; height++) {
+            var junction = origin.above(height);
+            test.setBlock(junction, ModBlocks.STATION_BUSBAR.get());
+            for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                var pos = junction.relative(side);
+                test.setBlock(pos, ModBlocks.IV_TRANSFORMER.get());
+                var transformer = test.getBlockEntity(pos, machine.transformer.IvTransformerBlockEntity.class);
+                transformer.setOutputVoltage(energy.EUVoltage.IV);
+                transformers.add(transformer);
+            }
+        }
+        long fullOutput = multiblock.FissionCycle.unitOutput(energy.EUVoltage.UV);
+        generator.storage().setEnergy(fullOutput);
+        network.EnergyTransferManager.register(generator);
+        network.EnergyTransferManager.tick(test.getLevel());
+        test.assertTrue(generator.storage().getEnergyStored() == 0 && transformers.stream().allMatch(
+            transformer -> transformer.getEnergyStorage().getEnergyStored() == fullOutput / 64),
+            "A station busbar must carry the full UV outlet to 64 IV transformer loads in one tick");
         test.succeed();
     }
 

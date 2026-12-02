@@ -313,6 +313,9 @@
 304. Fixed: Older process machines retain their inventories when an update adds a slot.
 305. Added: Plastic hulls can become faster chest boats, and nylon ropes can leash animals at twice the normal range.
 306. Improved: Large construction previews reuse their rendered sections while retaining every missing block.
+307. Improved: All nine Stage 4 multiblocks now have formed models and construction layouts shaped around their machinery.
+308. Fixed: Cooling towers now have visible interior walls, basins and foundations, and overlapping opaque machine surfaces no longer compete at the same depth.
+309. Improved: Fission stations now span up to 363 blocks and deliver up to 92,274,688 EU/t through individual generator outlets and station busbars.
 
 ### 中文
 
@@ -623,3 +626,6 @@
 304. 修复：更新增加槽位后，旧存档中的工艺机器可正常读取原有库存。
 305. 新增：塑料船体可装成带货舱的快船，尼龙绳可用双倍距离牵引动物。
 306. 优化：大型搭建预览缓存已绘制的区段，保留每个缺失方块的位置。
+307. 优化：阶段四九台多方块均有成型模型，搭建时也能辨认釜体、塔架、辊组和门吊。
+308. 修复：冷却塔补齐内壁、集水池与落地基础，整机模型的重叠表面经过裁切以消除共面闪烁。
+309. 优化：裂变电站最大宽度增至 363 格，通过分机组发电仓和电站母线可输出 92,274,688 EU/t。

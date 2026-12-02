@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "iuce:block/plant_drum",
   "textures": {
-    "all": "iuce:block/structure/stretch_roll"
+    "particle": "iuce:block/structure/stretch_roll",
+    "side": "iuce:block/structure/stretch_roll"
   }
 }

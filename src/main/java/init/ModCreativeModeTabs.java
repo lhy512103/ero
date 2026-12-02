@@ -216,6 +216,7 @@ public class ModCreativeModeTabs {
         ModBlockItems.INSULATED_HV_CABLE,
         ModBlockItems.INSULATED_EV_CABLE,
         ModBlockItems.INSULATED_IV_CABLE,
+        ModBlockItems.STATION_BUSBAR,
         // 橡胶树
         ModBlockItems.RUBBER_WOOD,
         ModBlockItems.RUBBER_LEAVES,

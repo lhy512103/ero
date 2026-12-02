@@ -193,6 +193,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scan = null;
         scanParts.clear();
         level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, false).setValue(PlantControllerBlock.LENGTH, nextLength), Block.UPDATE_ALL);
+        MultiblockManager.register(level, worldPosition, box());
         if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
         structureDirty = true;
     }
@@ -360,6 +361,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         BoundingBox box = PlantStructure.bounds(worldPosition, facing, controllerState);
         for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             if (own.contains(pos) || pos.equals(worldPosition)) continue;
+            if (!level.isLoaded(pos)) continue;
+            BlockState part = level.getBlockState(pos);
+            if (!part.hasProperty(PlantControllerBlock.FORMED) || !part.getValue(PlantControllerBlock.FORMED)) continue;
             if (MultiblockManager.hiddenByOther(level, worldPosition, pos)) continue;
             setHidden(pos.immutable(), false);
         }
@@ -736,9 +740,11 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             return;
         }
         if (fission != null) {
-            if (!energyHatches.isEmpty() && level.getBlockEntity(energyHatches.getFirst()) instanceof EnergyHatchBlockEntity output) {
+            if (!energyHatches.isEmpty()) {
+                var outputs = energyHatches.stream().map(level::getBlockEntity).filter(EnergyHatchBlockEntity.class::isInstance)
+                    .map(EnergyHatchBlockEntity.class::cast).toList();
                 int previousLoad = fission.load();
-                fission.tick(length, output, inventories(inputHatches), inventories(outputHatches), tankPorts(fluidIn), tankPorts(gasOut));
+                fission.tick(length, outputs, inventories(inputHatches), inventories(outputHatches), tankPorts(fluidIn), tankPorts(gasOut));
                 if (fission.generated() > 0 || fission.load() != previousLoad) setChanged();
             }
             return;

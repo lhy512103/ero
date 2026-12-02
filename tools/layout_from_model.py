@@ -45,7 +45,20 @@ PARTS = {
     "recycling_center": [("sorting_belt", "Ψ"), ("incline_belt", "Ψ"), ("belt_", "Ψ"), ("scanner", "Ω"),
                          ("glow_scan", "Ω"), ("shredder_motor", "F"), ("shredder", "Φ"), ("bag_opener", "Φ"),
                          ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
-    "fission_power_plant": [("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν")],
+    "fission_power_plant": [("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν"),
+                            ("basin", "ξ"), ("intake", "ξ"), ("turbine_hall", "+"), ("hall_rib", "9"),
+                            ("equipment_hatch", "b"), ("transformer", "e"), ("insulator", "π"),
+                            ("steam_generator", "v"), ("steam_line", "%"), ("hot_leg", "p"), ("crane_ring", "*")],
+    "ssp_tower": [("ssp_hopper", "γ"), ("column_flange", "d"), ("nitrogen", "%"), ("feed_chute", "6")],
+    "spinning_tower": [("spin_beam", "η"), ("spinneret", "η"), ("quench", "θ"), ("filament", "η"),
+                       ("takeup_roll", "δ"), ("winder", "9")],
+    "coating_line": [("paint_booth", "Λ"), ("overhead", "Ξ"), ("carrier", "Ξ"), ("hanging", "Λ"),
+                     ("wash_tank", "v"), ("curing_oven", "K"), ("exhaust", "W"), ("runout", "Ψ")],
+    "aurora_tower": [("ionization", "ο"), ("insulator", "π"), ("emitter", "π"), ("core", "ο"),
+                     ("glow_tip", ":"), ("foundation", "1"), ("buttress", "9")],
+    "container_dock": [("gantry_rail", "ρ"), ("gantry_leg", "9"), ("bogie", "F"), ("bridge_brace", "#"),
+                       ("bridge", "ρ"), ("container", "σ"), ("spreader", "*"), ("hoist", "["),
+                       ("trolley", "F"), ("crane_cab", "C")],
     "blown_film_tower": [("glow", ";"), ("film_bubble", "="), ("bubble_cage", "="), ("collapsing", "^"),
                          ("winder", "?"), ("roller", "?"), ("key", "?"), ("nip", "?"), ("air_ring", "-"),
                          ("die", "-"), ("barrel", "~"), ("hopper", "]"), ("drive", "F"), ("cabinet", "C"),
@@ -159,7 +172,7 @@ def derive(plant, model, old, length=None):
     kept = 0
     for y in range(h):
         for d in range(dep):
-            for i in range(w):
+            for i in range(min(w, len(old[y][d]))):
                 if old[y][d][i] in KEEP and (old[y][d][i] not in 'lmno' or (i, d, y) in votes):
                     new[y][d][i] = old[y][d][i]
                     kept += 1
@@ -175,7 +188,8 @@ def main(plant, write):
     tiers = [t["height"] for t in data.get("tiers", [])]
     if data.get("layouts"):
         for key, old in list(data["layouts"].items()):
-            model = f"{plant}_{key}" if tiers else plant
+            variant = f"{plant}_{key}"
+            model = variant if tiers or (MODELS / f"{variant}.bbmodel").exists() else plant
             if not (MODELS / f"{model}.bbmodel").exists():
                 print(f"{plant} {key}: no model {model}.bbmodel")
                 continue

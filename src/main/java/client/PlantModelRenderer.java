@@ -41,7 +41,12 @@ public final class PlantModelRenderer {
 
     public static void draw(PlantModel model, Sink sink, PoseStack poseStack, int length, float spin, boolean working, int light) {
         PlantModel.Stretch stretch = model.stretch;
-        section(model, sink, poseStack, "head", 0, spin, working, light);
+        for (int unit = -model.wingUnits; unit <= model.wingUnits; unit++) {
+            poseStack.pushPose();
+            poseStack.translate(unit * model.unitSpacing, 0, 0);
+            section(model, sink, poseStack, "head", 0, spin, working, light);
+            poseStack.popPose();
+        }
         if (stretch.baseLength() == 0) return;
         int extra = Math.max(0, length - stretch.baseLength());
         section(model, sink, poseStack, "tail", extra, spin, working, light);

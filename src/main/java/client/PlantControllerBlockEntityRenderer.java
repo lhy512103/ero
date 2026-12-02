@@ -154,6 +154,6 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
 
     @Override
     public int getViewDistance() {
-        return 96;
+        return Math.max(96, net.minecraft.client.Minecraft.getInstance().options.getEffectiveRenderDistance() * 16);
     }
 }

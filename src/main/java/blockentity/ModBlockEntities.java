@@ -334,6 +334,8 @@ public class ModBlockEntities {
         BLOCK_ENTITIES.register("insulated_iv_cable", () ->
             new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_IV_CABLE.get())
         );
+    public static final Supplier<BlockEntityType<CableBlockEntity>> STATION_BUSBAR = BLOCK_ENTITIES.register("station_busbar",
+        () -> new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.STATION_BUSBAR.get()));
 
     // 裂变反应堆控制器 (Fission Controller)
     public static final Supplier<BlockEntityType<FissionControllerBlockEntity>> FISSION_CONTROLLER =
