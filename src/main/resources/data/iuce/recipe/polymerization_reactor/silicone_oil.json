@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "polymerization_reactor",
+  "time": 160,
+  "energy": 15360,
+  "fluids": [
+    {
+      "fluid": "iuce:siloxane",
+      "amount": 470
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:silicone_oil",
+      "amount": 440
+    }
+  ],
+  "card": {
+    "family": "silicone",
+    "options": {
+      "silicone_grade": 2
+    }
+  }
+}

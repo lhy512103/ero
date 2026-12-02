@@ -22,8 +22,9 @@ import recipe.InputStatus;
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
                          Map<String,Integer> fluids, Map<String,Integer> products, Map<String,Integer> tools,
                          long energy, int time, List<String> segments, int height, List<String> utilities,
-                         ProcessRecipe.CardRequirement card) {
+                         ProcessRecipe.CardRequirement card, int feeds) {
     public static final Set<String> ROUTED_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex");
+    public static final Set<String> CARD_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex", "twin_screw_extruder");
 
     public PlantBatch {
         utilities = utilities == null ? List.of() : List.copyOf(utilities);

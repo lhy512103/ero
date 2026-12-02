@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "polymerization_reactor",
+  "time": 180,
+  "energy": 17280,
+  "fluids": [
+    {
+      "fluid": "iuce:siloxane",
+      "amount": 470
+    }
+  ],
+  "fluid_results": [],
+  "results": [
+    {
+      "id": "iuce:silicone_gum",
+      "count": 6
+    }
+  ],
+  "card": {
+    "family": "silicone",
+    "options": {
+      "silicone_grade": 1
+    }
+  }
+}

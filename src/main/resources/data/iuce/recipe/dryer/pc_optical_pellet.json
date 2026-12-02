@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 320,
+  "energy": 7680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pc_general_pellet",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pc_optical_pellet",
+      "count": 8
+    }
+  ]
+}

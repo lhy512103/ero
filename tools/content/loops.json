@@ -183,6 +183,57 @@
         "recipe": "scrubber/process_effluent"
       },
       "recovery": 0.97
+    },
+    {
+      "name": "PC phenol circulation",
+      "recipes": [
+        "dpc_reactor/diphenyl_carbonate",
+        "pc_transesterifier/pc_oligomer",
+        "pc_finisher/pc_melt"
+      ],
+      "makeup": {
+        "fluid": "iuce:phenol",
+        "recipe": "phenol_unit/phenol"
+      },
+      "purge": {
+        "fluid": "iuce:methanol_purge_gas",
+        "recipe": "vent_stack/methanol_purge"
+      },
+      "recovery": 0.99
+    },
+    {
+      "name": "Carbonate methanol circulation",
+      "recipes": [
+        "dmc_column/dimethyl_carbonate",
+        "dpc_reactor/diphenyl_carbonate"
+      ],
+      "makeup": {
+        "fluid": "iuce:methanol",
+        "recipe": "methanol_reactor/methanol"
+      },
+      "purge": {
+        "fluid": "iuce:methanol_purge_gas",
+        "recipe": "vent_stack/methanol_purge"
+      },
+      "recovery": 0.98
+    },
+    {
+      "name": "Silicone HCl circulation",
+      "recipes": [
+        "methyl_chloride_reactor/methyl_chloride",
+        "direct_process_reactor/crude_silane",
+        "distillation_column/dimethyldichlorosilane",
+        "silane_hydrolyzer/siloxane"
+      ],
+      "makeup": {
+        "fluid": "iuce:hydrogen_chloride",
+        "recipe": "hcl_furnace/synthesis"
+      },
+      "purge": {
+        "fluid": "iuce:waste_water",
+        "recipe": "scrubber/process_effluent"
+      },
+      "recovery": 0.96
     }
   ]
 }

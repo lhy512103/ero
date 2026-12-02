@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "pmma_prepolymerizer",
+  "time": 140,
+  "energy": 71680,
+  "fluids": [
+    {
+      "fluid": "iuce:methyl_methacrylate",
+      "amount": 600
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pmma_prepolymer",
+      "amount": 550
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

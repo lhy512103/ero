@@ -25,7 +25,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
     public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED }
     public static final int ROLL_X = 145, ROLL_Y = 61;
     public static final int CLOCK_START_DOWN = 10, CLOCK_START_UP = 11, CLOCK_END_DOWN = 12, CLOCK_END_UP = 13, CLOCK_MELODY = 14;
 
@@ -185,6 +185,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             else if (plant.isWaitingForRoute()) current = Status.NO_ROUTE;
             else if (plant.changeoverTicks() > 0) current = Status.CHANGEOVER;
             else if (plant.isWaitingForUtilities()) current = Status.NO_UTILITY;
+            else if (plant.needsMainFeed()) current = Status.MAIN_FEED;
             else if (plant.isWorking()) current = plant.isBlocked() ? Status.BLOCKED : plant.isStarved() ? Status.LOW_POWER : Status.RUNNING;
             else current = plant.isMill() && plant.getMold().isEmpty() ? Status.NO_MOLD : Status.IDLE;
             changeover.set((plant.changeoverTicks() + 19) / 20);

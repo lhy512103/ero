@@ -1,0 +1,13 @@
+{
+  "type": "iuce:process",
+  "machine": "vent_stack",
+  "time": 20,
+  "energy": 0,
+  "fluids": [
+    {
+      "fluid": "iuce:methanol_purge_gas",
+      "amount": 10
+    }
+  ],
+  "fluid_results": []
+}

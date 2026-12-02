@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "graft_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:polybutadiene_latex",
+      "amount": 800
+    },
+    {
+      "fluid": "iuce:styrene",
+      "amount": 250
+    },
+    {
+      "fluid": "iuce:acrylonitrile",
+      "amount": 240
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:graft_latex",
+      "amount": 1200
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

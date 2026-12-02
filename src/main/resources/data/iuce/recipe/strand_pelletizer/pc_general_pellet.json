@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "strand_pelletizer",
+  "time": 120,
+  "energy": 2880,
+  "fluids": [
+    {
+      "fluid": "iuce:pc_melt",
+      "amount": 800
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:pc_general_pellet",
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "coagulation_tank",
+  "time": 100,
+  "energy": 2400,
+  "fluids": [
+    {
+      "fluid": "iuce:graft_latex",
+      "amount": 1200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 450
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:calcium_carbonate",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:graft_crumb",
+      "count": 12
+    }
+  ]
+}

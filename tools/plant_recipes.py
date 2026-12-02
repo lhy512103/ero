@@ -21,8 +21,8 @@ def compile_plants(root):
                 batches.append(dict(id=name, inputs=definition.get("inputs", {}), outputs=definition.get("outputs", {}),
                                     fluids=definition.get("fluids", {}), products=definition.get("products", {}),
                                     tools=definition.get("tools", {}), energy=definition["energy"],
-                                    time=definition["time"], segments=[], **{
-                                        key: definition[key] for key in ("height", "utilities") if key in definition
+                                    time=definition["time"], segments=definition.get("segments", []), **{
+                                        key: definition[key] for key in ("height", "utilities", "card", "feeds") if key in definition
                                     }))
                 continue
             items, fluids, tools = Counter(), Counter(), {}

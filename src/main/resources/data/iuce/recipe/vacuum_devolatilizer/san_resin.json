@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "vacuum_devolatilizer",
+  "time": 110,
+  "energy": 35200,
+  "fluids": [
+    {
+      "fluid": "iuce:san_prepolymer",
+      "amount": 900
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:styrene",
+      "amount": 50
+    },
+    {
+      "fluid": "iuce:acrylonitrile",
+      "amount": 40
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:san_resin",
+      "count": 12
+    }
+  ]
+}

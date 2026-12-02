@@ -1,5 +1,6 @@
 """Stage 4 process and assembly recipes."""
 from polymer_recipes import batch, item
+from stage4_engineering import recipes as engineering_recipes
 
 
 def assembly(name, *rows):
@@ -66,6 +67,7 @@ def recipes():
                 products=(("acetic_acid", 440),), utilities=("air", "cooling_water"))
     yield from monomers()
     yield from pet()
+    yield from engineering_recipes(assembly)
 
 
 def monomers():
@@ -88,7 +90,8 @@ def monomers():
         ("dmc_column", "dimethyl_carbonate", "distillation_column", None,
          (("ethylene_carbonate", 550), ("methanol", 500)), (("dimethyl_carbonate", 600), ("ethylene_glycol", 420)), (), ()),
         ("dpc_reactor", "diphenyl_carbonate", "polymerization_reactor", "reforming_catalyst",
-         (("dimethyl_carbonate", 600), ("phenol", 600)), (("diphenyl_carbonate", 660), ("methanol", 490)), (), ()),
+         (("dimethyl_carbonate", 600), ("phenol", 600)),
+         (("diphenyl_carbonate", 660), ("methanol", 490), ("methanol_purge_gas", 10)), (), ()),
         ("cumene_reactor", "cumene", "aromatics_unit", "reforming_catalyst",
          (("benzene", 400), ("propylene", 200)), (("cumene", 570),), (), ()),
         ("phenol_unit", "phenol", "polymerization_reactor", None,

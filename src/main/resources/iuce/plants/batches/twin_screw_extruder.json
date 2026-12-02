@@ -225,5 +225,76 @@
       "mixing",
       "die"
     ]
+  },
+  {
+    "id": "abs_general",
+    "inputs": {
+      "iuce:abs_graft_powder": 4,
+      "iuce:san_resin": 8
+    },
+    "outputs": {
+      "iuce:abs_general_pellet": 12
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 1
+      }
+    },
+    "feeds": 2
+  },
+  {
+    "id": "abs_high_impact",
+    "inputs": {
+      "iuce:abs_graft_powder": 6,
+      "iuce:san_resin": 6
+    },
+    "outputs": {
+      "iuce:abs_high_impact_pellet": 12
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 2
+      }
+    },
+    "feeds": 2
+  },
+  {
+    "id": "abs_plating",
+    "inputs": {
+      "iuce:abs_graft_powder": 5,
+      "iuce:san_resin": 8
+    },
+    "outputs": {
+      "iuce:abs_plating_pellet": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [
+      "filter"
+    ],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 3
+      }
+    },
+    "feeds": 2
   }
 ]

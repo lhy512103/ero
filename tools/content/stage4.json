@@ -293,6 +293,7 @@
       ],
       "fluids_out": [
         16000,
+        16000,
         16000
       ],
       "equipment_schematic": true
@@ -812,6 +813,189 @@
         16000
       ],
       "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "graft_reactor",
+      "name_en": "Graft Reactor",
+      "name_zh": "接枝釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "san_reactor",
+      "name_en": "SAN Reactor",
+      "name_zh": "SAN 本体聚合釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nylon_salt_tank",
+      "name_en": "Nylon Salt Tank",
+      "name_zh": "尼龙成盐罐",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 150,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nylon_polycondenser",
+      "name_en": "Nylon Polycondenser",
+      "name_zh": "尼龙缩聚釜",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pc_transesterifier",
+      "name_en": "Polycarbonate Transesterifier",
+      "name_zh": "聚碳酸酯酯交换釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pc_finisher",
+      "name_en": "Polycarbonate Finisher",
+      "name_zh": "聚碳酸酯终缩聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 180,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pmma_prepolymerizer",
+      "name_en": "PMMA Prepolymerizer",
+      "name_zh": "有机玻璃预聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pmma_casting_cell",
+      "name_en": "PMMA Casting Cell",
+      "name_zh": "有机玻璃浇铸槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 180,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "epoxy_reactor",
+      "name_en": "Epoxy Reactor",
+      "name_zh": "环氧缩合釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
       "equipment_schematic": true
     }
   ]

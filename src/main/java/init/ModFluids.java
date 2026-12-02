@@ -258,7 +258,16 @@ public class ModFluids {
         gas("ethylene_glycol_vapor", 0xFFC1DDEA),
         liquid("pet_melt", 0xFFB7C6E1),
         gas("aldehyde_nitrogen", 0xFFCED5BE),
-        gas("aldehyde_offgas", 0xFFBFBBA9));
+        gas("aldehyde_offgas", 0xFFBFBBA9),
+        liquid("polybutadiene_latex", 0xFFD8CBB8),
+        liquid("graft_latex", 0xFFD7D8C5),
+        liquid("san_prepolymer", 0xFFC6C6AF),
+        liquid("nylon_melt", 0xFFD3CEB1),
+        liquid("pc_oligomer", 0xFFCFCEE1),
+        liquid("pc_melt", 0xFFC8C9ED),
+        liquid("pmma_prepolymer", 0xFFC7DEEB),
+        liquid("silicone_oil", 0xFFE1ECE6),
+        liquid("liquid_epoxy", 0xFFD7BB96));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

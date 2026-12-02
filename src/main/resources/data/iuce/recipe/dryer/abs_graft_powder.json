@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 140,
+  "energy": 3360,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:drained_graft_crumb",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:abs_graft_powder",
+      "count": 8
+    }
+  ]
+}

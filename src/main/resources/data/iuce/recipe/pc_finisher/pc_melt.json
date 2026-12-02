@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "pc_finisher",
+  "time": 180,
+  "energy": 126720,
+  "fluids": [
+    {
+      "fluid": "iuce:pc_oligomer",
+      "amount": 900
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pc_melt",
+      "amount": 800
+    },
+    {
+      "fluid": "iuce:phenol",
+      "amount": 194
+    }
+  ],
+  "utilities": [
+    "vacuum"
+  ]
+}

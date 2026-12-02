@@ -184,6 +184,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INJECTION_ISLAND = registerBlockItem(ModBlocks.INJECTION_ISLAND);
     public static final DeferredItem<BlockItem> POLYESTER_COMPLEX = registerBlockItem(ModBlocks.POLYESTER_COMPLEX);
     public static final DeferredItem<BlockItem> SSP_TOWER = registerBlockItem(ModBlocks.SSP_TOWER);
+    public static final DeferredItem<BlockItem> PMMA_SHEET = registerBlockItem(ModBlocks.PMMA_SHEET);
     public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
     public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);
     public static final DeferredItem<BlockItem> ASTRONOMICAL_CLOCK_TOWER = registerBlockItem(ModBlocks.ASTRONOMICAL_CLOCK_TOWER);

@@ -85,7 +85,9 @@ for plant, batches in compile_plants(ROOT).items():
 
 TERMINAL = set(STATION.values()) | {
     "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "vacuum_segment", "filter_segment",
-    "polyester_complex", "ssp_tower", "bisphenol_a", "bottled_water", "pet_film_chip", "pet_industrial_chip",
+    "polyester_complex", "ssp_tower", "bottled_water", "pet_film_chip", "pet_industrial_chip",
+    "abs_general_pellet", "abs_high_impact_pellet", "abs_plating_pellet", "pa66_chip", "pc_optical_pellet",
+    "pmma_pellet", "pmma_sheet", "silicone_seal",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

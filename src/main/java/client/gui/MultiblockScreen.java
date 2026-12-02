@@ -81,7 +81,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int color;
         switch (status) {
             case RUNNING -> color = GREEN;
-            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT -> color = AMBER;
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED -> color = AMBER;
             case INCOMPLETE, BLOCKED -> color = RED;
             default -> color = DIM;
         }

@@ -358,6 +358,16 @@
     "iuce:stretch_blow_molder",
     "iuce:vacuum_pump",
     "iuce:polyester_complex",
-    "iuce:ssp_tower"
+    "iuce:ssp_tower",
+    "iuce:pmma_sheet",
+    "iuce:epoxy_reactor",
+    "iuce:graft_reactor",
+    "iuce:nylon_polycondenser",
+    "iuce:nylon_salt_tank",
+    "iuce:pc_finisher",
+    "iuce:pc_transesterifier",
+    "iuce:pmma_casting_cell",
+    "iuce:pmma_prepolymerizer",
+    "iuce:san_reactor"
   ]
 }

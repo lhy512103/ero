@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "nylon_polycondenser",
+  "time": 170,
+  "energy": 106080,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:nylon_melt",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 180
+    }
+  ],
+  "utilities": [
+    "vacuum"
+  ],
+  "items": [
+    {
+      "item": "iuce:nylon_salt",
+      "count": 12
+    }
+  ]
+}

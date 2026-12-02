@@ -5,6 +5,7 @@ import block.PlantControllerBlock;
 import blockentity.*;
 import multiblock.*;
 import machine.utility.Utility;
+import machine.process.ProcessCards;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -121,12 +122,18 @@ final class IntegratedPlantTests {
         for(var recipe:PlantBatch.all(id)){
             if(id.equals("twin_screw_extruder") && (recipe.id().equals("soft_pvc_pellet") || recipe.id().startsWith("color_") && !recipe.id().equals("color_masterbatch")))continue;
             int index=0;
+            var secondFeed = recipe.feeds() > 1
+                ? ((HatchBlockEntity)level.getBlockEntity(hatches.get(PlantStructure.Part.SECOND_FEED))).getInventory()
+                : input;
             for(var entry:recipe.inputs().entrySet()){
                 var stack=new ItemStack(entry.getKey().equals("#c:dyes")?Items.RED_DYE:item(entry.getKey()));
-                input.set(index++,ItemResource.of(stack),entry.getValue());
+                var feed = index == 0 ? input : secondFeed;
+                feed.set(index++,ItemResource.of(stack),entry.getValue());
             }
             index=0;
+            for (int slot = 0; slot < tools.size(); slot++) tools.set(slot, ItemResource.EMPTY, 0);
             for(String ref:recipe.tools().keySet())tools.set(index++,ItemResource.of(new ItemStack(item(ref))),1);
+            if (recipe.card() != null) tools.set(index, ItemResource.of(ProcessCards.write(recipe.card())), 1);
             index=0;
             for(var entry:recipe.fluids().entrySet())tankIn.get(index++).fill(BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey())),entry.getValue());
             if(!recipe.segments().isEmpty()){
@@ -139,7 +146,8 @@ final class IntegratedPlantTests {
                 }
                 machine.markStructureDirty();
             }
-            for(int i=0;i<recipe.time()+30;i++){energy.setEnergy(80000);machine.tick();}
+            int setup = recipe.card() != null ? 630 : 30;
+            for(int i=0;i<recipe.time()+setup;i++){energy.setEnergy(80000);machine.tick();}
             for(var entry:recipe.outputs().entrySet()){
                 int amount=0;
                 for(int i=0;i<output.size();i++)if(output.getResource(i).getItem()==item(entry.getKey()))amount+=output.getAmountAsInt(i);

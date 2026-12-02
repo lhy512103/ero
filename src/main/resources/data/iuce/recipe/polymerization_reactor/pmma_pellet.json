@@ -1,0 +1,31 @@
+{
+  "type": "iuce:process",
+  "machine": "polymerization_reactor",
+  "time": 180,
+  "energy": 17280,
+  "fluids": [
+    {
+      "fluid": "iuce:methyl_methacrylate",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 280
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pmma_pellet",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

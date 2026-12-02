@@ -85,8 +85,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     static List<PlantBatch> recipes(String name) {
         if (name.equals("waste_heat_power_plant"))
-            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null),
-                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null));
+            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null, 0),
+                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null, 0));
         return PlantBatch.all(name);
     }
 

@@ -168,6 +168,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean isStarved() { return starved || stageStatus.equals("message.iuce.plant.starved"); }
     public boolean isWaitingForUtilities() { return stageStatus.equals("message.iuce.plant.waiting_utilities"); }
     public boolean isWaitingForRoute() { return stageStatus.equals("message.iuce.plant.choose_route"); }
+    public boolean needsMainFeed() { return stageStatus.equals("message.iuce.plant.missing_main_feed"); }
     public int missingInput() { return formed && !shiftPaused ? missingInput : 0; }
     public int changeoverTicks() { return changeover; }
     public void markStructureDirty() { structureDirty = true; }
@@ -675,23 +676,39 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if(isPumpjack()) { pump(server);return; }
         String industrial = industrial();
         boolean routed = PlantBatch.ROUTED_PLANTS.contains(industrial);
-        if (!routed && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
-        missingInput = 0;
+        boolean acceptsCards = PlantBatch.CARD_PLANTS.contains(industrial);
+        if (!acceptsCards && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
         var recipes = PlantBatch.all(industrial);
         List<ItemStacksResourceHandler> maintenance = inventories(service);
-        PlantBatch route = null;
-        if (routed) {
-            route = route(maintenance, recipes);
-            if (!routeReady(server, route)) return;
-            if (batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        PlantBatch route = acceptsCards ? route(maintenance, recipes) : null;
+        if (!routed && route == null && !routeBatch.isEmpty()) {
+            routeBatch = "";
+            batchId = "";
+            batchPaid = 0;
+            progress = 0;
+            changeover = 0;
+            setChanged();
         }
+        if (routed || route != null) {
+            if (!routeReady(server, route)) {
+                missingInput = 0;
+                return;
+            }
+        }
+        if (acceptsCards && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        missingInput = 0;
         var ports=new PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),maintenance,tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
         PlantBatch selected=null;
         if(batchId.isEmpty()){
             stageStatus="";
             for(var recipe:recipes){
                 if (route != null && route != recipe) continue;
+                if (route == null && recipe.card() != null) continue;
                 if(recipe.height()!=0 && recipe.height()!=length)continue;
+                if (recipe.feeds() > inputHatches.size()) {
+                    stageStatus = "message.iuce.plant.missing_main_feed";
+                    continue;
+                }
                 if (!recipe.transfer(ports, 1, false)) {
                     if (missingInput == 0) missingInput = recipe.missingInput(ports, 1, route != null);
                     continue;
@@ -711,6 +728,11 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             }
         }else for(var recipe:recipes)if(recipe.id().equals(batchId)){selected=recipe;break;}
         if(selected==null){batchId="";UtilityNetwork.of(server).setDemand(worldPosition, Map.of());return;}
+        if (selected.feeds() > inputHatches.size()) {
+            stageStatus = "message.iuce.plant.missing_main_feed";
+            UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+            return;
+        }
         if(!screwSegments.containsAll(selected.segments()) || !selected.transfer(ports,operations,false)){
             missingInput = selected.missingInput(ports, operations, true);
             stageStatus = screwSegments.containsAll(selected.segments()) ? "message.iuce.plant.batch_stalled" : "message.iuce.plant.missing_segments";

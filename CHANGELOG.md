@@ -291,6 +291,8 @@
 282. Added: Twenty-four chemical machines make feedstocks for PET, ABS, nylon, polycarbonate, acrylic, silicone and epoxy.
 283. Added: The PET processing line, Polyester Complex and solid-state polymerization tower produce graded chips, bottles and bottled water.
 284. Improved: Process machines and multiblock controllers name missing feedstocks, and the PET reactor explains when chips need crystallization.
+285. Added: Engineering plastic lines make ABS, PA66, polycarbonate, acrylic, silicone and epoxy.
+286. Added: A second feed hatch and design cards let the twin-screw extruder make three ABS grades.
 
 ### 中文
 
@@ -579,3 +581,5 @@
 282. 新增：二十四台化工设备可制备 PET、ABS、尼龙、聚碳酸酯、有机玻璃、有机硅和环氧的原料。
 283. 新增：PET 产线、聚酯联合装置和固相增粘塔可生产各牌号切片、PET 瓶与瓶装水。
 284. 优化：工艺机器和多方块控制器会标出缺少的原料，PET 增粘反应器会提示先对切片结晶。
+285. 新增：工程塑料产线可生产 ABS、PA66、聚碳酸酯、有机玻璃、有机硅和环氧。
+286. 新增：双螺杆挤出机可通过第二个主喂料仓和工艺卡生产三种 ABS 牌号。

@@ -1,0 +1,32 @@
+{
+  "type": "iuce:process",
+  "machine": "epoxy_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:epichlorohydrin",
+      "amount": 550
+    },
+    {
+      "fluid": "iuce:caustic_solution",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:liquid_epoxy",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:raw_brine",
+      "amount": 230
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:bisphenol_a",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "dewatering_extruder",
+  "time": 100,
+  "energy": 22400,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 380
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:graft_crumb",
+      "count": 12
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:drained_graft_crumb",
+      "count": 10
+    }
+  ]
+}

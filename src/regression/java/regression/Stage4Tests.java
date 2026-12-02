@@ -22,6 +22,7 @@ final class Stage4Tests {
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("p3_pet_bottle_finish", Stage4Tests::petBottleFinish);
         tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
+        tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
@@ -104,5 +105,41 @@ final class Stage4Tests {
             test.assertTrue(amount == 1000, "A powered adjacent vacuum pump must let the finisher complete");
             test.succeed();
         });
+    }
+
+    private static void absBlend(GameTestHelper test) {
+        var pos = new BlockPos(5, 100, 5);
+        var controllerState = ModBlocks.TWIN_SCREW_EXTRUDER.get().defaultBlockState()
+            .setValue(block.PlantControllerBlock.LEGACY, false)
+            .setValue(block.PlantControllerBlock.LENGTH, 13);
+        test.setBlock(pos, controllerState);
+        var plant = test.getBlockEntity(pos, blockentity.PlantControllerBlockEntity.class);
+        var direction = controllerState.getValue(block.PlantControllerBlock.FACING);
+        var cells = multiblock.PlantStructure.cells(plant.getBlockPos(), direction, controllerState);
+        plant.assembleCreative();
+        test.assertTrue(plant.isFormed(), "The extruder must form with both main feeds");
+        var level = test.getLevel();
+        var first = (blockentity.HatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.INPUT));
+        var second = (blockentity.HatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.SECOND_FEED));
+        var service = (blockentity.HatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.MAINTENANCE));
+        var output = (blockentity.HatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.OUTPUT));
+        var power = (blockentity.EnergyHatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.HV));
+        var card = machine.process.ProcessCards.write(new recipe.ProcessRecipe.CardRequirement("abs_blend", Map.of("abs_grade", 1)));
+        service.getInventory().set(0, ItemResource.of(card), 1);
+        first.getInventory().set(0, ItemResource.of(ModItems.ABS_GRAFT_POWDER.get()), 4);
+        for (int tick = 0; tick < 20; tick++) plant.tick();
+        test.assertTrue(plant.missingInput() == InputStatus.item(ModItems.SAN_RESIN.get()),
+            "A stopped second feed must name SAN resin: " + plant.describe().getString() + " (" + plant.missingInput() + ")");
+        second.getInventory().set(0, ItemResource.of(ModItems.SAN_RESIN.get()), 8);
+        power.storage().setEnergy(power.storage().getMaxEnergyStored());
+        for (int tick = 0; tick < 160; tick++) plant.tick();
+        var inventory = output.getInventory();
+        test.assertTrue(inventory.getResource(0).is(ModItems.ABS_GENERAL_PELLET.get())
+            && inventory.getAmountAsInt(0) == 12, "Both feeds and the ABS card must produce a balanced batch");
+        test.succeed();
+    }
+
+    private static BlockPos part(java.util.List<multiblock.PlantStructure.Cell> cells, multiblock.PlantStructure.Part part) {
+        return cells.stream().filter(cell -> cell.part() == part).findFirst().orElseThrow().pos();
     }
 }
