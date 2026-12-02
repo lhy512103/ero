@@ -3,7 +3,7 @@ title: 机器升级
 category: automation
 order: 10
 icon: iuce:overclocker_upgrade
-items: iuce:overclocker_upgrade, iuce:overclocker_upgrade1, iuce:overclocker_upgrade2, iuce:ejector_upgrade, iuce:pulling_upgrade, iuce:fluid_ejector_upgrade, iuce:fluid_pulling_upgrade, iuce:coolant_cell, iuce:empty_cell, iuce:coolant_bucket
+items: iuce:overclocker_upgrade, iuce:overclocker_upgrade1, iuce:overclocker_upgrade2, iuce:ejector_upgrade, iuce:pulling_upgrade, iuce:fluid_ejector_upgrade, iuce:fluid_pulling_upgrade, iuce:coolant_cell, iuce:empty_cell, iuce:coolant_bucket, iuce:energy_storage_upgrade
 ---
 
 大多数机器界面右侧有 4 个升级槽，每格放 1 个升级。手持升级**右键机器**可以直接装上，也可以在界面里放进升级槽。

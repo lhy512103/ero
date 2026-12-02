@@ -3,7 +3,7 @@ title: 板材与双层板
 category: materials
 order: 40
 icon: iuce:iron_plate
-items: iuce:tin_plate, iuce:iron_plate, iuce:zinc_plate, iuce:aluminium_plate, iuce:cobalt_plate, iuce:lead_plate, iuce:nickel_plate, iuce:silver_plate, iuce:gold_plate, iuce:copper_plate, iuce:dense_tin_plate, iuce:dense_iron_plate, iuce:dense_gold_plate, iuce:dense_copper_plate, iuce:dense_bronze_plate, iuce:dense_steel_plate, iuce:dense_lead_plate, iuce:dense_lapis_plate, iuce:dense_obsidian_plate, iuce:aluminium_stick, iuce:cobalt_stick, iuce:nickel_stick, iuce:silver_stick, iuce:zinc_stick
+items: iuce:tin_plate, iuce:iron_plate, iuce:zinc_plate, iuce:aluminium_plate, iuce:cobalt_plate, iuce:lead_plate, iuce:nickel_plate, iuce:silver_plate, iuce:gold_plate, iuce:copper_plate, iuce:dense_tin_plate, iuce:dense_iron_plate, iuce:dense_gold_plate, iuce:dense_copper_plate, iuce:dense_bronze_plate, iuce:dense_steel_plate, iuce:dense_lead_plate, iuce:dense_lapis_plate, iuce:dense_obsidian_plate, iuce:aluminium_stick, iuce:cobalt_stick, iuce:nickel_stick, iuce:silver_stick, iuce:zinc_stick, iuce:nickel_ingot
 ---
 
 ## 板

@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "calender",
+  "time": 100,
+  "energy": 25600,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:soft_pvc_dry_blend",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pvc_soft_film",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:film_die"
+  }
+}

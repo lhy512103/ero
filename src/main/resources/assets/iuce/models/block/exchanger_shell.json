@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/exchanger_shell",
+    "end": "iuce:block/structure/exchanger_head",
+    "particle": "iuce:block/structure/exchanger_shell"
+  }
+}

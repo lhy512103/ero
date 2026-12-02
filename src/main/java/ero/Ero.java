@@ -35,6 +35,9 @@ public class Ero {
 
         // 注册能量能力
         modEventBus.addListener(EUCapabilityRegistry::registerAll);
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            modEventBus.addListener(compat.ae2.Ae2Connection::registerCapabilities);
+        }
 
 
         // 初始化性能监控系统
@@ -51,6 +54,7 @@ public class Ero {
 
         // 首次进入世界时赠送一本指南
         NeoForge.EVENT_BUS.addListener(Ero::onPlayerLogin);
+        NeoForge.EVENT_BUS.addListener(item.WorkwearItem::protectHead);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, block.MulchedFarmland::harvested);
     }
 

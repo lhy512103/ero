@@ -1,0 +1,13 @@
+{
+  "id": "asphalt_mixer",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 2,
+  "items_out": 1,
+  "fluids_in": [
+    8000
+  ],
+  "fluids_out": [],
+  "catalyst_slot": false,
+  "base_time": 100
+}

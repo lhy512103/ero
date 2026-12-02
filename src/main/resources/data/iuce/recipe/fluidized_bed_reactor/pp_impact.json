@@ -1,0 +1,45 @@
+{
+  "type": "iuce:process",
+  "machine": "fluidized_bed_reactor",
+  "time": 150,
+  "energy": 72000,
+  "fluids": [
+    {
+      "fluid": "iuce:pp_combined_bed_feed",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 10
+    },
+    {
+      "fluid": "iuce:polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:warm_polymer_cycle_gas",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_impact_raw_powder",
+      "count": 10
+    }
+  ],
+  "card": {
+    "family": "pp_combined",
+    "options": {
+      "pp_grade": 3
+    }
+  },
+  "catalyst": {
+    "item": "iuce:polyolefin_catalyst"
+  }
+}

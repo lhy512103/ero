@@ -3,6 +3,7 @@ title: 煤化工
 category: plastic
 order: 4
 icon: iuce:coke
+items: iuce:carbide_lump, iuce:coke
 ---
 
 煤化工为聚氯乙烯路线提供焦炭、电石和多种化工原料，也给溶剂、增塑剂和碳素电极供料。

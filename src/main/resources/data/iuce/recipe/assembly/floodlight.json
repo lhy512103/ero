@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "minecraft:redstone_lamp",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:floodlight",
+    "count": 2
+  }
+}

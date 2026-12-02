@@ -1,0 +1,16 @@
+{
+  "type": "iuce:process",
+  "machine": "air_rectifier",
+  "time": 100,
+  "energy": 9600,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "air"
+  ]
+}

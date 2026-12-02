@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "iuce:block/tank_wall"
+    },
+    "formed=true": {
+      "model": "iuce:block/plant_empty"
+    }
+  }
+}

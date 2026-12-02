@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "centrifuge",
+  "time": 100,
+  "energy": 9600,
+  "fluids": [
+    {
+      "fluid": "iuce:eps_suspension",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:eps_wet_beads",
+      "count": 8
+    }
+  ]
+}

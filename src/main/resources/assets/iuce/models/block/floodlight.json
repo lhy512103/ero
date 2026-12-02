@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/floodlight_on",
+    "particle": "iuce:block/structure/floodlight_on"
+  }
+}

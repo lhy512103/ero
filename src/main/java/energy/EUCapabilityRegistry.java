@@ -14,6 +14,7 @@ public final class EUCapabilityRegistry {
         // 发电机
         register(event, ModBlockEntities.GENERATOR.get());
         register(event, ModBlockEntities.GEOTHERMAL_GENERATOR.get());
+        register(event, ModBlockEntities.GAS_POWER_PLANT.get());
         register(event, ModBlockEntities.SOLAR_GENERATOR.get());
         register(event, ModBlockEntities.ADVANCED_SOLAR_GENERATOR.get());
         register(event, ModBlockEntities.HYBRID_SOLAR_GENERATOR.get());
@@ -34,6 +35,7 @@ public final class EUCapabilityRegistry {
 
         // 储能箱
         register(event, ModBlockEntities.TRANSFORMER.get());
+        register(event, ModBlockEntities.EV_TRANSFORMER.get());
         register(event, ModBlockEntities.BATBOX.get());
         register(event, ModBlockEntities.CESU.get());
         register(event, ModBlockEntities.MFE.get());
@@ -55,6 +57,7 @@ public final class EUCapabilityRegistry {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.CHUTE.get(), (chute, direction) -> chute.getInventory());
         // 工厂中枢：只进不出
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.FACTORY_HUB.get(), (hub, direction) -> hub.getIntake());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.ORDER_BOARD.get(), (board, direction) -> board.automation());
         // 料仓与储罐
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SILO.get(), (silo, direction) -> silo.getInventory());
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.FLUID_TANK.get(), (tank, direction) -> tank.getTank());
@@ -62,7 +65,8 @@ public final class EUCapabilityRegistry {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.ITEM_HATCH.get(), (hatch, direction) -> hatch.external());
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.PLANT_TANK.get(), (hatch, side) -> hatch.getFluidHandler());
         // 大机器控制器的材料仓：任意面都可以放入和取出结构方块
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PLANT_CONTROLLER.get(), (controller, side) -> controller.materials());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PLANT_CONTROLLER.get(), (controller, side) -> controller.externalItems());
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.PLANT_CONTROLLER.get(), (controller, side) -> controller.externalFluids());
         register(event, ModBlockEntities.ENERGY_HATCH.get());
         // 电动修理台、电灯、能量转换器
         register(event, ModBlockEntities.REPAIR_BENCH.get());

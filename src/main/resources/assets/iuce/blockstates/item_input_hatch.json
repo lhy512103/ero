@@ -1,7 +1,19 @@
 {
   "variants": {
-    "formed=false": {
+    "facing=north,formed=false": {
       "model": "iuce:block/item_input_hatch"
+    },
+    "facing=east,formed=false": {
+      "model": "iuce:block/item_input_hatch",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "iuce:block/item_input_hatch",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "iuce:block/item_input_hatch",
+      "y": 270
     },
     "formed=true": {
       "model": "iuce:block/plant_empty"

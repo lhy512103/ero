@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_primary_compressor",
+  "time": 60,
+  "energy": 23040,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:compressed_ethylene",
+      "amount": 1000
+    }
+  ]
+}

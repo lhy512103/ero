@@ -30,7 +30,9 @@ public class CrateMenu extends AbstractContainerMenu {
         // Crate 3x9 slots
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-                this.addSlot(new Slot(container, col + row * COLS, 8 + col * 18, 18 + row * 18));
+                this.addSlot(new Slot(container, col + row * COLS, 8 + col * 18, 18 + row * 18) {
+                    @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(getContainerSlot(), stack); }
+                });
             }
         }
         // Player inventory 3x9

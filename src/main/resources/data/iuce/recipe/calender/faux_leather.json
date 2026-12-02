@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "calender",
+  "time": 120,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:soft_pvc_dry_blend",
+      "count": 4
+    },
+    {
+      "item": "minecraft:white_wool",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:faux_leather",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:sheet_die"
+  }
+}

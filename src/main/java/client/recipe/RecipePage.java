@@ -17,9 +17,8 @@ import java.util.Map;
 
 /**
  * Shared machine artwork for the guide and JEI: the page is the machine screen's light panel, just large
- * enough for the parts it shows. Slots are tinted and outlined by what they hold (green for what a
- * run takes, orange for what it gives, blue for what stays in the machine), and the energy and time
- * of a run are told by the tooltips of the energy gauge and the progress window.
+ * enough for the parts it shows. Slots are drawn as on the screens, and the energy and time of a run
+ * are told by the tooltips of the energy gauge and the progress window.
  * <p>
  * The parts are laid out in panel coordinates, as on the screens; {@link Bounds} collects them and
  * gives the {@link Frame}: the offset of the page in the panel and its size.
@@ -35,18 +34,8 @@ public final class RecipePage {
      */
     public static final int MIN_WIDTH = 96;
 
-    public enum Role {
-        INPUT(0xFF3F9F4F, 0xFF7F9A83),
-        OUTPUT(0xFFD5862B, 0xFFA3917B),
-        STATION(0xFF3AA3C6, 0xFF7D98A4);
-
-        final int ring, face;
-
-        Role(int ring, int face) {
-            this.ring = ring;
-            this.face = face;
-        }
-    }
+    /** What a marked slot holds; the pages keep it for their tooltips and layout. */
+    public enum Role { INPUT, OUTPUT, STATION }
 
     /** A slot to draw at item position x, y (page coordinates). */
     public record Mark(int x, int y, Role role) {}
@@ -67,10 +56,10 @@ public final class RecipePage {
             return this;
         }
 
-        /** A slot at item position x, y, with its frame and outline. */
+        /** A slot at item position x, y, with its frame. */
         public Bounds slot(int x, int y) { return add(x - 2, y - 2, 20, 20); }
 
-        /** A tank gauge, with its bevel and outline. */
+        /** A tank gauge, with its bevel. */
         public Bounds tank(int x, int y, int w, int h) { return add(x - 2, y - 2, w + 4, h + 4); }
 
         /** An energy gauge, with its bevel. */
@@ -128,29 +117,14 @@ public final class RecipePage {
         MachineScreen.panel(g, 0, 0, w, h);
     }
 
-    /**
-     * Slot frames tinted and outlined by role. The outlines are drawn first, so slots side by side
-     * share one outline around the group.
-     */
+    /** The machine screen's slot frames at the marked item positions. */
     public static void slots(GuiGraphicsExtractor g, List<Mark> marks) {
-        for (Mark m : marks) ring(g, m.x() - 2, m.y() - 2, 20, 20, m.role().ring);
-        for (Mark m : marks) {
-            MachineScreen.slotFrame(g, m.x() - 1, m.y() - 1);
-            g.fill(m.x(), m.y(), m.x() + 16, m.y() + 16, m.role().face);
-        }
+        for (Mark m : marks) MachineScreen.slotFrame(g, m.x() - 1, m.y() - 1);
     }
 
-    /** An empty tank gauge outlined as an input or an output. */
+    /** An empty tank gauge, as on the machine screens. */
     public static void tank(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean input) {
-        ring(g, x - 2, y - 2, w + 4, h + 4, (input ? Role.INPUT : Role.OUTPUT).ring);
         MachineScreen.tankFrame(g, x, y, w, h, input);
-    }
-
-    private static void ring(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
-        g.fill(x, y, x + w, y + 1, color);
-        g.fill(x, y + h - 1, x + w, y + h, color);
-        g.fill(x, y + 1, x + 1, y + h - 1, color);
-        g.fill(x + w - 1, y + 1, x + w, y + h - 1, color);
     }
 
     public static boolean over(double mouseX, double mouseY, int x, int y, int w, int h) {

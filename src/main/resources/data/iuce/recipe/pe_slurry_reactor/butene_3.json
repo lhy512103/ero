@@ -1,0 +1,43 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_slurry_reactor",
+  "time": 160,
+  "energy": 64000,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 950
+    },
+    {
+      "fluid": "iuce:hexane",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 30
+    },
+    {
+      "fluid": "iuce:butene",
+      "amount": 50
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hdpe_injection_slurry",
+      "amount": 2000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "card": {
+    "family": "pe_slurry",
+    "options": {
+      "comonomer": 2,
+      "molecular_weight": 3
+    }
+  },
+  "catalyst": {
+    "item": "iuce:polyolefin_catalyst"
+  }
+}

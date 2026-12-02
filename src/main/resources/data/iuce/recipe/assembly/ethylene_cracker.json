@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:cracking_furnace",
+    "iuce:cracked_gas_compressor",
+    "iuce:demethanizer",
+    "iuce:insulated_ev_cable"
+  ],
+  "result": {
+    "id": "iuce:ethylene_cracker",
+    "count": 1
+  }
+}

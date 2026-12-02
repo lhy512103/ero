@@ -14,6 +14,18 @@ A separate quick-play client loaded a copy of the July 18 world archive from `ru
 
 `python tools/stage2_timing.py` audits 56 small-machine and controller construction recipes. Under its supplied raw-material, bulk-metal and utility assumptions, serial intermediate production takes at most 145.20 seconds (vulcanizer). This figure excludes construction of the multiblock shell, machine placement, tool setup, world travel and mining.
 
+## Stage 3 acceptance
+
+- The final build and scripted client smoke passed. The factory suite passed 174 required GameTests with AE2, and the suite without AE2 passed 172. Content and balance checks reported zero errors and warnings.
+- `n4_hexane_balance` ticks each machine 48,000 times and completes 80 charges. Each charge recovers 980 mB of hexane and loses 20 mB. A total of 2,580 mB of fresh hexane includes the 980 mB still circulating at the end.
+- `n6_vcm_chloride_loop` ticks each machine 48,000 times and completes 48 paired passes. It uses 24,500 mB of fresh chlorine and recirculates 24,000 mB of HCl without external HCl feed. It consumes 96,000 mB of purified EDC, carries 1,000 mB of EDC into the next pass, and produces 45,600 mB of VCM and 19,200 mB of steam.
+- `ethylene_cracker_game_day` runs the 65-block cracker for 24,000 machine ticks and checks all nine yields. Representative charges of those products reach actual processing or power generation: C4 extraction, aromatics and styrene, polypropylene, lye neutralization, gas generation and steam recovery.
+- `-PregressionTests -PfactoryBenchmark` ran 120 powered coke ovens and 16 formed multiblocks across 15 layouts. Two batteries and a waste heat plant were active. The final server run's last 100 ticks averaged 2.771 ms, with a 4.150 ms P95. Spark's Windows Java sampler saved `run-regression/config/spark/profile-2026-11-29_18.32.25.sparkprofile`.
+- `-PregressionTests -PsparkBenchmark` independently measured 0.076 ms per game tick for active transfers across 2,000 pipes and 300 logistics ports and saved `run-regression/config/spark/profile-2026-11-29_18.08.28.sparkprofile`. The transfer timer excludes topology construction and other game work. The two captures used `backgroundProfiler: false` in the local Spark config.
+- The save fixture was generated from Stage 2 commit `46a9051`. On a separate copy, a real dedicated server preserved the coke oven, twin-screw controller, factory hub, and three inventory stacks. The saved oven ran the coking recipe with its original input and power. A newly placed oven also completed it using hopper input. All 187 player blockstate files and 590 Stage 2 recipe files retain their paths. The old polyethylene pellet and strand grade are covered by registry and component migration tests.
+- `n10_me_stock` tests a real ME controller, drive, crafting CPU and pattern provider. It requests just the shortage after withdrawing existing stock, reloads the requesting block entity during the job, and verifies the same job finishes without another request.
+- Scripted client captures inspected the formed and unformed tall structures from several heights and pitches, the silo and four-vessel tank displays with stock, the factory panels and the connected ME coupler. Clock validation covers shift scheduling, power and redstone. Audible chime playback was outside the capture.
+
 ## Commands
 
 ```powershell
@@ -104,6 +116,7 @@ CropRegistry.register(seedItem, new ItemStack(cropItem, 2), 200, 2);
 
 - 机器和储电箱只接受**不高于**自身电压等级的电源；更高等级的电源必须经变压器降压，否则不传输（不会爆炸）。
 - 变压器只接受高于其输出等级的输入，空手右键在 LV / MV / HV / EV 间切换输出；每 tick 吞吐为输出电压的 4 倍，1:1 无损耗。
+- EV 变压器（`EvTransformerBlockEntity`，继承 `TransformerBlockEntity`）只在 HV / EV 间切换输出，每 tick 吞吐为输出电压的 16 倍；其余规则（电击、运行状态、只给同等级储电充电）与普通变压器相同。
 - 变压器只给**同等级**储电箱充电，因此「储电箱 → 变压器 → 储电箱」不会形成循环。
 - 传输顺序见 `EnergyTransferManager.PASSES`：发电机 → 机器 / 变压器 / 储电箱，储电箱 → 机器 / 变压器，变压器 → 机器 / 储电箱。
 - 变压器内有电时每 40 tick 电击一次周围 10 格内处于水中或淋雨的生物（创造模式玩家除外）：伤害 = 电压等级序号（LV 1 … EV 4，取输入侧与输出侧较高者），定身时间 = 20 + 10 × 序号 tick。伤害类型为 `iuce:electric`。

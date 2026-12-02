@@ -1,0 +1,39 @@
+{
+  "type": "iuce:process",
+  "machine": "emulsion_reactor",
+  "time": 120,
+  "energy": 38400,
+  "fluids": [
+    {
+      "fluid": "iuce:butadiene",
+      "amount": 750
+    },
+    {
+      "fluid": "iuce:styrene",
+      "amount": 250
+    },
+    {
+      "fluid": "iuce:deionized_water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:sbr_prepolymer",
+      "amount": 1500
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:dispersant",
+      "count": 1
+    },
+    {
+      "item": "iuce:initiator",
+      "count": 1
+    }
+  ]
+}

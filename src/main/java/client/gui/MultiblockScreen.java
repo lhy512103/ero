@@ -5,8 +5,10 @@ import client.StructureProjection;
 import multiblock.MultiblockMenu;
 import multiblock.MultiblockMenu.Kind;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
@@ -64,38 +66,53 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE, CLOCK -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
     }
 
-    private void controller(GuiGraphicsExtractor g) {
+    /** The plant's run window in its picture (console_screens.js paints the sheets for it). */
+    private static final Window PLANT_WINDOW = new Window(28, 44, 129, 28, machine.process.ProgressStyle.Mode.RIGHT, 8, false);
+    private static final int PICTURE_H = 66;
+
+    private void controller(GuiGraphicsExtractor g, String picture) {
         var status = menu.status();
-        int lamp, color;
+        int color;
         switch (status) {
-            case RUNNING -> { lamp = LAMP_GREEN; color = GREEN; }
-            case CHECKING, NO_MOLD, LOW_POWER -> { lamp = LAMP_AMBER; color = AMBER; }
-            case INCOMPLETE, BLOCKED -> { lamp = LAMP_RED; color = RED; }
-            default -> { lamp = LAMP_CYAN; color = CYAN; }
+            case RUNNING -> color = GREEN;
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT -> color = AMBER;
+            case INCOMPLETE, BLOCKED -> color = RED;
+            default -> color = DIM;
         }
-        boolean mill = menu.kind() == Kind.MILL;
-        display(g, 8, 20, 120, 64);
-        int percent = Math.clamp(menu.progress() * 100L / PlantControllerBlockEntity.DURATION, 0, 100);
-        line(g, 0, Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT)), color);
-        line(g, 1, Component.translatable("gui.iuce.multiblock.progress", percent), TEXT);
-        int row = 2;
-        if (menu.parallel() > 1) line(g, row++, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
-        line(g, row++, Component.translatable("gui.iuce.multiblock.stored", compact(menu.energy()), compact(menu.capacity())), DIM);
-        if (mill) line(g, row, Component.translatable("gui.iuce.multiblock.length", menu.length()), DIM);
-        energy(g, 133, 22, 12, 60, menu.energy(), menu.capacity());
-        lamp(g, 154, 46, 12, lamp);
-        inset(g, leftPos + 9, topPos + 90, 158, 6, SCREEN);
-        int filled = 158 * percent / 100;
-        if (filled > 0) g.fill(leftPos + 9, topPos + 90, leftPos + 9 + filled, topPos + 96, lamp == LAMP_GREEN ? LAMP_GREEN : LAMP_AMBER);
+        boolean running = status == MultiblockMenu.Status.RUNNING;
+        int percent = menu.progress();
+        g.blit(RenderPipelines.GUI_TEXTURED, texture(picture), leftPos, topPos + TOP, 0, 0, imageWidth, PICTURE_H, imageWidth, PICTURE_H);
+        run(g, picture + "_progress", PLANT_WINDOW, percent, 100, running, status == MultiblockMenu.Status.BLOCKED);
+        hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
+            List.of(Component.translatable("gui.iuce.multiblock.progress", percent)));
+        energy(g, 8, 26, 7, 52, menu.energy(), menu.capacity());
+        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT),
+            menu.changeoverSeconds());
+        int x = leftPos + 8, y = topPos + 85, w = imageWidth - 16;
+        inset(g, x, y, w, 10, SCREEN);
+        g.text(font, font.plainSubstrByWidth(state.getString(), w - 50), x + 2, y + 1, color, false);
+        List<String> right = new ArrayList<>();
+        if (menu.parallel() > 1) right.add("x" + menu.parallel());
+        if (menu.kind() == Kind.MILL) right.add(Integer.toString(menu.length()));
+        right.add(percent + "%");
+        String tail = String.join("  ", right);
+        g.text(font, tail, x + w - 2 - font.width(tail), y + 1, TEXT, false);
+        List<Component> lines = new ArrayList<>();
+        lines.add(state);
+        lines.add(Component.translatable("gui.iuce.multiblock.progress", percent));
+        if (menu.parallel() > 1) lines.add(Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()));
+        if (menu.kind() == Kind.MILL) lines.add(Component.translatable("gui.iuce.multiblock.length", menu.length()));
+        hit(8, 85, w, 10, lines);
     }
 
     // ---- side tabs
+
 
     private static final String[] TAB_NAMES = {"machine", "status", "materials", "build"};
     private static final int STATUS_TAB = 3;
@@ -121,7 +138,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         historyTicks = 0;
         var status = menu.status();
         history[historyAt] = (byte) (status == MultiblockMenu.Status.RUNNING ? 1
-            : status == MultiblockMenu.Status.BLOCKED || status == MultiblockMenu.Status.LOW_POWER ? 2 : 0);
+            : status == MultiblockMenu.Status.BLOCKED || status == MultiblockMenu.Status.LOW_POWER || status == MultiblockMenu.Status.NO_UTILITY ? 2 : 0);
         historyAt = (historyAt + 1) % history.length;
     }
 
@@ -147,13 +164,14 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         } else {
             raised(g, x, y, TAB_W, TAB_H, TAB_OFF, TAB_OFF_LIGHT, TAB_OFF_SHADE);
         }
-        ItemStack icon = new ItemStack(switch (tabPage(index)) {
-            case MACHINE -> menu.kind() == Kind.MILL ? Items.PISTON : Items.BLAST_FURNACE;
-            case STATUS_TAB -> Items.CLOCK;
-            case MATERIALS -> Items.CHEST;
-            default -> Items.IRON_PICKAXE;
-        });
-        g.item(icon, x + 4, y + 3);
+        String icon = switch (tabPage(index)) {
+            case MACHINE -> "process";
+            case STATUS_TAB -> "info";
+            case MATERIALS -> "store";
+            default -> "build";
+        };
+        g.blit(RenderPipelines.GUI_TEXTURED, net.minecraft.resources.Identifier.fromNamespaceAndPath("iuce", "textures/gui/process/icon_" + icon + ".png"),
+            x + 4, y + 3, 0, 0, 16, 16, 16, 16, active ? -1 : 0xFFC8C8C8);
     }
 
     private void side(GuiGraphicsExtractor g, int mouseX, int mouseY) {
@@ -165,13 +183,125 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             if (page == tab) tab(g, i, true);
         }
         PlantControllerBlockEntity plant = controller();
-        if (tab == MACHINE) { controller(g); return; }
+        if (tab == MACHINE) {
+            String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
+            if (menu.kind() == Kind.CLOCK) clock(g, mouseX, mouseY);
+            else if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
+            else controller(g, id != null ? id : menu.kind() == Kind.MILL ? "mill_controller" : "plant_controller");
+            return;
+        }
         if (plant == null) return;
         switch (tab) {
             case STATUS_TAB -> status(g, plant);
             case MATERIALS -> materials(g, plant);
             default -> build(g, plant, mouseX, mouseY);
         }
+    }
+
+    private void clock(GuiGraphicsExtractor g, int mx, int my) {
+        int x = leftPos, y = topPos, minute = menu.clockMinute(), hour = minute / 60;
+        boolean powered = menu.status() == MultiblockMenu.Status.RUNNING;
+        boolean active = multiblock.ClockTowerSchedule.onShift(menu.shiftStart(), menu.shiftEnd(), hour);
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("astronomical_clock_tower"), x, y + TOP, 0, 0, imageWidth, 78, imageWidth, 78);
+        clockHand(g, x + 34, y + 50, minute / 720.0, 10, AMBER);
+        clockHand(g, x + 34, y + 50, minute / 60.0, 15, CYAN);
+        g.fill(x + 33, y + 49, x + 36, y + 52, TEXT);
+        centered(g, clockTime(minute), 11, 47, 72, TEXT);
+        var label = Component.translatable(powered ? (active ? "gui.iuce.clock.on_shift" : "gui.iuce.clock.off_shift")
+            : "gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(g, label, 65, 26, powered && active ? GREEN : AMBER);
+        hit(65, 24, 94, 11, List.of(Component.translatable("gui.iuce.clock.power", menu.energy(), menu.capacity())));
+
+        clockSetting(g, 43, menu.shiftStart(), "start", MultiblockMenu.CLOCK_START_DOWN, mx, my);
+        clockSetting(g, 63, menu.shiftEnd(), "end", MultiblockMenu.CLOCK_END_DOWN, mx, my);
+        slotFrame(g, x + MultiblockMenu.ROLL_X, y + MultiblockMenu.ROLL_Y);
+        var roll = menu.getSlot(0).getItem();
+        boolean hasRoll = !roll.isEmpty();
+        var melody = Component.translatable("gui.iuce.clock.melody." + multiblock.ClockTowerSchedule.melody(roll));
+        button(g, x + 142, y + 42, 22, Component.literal("♫"), hasRoll, mx, my, () -> send(MultiblockMenu.CLOCK_MELODY));
+        hit(142, 42, 22, 16, List.of(melody, Component.translatable("gui.iuce.clock.melody_hint")));
+        hit(144, 60, 18, 18, List.of(Component.translatable("item.iuce.music_roll"), melody));
+
+        for (int h = 0; h < 24; h++) {
+            int col = x + 16 + h * 6;
+            boolean scheduled = multiblock.ClockTowerSchedule.onShift(menu.shiftStart(), menu.shiftEnd(), h);
+            g.fill(col, y + 86, col + 5, y + 90, scheduled ? LAMP_CYAN : 0xFF31454B);
+        }
+        int cursor = x + 16 + minute / 10;
+        g.fill(cursor, y + 85, cursor + 1, y + 91, powered ? AMBER : TEXT);
+        hit(16, 85, 144, 7, List.of(Component.translatable("gui.iuce.clock.range", multiblock.ClockTowerSchedule.RADIUS)));
+    }
+
+    private void clockSetting(GuiGraphicsExtractor g, int row, int hour, String name, int button, int mx, int my) {
+        button(g, leftPos + 62, topPos + row, 13, Component.literal("−"), false, mx, my, () -> send(button));
+        centered(g, clockTime(hour * 60), 75, 29, row + 4, TEXT);
+        button(g, leftPos + 104, topPos + row, 13, Component.literal("+"), false, mx, my, () -> send(button + 1));
+        text(g, Component.translatable("gui.iuce.clock." + name), 119, row + 4, DIM);
+    }
+
+    private static Component clockTime(int minute) {
+        return Component.literal(String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60));
+    }
+
+    private static void clockHand(GuiGraphicsExtractor g, int x, int y, double turns, int length, int color) {
+        double angle = turns * 2 * Math.PI;
+        double dx = Math.sin(angle), dy = -Math.cos(angle);
+        for (int i = 1; i <= length; i++) {
+            int a = x + (int) Math.round(dx * i), b = y + (int) Math.round(dy * i);
+            g.fill(a, b, a + 1, b + 1, color);
+        }
+    }
+
+    private static final int[] TANK_X = {6, 49, 92, 135};
+
+    private void storage(GuiGraphicsExtractor g, String id) {
+        g.blit(RenderPipelines.GUI_TEXTURED, texture(id), leftPos, topPos + TOP, 0, 0, imageWidth, PICTURE_H, imageWidth, PICTURE_H);
+        var status = menu.status();
+        var label = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT));
+        if (id.equals("silo_tower")) {
+            var item = BuiltInRegistries.ITEM.byId(menu.storageResource(0));
+            var stack = new ItemStack(item);
+            long amount = menu.storageAmount(0), capacity = menu.storageCapacity(0);
+            var name = amount == 0 ? Component.translatable("message.iuce.silo.empty") : stack.getHoverName();
+            level(g, 31, 27, 23, 37, amount, capacity, LAMP_AMBER);
+            text(g, label, 78, 26, status == MultiblockMenu.Status.IDLE ? GREEN : AMBER);
+            if (!stack.isEmpty() && amount > 0) g.item(stack, leftPos + 78, topPos + 38);
+            clippedText(g, name, 98, 42, 66, TEXT);
+            text(g, Component.literal(compact(amount) + " / " + compact(capacity)), 78, 60, DIM);
+            List<Component> tip = List.of(name, Component.translatable("gui.iuce.bulk_storage.items", amount, capacity));
+            hit(31, 27, 23, 37, tip);
+            hit(74, 22, 94, 53, tip);
+        } else {
+            for (int i = 0; i < logistics.BulkStorage.TANK_COUNT && i < TANK_X.length; i++) {
+                int cx = TANK_X[i] + 17;
+                var fluid = BuiltInRegistries.FLUID.byId(menu.storageResource(i));
+                long amount = menu.storageAmount(i), capacity = menu.storageCapacity(i);
+                var name = amount == 0 ? Component.translatable("message.iuce.tank.empty") : fluid.getFluidType().getDescription();
+                int color = amount > 0 && fluid != net.minecraft.world.level.material.Fluids.EMPTY ? ProcessMachineScreen.fluidColor(fluid)
+                    : i < 2 ? LAMP_AMBER : LAMP_CYAN;
+                level(g, cx - 6, 33, 13, 31, amount, capacity, color);
+                centered(g, Component.literal(compact(amount)), TANK_X[i], 35, 85, TEXT);
+                hit(TANK_X[i], 20, 35, 75, List.of(
+                    Component.translatable(i < 2 ? "gui.iuce.bulk_storage.gas" : "gui.iuce.bulk_storage.liquid", i % 2 + 1),
+                    name, Component.translatable("gui.iuce.bulk_storage.fluid", amount, capacity)));
+            }
+        }
+    }
+
+    /** Fills a level window of the picture from the bottom, with the tank's marks over it. */
+    private void level(GuiGraphicsExtractor g, int x, int y, int w, int h, long amount, long capacity, int color) {
+        int filled = capacity <= 0 ? 0 : (int) Math.clamp(amount * h / capacity, amount > 0 ? 1 : 0, h);
+        if (filled > 0) {
+            g.fill(leftPos + x, topPos + y + h - filled, leftPos + x + w, topPos + y + h, color);
+            g.fill(leftPos + x, topPos + y + h - filled, leftPos + x + w, topPos + y + h - filled + 1, lighter(color));
+        }
+        for (int mark = 1; mark < 4; mark++) g.fill(leftPos + x, topPos + y + h * mark / 4, leftPos + x + 3, topPos + y + h * mark / 4 + 1, SCREEN_EDGE);
+    }
+
+    private void clippedText(GuiGraphicsExtractor g, Component value, int x, int y, int width, int color) {
+        String name = value.getString();
+        if (font.width(name) > width) name = font.plainSubstrByWidth(name, width - font.width("…")) + "…";
+        text(g, Component.literal(name), x, y, color);
     }
 
     /** Placement bar, a minute of run history as a line, and the stored energy as a pie. */
@@ -282,7 +412,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int tx = bx + 18, tw = bw - 36;
         inset(g, tx, y + 6, tw, 4, SCREEN);
         int steps = Math.max(1, (max - min) / plant.lengthStep());
-        for (int s = 0; s <= steps; s++) g.fill(tx + tw * s / steps, y + 3, tx + tw * s / steps + 1, y + 13, 0xFF707070);
+        for (int s = 0; s <= steps; s++) if (plant.buildable(min + s * plant.lengthStep())) g.fill(tx + tw * s / steps, y + 3, tx + tw * s / steps + 1, y + 13, 0xFF707070);
         int knob = tx + (max > min ? tw * (len - min) / (max - min) : 0);
         raised(g, knob - 3, y + 1, 7, 14, 0xFFE0E0E0, LIGHT, SHADE);
         hit(tx - leftPos, y - topPos, tw, 16, List.of(Component.translatable("gui.iuce.multiblock.length_range", min, max)));
@@ -378,7 +508,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         text(g, text, x + (width - font.width(text)) / 2, y, color);
     }
 
-    private static String compact(int value) {
-        return value >= 10_000 ? String.format(Locale.ROOT, "%.1fk", value / 1000.0) : Integer.toString(value);
+    private static String compact(long value) {
+        if (value >= 1_000_000) return String.format(Locale.ROOT, "%.1fM", value / 1_000_000.0);
+        return value >= 10_000 ? String.format(Locale.ROOT, "%.1fk", value / 1000.0) : Long.toString(value);
     }
 }

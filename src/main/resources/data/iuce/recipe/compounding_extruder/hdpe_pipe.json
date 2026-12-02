@@ -1,0 +1,23 @@
+{
+  "type": "iuce:process",
+  "machine": "compounding_extruder",
+  "time": 100,
+  "energy": 6400,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:hdpe_pipe_powder",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:strand",
+      "count": 8,
+      "components": {
+        "iuce:strand_product": "iuce:hdpe_pipe_pellet"
+      }
+    }
+  ]
+}

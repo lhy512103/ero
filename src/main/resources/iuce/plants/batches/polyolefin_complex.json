@@ -1,0 +1,540 @@
+[
+  {
+    "id": "ldpe_film",
+    "inputs": {
+      "iuce:initiator": 4
+    },
+    "outputs": {
+      "iuce:pe_wax": 4,
+      "iuce:ldpe_film_pellet": 32
+    },
+    "fluids": {
+      "iuce:ethylene": 3000
+    },
+    "products": {},
+    "tools": {},
+    "energy": 977600,
+    "time": 2320,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_tubular",
+      "options": {
+        "ldpe_grade": 1
+      }
+    }
+  },
+  {
+    "id": "ldpe_cable",
+    "inputs": {
+      "iuce:pe_cable_initiator": 4
+    },
+    "outputs": {
+      "iuce:pe_wax": 4,
+      "iuce:ldpe_cable_pellet": 32
+    },
+    "fluids": {
+      "iuce:ethylene": 3000
+    },
+    "products": {},
+    "tools": {},
+    "energy": 977600,
+    "time": 2320,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_tubular",
+      "options": {
+        "ldpe_grade": 2
+      }
+    }
+  },
+  {
+    "id": "slurry_homopolymer_1",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_pipe_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 1000,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 10
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 1,
+        "molecular_weight": 1
+      }
+    }
+  },
+  {
+    "id": "slurry_homopolymer_2",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_blow_molding_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 1000,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 20
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 1,
+        "molecular_weight": 2
+      }
+    }
+  },
+  {
+    "id": "slurry_homopolymer_3",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_injection_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 1000,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 30
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 56240,
+    "time": 790,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 1,
+        "molecular_weight": 3
+      }
+    }
+  },
+  {
+    "id": "slurry_butene_1",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_pipe_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 10,
+      "iuce:butene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 2,
+        "molecular_weight": 1
+      }
+    }
+  },
+  {
+    "id": "slurry_butene_2",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_blow_molding_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 20,
+      "iuce:butene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 2,
+        "molecular_weight": 2
+      }
+    }
+  },
+  {
+    "id": "slurry_butene_3",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_injection_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 30,
+      "iuce:butene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 56240,
+    "time": 790,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 2,
+        "molecular_weight": 3
+      }
+    }
+  },
+  {
+    "id": "slurry_hexene_1",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_film_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 10,
+      "iuce:hexene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 3,
+        "molecular_weight": 1
+      }
+    }
+  },
+  {
+    "id": "slurry_hexene_2",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_film_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 20,
+      "iuce:hexene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 55600,
+    "time": 710,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 3,
+        "molecular_weight": 2
+      }
+    }
+  },
+  {
+    "id": "slurry_hexene_3",
+    "inputs": {},
+    "outputs": {
+      "iuce:pe_wax": 1,
+      "iuce:hdpe_injection_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 950,
+      "iuce:hexane": 20,
+      "iuce:hydrogen": 30,
+      "iuce:hexene": 50
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 56240,
+    "time": 790,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_slurry",
+      "options": {
+        "comonomer": 3,
+        "molecular_weight": 3
+      }
+    }
+  },
+  {
+    "id": "gas_hdpe_film",
+    "inputs": {},
+    "outputs": {
+      "iuce:hdpe_film_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 960,
+      "iuce:butene": 40,
+      "iuce:hydrogen": 10,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 49040,
+    "time": 475,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_gas",
+      "options": {
+        "comonomer": 2
+      }
+    }
+  },
+  {
+    "id": "gas_lldpe_film",
+    "inputs": {},
+    "outputs": {
+      "iuce:lldpe_film_pellet": 8
+    },
+    "fluids": {
+      "iuce:ethylene": 900,
+      "iuce:hexene": 100,
+      "iuce:hydrogen": 10,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 49040,
+    "time": 475,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pe_gas",
+      "options": {
+        "comonomer": 3
+      }
+    }
+  },
+  {
+    "id": "bulk_pp_homopolymer",
+    "inputs": {},
+    "outputs": {
+      "iuce:pp_homopolymer_pellet": 8
+    },
+    "fluids": {
+      "iuce:propylene": 1000,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 50320,
+    "time": 505,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pp_bulk",
+      "options": {
+        "pp_grade": 1
+      }
+    }
+  },
+  {
+    "id": "gas_pp_homopolymer",
+    "inputs": {},
+    "outputs": {
+      "iuce:pp_homopolymer_pellet": 8
+    },
+    "fluids": {
+      "iuce:propylene": 1000,
+      "iuce:hydrogen": 10,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 46400,
+    "time": 460,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pp_gas",
+      "options": {
+        "pp_grade": 1
+      }
+    }
+  },
+  {
+    "id": "bulk_pp_random",
+    "inputs": {},
+    "outputs": {
+      "iuce:pp_random_pellet": 8
+    },
+    "fluids": {
+      "iuce:propylene": 950,
+      "iuce:ethylene": 50,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 50320,
+    "time": 505,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pp_bulk",
+      "options": {
+        "pp_grade": 2
+      }
+    }
+  },
+  {
+    "id": "gas_pp_random",
+    "inputs": {},
+    "outputs": {
+      "iuce:pp_random_pellet": 8
+    },
+    "fluids": {
+      "iuce:propylene": 950,
+      "iuce:ethylene": 50,
+      "iuce:hydrogen": 10,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 46400,
+    "time": 460,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pp_gas",
+      "options": {
+        "pp_grade": 2
+      }
+    }
+  },
+  {
+    "id": "combined_pp_impact",
+    "inputs": {},
+    "outputs": {
+      "iuce:pp_impact_pellet": 8
+    },
+    "fluids": {
+      "iuce:propylene": 1000,
+      "iuce:ethylene": 100,
+      "iuce:hydrogen": 10,
+      "iuce:nitrogen": 100
+    },
+    "products": {},
+    "tools": {
+      "iuce:polyolefin_catalyst": 0
+    },
+    "energy": 97840,
+    "time": 755,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ],
+    "card": {
+      "family": "pp_combined",
+      "options": {
+        "pp_grade": 3
+      }
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "minecraft:iron_block",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:tie_bar",
+    "count": 4
+  }
+}

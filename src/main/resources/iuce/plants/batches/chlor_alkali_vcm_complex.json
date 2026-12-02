@@ -1,0 +1,67 @@
+[
+  {
+    "id": "carbide",
+    "inputs": {},
+    "outputs": {
+      "iuce:heavy_residue": 9
+    },
+    "fluids": {
+      "iuce:brine": 10000,
+      "iuce:acetylene": 9000
+    },
+    "products": {
+      "iuce:caustic_solution": 3000,
+      "iuce:spent_lye": 2000,
+      "iuce:vinyl_chloride": 8550
+    },
+    "tools": {
+      "iuce:mercury_free_catalyst": 20
+    },
+    "energy": 367680,
+    "time": 12040,
+    "segments": [],
+    "utilities": [
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "vcm_route",
+      "options": {
+        "vcm_feed": 1
+      }
+    }
+  },
+  {
+    "id": "ethylene",
+    "inputs": {},
+    "outputs": {
+      "iuce:heavy_residue": 1
+    },
+    "fluids": {
+      "iuce:brine": 1000,
+      "iuce:ethylene": 1000,
+      "iuce:process_water": 300
+    },
+    "products": {
+      "iuce:hydrogen": 500,
+      "iuce:caustic_solution": 500,
+      "iuce:high_pressure_steam": 400,
+      "iuce:vinyl_chloride": 950
+    },
+    "tools": {},
+    "energy": 185920,
+    "time": 1210,
+    "segments": [],
+    "utilities": [
+      "air",
+      "steam",
+      "cooling_water"
+    ],
+    "card": {
+      "family": "vcm_route",
+      "options": {
+        "vcm_feed": 2
+      }
+    }
+  }
+]

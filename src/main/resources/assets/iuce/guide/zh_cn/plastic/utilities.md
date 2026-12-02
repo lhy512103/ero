@@ -3,6 +3,7 @@ title: 公用工程
 category: plastic
 order: 10
 icon: iuce:boiler
+items: iuce:boiler, iuce:cooling_tower
 ---
 
 很多塑料装置除了电，还需要蒸汽、冷却水或压缩空气。这些叫公用工程，缺了任一种，设备会停机并在界面上提示短缺。

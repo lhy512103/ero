@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "vacuum_devolatilizer",
+  "time": 75,
+  "energy": 19200,
+  "fluids": [
+    {
+      "fluid": "iuce:sbr_latex",
+      "amount": 1500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:degassed_sbr_latex",
+      "amount": 1400
+    },
+    {
+      "fluid": "iuce:butadiene",
+      "amount": 100
+    }
+  ]
+}

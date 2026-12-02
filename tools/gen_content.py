@@ -138,14 +138,14 @@ def loot_table(machine):
     }
 
 
-def generate(machine):
+def generate(machine, target):
     name = machine["id"]
-    write(MAIN + "assets/iuce/blockstates/%s.json" % name, blockstate(machine))
-    write(MAIN + "assets/iuce/models/block/process/%s.json" % name, block_model(machine, False))
-    write(MAIN + "assets/iuce/models/block/process/%s_active.json" % name, block_model(machine, True))
-    write(MAIN + "assets/iuce/items/%s.json" % name,
+    write(target + "assets/iuce/blockstates/%s.json" % name, blockstate(machine))
+    write(target + "assets/iuce/models/block/process/%s.json" % name, block_model(machine, False))
+    write(target + "assets/iuce/models/block/process/%s_active.json" % name, block_model(machine, True))
+    write(target + "assets/iuce/items/%s.json" % name,
           {"model": {"type": "minecraft:model", "model": "iuce:block/process/" + name}}, compact=True)
-    write(MAIN + "data/iuce/loot_table/blocks/%s.json" % name, loot_table(machine))
+    write(target + "data/iuce/loot_table/blocks/%s.json" % name, loot_table(machine))
 
 
 # ------------------------------------------------------------------ main
@@ -168,12 +168,11 @@ for output, target in (("main", MAIN), ("regression", REGRESSION)):
         continue
     for machine in machines:
         write(target + "iuce/machines/%s.json" % machine["id"], definition(machine))
+        generate(machine, target)
     write(target + "iuce/machines/_index%s.json" % ("" if output == "main" else "_regression"),
           {"machines": [machine["id"] for machine in machines]})
 
 every = sorted(by_output["main"] + by_output["regression"], key=lambda machine: machine["id"])
-for machine in every:
-    generate(machine)
 
 # mineable/pickaxe: main only gets main machines (a missing regression-only id like test_press
 # would cause Minecraft to reject the entire minecraft:mineable/pickaxe tag in-game).
@@ -206,6 +205,26 @@ for code, field in (("zh_cn", "name_zh"), ("en_us", "name_en")):
             changed = True
     if changed:
         write(lang_path, lang)
+
+from cracker_recipes import recipes as cracker_recipes
+for name, recipe in cracker_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
+from polymer_recipes import recipes as polymer_recipes
+for name, recipe in polymer_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
+from vcm_recipes import recipes as vcm_recipes
+for name, recipe in vcm_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
+from forming_recipes import recipes as forming_recipes
+for name, recipe in forming_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
+from packing_recipes import recipes as packing_recipes
+for name, recipe in packing_recipes(ROOT):
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
 
 from plant_recipes import compile_plants
 for plant, batches in compile_plants(ROOT).items():

@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:builder",
+    "iuce:reinforced_rubber_belt",
+    "iuce:advanced_circuit",
+    "iuce:machine_housing",
+    "iuce:insulated_hv_cable"
+  ],
+  "result": {
+    "id": "iuce:builder_ii",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "edc_quench_boiler",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 0,
+  "items_out": 0,
+  "fluids_in": [
+    8000,
+    8000
+  ],
+  "fluids_out": [
+    8000,
+    8000,
+    8000
+  ],
+  "base_time": 60
+}

@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:injection_molder",
+    "iuce:extrusion_blow_molder",
+    "iuce:steel_grating",
+    "iuce:insulated_hv_cable"
+  ],
+  "result": {
+    "id": "iuce:injection_island",
+    "count": 1
+  }
+}

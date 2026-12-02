@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "vulcanizer",
+  "time": 170,
+  "energy": 19040,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam"
+  ],
+  "items": [
+    {
+      "item": "iuce:uncured_rubber_sheet",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:rubber_tire",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:tire_mold"
+  }
+}

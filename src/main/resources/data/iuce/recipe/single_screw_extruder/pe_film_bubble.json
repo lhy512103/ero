@@ -5,7 +5,7 @@
   "energy": 6400,
   "items": [
     {
-      "item": "iuce:bio_pe_pellet",
+      "item": "#iuce:grade/pe_film",
       "count": 4
     }
   ],

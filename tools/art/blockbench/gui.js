@@ -241,6 +241,25 @@
             g.rect(6, 1, 9, 3, STEEL[3]); g.rect(6, 3, 9, 3, STEEL[1]); g.px(6, 1, STEEL[4]);
             return g;
         },
+        // the multiblock controllers' store and build tabs
+        store: () => {
+            const g = new G(16, 16), WOOD = [176, 132, 82];
+            g.rect(2, 4, 13, 13, WOOD);
+            for (const y of [7, 10]) g.rect(3, y, 12, y, dark(WOOD, 0.3));
+            g.rect(2, 4, 13, 4, light(WOOD, 0.3)); g.rect(2, 13, 13, 13, dark(WOOD, 0.35));
+            g.rect(2, 4, 2, 13, light(WOOD, 0.2)); g.rect(13, 4, 13, 13, dark(WOOD, 0.3));
+            for (const [x, y] of [[3, 5], [12, 5], [3, 12], [12, 12]]) g.px(x, y, STEEL[3]);
+            outline(g, [70, 46, 22]);
+            return g;
+        },
+        build: () => {
+            const g = new G(16, 16);
+            for (let k = 0; k < 9; k++) { g.px(4 + k, 13 - k, [150, 106, 62]); g.px(5 + k, 13 - k, [112, 76, 42]); }
+            g.rect(8, 2, 14, 5, STEEL[3]); g.rect(8, 2, 14, 2, STEEL[4]); g.rect(8, 5, 14, 5, STEEL[1]);
+            g.rect(7, 3, 7, 4, STEEL[2]);
+            outline(g, FRAME[0]);
+            return g;
+        },
         energy: () => {
             const g = new G(16, 16);
             pattern(g, LIGHTNING, 2, 1, (x, y) => mix([255, 236, 120], [214, 150, 30], y / 13));
@@ -1045,12 +1064,28 @@
         { id: 'crystallizer', out: 1, fIn: 1, fOut: 1, top: [236, 244, 250], bottom: [186, 212, 232] },
         { id: 'vent_stack', out: 0, fIn: 1, fOut: 0, top: [222, 222, 222], bottom: [170, 170, 170] },
     ];
+    const CRACKER_COLUMNS = [
+        ['caustic_drying_tower', 2, 2, [210, 232, 184], [101, 158, 126]],
+        ['demethanizer', 1, 3, [230, 248, 250], [91, 154, 196]],
+        ['deethanizer', 1, 2, [226, 237, 188], [145, 168, 104]],
+        ['depropanizer', 1, 2, [248, 231, 167], [182, 148, 75]],
+        ['debutanizer', 1, 2, [241, 209, 155], [158, 99, 57]],
+        ['butadiene_extractor', 1, 2, [225, 202, 227], [124, 95, 165]],
+        ['aromatics_unit', 2, 3, [255, 227, 181], [171, 109, 82]],
+    ].map(([id, fIn, fOut, top, bottom]) => ({id, fIn, fOut, top, bottom, out: 0, petro: true}));
+
     function columnBack(s) {
         const c = panelCanvas(), { R, P, body } = c, { h, v } = pipes(R);
         if (s.fIn) drums(c, 17, 17 + 15 * s.fIn);
         const inner = 149 - 15 * (s.fOut - 1);
         if (s.fOut) drums(c, inner, 164);
         body(66, 18, 93, 72);
+        if (s.petro) {
+            body(64, 18, 95, 21, s.bottom, s.top, METAL_D);
+            body(64, 69, 95, 72, s.bottom, s.top, METAL_D);
+            P(68, 27, s.top); P(68, 31, s.bottom);
+            R(91, 46, 91, 57, s.bottom); P(91, 45, s.top);
+        }
         cutaway(c, 70, 22, 89, 68, [26, 28, 32]);
         for (let k = 0; k < 5; k++) {
             const ty = 28 + k * 8, xa = k % 2 ? 74 : 70, xb = k % 2 ? 89 : 85;
@@ -1064,9 +1099,17 @@
             for (let x = 103; x <= 125; x += 3) R(x, 19, x, 25, [120, 160, 200]);
             R(129, 17, 158, 17, PIPE_L); R(129, 18, 158, 18, METAL_D); R(157, 19, 158, 19, METAL_D);
             h(94, 97, 64);
-            body(98, 57, 124, 70);
-            for (let x = 101; x <= 121; x += 4) { R(x, 60, x, 67, COPPER[2]); R(x + 1, 60, x + 1, 67, COPPER[0]); }
-            if (s.fOut > 1) h(125, inner - 1, 64);
+            const reboilerEnd = s.petro && s.fOut === 3 ? 113 : 124;
+            body(98, 57, reboilerEnd, 70);
+            for (let x = 101; x < reboilerEnd - 1; x += 4) { R(x, 60, x, 67, COPPER[2]); R(x + 1, 60, x + 1, 67, COPPER[0]); }
+            if (s.fOut > 1) h(reboilerEnd + 1, inner - 1, 64);
+            if (s.petro && s.fOut === 3) {
+                h(95, 114, 31); v(114, 31, 50);
+                h(115, 118, 50); P(114, 34, s.top);
+            }
+            if (s.petro && s.fIn === 2) {
+                h(48, 65, 57); P(63, 57, s.bottom);
+            }
         } else {
             // a plain stack: the gas leaves at the top
             for (let y = 14; y <= 17; y++) { P(76, y, VD); P(83, y, VD); }
@@ -1238,9 +1281,157 @@
         return g;
     }
 
+    const CRACKING_TUBE = [49, 42, 35, 28, 21, 14, 7, 0];
+    function crackingCoil(g, colour) {
+        for (let i = 0; i < CRACKING_TUBE.length; i++) {
+            const x = CRACKING_TUBE[i] + 1;
+            for (let y = 2; y <= 17; y++) g.px(x, y, colour(x, y));
+            if (i == 0) continue;
+            const y = i % 2 ? 17 : 2;
+            for (let k = 1; k < 7; k++) g.px(x + k, y, colour(x + k, y));
+        }
+    }
+
+    function crackingBack() {
+        const c = panelCanvas(), { g, R, P, body } = c, { h, v } = pipes(R);
+        drums(c, 17, 47); drums(c, 147, 163);
+        h(46, 63, 38); h(46, 65, 67); h(118, 146, 42);
+        v(91, 16, 30);
+        body(60, 29, 121, 70, [118, 124, 131], [201, 205, 210], [61, 68, 78]);
+        body(64, 22, 117, 31);
+        for (let x = 68; x < 115; x += 6) R(x, 25, x + 3, 27, METAL_D);
+        body(62, 70, 70, 74); body(111, 70, 119, 74);
+
+        const chamber = new G(52, 28);
+        for (let y = 0; y < 28; y++) {
+            for (let x = 0; x < 52; x++) {
+                const seam = y % 5 === 0 || (x + Math.floor(y / 5) * 4) % 8 === 0;
+                chamber.px(x, y, seam ? [53, 37, 38] : [84 - y, 56 - Math.floor(y / 2), 48]);
+            }
+        }
+        crackingCoil(chamber, (_, y) => y % 2 ? [166, 155, 146] : [138, 129, 123]);
+        for (let x = 3; x < 50; x += 8) chamber.rect(x, 24, x + 3, 26, COPPER[1]);
+        cutaway(c, 65, 37, 116, 64, chamber);
+        for (const [x, y] of [[62, 32], [119, 32], [62, 68], [119, 68]]) P(x, y, METAL_L);
+        R(20, 22, 29, 22, [193, 155, 86]); R(35, 22, 44, 22, COPPER[2]); R(150, 22, 159, 22, [134, 161, 179]);
+        return g;
+    }
+
+    function crackingHeat() {
+        const g = new G(52, 28);
+        crackingCoil(g, (x, y) => mix(HOT[1], HOT[3], (x + 17 - y) / 67));
+        return g;
+    }
+
+    function crackingFlames(frame) {
+        const g = new G(52, 28);
+        for (let x = 4; x <= 46; x += 8) {
+            const height = 3 + (frame + x * 3) % 4;
+            for (let row = 0; row < height; row++) {
+                g.px(x + (row > 2 ? (frame % 2 ? 1 : -1) : 0), 24 - row, HOT[row > 1 ? 1 : 3]);
+                if (row < 2) g.px(x - 1, 24 - row, HOT[1]);
+            }
+        }
+        return g;
+    }
+
+    function paintCrackingFurnace() {
+        const root = 'gui/process/schematic/cracking_furnace';
+        return [
+            save(crackingBack(), root + '.png'),
+            save(sheet([crackingHeat(), ...rowsOf(6, crackingFlames)]), root + '_progress.png'),
+        ].join(', ');
+    }
+
+    const CRACKER_EQUIPMENT = [
+        ['quench_boiler', 2, 2, 'spray', [121, 179, 199]],
+        ['cracked_gas_compressor', 1, 1, 'rotors', [205, 174, 112]],
+        ['cracker_cold_box', 1, 1, 'plates', [121, 193, 222]],
+        ['styrene_unit', 2, 1, 'beds', [208, 139, 101]],
+    ];
+    function crackerEquipmentBack(fIn, fOut, color, kind) {
+        const c = panelCanvas(), {g, R, P, body} = c, {h, v} = pipes(R);
+        const right = 149 - 15 * (fOut - 1);
+        drums(c, 17, 17 + 15 * fIn); drums(c, right, 164);
+        h(18 + 15 * fIn, 57, 39); h(119, right - 1, 42);
+        if (fIn === 2) h(48, 59, 59);
+        if (fOut === 2) { h(115, 154, 73); v(155, 68, 73); }
+        body(56, 21, 120, 69, [112, 122, 131]);
+        body(63, 18, 112, 24, dark(color, 0.35), color, METAL_D);
+        body(60, 68, 66, 73); body(110, 68, 116, 73);
+        cutaway(c, 62, 28, 113, 62, breakerChamber(kind, color, 0, false));
+        for (const x of [59, 117]) for (const y of [25, 65]) P(x, y, METAL_L);
+        R(72, 65, 103, 65, METAL_D);
+        R(80, 65, 95, 65, dark(color, 0.2));
+        return g;
+    }
+
+    function breakerChamber(kind, color, frame, running) {
+        const g = new G(52, 35);
+        if (!running) g.rect(0, 0, 51, 34, [33, 43, 51]);
+        if (kind === 'rotors') {
+            if (!running) g.rect(0, 14, 51, 20, METAL_D);
+            roller(g, 13, 17, 11, frame * Math.PI / 6);
+            roller(g, 39, 17, 11, -frame * Math.PI / 6);
+            if (running) g.px(26, 16, color);
+        } else if (kind === 'plates') {
+            for (let x = 4; x < 47; x += 6) {
+                if (!running) {
+                    g.rect(x, 4, x + 3, 30, dark(color, 0.55));
+                    g.rect(x, 4, x, 30, dark(color, 0.25));
+                } else {
+                    const y = 5 + (frame * 5 + x * 2) % 24;
+                    g.rect(x, y, x + 2, y + 1, light(color, 0.55));
+                }
+            }
+        } else if (kind === 'spray') {
+            if (!running) {
+                g.rect(3, 4, 48, 7, METAL_D);
+                g.rect(3, 28, 48, 30, dark(color, 0.45));
+            }
+            for (let x = 6; x < 49; x += 7) {
+                if (!running) g.rect(x - 1, 7, x + 1, 9, METAL_L);
+                else for (let y = 10; y < 28; y++) {
+                    if ((x + y + frame * 2) % 6 < 2) g.px(x + y % 3 - 1, y, light(color, 0.30));
+                }
+            }
+        } else {
+            for (const x of [6, 32]) {
+                if (!running) {
+                    g.bevel(x, 4, x + 13, 30, METAL_L, METAL_D);
+                    for (let y = 10; y < 30; y += 4) g.rect(x + 2, y, x + 11, y + 1, dark(color, 0.45));
+                } else {
+                    const y = 7 + (frame * 4 + x) % 23;
+                    g.rect(x + 3, y, x + 10, y + 1, color);
+                }
+            }
+            if (!running) g.rect(20, 16, 31, 18, METAL_D);
+        }
+        return g;
+    }
+
+    function paintCrackerSeparation() {
+        const root = 'gui/process/schematic/';
+        const columns = CRACKER_COLUMNS.flatMap(s => [
+            save(columnBack(s), root + s.id + '.png'),
+            save(sheet([columnFill(s), ...rowsOf(4, distBubble)]), root + s.id + '_progress.png'),
+        ]);
+        const equipment = CRACKER_EQUIPMENT.flatMap(([id, fIn, fOut, kind, color]) => {
+            const meter = new G(52, 35);
+            meter.rect(1, 32, 50, 33, color);
+            return [
+                save(crackerEquipmentBack(fIn, fOut, color, kind), root + id + '.png'),
+                save(sheet([meter, ...rowsOf(6, f => breakerChamber(kind, color, f, true))]), root + id + '_progress.png'),
+            ];
+        });
+        return [...columns, ...equipment].join(', ');
+    }
+
     function paintSchematics() {
         const S = 'gui/process/schematic/';
         return [
+            paintCrackingFurnace(),
+            paintCrackerSeparation(),
             save(extruderBack(), S + 'single_screw_extruder.png'),
             save(sheet([extruderMelt(), ...rowsOf(6, extruderScrew)]), S + 'single_screw_extruder_progress.png'),
             save(coolingBack(), S + 'cooling_tank.png'),
@@ -1294,7 +1485,7 @@
     }
 
     window.IUCEGui = {
-        G, PARTS, PROGRESS, paintAll, paintSchematics,
+        G, save, PARTS, PROGRESS, paintAll, paintSchematics, paintCrackingFurnace, paintCrackerSeparation,
         // for machine_screens.js, which paints the older machines' screens with the same parts
         parts: { save, sheet, rowsOf, panelCanvas, cutaway, drums, pipes, discAt, seg, roller,
             VD, VS, VL, METAL, METAL_L, METAL_D, HOLE, PELLET },

@@ -2,10 +2,14 @@ package regression;
 
 import block.ModBlocks;
 import blockentity.EnergyDisplay;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import energy.EUEnergyStorageImpl;
 import fluid.MachineTank;
 import init.ModFluids;
 import item.ModItems;
+import machine.process.PlasticComponents;
+import machine.process.ProcessCards;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachines;
 import machine.utility.Utility;
@@ -13,6 +17,7 @@ import machine.utility.UtilityNetwork;
 import machine.utility.UtilityPlantBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,6 +27,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import recipe.ProcessRecipe.CardRequirement;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,6 +60,16 @@ final class M1LineTests {
         tests.put("m6_colored_strand", M1LineTests::coloredStrand);
         tests.put("m7_drip", M1LineTests::drip);
         tests.put("m8_vulcanizer", M1LineTests::rubber);
+        tests.put("n4_hexane_balance", M1LineTests::hexaneBalance);
+        tests.put("n4_gas_recycle", M1LineTests::gasRecycle);
+        tests.put("n4_ldpe_routes", M1LineTests::ldpeRoutes);
+        tests.put("n4_legacy_polyethylene", M1LineTests::legacyPolyethylene);
+        tests.put("n5_polypropylene_combined", M1LineTests::polypropyleneCombined);
+        tests.put("n5_styrenics", M1LineTests::styrenics);
+        tests.put("n5_synthetic_rubber", M1LineTests::syntheticRubber);
+        tests.put("n6_vcm_chloride_loop", M1LineTests::vcmChlorideLoop);
+        tests.put("n7_forming_lines", M1LineTests::formingLines);
+        tests.put("n9_cases_and_pallets", M1LineTests::packing);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -129,7 +145,8 @@ final class M1LineTests {
     /** Carries a product tank into the next machine's input tank, the way a pump would. */
     private static int pump(ProcessMachineBlockEntity from, int fromTank, ProcessMachineBlockEntity to, int toTank,
                             Fluid fluid, int amount) {
-        return transfer(output(from, fromTank), input(to, toTank), fluid, amount);
+        var source = output(from, fromTank);
+        return source.isEmpty() ? 0 : transfer(source, input(to, toTank), fluid, amount);
     }
 
     /** A creative source touching the given spot: the machine there gets all the steam and cooling water it asks for. */
@@ -469,7 +486,7 @@ final class M1LineTests {
         var extruder=machine(helper,"compounding_extruder",1);
         var pelletizer=machine(helper,"strand_pelletizer",2);
         utilityBus(helper,1,2);
-        give(extruder,0,new ItemStack(ModItems.BIO_PE_PELLET.get(),4));
+        give(extruder,0,new ItemStack(ModItems.HDPE_INJECTION_PELLET.get(),4));
         give(extruder,1,new ItemStack(Items.RED_DYE,4));
         for(int t=0;t<105;t++) poweredTick(extruder);
         int slot=extruder.def().outputStart();
@@ -479,6 +496,379 @@ final class M1LineTests {
         for(int t=0;t<90;t++) poweredTick(pelletizer);
         var pellets=pelletizer.getItemHandler().getResource(pelletizer.def().outputStart()).toStack(1);
         check(helper,pellets.is(ModItems.COLOR_MASTERBATCH.get()) && pellets.get(net.minecraft.core.component.DataComponents.DYE)==net.minecraft.world.item.DyeColor.RED,"red masterbatch must retain its grade and color");
+        helper.succeed();
+    }
+
+    private static void hexaneBalance(GameTestHelper helper) {
+        var reactor = machine(helper, "pe_slurry_reactor", 1);
+        var flash = machine(helper, "pe_flash_drum", 2);
+        var centrifuge = machine(helper, "centrifuge", 3);
+        var tower = machine(helper, "solvent_recovery_tower", 4);
+        utilityBus(helper, 1, 4);
+        newRound(helper);
+        var solvent = ModFluids.chemical("hexane");
+        give(reactor, reactor.def().catalystIndex(), new ItemStack(ModItems.POLYOLEFIN_CATALYST.get()));
+        var card = new CardRequirement("pe_slurry", Map.of("comonomer", 3, "molecular_weight", 1));
+        give(reactor, reactor.def().cardIndex(), ProcessCards.write(card));
+        var stages = List.of(reactor, flash, centrifuge, tower);
+        int ticksPerCharge = 600, charges = 48_000 / ticksPerCharge;
+        int makeup = 0, recovered = 0, wetPowder = 0;
+        for (int charge = 0; charge < charges; charge++) {
+            input(reactor, 0).fill(ModFluids.chemical("ethylene"), 950);
+            makeup += input(reactor, 1).fill(solvent, charge == 0 ? 1000 : 20);
+            input(reactor, 2).fill(ModFluids.chemical("hydrogen"), 10);
+            input(reactor, 3).fill(ModFluids.chemical("hexene"), 50);
+            for (int tick = 0; tick < ticksPerCharge; tick++) {
+                for (var stage : stages) poweredTick(stage);
+                pump(reactor, 0, flash, 0, ModFluids.chemical("hdpe_film_slurry"), 2000);
+                pump(flash, 0, centrifuge, 0, ModFluids.chemical("hdpe_film_flashed_slurry"), 2000);
+                pump(centrifuge, 0, tower, 0, ModFluids.chemical("hexane_mother_liquor"), 1000);
+            }
+            check(helper, input(reactor, 1).isEmpty(), "The reactor must consume its full solvent charge");
+            recovered += pump(tower, 0, reactor, 1, solvent, 1000);
+            wetPowder += count(centrifuge, centrifuge.def().outputStart());
+            centrifuge.getItemHandler().set(centrifuge.def().outputStart(), ItemResource.EMPTY, 0);
+            tower.getItemHandler().set(tower.def().outputStart(), ItemResource.EMPTY, 0);
+            check(helper, amount(input(reactor, 1), solvent) == 980 && output(tower, 0).isEmpty(),
+                "Charge " + (charge + 1) + " must return exactly 980 mB of hexane");
+        }
+        check(helper, makeup == charges * 20 + 980 && recovered == charges * 980 && wetPowder == charges * 8,
+            "Two days of slurry production must consume 20 mB of fresh hexane per charge and keep its circulating inventory");
+        helper.succeed();
+    }
+
+    private static void gasRecycle(GameTestHelper helper) {
+        var reactor = machine(helper, "fluidized_bed_reactor", 1);
+        var cooler = machine(helper, "pe_cycle_cooler", 2);
+        var compressor = machine(helper, "pe_cycle_compressor", 3);
+        var degasser = machine(helper, "polymer_degasser", 4);
+        utilityBus(helper, 1, 4);
+        newRound(helper);
+        give(reactor, reactor.def().catalystIndex(), new ItemStack(ModItems.POLYOLEFIN_CATALYST.get()));
+        give(reactor, reactor.def().cardIndex(), ProcessCards.write(new CardRequirement("pe_gas", Map.of("comonomer", 3))));
+        input(compressor, 0).fill(ModFluids.chemical("nitrogen"), 500);
+        runBatch(compressor, 55);
+        for (int lot = 0; lot < 4; lot++) {
+            input(reactor, 0).fill(ModFluids.chemical("ethylene"), 900);
+            input(reactor, 1).fill(ModFluids.chemical("hexene"), 100);
+            input(reactor, 2).fill(ModFluids.chemical("hydrogen"), 10);
+            moveFluid(helper, compressor, 0, reactor, 3, "polymer_cycle_gas", 500);
+            runBatch(reactor, 140);
+            moveFluid(helper, reactor, 0, cooler, 0, "warm_polymer_cycle_gas", 500);
+            runBatch(cooler, 55);
+            moveFluid(helper, cooler, 0, compressor, 0, "cool_polymer_cycle_gas", 500);
+            runBatch(compressor, 55);
+        }
+        var powder = reactor.getItemHandler().getResource(reactor.def().outputStart()).toStack(32);
+        check(helper, powder.is(ModItems.LLDPE_FILM_RAW_POWDER.get())
+            && count(reactor, reactor.def().outputStart()) == 32, "The recycle charge must sustain four lots of LLDPE");
+        give(degasser, 0, powder);
+        input(degasser, 0).fill(ModFluids.chemical("nitrogen"), 400);
+        runBatch(degasser, 320);
+        check(helper, count(degasser, degasser.def().outputStart()) == 32, "The degassing line must return all four lots");
+        helper.succeed();
+    }
+
+    private static void ldpeRoutes(GameTestHelper helper) {
+        var primary = machine(helper, "pe_primary_compressor", 1);
+        var secondary = machine(helper, "pe_high_pressure_compressor", 2);
+        var reactor = machine(helper, "pe_tubular_reactor", 3);
+        var high = machine(helper, "pe_high_pressure_separator", 4);
+        var low = machine(helper, "pe_low_pressure_separator", 5);
+        var cooler = machine(helper, "pe_recycle_cooler", 6);
+        var pelletizer = machine(helper, "strand_pelletizer", 7);
+        utilityBus(helper, 1, 7);
+        newRound(helper);
+        input(primary, 0).fill(ModFluids.chemical("ethylene"), 2000);
+        runBatch(primary, 130);
+        moveFluid(helper, primary, 0, secondary, 0, "compressed_ethylene", 2000);
+        runBatch(secondary, 170);
+        moveFluid(helper, secondary, 0, reactor, 0, "high_pressure_ethylene", 2000);
+        for (String grade : List.of("film", "cable")) {
+            give(reactor, 0, new ItemStack(grade.equals("film") ? ModItems.INITIATOR.get() : ModItems.PE_CABLE_INITIATOR.get()));
+            runBatch(reactor, 170);
+            moveFluid(helper, reactor, 0, high, 0, "ldpe_" + grade + "_effluent", 1000);
+            runBatch(high, 80);
+            moveFluid(helper, high, 0, low, 0, "ldpe_" + grade + "_melt", 800);
+            runBatch(low, 80);
+            moveFluid(helper, high, 1, cooler, 0, "waxy_ethylene", 200);
+            moveFluid(helper, low, 0, cooler, 0, "waxy_ethylene", 50);
+            var strands = low.getItemHandler().getResource(low.def().outputStart()).toStack(8);
+            give(pelletizer, 0, strands);
+            low.getItemHandler().set(low.def().outputStart(), ItemResource.EMPTY, 0);
+            runBatch(pelletizer, 90);
+            int slot = pelletizer.def().outputStart();
+            var expected = grade.equals("film") ? ModItems.LDPE_FILM_PELLET.get() : ModItems.LDPE_CABLE_PELLET.get();
+            check(helper, count(pelletizer, slot) == 8 && pelletizer.getItemHandler().getResource(slot).is(expected),
+                "The " + grade + " initiator must select its own grade through pelletizing");
+            pelletizer.getItemHandler().set(slot, ItemResource.EMPTY, 0);
+        }
+        runBatch(cooler, 130);
+        moveFluid(helper, cooler, 0, primary, 0, "ethylene_recycle", 500);
+        runBatch(primary, 40);
+        check(helper, amount(output(primary, 0), ModFluids.chemical("compressed_ethylene")) == 500,
+            "Recovered ethylene must re-enter primary compression");
+        helper.succeed();
+    }
+
+    private static void legacyPolyethylene(GameTestHelper helper) {
+        var ops = helper.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var oldPellets = ItemStack.CODEC.parse(ops, JsonParser.parseString(
+            """
+            {"id":"iuce:bio_pe_pellet","count":16,"components":{"minecraft:dye":"green"}}
+            """)).getOrThrow();
+        check(helper, oldPellets.is(ModItems.HDPE_INJECTION_PELLET.get()) && oldPellets.getCount() == 16
+            && oldPellets.get(net.minecraft.core.component.DataComponents.DYE) == net.minecraft.world.item.DyeColor.GREEN,
+            "Old polyethylene pellets must retain count and color when remapped");
+        var strands = ItemStack.CODEC.parse(ops, JsonParser.parseString(
+            """
+            {"id":"iuce:strand","count":4,"components":{"iuce:strand_product":"iuce:bio_pe_pellet"}}
+            """)).getOrThrow();
+        check(helper, Identifier.fromNamespaceAndPath("iuce", "hdpe_injection_pellet")
+            .equals(strands.get(PlasticComponents.STRAND_PRODUCT.get())), "Old polyethylene strands must migrate their grade");
+        helper.succeed();
+    }
+
+    private static void runBatch(ProcessMachineBlockEntity machine, int ticks) {
+        for (int tick = 0; tick < ticks; tick++) poweredTick(machine);
+    }
+
+    private static void moveFluid(GameTestHelper helper, ProcessMachineBlockEntity from, int fromTank,
+                                  ProcessMachineBlockEntity to, int toTank, String fluid, int expected) {
+        int moved = pump(from, fromTank, to, toTank, ModFluids.chemical(fluid), expected);
+        check(helper, moved == expected, "Expected " + expected + " mB of " + fluid + ", transferred " + moved);
+    }
+
+    private static void polypropyleneCombined(GameTestHelper helper) {
+        var loop = machine(helper, "pp_loop_reactor", 1);
+        var flash = machine(helper, "pp_flash_drum", 2);
+        var bed = machine(helper, "fluidized_bed_reactor", 3);
+        var compressor = machine(helper, "pp_recovery_compressor", 4);
+        var degasser = machine(helper, "polymer_degasser", 5);
+        utilityBus(helper, 1, 5);
+        newRound(helper);
+        var card = ProcessCards.write(new CardRequirement("pp_combined", Map.of("pp_grade", 3)));
+        for (var m : List.of(loop, bed)) {
+            give(m, m.def().cardIndex(), card.copy());
+            give(m, m.def().catalystIndex(), new ItemStack(ModItems.POLYOLEFIN_CATALYST.get()));
+        }
+        input(loop, 0).fill(ModFluids.chemical("propylene"), 1200);
+        runBatch(loop, 140);
+        moveFluid(helper, loop, 0, flash, 0, "pp_combined_slurry", 1200);
+        runBatch(flash, 75);
+        moveFluid(helper, flash, 1, compressor, 0, "recovered_propylene", 200);
+        runBatch(compressor, 70);
+        moveFluid(helper, compressor, 0, loop, 0, "propylene", 200);
+        moveFluid(helper, flash, 0, bed, 0, "pp_combined_bed_feed", 1000);
+        input(bed, 1).fill(ModFluids.chemical("ethylene"), 100);
+        input(bed, 2).fill(ModFluids.chemical("hydrogen"), 10);
+        input(bed, 3).fill(ModFluids.chemical("polymer_cycle_gas"), 500);
+        runBatch(bed, 160);
+        moveItem(helper, bed, degasser, ModItems.PP_IMPACT_RAW_POWDER.get(), 10);
+        input(degasser, 0).fill(ModFluids.chemical("nitrogen"), 100);
+        runBatch(degasser, 90);
+        check(helper, count(degasser, degasser.def().outputStart()) == 8, "Combined PP must degas to impact-grade powder");
+        helper.succeed();
+    }
+
+    private static void styrenics(GameTestHelper helper) {
+        var first = machine(helper, "styrene_stirred_reactor", 1);
+        var second = machine(helper, "styrene_stirred_reactor", 2);
+        var vacuum = machine(helper, "vacuum_devolatilizer", 3);
+        var suspension = machine(helper, "styrene_suspension_reactor", 4);
+        var centrifuge = machine(helper, "centrifuge", 5);
+        var dryer = machine(helper, "dryer", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        input(first, 0).fill(ModFluids.chemical("styrene"), 1000);
+        runBatch(first, 120);
+        moveFluid(helper, first, 0, second, 0, "styrene_prepolymer", 1000);
+        runBatch(second, 130);
+        moveFluid(helper, second, 0, vacuum, 0, "gpps_melt", 1000);
+        runBatch(vacuum, 100);
+        check(helper, count(vacuum, vacuum.def().outputStart()) == 8, "Vacuum unit must draw eight GPPS strands");
+        moveFluid(helper, vacuum, 0, suspension, 0, "styrene", 100);
+        input(suspension, 0).fill(ModFluids.chemical("styrene"), 900);
+        input(suspension, 1).fill(ModFluids.chemical("deionized_water"), 500);
+        input(suspension, 2).fill(ModFluids.chemical("pentane"), 100);
+        give(suspension, 0, new ItemStack(ModItems.DISPERSANT.get()));
+        give(suspension, 1, new ItemStack(ModItems.INITIATOR.get()));
+        runBatch(suspension, 140);
+        moveFluid(helper, suspension, 0, centrifuge, 0, "eps_suspension", 500);
+        runBatch(centrifuge, 110);
+        moveItem(helper, centrifuge, dryer, ModItems.EPS_WET_BEADS.get(), 8);
+        runBatch(dryer, 105);
+        check(helper, count(dryer, dryer.def().outputStart()) == 8, "Suspension route must finish eight expandable beads");
+        helper.succeed();
+    }
+
+    private static void syntheticRubber(GameTestHelper helper) {
+        var reactor = machine(helper, "emulsion_reactor", 1);
+        var vacuum = machine(helper, "vacuum_devolatilizer", 2);
+        var coagulator = machine(helper, "coagulation_tank", 3);
+        var dewaterer = machine(helper, "dewatering_extruder", 4);
+        var dryer = machine(helper, "dryer", 5);
+        var baler = machine(helper, "rubber_baler", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        input(reactor, 0).fill(ModFluids.chemical("butadiene"), 750);
+        input(reactor, 1).fill(ModFluids.chemical("styrene"), 250);
+        input(reactor, 2).fill(ModFluids.chemical("deionized_water"), 500);
+        give(reactor, 0, new ItemStack(ModItems.DISPERSANT.get()));
+        give(reactor, 1, new ItemStack(ModItems.INITIATOR.get()));
+        runBatch(reactor, 130);
+        moveFluid(helper, reactor, 0, reactor, 0, "sbr_prepolymer", 1500);
+        runBatch(reactor, 140);
+        moveFluid(helper, reactor, 0, vacuum, 0, "sbr_latex", 1500);
+        runBatch(vacuum, 85);
+        moveFluid(helper, vacuum, 0, coagulator, 0, "degassed_sbr_latex", 1400);
+        give(coagulator, 0, new ItemStack(Items.BONE_MEAL));
+        runBatch(coagulator, 100);
+        moveItem(helper, coagulator, dewaterer, ModItems.SBR_COAGULUM.get(), 8);
+        runBatch(dewaterer, 100);
+        moveItem(helper, dewaterer, dryer, ModItems.SBR_DEWATERED_CRUMB.get(), 8);
+        runBatch(dryer, 110);
+        moveItem(helper, dryer, baler, ModItems.SBR_DRY_CRUMB.get(), 8);
+        runBatch(baler, 90);
+        check(helper, count(baler, baler.def().outputStart()) == 2, "The emulsion line must finish two SBR bales");
+        helper.succeed();
+    }
+
+    private static void moveItem(GameTestHelper helper, ProcessMachineBlockEntity from, ProcessMachineBlockEntity to,
+                                 net.minecraft.world.item.Item expectedItem, int expectedCount) {
+        int slot = from.def().outputStart();
+        var resource = from.getItemHandler().getResource(slot);
+        check(helper, resource.is(expectedItem) && count(from, slot) == expectedCount,
+            "Expected " + expectedCount + " units of " + expectedItem);
+        give(to, 0, resource.toStack(expectedCount));
+        from.getItemHandler().set(slot, ItemResource.EMPTY, 0);
+    }
+
+    private static void vcmChlorideLoop(GameTestHelper helper) {
+        var direct = machine(helper, "ethylene_chlorinator", 1);
+        var oxy = machine(helper, "oxychlorination_reactor", 2);
+        var column = machine(helper, "edc_distillation_column", 3);
+        var furnace = machine(helper, "edc_cracking_furnace", 4);
+        var quench = machine(helper, "edc_quench_boiler", 5);
+        var rectifier = machine(helper, "vcm_rectifier", 6);
+        utilityBus(helper, 1, 6);
+        newRound(helper);
+        var ethylene = ModFluids.chemical("ethylene");
+        var chlorine = ModFluids.chemical("chlorine");
+        var hcl = ModFluids.chemical("hydrogen_chloride");
+        var edc = ModFluids.chemical("crude_edc");
+        var purified = ModFluids.chemical("purified_edc");
+        var hot = ModFluids.chemical("hot_vcm");
+        var crudeVcm = ModFluids.chemical("crude_ethylene_vcm");
+        var water = ModFluids.chemical("process_water");
+        var stages = List.of(direct, oxy, column, furnace, quench, rectifier);
+        int ticksPerPair = 1000, pairs = 48_000 / ticksPerPair;
+        int freshChlorine = 0, recycledHcl = 0, directEdc = 0, recycledEdc = 0, crackedEdc = 0, vcm = 0, steam = 0;
+        for (int pair = 0; pair < pairs; pair++) {
+            int charge = pair == 0 ? 1000 : 500;
+            input(direct, 0).fill(ethylene, charge);
+            freshChlorine += input(direct, 1).fill(chlorine, charge);
+            input(oxy, 0).fill(ethylene, 500);
+            input(quench, 1).fill(water, pair == 0 ? 400 : 300);
+            for (int tick = 0; tick < ticksPerPair; tick++) {
+                for (var stage : stages) poweredTick(stage);
+                directEdc += pump(direct, 0, column, 0, edc, 2000);
+                crackedEdc += pump(column, 0, furnace, 0, purified, 2000);
+                pump(furnace, 0, quench, 0, hot, 2000);
+                pump(quench, 0, rectifier, 0, crudeVcm, 1000);
+                recycledHcl += pump(quench, 1, oxy, 1, hcl, 500);
+                pump(oxy, 1, quench, 1, water, 100);
+            }
+            // Reserve the recovered EDC for the next pair; there is no external HCl feed.
+            recycledEdc += pump(oxy, 0, column, 0, edc, 1000);
+            check(helper, amount(input(column, 0), edc) == 1000 && input(oxy, 1).isEmpty() && output(quench, 1).isEmpty(),
+                "Pair " + (pair + 1) + " must carry forward exactly one EDC charge and no stranded HCl");
+            vcm += output(rectifier, 0).drain(950);
+            steam += output(quench, 2).drain(400);
+            rectifier.getItemHandler().set(rectifier.def().outputStart(), ItemResource.EMPTY, 0);
+        }
+        check(helper, freshChlorine == 500 * (pairs + 1) && recycledHcl == 500 * pairs
+            && directEdc == 1000 * (pairs + 1) && recycledEdc == 1000 * pairs && crackedEdc == 2000 * pairs
+            && directEdc + recycledEdc == crackedEdc + 1000, "The two-day chlorine and EDC ledger must close");
+        check(helper, vcm == 950 * pairs && steam == 400 * pairs, "Each paired pass must recover 950 mB of VCM and 400 mB of steam");
+        helper.succeed();
+    }
+
+    private static void formingLines(GameTestHelper helper) {
+        var caster = machine(helper, "cast_film_line", 1);
+        var former = machine(helper, "thermoformer", 2);
+        var mixer = machine(helper, "internal_mixer", 3);
+        var mill = machine(helper, "open_mill", 4);
+        var calender = machine(helper, "calender", 5);
+        var vulcanizer = machine(helper, "vulcanizer", 6);
+        var crosslinker = machine(helper, "xlpe_crosslinker", 7);
+        utilityBus(helper, 1, 7);
+        newRound(helper);
+        give(caster, 0, new ItemStack(ModItems.GPPS_PELLET.get(), 4));
+        give(caster, caster.def().catalystIndex(), new ItemStack(ModItems.SHEET_DIE.get()));
+        runBatch(caster, 120);
+        moveItem(helper, caster, former, ModItems.THERMOFORMING_SHEET.get(), 4);
+        give(former, former.def().catalystIndex(), new ItemStack(ModItems.TRAY_MOLD.get()));
+        runBatch(former, 110);
+        check(helper, count(former, former.def().outputStart()) == 4
+            && former.getItemHandler().getResource(former.def().outputStart()).is(ModItems.PLASTIC_TRAY.get()),
+            "Cast sheet must form four plastic trays");
+
+        give(mixer, 0, new ItemStack(ModItems.SBR_BALE.get()));
+        give(mixer, 1, new ItemStack(ModItems.SULFUR.get()));
+        give(mixer, 2, new ItemStack(ModItems.CARBON_BLACK.get()));
+        runBatch(mixer, 110);
+        moveItem(helper, mixer, mill, ModItems.RUBBER_COMPOUND.get(), 12);
+        runBatch(mill, 280);
+        moveItem(helper, mill, calender, ModItems.MILLED_RUBBER.get(), 12);
+        give(calender, 1, new ItemStack(Items.STRING, 2));
+        give(calender, calender.def().catalystIndex(), new ItemStack(ModItems.SHEET_DIE.get()));
+        runBatch(calender, 130);
+        moveItem(helper, calender, vulcanizer, ModItems.REINFORCED_RUBBER_SHEET.get(), 4);
+        give(vulcanizer, vulcanizer.def().catalystIndex(), new ItemStack(ModItems.BELT_MOLD.get()));
+        runBatch(vulcanizer, 170);
+        check(helper, count(vulcanizer, vulcanizer.def().outputStart()) == 2
+            && vulcanizer.getItemHandler().getResource(vulcanizer.def().outputStart()).is(ModItems.REINFORCED_RUBBER_BELT.get()),
+            "The laminated rubber stock must cure into two reinforced belts");
+
+        give(crosslinker, 0, new ItemStack(ModItems.LDPE_CABLE_PELLET.get(), 8));
+        give(crosslinker, 1, new ItemStack(ModItems.PE_CABLE_INITIATOR.get()));
+        runBatch(crosslinker, 135);
+        check(helper, count(crosslinker, crosslinker.def().outputStart()) == 16
+            && crosslinker.getItemHandler().getResource(crosslinker.def().outputStart()).is(ModItems.XLPE_INSULATION.get()),
+            "Crosslinking cable-grade LDPE must yield sixteen insulation layers");
+        helper.succeed();
+    }
+
+    private static void packing(GameTestHelper helper) {
+        var casePacker = machine(helper, "case_packer", 1);
+        var palletizer = machine(helper, "palletizer", 2);
+        utilityBus(helper, 1, 2);
+        newRound(helper);
+        give(casePacker, 0, new ItemStack(ModItems.STEEL_PLATE.get(), 64));
+        var occupied = new ItemStack(ModBlocks.CRATE.get());
+        occupied.set(net.minecraft.core.component.DataComponents.CONTAINER,
+            net.minecraft.world.item.component.ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND))));
+        try (Transaction transaction = Transaction.openRoot()) {
+            check(helper, casePacker.getAutomationItemHandler().insert(1, ItemResource.of(occupied), 1, transaction) == 0,
+                "The packer must reject a case with existing contents");
+            check(helper, casePacker.getAutomationItemHandler().insert(1, ItemResource.of(ModItems.STEEL_PLATE.get()), 1, transaction) == 0,
+                "The empty crate slot must remain available when product backs up");
+        }
+        give(casePacker, 1, new ItemStack(ModBlocks.CRATE.get()));
+        runBatch(casePacker, 50);
+        var packed = casePacker.getItemHandler().getResource(casePacker.def().outputStart()).toStack(1);
+        var contents = item.PackedGoodsItem.contents(packed);
+        check(helper, contents != null && contents.product() == ModItems.STEEL_PLATE.get() && contents.units() == 64,
+            "One crate must hold 64 units of the selected product");
+        give(palletizer, 0, packed.copyWithCount(64));
+        give(palletizer, 1, new ItemStack(ModItems.PLASTIC_TRAY.get()));
+        give(palletizer, 2, new ItemStack(ModItems.STRETCH_WRAP.get()));
+        runBatch(palletizer, 110);
+        var pallet = palletizer.getItemHandler().getResource(palletizer.def().outputStart()).toStack(1);
+        var palletContents = item.PackedGoodsItem.contents(pallet);
+        check(helper, palletContents != null && palletContents.product() == ModItems.STEEL_PLATE.get() && palletContents.units() == 4096,
+            "The palletizer must use all 64 matching crates");
         helper.succeed();
     }
 

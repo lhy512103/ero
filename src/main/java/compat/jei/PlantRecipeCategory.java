@@ -30,10 +30,10 @@ import java.util.Map;
 
 /**
  * The JEI page of one industrial multiblock, in the look of the machine pages: on the light panel
- * the energy gauge, the batch's inputs, the run in an arrow window with the tools the plant keeps
+ * the energy gauge, the batch's inputs, the run in a progress picture with the tools the plant keeps
  * under it, the products, and the extruder segments the batch needs along the bottom. Inputs,
  * products and kept parts are marked like the machine pages' slots; the energy and time of a batch
- * are the tooltips of the gauge and the arrow. The waste heat power plant makes power rather than
+ * are the tooltips of the gauge and the progress picture. The waste heat power plant makes power rather than
  * things, so its product side is a second gauge filling up.
  * <p>
  * The ore processing plant and the rolling mill run the macerator, ore washer, electric furnace and
@@ -41,13 +41,25 @@ import java.util.Map;
  * </p>
  */
 final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
-    static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant");
+    static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant",
+        "atmospheric_distillation_tower", "ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
+        "blown_film_tower", "extrusion_line", "injection_island");
     static final Map<String, IRecipeType<PlantBatch>> TYPES = new LinkedHashMap<>();
     static { for (String name : PLANTS) TYPES.put(name, IRecipeType.create(Identifier.parse("iuce:" + name), PlantBatch.class)); }
 
     private static final int PAD = RecipePage.PAD, TOP = PAD + 2, GAUGE_W = 7, ARROW_W = 22, ARROW_H = 16;
     private static final int POWER = 512, STEAM = 64;
-    private static final Identifier ARROW = Identifier.fromNamespaceAndPath("iuce", "textures/gui/process/progress/" + ProgressStyle.ARROW.id() + ".png");
+    /** The progress picture of each plant, in the styles of the process machines (all 22 x 16). */
+    private static ProgressStyle style(String name) {
+        return switch (name) {
+            case "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "atmospheric_distillation_tower",
+                 "ethylene_cracker" -> ProgressStyle.SMOKE;
+            case "blown_film_tower" -> ProgressStyle.WINDER;
+            case "extrusion_line" -> ProgressStyle.SAW;
+            case "injection_island" -> ProgressStyle.PRESS;
+            default -> ProgressStyle.WAVE;
+        };
+    }
 
     /** Where a batch's parts go on the page (item positions), and the page's size. */
     private record Layout(int rows, int[][] inputs, int[][] outputs, int[][] tools, int[][] segments,
@@ -73,7 +85,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     static List<PlantBatch> recipes(String name) {
         if (name.equals("waste_heat_power_plant"))
-            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of()));
+            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null),
+                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null));
         return PlantBatch.all(name);
     }
 
@@ -86,7 +99,7 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         for (PlantBatch b : recipes(name)) {
             in = Math.max(in, b.inputs().size() + b.fluids().size());
             out = Math.max(out, b.outputs().size() + b.products().size());
-            tools = Math.max(tools, b.tools().size());
+            tools = Math.max(tools, b.tools().size() + (b.card() == null ? 0 : 1));
             segments = Math.max(segments, b.segments().size());
             power |= power(b);
         }
@@ -150,7 +163,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         for (int i = 0; i < in && i < page.inputs.length; i++) marks.add(new Mark(page.inputs[i][0], page.inputs[i][1], Role.INPUT));
         int out = batch.outputs().size() + batch.products().size();
         for (int i = 0; i < out && i < page.outputs.length; i++) marks.add(new Mark(page.outputs[i][0], page.outputs[i][1], Role.OUTPUT));
-        for (int i = 0; i < batch.tools().size() && i < page.tools.length; i++) marks.add(new Mark(page.tools[i][0], page.tools[i][1], Role.STATION));
+        int tools = batch.tools().size() + (batch.card() == null ? 0 : 1);
+        for (int i = 0; i < tools && i < page.tools.length; i++) marks.add(new Mark(page.tools[i][0], page.tools[i][1], Role.STATION));
         for (int i = 0; i < batch.segments().size() && i < page.segments.length; i++)
             marks.add(new Mark(page.segments[i][0], page.segments[i][1], Role.STATION));
         return marks;
@@ -186,6 +200,11 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
                     if (wear > 0) tooltip.add(Component.translatable("jei.iuce.catalyst_wear", wear).withStyle(ChatFormatting.GRAY));
                 });
         }
+        if (batch.card() != null && i < page.tools.length) {
+            int[] p = page.tools[i];
+            builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, p[0], p[1])
+                .add(machine.process.ProcessCards.write(batch.card()));
+        }
         i = 0;
         for (var entry : batch.outputs().entrySet()) {
             if (i >= page.outputs.length) break;
@@ -214,9 +233,10 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         RecipePage.panel(g, getWidth(), getHeight());
         MachineScreen.energyGauge(g, page.gaugeX, TOP, GAUGE_W, page.gaugeH(), power(batch) ? 1f : 1f - part * 0.75f);
         if (power(batch)) MachineScreen.energyGauge(g, page.outX - 1, TOP, GAUGE_W, page.gaugeH(), part);
-        ProgressStyle arrow = ProgressStyle.ARROW;
-        ProcessRecipePage.window(g, ARROW, page.arrowX, page.arrowY, arrow.width(), arrow.height(), arrow.mode(), arrow.frames(),
-            part, 0, true);
+        ProgressStyle style = style(name);
+        Identifier sheet = Identifier.fromNamespaceAndPath("iuce", "textures/gui/process/progress/" + style.id() + ".png");
+        ProcessRecipePage.window(g, sheet, page.arrowX, page.arrowY, style.width(), style.height(), style.mode(), style.frames(),
+            part, (int) (now / 120 % 1000), true);
         RecipePage.slots(g, marks(batch));
     }
 
@@ -231,6 +251,10 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
             tooltip.add(Component.translatable("jei.iuce.plant.steam", STEAM).withStyle(ChatFormatting.GRAY));
         } else if (RecipePage.over(mouseX, mouseY, page.arrowX, page.arrowY, ARROW_W, ARROW_H)) {
             tooltip.add(RecipePage.time(batch.time()));
+            if (batch.height() > 0) tooltip.add(Component.translatable("jei.iuce.plant.height", batch.height()).withStyle(ChatFormatting.GRAY));
+            for (String utility : batch.utilities()) {
+                tooltip.add(Component.translatable("gui.iuce.utility." + utility).withStyle(ChatFormatting.AQUA));
+            }
         }
     }
 }

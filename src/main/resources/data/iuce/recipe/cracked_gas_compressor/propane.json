@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "cracked_gas_compressor",
+  "time": 80,
+  "energy": 20480,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_quenched_cracked_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_compressed_cracked_gas",
+      "amount": 1000
+    }
+  ]
+}

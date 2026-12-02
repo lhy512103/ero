@@ -12,6 +12,7 @@ public class ModRegistries {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         machine.process.PlasticComponents.initialize();
+        logistics.BulkStorage.initialize();
         machine.process.ProcessCards.REGISTER.register(modEventBus);
         ModBlockItems.BLOCK_ITEMS.register(modEventBus);
         ModCreativeModeTabs.TABS.register(modEventBus);

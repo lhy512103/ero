@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/film_die_block",
+    "end": "iuce:block/structure/film_die_block_top",
+    "particle": "iuce:block/structure/film_die_block"
+  }
+}

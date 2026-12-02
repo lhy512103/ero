@@ -1,0 +1,39 @@
+{
+  "type": "iuce:process",
+  "machine": "styrene_suspension_reactor",
+  "time": 130,
+  "energy": 41600,
+  "fluids": [
+    {
+      "fluid": "iuce:styrene",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:deionized_water",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:pentane",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:eps_suspension",
+      "amount": 500
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:dispersant",
+      "count": 1
+    },
+    {
+      "item": "iuce:initiator",
+      "count": 1
+    }
+  ]
+}

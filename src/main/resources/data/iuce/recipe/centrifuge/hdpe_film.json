@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "centrifuge",
+  "time": 100,
+  "energy": 9600,
+  "fluids": [
+    {
+      "fluid": "iuce:hdpe_film_flashed_slurry",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hexane_mother_liquor",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:hdpe_film_wet_powder",
+      "count": 8
+    }
+  ]
+}

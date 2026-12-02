@@ -1,0 +1,10 @@
+{
+  "id": "case_packer",
+  "voltage": "MV",
+  "buffer": 16000,
+  "items_in": 2,
+  "items_out": 1,
+  "fluids_in": [],
+  "fluids_out": [],
+  "base_time": 40
+}

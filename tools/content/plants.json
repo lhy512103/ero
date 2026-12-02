@@ -126,7 +126,7 @@
           1
         ]
       ],
-      "carrier": "iuce:bio_pe_pellet",
+      "carrier": "iuce:hdpe_injection_pellet",
       "segments": [
         "main_feed",
         "melting",
@@ -219,6 +219,399 @@
           "coking_oven/coke",
           1
         ]
+      ]
+    }
+  },
+  "atmospheric_distillation_tower": {
+    "light_crude_oil_17": {
+      "height": 17,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 300,
+        "iuce:atmospheric_residue": 600,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_17": {
+      "height": 17,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 150,
+        "iuce:atmospheric_residue": 800,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_25": {
+      "height": 25,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 300,
+        "iuce:diesel": 350,
+        "iuce:atmospheric_residue": 250,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_25": {
+      "height": 25,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 150,
+        "iuce:diesel": 250,
+        "iuce:atmospheric_residue": 550,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_33": {
+      "height": 33,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 250,
+        "iuce:kerosene": 150,
+        "iuce:diesel": 250,
+        "iuce:atmospheric_residue": 250,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_33": {
+      "height": 33,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 120,
+        "iuce:kerosene": 80,
+        "iuce:diesel": 200,
+        "iuce:atmospheric_residue": 550,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "light_crude_oil_49": {
+      "height": 49,
+      "fluids": {
+        "iuce:light_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 100,
+        "iuce:naphtha": 250,
+        "iuce:kerosene": 150,
+        "iuce:diesel": 200,
+        "iuce:heavy_gas_oil": 100,
+        "iuce:atmospheric_residue": 200,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    },
+    "heavy_crude_oil_49": {
+      "height": 49,
+      "fluids": {
+        "iuce:heavy_crude_oil": 1000,
+        "iuce:process_water": 50
+      },
+      "products": {
+        "iuce:refinery_gas": 50,
+        "iuce:naphtha": 120,
+        "iuce:kerosene": 80,
+        "iuce:diesel": 150,
+        "iuce:heavy_gas_oil": 100,
+        "iuce:atmospheric_residue": 500,
+        "iuce:salty_wastewater": 50
+      },
+      "energy": 800,
+      "time": 100
+    }
+  },
+  "blown_film_tower": {
+    "greenhouse_film": {
+      "time": 160,
+      "energy": 38400,
+      "inputs": {
+        "iuce:ldpe_film_pellet": 4
+      },
+      "outputs": {
+        "iuce:greenhouse_film": 8
+      },
+      "tools": {
+        "iuce:film_die": 0
+      },
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "packaging_film": {
+      "time": 130,
+      "energy": 29120,
+      "inputs": {
+        "iuce:hdpe_film_pellet": 4
+      },
+      "outputs": {
+        "iuce:packaging_film": 8
+      },
+      "tools": {
+        "iuce:film_die": 0
+      },
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "bulk_bag": {
+      "time": 180,
+      "energy": 46080,
+      "inputs": {
+        "iuce:lldpe_film_pellet": 4,
+        "iuce:packaging_film": 2
+      },
+      "outputs": {
+        "iuce:bulk_bag": 4
+      },
+      "tools": {
+        "iuce:film_die": 0
+      },
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "stretch_wrap": {
+      "time": 110,
+      "energy": 22880,
+      "inputs": {
+        "iuce:lldpe_film_pellet": 4
+      },
+      "outputs": {
+        "iuce:stretch_wrap": 8
+      },
+      "tools": {
+        "iuce:film_die": 0
+      },
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    }
+  },
+  "extrusion_line": {
+    "pe_pipe": {
+      "steps": [
+        [
+          "single_screw_extruder/hot_pe_pipe",
+          1
+        ],
+        [
+          "cooling_tank/pe_pipe_blank",
+          1
+        ],
+        [
+          "haul_off_cutter/pe_pipe",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "pvc_pipe": {
+      "steps": [
+        [
+          "single_screw_extruder/hot_pvc_pipe",
+          1
+        ],
+        [
+          "cooling_tank/pvc_pipe_blank",
+          1
+        ],
+        [
+          "haul_off_cutter/pvc_pipe",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "pvc_profile": {
+      "time": 135,
+      "energy": 34560,
+      "inputs": {
+        "iuce:rigid_pvc_pellet": 4
+      },
+      "outputs": {
+        "iuce:pvc_profile": 8
+      },
+      "tools": {
+        "iuce:sheet_die": 0
+      },
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "hv_cable": {
+      "steps": [
+        [
+          "xlpe_crosslinker/hv_cable",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "ev_cable": {
+      "steps": [
+        [
+          "xlpe_crosslinker/ev_cable",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    }
+  },
+  "injection_island": {
+    "hard_hat": {
+      "steps": [
+        [
+          "injection_molder/hard_hat",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "crate": {
+      "steps": [
+        [
+          "injection_molder/crate",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "toy_brick": {
+      "steps": [
+        [
+          "injection_molder/toy_brick",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "pipe_fitting": {
+      "steps": [
+        [
+          "injection_molder/pipe_fitting",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "machine_housing": {
+      "steps": [
+        [
+          "injection_molder/machine_housing",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "pail_body": {
+      "steps": [
+        [
+          "injection_molder/pail_body",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "pail_lid": {
+      "steps": [
+        [
+          "injection_molder/pail_lid",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "drip_emitter": {
+      "steps": [
+        [
+          "injection_molder/drip_emitter",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
+      ]
+    },
+    "lamp_shade": {
+      "steps": [
+        [
+          "injection_molder/lamp_shade",
+          1
+        ]
+      ],
+      "utilities": [
+        "air",
+        "cooling_water"
       ]
     }
   }

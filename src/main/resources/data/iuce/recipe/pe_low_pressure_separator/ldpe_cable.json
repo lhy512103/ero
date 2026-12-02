@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "pe_low_pressure_separator",
+  "time": 70,
+  "energy": 26880,
+  "fluids": [
+    {
+      "fluid": "iuce:ldpe_cable_melt",
+      "amount": 800
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waxy_ethylene",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:ldpe_cable_strand",
+      "count": 8
+    }
+  ]
+}

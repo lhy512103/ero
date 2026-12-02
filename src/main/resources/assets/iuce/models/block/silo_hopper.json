@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "iuce:block/structure/silo_hopper",
+    "top": "iuce:block/structure/tank_wall_top",
+    "bottom": "iuce:block/structure/tank_wall_top",
+    "particle": "iuce:block/structure/silo_hopper"
+  },
+  "render_type": "minecraft:cutout"
+}

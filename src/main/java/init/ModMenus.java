@@ -75,6 +75,10 @@ public class ModMenus {
 
     public static final Supplier<MenuType<multiblock.MultiblockMenu>> MULTIBLOCK =
         MENUS.register("multiblock", () -> IMenuTypeExtension.create(multiblock.MultiblockMenu::new));
+    public static final Supplier<MenuType<factory.OrderBoardMenu>> ORDER_BOARD =
+        MENUS.register("order_board", () -> IMenuTypeExtension.create(factory.OrderBoardMenu::new));
+    public static final Supplier<MenuType<logistics.MeCouplerMenu>> ME_COUPLER =
+        MENUS.register("me_coupler", () -> IMenuTypeExtension.create(logistics.MeCouplerMenu::new));
 
     public static final Supplier<MenuType<StorageMenu>> STORAGE =
         MENUS.register("storage", () -> IMenuTypeExtension.create(
@@ -105,6 +109,9 @@ public class ModMenus {
             (IContainerFactory<IndustrialWorkbenchMenu>) (id, inv, data) -> new IndustrialWorkbenchMenu(id, inv,
                 (machine.workbench.IndustrialWorkbenchBlockEntity) inv.player.level().getBlockEntity(data.readBlockPos()))
         ));
+
+    public static final Supplier<MenuType<item.SeismicMenu>> SEISMIC_SCANNER =
+        MENUS.register("seismic_scanner", () -> IMenuTypeExtension.create(item.SeismicMenu::new));
 
     public static final Supplier<MenuType<block.CrateMenu>> CRATE =
         MENUS.register("crate", () -> new MenuType<>(block.CrateMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));

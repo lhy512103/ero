@@ -23,6 +23,12 @@ public class TransformerBlock extends MachineBlock {
         super(properties, TransformerBlockEntity::new, () -> ModBlockEntities.TRANSFORMER.get());
     }
 
+    protected TransformerBlock(Properties properties,
+                               java.util.function.BiFunction<BlockPos, BlockState, ? extends TransformerBlockEntity> factory,
+                               java.util.function.Supplier<? extends net.minecraft.world.level.block.entity.BlockEntityType<?>> type) {
+        super(properties, factory, type);
+    }
+
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return TRANSFORMER_CODEC;

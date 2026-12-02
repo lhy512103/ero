@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "depropanizer",
+  "time": 100,
+  "energy": 19200,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_deethanizer_bottoms",
+      "amount": 280
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_depropanizer_bottoms",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:propylene",
+      "amount": 180
+    }
+  ]
+}

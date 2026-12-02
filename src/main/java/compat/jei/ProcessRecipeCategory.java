@@ -22,6 +22,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
 import recipe.ProcessRecipe;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 
 import java.util.Collection;
 import java.util.List;
@@ -67,6 +69,11 @@ public class ProcessRecipeCategory extends AbstractRecipeCategory<RecipeHolder<P
     }
 
     private static List<ItemStack> stacks(Ingredient ingredient, int count) {
+        var level = Minecraft.getInstance().level;
+        if (level != null) {
+            var displayed = ingredient.display().resolveForStacks(SlotDisplayContext.fromLevel(level));
+            if (!displayed.isEmpty()) return displayed.stream().map(stack -> stack.copyWithCount(count)).toList();
+        }
         return ingredient.items().map(holder -> new ItemStack(holder, count)).toList();
     }
 

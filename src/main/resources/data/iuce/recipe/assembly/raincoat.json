@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:faux_leather",
+      "iuce:pvc_soft_film",
+      "iuce:faux_leather"
+    ],
+    [
+      "iuce:pvc_soft_film",
+      "minecraft:string",
+      "iuce:pvc_soft_film"
+    ]
+  ],
+  "result": {
+    "id": "iuce:raincoat",
+    "count": 1
+  }
+}

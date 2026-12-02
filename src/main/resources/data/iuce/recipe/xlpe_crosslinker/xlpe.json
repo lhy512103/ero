@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "xlpe_crosslinker",
+  "time": 125,
+  "energy": 36000,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam",
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:ldpe_cable_pellet",
+      "count": 8
+    },
+    {
+      "item": "iuce:pe_cable_initiator",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:xlpe_insulation",
+      "count": 16
+    }
+  ]
+}

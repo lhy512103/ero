@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/cross_bracing",
+    "particle": "iuce:block/structure/cross_bracing"
+  },
+  "render_type": "minecraft:cutout"
+}

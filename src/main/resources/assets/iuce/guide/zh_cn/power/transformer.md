@@ -3,7 +3,7 @@ title: 变压器
 category: power
 order: 50
 icon: iuce:transformer
-items: iuce:transformer
+items: iuce:transformer, iuce:ev_transformer
 ---
 
 变压器把高电压降下来，让高等级电源能带低等级的机器。

@@ -4,6 +4,7 @@ import block.PlantControllerBlock;
 import blockentity.PlantControllerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import multiblock.PlantStructure;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -18,6 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -44,7 +47,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     ) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         BlockState blockState = blockEntity.getBlockState();
-        state.model = multiblock.PlantStructure.formedModel(blockState);
+        state.model = PlantStructure.renderModel(blockState);
         state.formed = blockState.getValue(PlantControllerBlock.FORMED) && state.model != null;
         state.mill = blockEntity.isMill();
         state.legacy = blockState.getValue(PlantControllerBlock.LEGACY);
@@ -55,7 +58,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
         Level level = blockEntity.getLevel();
         if (level != null && state.formed && !state.legacy) {
             state.lightCoords = samplePerimeterLight(level, blockEntity.getBlockPos(), state.facing);
-            state.spinAngle = state.working ? (float) (((level.getGameTime() + partialTicks) * 8.0) % 360.0) : 0.0F;
+            state.spinAngle = state.working ? (float) (((level.getGameTime() + partialTicks) * 8.0) % 7200.0) : 0.0F;
         }
     }
 
@@ -104,13 +107,49 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     }
 
     @Override
+    public boolean shouldRenderOffScreen() {
+        // Register with the client level so the controller's section need not be in the frustum.
+        return true;
+    }
+
+    @Override
+    public boolean shouldRender(PlantControllerBlockEntity blockEntity, Vec3 cameraPosition) {
+        return blockEntity.getBlockState().getValue(PlantControllerBlock.FORMED)
+            && PlantStructure.renderModel(blockEntity.getBlockState()) != null
+            && getRenderBoundingBox(blockEntity).distanceToSqr(cameraPosition) <= (double) getViewDistance() * getViewDistance();
+    }
+
+    @Override
     public AABB getRenderBoundingBox(PlantControllerBlockEntity blockEntity) {
+        BlockState state = blockEntity.getBlockState();
+        if (!state.getValue(PlantControllerBlock.FORMED)) return new AABB(blockEntity.getBlockPos());
+        String name = PlantStructure.renderModel(state);
+        if (name == null) return new AABB(blockEntity.getBlockPos());
+
         BoundingBox box = blockEntity.box();
-        // Formed models may rise well above the block layout (stacks, electrode columns).
-        String name = multiblock.PlantStructure.formedModel(blockEntity.getBlockState());
-        PlantModel model = name == null ? null : PlantModel.get(name);
-        double top = Math.max(box.maxY() + 5.0, model == null ? 0 : blockEntity.getBlockPos().getY() + model.max.y + 1.0);
-        return new AABB(box.minX() - 1.0, box.minY(), box.minZ() - 1.0, box.maxX() + 2.0, top, box.maxZ() + 2.0);
+        double minX = box.minX() - 1.0, minY = box.minY(), minZ = box.minZ() - 1.0;
+        double maxX = box.maxX() + 2.0, maxY = box.maxY() + 5.0, maxZ = box.maxZ() + 2.0;
+        // Formed models may overhang the block footprint on any side (platforms, drums, side draws) and
+        // rise well above it (stacks, electrode columns); widen the box to the model's own mesh bounds,
+        // rotated the same way submit() turns the model, so the frustum never clips real geometry away.
+        PlantModel model = PlantModel.get(name);
+        if (model != null) {
+            BlockPos origin = blockEntity.getBlockPos();
+            float angle = facingAngle(state.getValue(PlantControllerBlock.FACING));
+            Quaternionf rot = Axis.YP.rotationDegrees(angle);
+            int extra = model.stretch.baseLength() == 0 ? 0 : Math.max(0, PlantControllerBlockEntity.targetLength(state) - model.stretch.baseLength());
+            for (float dx : new float[]{model.min.x, model.max.x}) {
+                for (float dz : new float[]{model.min.z, model.max.z + extra}) {
+                    Vector3f corner = new Vector3f(dx - 0.5F, 0, dz - 0.5F).rotate(rot);
+                    double wx = origin.getX() + corner.x + 0.5, wz = origin.getZ() + corner.z + 0.5;
+                    minX = Math.min(minX, wx); maxX = Math.max(maxX, wx);
+                    minZ = Math.min(minZ, wz); maxZ = Math.max(maxZ, wz);
+                }
+            }
+            minY = Math.min(minY, origin.getY() + model.min.y);
+            maxY = Math.max(maxY, origin.getY() + model.max.y + 1.0);
+        }
+        return new AABB(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
     @Override

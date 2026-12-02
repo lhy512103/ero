@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * A machine whose process page is a picture of the machine itself, the way the vanilla brewing stand
@@ -64,11 +65,20 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     private static ProcessSchematic column(String id, int out, int fluidsIn, int fluidsOut) {
         List<Pos> outputs = new ArrayList<>();
         for (int i = 0; i < out; i++) outputs.add(new Pos(98 + 19 * i, 37));
+        return new ProcessSchematic(id, 8, List.of(), List.copyOf(outputs), null, null,
+            processDrums(fluidsIn, fluidsOut), new Pos(70, 22), 20, 47, Mode.UP, 4, false);
+    }
+
+    private static List<Box> processDrums(int fluidsIn, int fluidsOut) {
         List<Box> tanks = new ArrayList<>();
         for (int i = 0; i < fluidsIn; i++) tanks.add(new Box(19 + 15 * i, 24, 12, 46));
         for (int i = 0; i < fluidsOut; i++) tanks.add(new Box(151 - 15 * (fluidsOut - 1 - i), 24, 12, 46));
-        return new ProcessSchematic(id, 8, List.of(), List.copyOf(outputs), null, null,
-            List.copyOf(tanks), new Pos(70, 22), 20, 47, Mode.UP, 4, false);
+        return List.copyOf(tanks);
+    }
+
+    private static ProcessSchematic crackerEquipment(String id, int fluidsIn, int fluidsOut) {
+        return new ProcessSchematic(id, 8, List.of(), List.of(), null, null, processDrums(fluidsIn, fluidsOut),
+            new Pos(62, 28), 52, 35, Mode.RIGHT, 6, false);
     }
 
     /**
@@ -123,6 +133,20 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
     }
 
     private static final Map<String, ProcessSchematic> ALL = index(List.of(
+        crackerEquipment("quench_boiler", 2, 2),
+        crackerEquipment("cracked_gas_compressor", 1, 1),
+        column("caustic_drying_tower", 0, 2, 2),
+        crackerEquipment("cracker_cold_box", 1, 1),
+        column("demethanizer", 0, 1, 3),
+        column("deethanizer", 0, 1, 2),
+        column("depropanizer", 0, 1, 2),
+        column("debutanizer", 0, 1, 2),
+        column("butadiene_extractor", 0, 1, 2),
+        column("aromatics_unit", 0, 2, 3),
+        crackerEquipment("styrene_unit", 2, 1),
+        new ProcessSchematic("cracking_furnace", 8, List.of(), List.of(), null, null,
+            List.of(new Box(19, 24, 12, 46), new Box(34, 24, 12, 46), new Box(149, 24, 12, 46)),
+            new Pos(65, 37), 52, 28, Mode.RIGHT, 6, false),
         // pellets drop through the hopper into the barrel, the core wire comes down into the die, the product leaves on the right
         new ProcessSchematic("single_screw_extruder", 8,
             List.of(new Pos(32, 20), new Pos(122, 20)), List.of(new Pos(150, 47)), new Pos(122, 47), null,
@@ -209,11 +233,43 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
         return Map.copyOf(map);
     }
 
+    private static final Set<String> EQUIPMENT = Set.of(
+        "air_rectifier", "pe_primary_compressor", "pe_high_pressure_compressor", "pe_tubular_reactor",
+        "pe_high_pressure_separator", "pe_low_pressure_separator", "pe_recycle_cooler", "pe_slurry_reactor",
+        "pe_flash_drum", "pe_cycle_cooler", "pe_cycle_compressor", "fluidized_bed_reactor", "polymer_degasser",
+        "pp_loop_reactor", "pp_flash_drum", "pp_recovery_compressor", "styrene_stirred_reactor", "styrene_suspension_reactor",
+        "vacuum_devolatilizer", "emulsion_reactor", "dewatering_extruder", "rubber_baler", "pentane_separator",
+        "ethylene_chlorinator", "oxychlorination_reactor", "edc_distillation_column", "edc_cracking_furnace",
+        "edc_quench_boiler", "vcm_rectifier",
+        "cast_film_line", "extrusion_blow_molder", "bead_foamer", "calender", "thermoformer",
+        "internal_mixer", "open_mill", "asphalt_mixer", "xlpe_crosslinker", "case_packer", "palletizer",
+        "atmospheric_column_small", "vacuum_column", "gas_processing_unit", "three_phase_separator", "desalter",
+        "fired_heater", "delayed_coker", "carbon_black_reactor", "retort_furnace");
+
+    /** Cutaway with the solid feeds on the upper rail and fluid manifolds either side. */
+    private static ProcessSchematic equipment(ProcessMachineDef def) {
+        int fIn = def.fluidsIn().size(), fOut = def.fluidsOut().size();
+        int left = 26 + 15 * fIn, right = 151 - 15 * fOut;
+        List<Box> tanks = new ArrayList<>();
+        for (int i = 0; i < fIn; i++) tanks.add(new Box(20 + 15 * i, 41, 11, 28));
+        for (int i = 0; i < fOut; i++) tanks.add(new Box(152 - 15 * (fOut - 1 - i), 41, 11, 28));
+        List<Pos> inputs = new ArrayList<>(), outputs = new ArrayList<>();
+        int x = 20;
+        for (int i = 0; i < def.itemsIn(); i++, x += 20) inputs.add(new Pos(x, 18));
+        Pos catalyst = def.catalystSlot() ? new Pos(x, 18) : null;
+        if (catalyst != null) x += 20;
+        Pos card = def.cardSlot() ? new Pos(x, 18) : null;
+        for (int i = 0; i < def.itemsOut(); i++) outputs.add(new Pos(147 - 20 * i, 18));
+        return new ProcessSchematic(def.id(), 8, inputs, outputs, catalyst, card, tanks,
+            new Pos(left + 4, 40), right - left - 7, 28, Mode.RIGHT, 8, false);
+    }
+
     /** Rows in the progress sheet. */
     public int rows() { return mode == Mode.PHASE ? frames : 1 + frames; }
 
     /** The schematic for {@code def}, or null if it has none or its slots no longer match the definition. */
     public static ProcessSchematic of(ProcessMachineDef def) {
+        if (EQUIPMENT.contains(def.id())) return equipment(def);
         ProcessSchematic s = ALL.get(def.id());
         if (s == null) return null;
         boolean fits = s.inputs.size() == def.itemsIn() && s.outputs.size() == def.itemsOut()

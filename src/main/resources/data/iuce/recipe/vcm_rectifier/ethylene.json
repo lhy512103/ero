@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "vcm_rectifier",
+  "time": 130,
+  "energy": 41600,
+  "fluids": [
+    {
+      "fluid": "iuce:crude_ethylene_vcm",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:vinyl_chloride",
+      "amount": 950
+    }
+  ],
+  "utilities": [
+    "steam"
+  ],
+  "results": [
+    {
+      "id": "iuce:heavy_residue",
+      "count": 1
+    }
+  ]
+}

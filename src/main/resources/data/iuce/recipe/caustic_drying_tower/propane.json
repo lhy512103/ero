@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "caustic_drying_tower",
+  "time": 60,
+  "energy": 5760,
+  "fluids": [
+    {
+      "fluid": "iuce:propane_compressed_cracked_gas",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:caustic_solution",
+      "amount": 50
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_washed_cracked_gas",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:spent_lye",
+      "amount": 50
+    }
+  ]
+}

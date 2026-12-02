@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "aromatics_unit",
+  "time": 70,
+  "energy": 10080,
+  "fluids": [
+    {
+      "fluid": "iuce:naphtha",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hexane",
+      "amount": 60
+    },
+    {
+      "fluid": "iuce:refinery_gas",
+      "amount": 40
+    }
+  ]
+}

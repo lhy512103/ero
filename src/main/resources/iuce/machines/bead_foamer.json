@@ -1,0 +1,11 @@
+{
+  "id": "bead_foamer",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 1,
+  "items_out": 1,
+  "fluids_in": [],
+  "fluids_out": [],
+  "catalyst_slot": true,
+  "base_time": 100
+}

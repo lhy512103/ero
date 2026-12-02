@@ -1,6 +1,9 @@
 {
   "values": [
-    "iuce:bio_pe_pellet",
-    "iuce:pla_film_pellet"
+    "iuce:hdpe_injection_pellet",
+    "iuce:pla_film_pellet",
+    "iuce:hdpe_film_pellet",
+    "iuce:ldpe_film_pellet",
+    "iuce:lldpe_film_pellet"
   ]
 }

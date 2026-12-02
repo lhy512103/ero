@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:pe_tubular_reactor",
+    "iuce:pp_loop_reactor",
+    "iuce:maintenance_hatch",
+    "iuce:insulated_ev_cable"
+  ],
+  "result": {
+    "id": "iuce:polyolefin_complex",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 100,
+  "energy": 2400,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:hdpe_blow_molding_wet_powder",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:hdpe_blow_molding_powder",
+      "count": 8
+    }
+  ]
+}

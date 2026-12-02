@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "solvent_recovery_tower",
+  "time": 100,
+  "energy": 9600,
+  "fluids": [
+    {
+      "fluid": "iuce:hexane_mother_liquor",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hexane",
+      "amount": 980
+    }
+  ],
+  "utilities": [
+    "steam"
+  ],
+  "results": [
+    {
+      "id": "iuce:pe_wax",
+      "count": 1
+    }
+  ]
+}

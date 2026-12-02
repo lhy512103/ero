@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "vacuum_devolatilizer",
+  "time": 90,
+  "energy": 25920,
+  "fluids": [
+    {
+      "fluid": "iuce:gpps_melt",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:styrene",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:gpps_strand",
+      "count": 8
+    }
+  ]
+}

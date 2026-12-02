@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:advanced_circuit",
+    "iuce:iron_gear",
+    "iuce:reinforced_rubber_belt",
+    "iuce:clock_glass",
+    "iuce:machine_housing",
+    "minecraft:clock"
+  ],
+  "result": {
+    "id": "iuce:astronomical_clock_tower",
+    "count": 1
+  }
+}

@@ -12,7 +12,7 @@ icon: iuce:process_card
 ## 写卡
 
 1. 合成空白 {item:iuce:process_card}。
-2. 放入 {item:iuce:process_design_table}，选择工艺族和牌号，写入卡片。
+2. 放入 {item:iuce:process_design_table}，用左右键浏览工艺卡及其产物，再按「写入」。
 3. 设计台可以复制已写好的卡：放入样卡和空白卡，复制后样卡保留。
 
 ## 用卡

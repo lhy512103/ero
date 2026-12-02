@@ -10,6 +10,11 @@ import block.PlantFrameBlock;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import item.MoldItem;
+import machine.utility.Utility;
+import machine.utility.UtilityConsumer;
+import machine.utility.UtilityNetwork;
+import machine.process.ProcessCards;
+import multiblock.PlantBatch;
 import multiblock.MultiblockManager;
 import multiblock.PlantStructure;
 import multiblock.ProcessChain;
@@ -30,6 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -37,6 +43,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,21 +56,34 @@ import java.util.Map;
  * when the controller is placed or loaded and again only after a block inside its box changed; the
  * check looks at no more than {@link StructureScan#BUDGET} blocks per tick.
  */
-public class PlantControllerBlockEntity extends BlockEntity implements machine.utility.UtilitySupplier {
+public class PlantControllerBlockEntity extends BlockEntity implements machine.utility.UtilitySupplier, UtilityConsumer {
     private String batchId="", stageStatus="";
+    private static final int CHANGEOVER_TICKS = 30 * 20;
+    private String routeBatch = "";
+    private int changeover;
     private int operations, burnTicks;
+    /** True while the pumpjack runs a paid stroke; drives the nodding beam. Not saved: the next tick sets it again. */
+    private boolean pumping;
     private long batchPaid;
     private final List<BlockPos> fluidIn=new ArrayList<>(),fluidOut=new ArrayList<>(),gasOut=new ArrayList<>(),service=new ArrayList<>();
     private final List<String> screwSegments=new ArrayList<>();
     private String industrial(){return PlantStructure.industrialId(getBlockState());}
-    public boolean extensible(){return isMill() || getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get()) || getBlockState().is(ModBlocks.COKE_OVEN_BATTERY.get());}
-    public int minimumLength(){return isMill()?9:getBlockState().is(ModBlocks.TWIN_SCREW_EXTRUDER.get())?13:17;}
-    public int maximumLength(){return isMill()?MILL_MAX:33;}
-    /** Length step of the size control: one block for the mill, one section of four for the others. */
-    public int lengthStep(){return isMill()?1:4;}
+    private boolean isPumpjack(){return getBlockState().is(ModBlocks.PUMPJACK.get());}
+    private boolean isTower(){return getBlockState().is(ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get());}
+    private boolean isEthyleneCracker(){return getBlockState().is(ModBlocks.ETHYLENE_CRACKER.get());}
+    /** True for plants that only take and give fluids, so they need no item hatches. */
+    private boolean fluidOnly(){return isPumpjack() || isTower() || isEthyleneCracker();}
+    public boolean extensible() { return minimumLength() < maximumLength(); }
+    public int minimumLength() { return isMill() ? MILL_MIN : PlantStructure.minimumLength(getBlockState()); }
+    public int maximumLength() { return isMill() ? MILL_MAX : PlantStructure.maximumLength(getBlockState()); }
+    /** Length step of the size control, skipping unsupported tower tiers. */
+    public int lengthStep() { return isMill() ? 1 : PlantStructure.growsUpward(getBlockState()) ? 8 : 4; }
+    /** Input: a length. Output: whether this plant can be built at it. */
+    public boolean buildable(int length){return PlantStructure.buildable(getBlockState(), length);}
     /** Above this many stored blocks the controller can only be broken while sneaking. */
     public static final int STORAGE_WARNING = 1000;
     private final multiblock.MaterialStorage materials = new multiblock.MaterialStorage(this::setChanged);
+    @Nullable private final logistics.BulkStorage bulkStorage;
     @Nullable private BlockState materialsFor;
     @Override public BlockPos position(){return worldPosition;}
     @Override public int shares(machine.utility.Utility u){return getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get()) && u==machine.utility.Utility.STEAM ? 64:0;}
@@ -105,18 +125,49 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     public PlantControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PLANT_CONTROLLER.get(), pos, state);
+        bulkStorage = logistics.BulkStorage.create(this, state);
+        clock = state.is(ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get()) ? new multiblock.ClockTowerSchedule(this) : null;
+    }
+
+    @Nullable private final multiblock.ClockTowerSchedule clock;
+    private boolean shiftPaused;
+    @Nullable public multiblock.ClockTowerSchedule clock() { return clock; }
+    public boolean shiftPaused() { return shiftPaused; }
+
+    @Nullable public logistics.BulkStorage bulkStorage() { return bulkStorage; }
+
+    public net.neoforged.neoforge.transfer.ResourceHandler<ItemResource> externalItems() {
+        var silo = bulkStorage == null ? null : bulkStorage.silo();
+        return formed && silo != null ? silo : materials();
+    }
+
+    @Nullable
+    public net.neoforged.neoforge.transfer.ResourceHandler<FluidResource> externalFluids() {
+        return formed && bulkStorage != null ? bulkStorage.fluids() : null;
     }
 
     public boolean isFormed() { return formed || (level != null && level.isClientSide() && getBlockState().getValue(PlantControllerBlock.FORMED)); }
-    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0); }
+    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !shiftPaused && (!pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0 || pumping)); }
     public int getProgress() { return progress; }
+    public int progressPercent() {
+        int duration = DURATION;
+        if (!batchId.isEmpty() && industrial() != null) {
+            for (var batch : multiblock.PlantBatch.all(industrial())) {
+                if (batch.id().equals(batchId)) { duration = batch.time(); break; }
+            }
+        }
+        return (int) Math.clamp(progress * 100L / duration, 0, 100);
+    }
     public int getParallel() { return parallel; }
     public int getLength() { return length; }
     public ItemResource getMold() { return moldSlot.getResource(0); }
     public ItemStacksResourceHandler moldSlot() { return moldSlot; }
     public boolean isScanning() { return scan != null; }
-    public boolean isBlocked() { return blocked; }
-    public boolean isStarved() { return starved; }
+    public boolean isBlocked() { return blocked || stageStatus.equals("message.iuce.plant.batch_stalled"); }
+    public boolean isStarved() { return starved || stageStatus.equals("message.iuce.plant.starved"); }
+    public boolean isWaitingForUtilities() { return stageStatus.equals("message.iuce.plant.waiting_utilities"); }
+    public boolean isWaitingForRoute() { return stageStatus.equals("message.iuce.plant.choose_route"); }
+    public int changeoverTicks() { return changeover; }
     public void markStructureDirty() { structureDirty = true; }
 
     /** Changes target length while immediately restoring visibility of all parts of the previous length. */
@@ -128,6 +179,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scan = null;
         scanParts.clear();
         level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, false).setValue(PlantControllerBlock.LENGTH, nextLength), Block.UPDATE_ALL);
+        if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
         structureDirty = true;
     }
 
@@ -181,7 +233,17 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     public void setRemoved() {
         if (level != null) MultiblockManager.unregister(level, worldPosition);
+        if (level instanceof ServerLevel server) {
+            UtilityNetwork.of(server).remove(worldPosition);
+            if (clock != null) clock.detach(server);
+        }
         super.setRemoved();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        if (clock != null && level instanceof ServerLevel server) clock.detach(server);
+        super.onChunkUnloaded();
     }
 
     @Override
@@ -190,6 +252,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         setFormedParts(state, false);
         if (level != null && !getMold().isEmpty())
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), swapMold(ItemStack.EMPTY));
+        if (level != null && clock != null && !clock.roll().getResource(0).isEmpty()) {
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), clock.roll().getResource(0).toStack(1));
+            clock.roll().set(0, ItemResource.EMPTY, 0);
+        }
     }
 
     // ------------------------------------------------------------------ structure
@@ -202,6 +268,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         energyHatches.clear();
         inputHatches.clear();
         outputHatches.clear();
+        if (level instanceof ServerLevel server) UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
         length = targetLength(getBlockState());
         scanFailure = null;
         scanParts.clear();
@@ -214,7 +281,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         else if (!scanParts.get(pos).accepts(state, facing())) {
             scanFailure = Component.translatable("message.iuce.plant.wrong_part", pos.toShortString(), scanParts.get(pos).sample(facing()).getBlock().getName());
         }
-        else if (state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) energyHatches.add(pos);
+        else if (state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) energyHatches.add(pos);
         else if(state.is(ModBlocks.FLUID_INPUT_HATCH.get())) fluidIn.add(pos);
         else if(state.is(ModBlocks.FLUID_OUTPUT_HATCH.get())) fluidOut.add(pos);
         else if(state.is(ModBlocks.GAS_OUTPUT_HATCH.get())) gasOut.add(pos);
@@ -228,15 +295,17 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private void finishScan() {
         scan = null;
         scanParts.clear();
-        if (scanFailure == null) {
+        if (scanFailure == null && bulkStorage == null) {
             if (energyHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_energy_hatch");
-            else if (inputHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
-            else if (outputHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
+            else if (clock == null && inputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
+            else if (clock == null && outputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
         }
         if(scanFailure==null && screwSegments.contains("side_feed") && (screwSegments.indexOf("melting")<0 || screwSegments.indexOf("side_feed")<screwSegments.indexOf("melting"))) scanFailure=Component.translatable("message.iuce.plant.segment_order");
         if(scanFailure==null && getBlockState().is(ModBlocks.CARBIDE_FURNACE_PLANT.get()) && energyHatches.size()>4) scanFailure=Component.translatable("message.iuce.plant.too_many_hatches");
         formed = scanFailure == null;
-        if (formed) {
+        if (formed && (bulkStorage != null || clock != null)) {
+            parallel = 0;
+        } else if (formed) {
             for (BlockPos pos : inputHatches) if (level.getBlockEntity(pos) instanceof HatchBlockEntity hatch) hatch.setController(worldPosition);
             int tier = Integer.MAX_VALUE;
             for (BlockPos pos : energyHatches) {
@@ -245,13 +314,16 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             // a longer mill runs more at once: up to twice as many at full length
             double stretch = isMill() ? 1 + (length - MILL_MIN) / (double) (MILL_MAX - MILL_MIN) : 1;
             if(industrial()!=null && extensible()) stretch=Math.min(4,1+(length-minimumLength())/4);
-            parallel = (int) (tier * stretch);
+            // a tower runs as many at once as its height allows, never more than its hatches do
+            var height = PlantStructure.tier(getBlockState());
+            parallel = height != null ? Math.min(tier, height.parallel()) : (int) (tier * stretch);
         } else {
             problem = scanFailure;
         }
         BlockState state = getBlockState();
         if (state.getValue(PlantControllerBlock.FORMED) != formed) {
             level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, formed), Block.UPDATE_ALL);
+            if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
             state = getBlockState();
         }
         setFormedParts(state, formed);
@@ -305,7 +377,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (!level.isLoaded(pos)) continue;
             BlockState existing = level.getBlockState(pos);
             if (cell.part().accepts(existing, facing) || !existing.canBeReplaced()) continue;
-            level.setBlock(pos, cell.part().sample(facing), Block.UPDATE_ALL);
+            level.setBlock(pos, cell.sample(facing), Block.UPDATE_ALL);
             placed++;
         }
         // Update connected edges/joints after all parts and hatches are in place
@@ -407,7 +479,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (!level.isLoaded(pos)) continue;
             BlockState existing = level.getBlockState(pos);
             if (cell.part().accepts(existing, facing) || !existing.canBeReplaced()) continue;
-            BlockState part = cell.part().sample(facing);
+            BlockState part = cell.sample(facing);
             var item = part.getBlock().asItem();
             if (!free && store.take(item, 1) == 0 && !takeFromInventory(player, item)) { missing++; continue; }
             level.setBlock(pos, part, Block.UPDATE_ALL);
@@ -506,7 +578,12 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public void stepLength(int steps) {
         if (!extensible()) return;
         int current = targetLength(getBlockState());
-        int next = Math.clamp(current + steps * lengthStep(), minimumLength(), maximumLength());
+        int next = current;
+        for (int i = 0; i < Math.abs(steps); i++) {
+            do next += Integer.signum(steps) * lengthStep();
+            while (next > minimumLength() && next < maximumLength() && !buildable(next));
+        }
+        next = Math.clamp(next, minimumLength(), maximumLength());
         if (next != current) resize(next);
     }
 
@@ -533,10 +610,34 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if (!(level instanceof ServerLevel server)) return;
         if (structureDirty) beginScan();
         if (scan != null) {
-            if (!scan.step(level, StructureScan.BUDGET, this::visit)) return;   // a large structure takes several ticks
+            if (!scan.step(level, StructureScan.BUDGET, this::visit)) {
+                if (clock != null) clock.tick(server, false);
+                return;
+            }
             finishScan();
         }
-        if (!formed) return;
+        if (clock != null) {
+            if (!clock.beginTick(server)) return;
+            boolean powered = false;
+            if (formed && level.getBlockEntity(energyHatches.getFirst()) instanceof EnergyHatchBlockEntity hatch
+                && hatch.storage().getEnergyStored() >= multiblock.ClockTowerSchedule.ENERGY) {
+                hatch.storage().removeEnergy(multiblock.ClockTowerSchedule.ENERGY);
+                hatch.setChanged();
+                powered = true;
+            }
+            clock.tick(server, powered);
+            return;
+        }
+        if (bulkStorage != null) return;
+        boolean paused = !getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get())
+            && multiblock.ClockTowerSchedule.pauses(server, worldPosition);
+        if (paused != shiftPaused) {
+            shiftPaused = paused;
+            if (paused) UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+            syncWorking();
+        }
+        if (!formed || shiftPaused) return;
+        flare(server);
         if (industrial()!=null) { industrialTick(server);syncWorking();return; }
         if (pending.isEmpty()) {
             if (idleTicks++ % 10 == 0) tryStart(server);
@@ -568,15 +669,31 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     private void industrialTick(ServerLevel server) {
         if(getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get())) { generatePower(server);return; }
-        if(batchId.isEmpty() && idleTicks++%10!=0)return;
-        var ports=new multiblock.PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),inventories(service),tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
-        var recipes=multiblock.PlantBatch.all(industrial());
-        multiblock.PlantBatch selected=null;
+        if(isPumpjack()) { pump(server);return; }
+        String industrial = industrial();
+        boolean routed = PlantBatch.ROUTED_PLANTS.contains(industrial);
+        if (!routed && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        var recipes = PlantBatch.all(industrial);
+        List<ItemStacksResourceHandler> maintenance = inventories(service);
+        PlantBatch route = null;
+        if (routed) {
+            route = route(maintenance, recipes);
+            if (!routeReady(server, route)) return;
+            if (batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        }
+        var ports=new PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),maintenance,tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
+        PlantBatch selected=null;
         if(batchId.isEmpty()){
             stageStatus="";
             for(var recipe:recipes){
+                if (route != null && route != recipe) continue;
+                if(recipe.height()!=0 && recipe.height()!=length)continue;
                 if(!recipe.transfer(ports,1,false))continue;
                 if(!screwSegments.containsAll(recipe.segments())){stageStatus="message.iuce.plant.missing_segments";continue;}
+                if (!utilitiesReady(server, recipe.utilities())) {
+                    stageStatus = "message.iuce.plant.waiting_utilities";
+                    return;
+                }
                 int low=1,high=parallel;
                 while(low<high){
                     int mid=(low+high+1)/2;
@@ -585,9 +702,13 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
                 operations=low;batchId=recipe.id();selected=recipe;progress=0;batchPaid=0;break;
             }
         }else for(var recipe:recipes)if(recipe.id().equals(batchId)){selected=recipe;break;}
-        if(selected==null){batchId="";return;}
-        if(!screwSegments.containsAll(selected.segments())){stageStatus="message.iuce.plant.missing_segments";return;}
-        if(!selected.transfer(ports,operations,false)){stageStatus="message.iuce.plant.batch_stalled";return;}
+        if(selected==null){batchId="";UtilityNetwork.of(server).setDemand(worldPosition, Map.of());return;}
+        if(!screwSegments.containsAll(selected.segments()) || !selected.transfer(ports,operations,false)){
+            stageStatus = screwSegments.containsAll(selected.segments()) ? "message.iuce.plant.batch_stalled" : "message.iuce.plant.missing_segments";
+            UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+            return;
+        }
+        if (!utilitiesReady(server, selected.utilities())) { stageStatus = "message.iuce.plant.waiting_utilities"; return; }
         long total=selected.energy()*operations;
         long due=total*Math.min(progress+1,selected.time())/selected.time();
         long limit=0;
@@ -595,7 +716,114 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         batchPaid+=drawEnergy(Math.min(limit,Math.max(0,due-batchPaid)));
         if(batchPaid>=due)progress=Math.min(selected.time(),progress+1);
         stageStatus=batchPaid<due?"message.iuce.plant.starved":"message.iuce.plant.processing";
-        if(progress==selected.time() && selected.transfer(ports,operations,true)){batchId="";progress=0;batchPaid=0;stageStatus="";}
+        if(progress==selected.time() && selected.transfer(ports,operations,true)){
+            batchId="";progress=0;batchPaid=0;stageStatus="";
+            if (!selected.utilities().isEmpty()) UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+        }
+        setChanged();
+    }
+
+    private static PlantBatch route(List<ItemStacksResourceHandler> maintenance, List<PlantBatch> batches) {
+        recipe.ProcessRecipe.CardRequirement card = null;
+        for (var inventory : maintenance) {
+            for (int slot = 0; slot < inventory.size(); slot++) {
+                var resource = inventory.getResource(slot);
+                if (!resource.is(item.ModItems.PROCESS_CARD.get())) continue;
+                if (card != null || inventory.getAmountAsInt(slot) != 1) return null;
+                card = resource.toStack(1).get(ProcessCards.TYPE.get());
+                if (card == null) return null;
+            }
+        }
+        if (card == null) return null;
+        for (PlantBatch batch : batches) if (card.equals(batch.card())) return batch;
+        return null;
+    }
+
+    private boolean routeReady(ServerLevel server, @Nullable PlantBatch route) {
+        if (route == null) {
+            if (!batchId.isEmpty()) cancelRouteBatch(server);
+            stageStatus = "message.iuce.plant.choose_route";
+            return false;
+        }
+        if (!route.id().equals(routeBatch)) {
+            if (!routeBatch.isEmpty()) changeover = CHANGEOVER_TICKS;
+            routeBatch = route.id();
+            cancelRouteBatch(server);
+        }
+        if (changeover == 0) return true;
+        stageStatus = "message.iuce.plant.changeover";
+        changeover--;
+        setChanged();
+        return false;
+    }
+
+    private void cancelRouteBatch(ServerLevel server) {
+        batchId = "";
+        progress = 0;
+        batchPaid = 0;
+        idleTicks = 0;
+        UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+        setChanged();
+    }
+
+    private boolean utilitiesReady(ServerLevel server, List<String> utilities) {
+        if (utilities.isEmpty()) return true;
+        var network = UtilityNetwork.of(server);
+        var wanted = new EnumMap<Utility, Integer>(Utility.class);
+        for (String id : utilities) {
+            Utility utility = Utility.of(id);
+            if (utility == null) return false;
+            wanted.merge(utility, 1, Integer::sum);
+        }
+        network.setDemand(worldPosition, wanted);
+        for (var share : wanted.entrySet()) {
+            if (network.granted(worldPosition, share.getKey()) < share.getValue()) return false;
+        }
+        return true;
+    }
+
+    /** Ticks per pumpjack stroke, mB of well fluid per stroke, mB of produced water reinjected per stroke, EU per tick. */
+    private static final int STROKE_TICKS = 20, STROKE_FLUID = 400, REINJECTION = 100;
+    private static final long PUMP_EU = 128;
+
+    /**
+     * One pumpjack tick.
+     * Input: the oil reservoir of the controller's chunk, EU from the energy hatches, produced water in the fluid input hatch.
+     * Output: that reservoir type's well fluid into the fluid output hatch.
+     * Each tick costs 128 EU; after 20 paid ticks a stroke delivers 400 mB. When 100 mB of produced water can be
+     * reinjected the stroke takes only half of that from the reservoir. Stops while the output hatch has no room.
+     */
+    private void pump(ServerLevel server){
+        pumping=false;
+        var chunk=new net.minecraft.world.level.ChunkPos(worldPosition.getX()>>4,worldPosition.getZ()>>4);
+        var data=world.OilReservoirData.get(server);
+        var reservoir=data.current(server,chunk);
+        if(reservoir==null){stageStatus="message.iuce.plant.no_reservoir";return;}
+        var oil=net.neoforged.neoforge.transfer.fluid.FluidResource.of(init.ModFluids.chemical(switch(reservoir.type()){
+            case LIGHT->"light_well_fluid";case HEAVY->"heavy_well_fluid";case GASSY->"gassy_well_fluid";}));
+        var drains=tankPorts(fluidOut);
+        try(var tx=Transaction.openRoot()){
+            int room=STROKE_FLUID;
+            for(var hatch:drains)for(var tank:hatch.getTanks())if(room>0)room-=tank.insert(0,oil,room,tx);
+            if(room>0){stageStatus="message.iuce.plant.blocked";return;}
+        }
+        paid+=drawEnergy(PUMP_EU-paid);
+        if(paid<PUMP_EU){stageStatus="message.iuce.plant.pump_starved";return;}
+        paid=0;pumping=true;stageStatus="message.iuce.plant.pumping";
+        if(++progress<STROKE_TICKS){setChanged();return;}
+        progress=0;
+        var water=net.neoforged.neoforge.transfer.fluid.FluidResource.of(init.ModFluids.chemical("produced_water"));
+        int stored=0;
+        for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks())if(tank.getResource().equals(water))stored+=tank.getAmount();
+        boolean reinjected=stored>=REINJECTION;
+        try(var tx=Transaction.openRoot()){
+            int left=reinjected?REINJECTION:0;
+            for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks())if(left>0)left-=tank.extract(0,water,left,tx);
+            long taken=data.draw(server,chunk,reinjected?STROKE_FLUID/2:STROKE_FLUID);
+            int out=(int)(reinjected?taken*2:taken);
+            for(var hatch:drains)for(var tank:hatch.getTanks())if(out>0)out-=tank.insert(0,oil,out,tx);
+            tx.commit();
+        }
         setChanged();
     }
 
@@ -604,8 +832,12 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if(idleTicks++%10!=0)return;
             try(var tx=Transaction.openRoot()){
                 for(var hatch:tankPorts(fluidIn))for(var tank:hatch.getTanks()){
-                    var gas=tank.getResource();
-                    if(burnTicks==0 && !gas.isEmpty() && gas.getFluid().is(fluid.FluidTags.FLAMMABLE_GASES) && tank.getAmount()>=250 && tank.extract(0,gas,250,tx)==250)burnTicks=100;
+                    var fuel = tank.getResource();
+                    if (burnTicks > 0 || fuel.isEmpty() || tank.getAmount() < 250) continue;
+                    var fluidType = fuel.getFluid();
+                    int duration = fluidType.is(fluid.FluidTags.TURBINE_FUELS) ? 100
+                        : fluidType.is(fluid.FluidTags.TURBINE_STEAM) ? 50 : 0;
+                    if (duration > 0 && tank.extract(0, fuel, 250, tx) == 250) burnTicks = duration;
                 }
                 for(var inv:inventories(inputHatches))for(int i=0;i<inv.size() && burnTicks==0;i++){
                     var fuel=inv.getResource(i);
@@ -624,10 +856,30 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         }
     }
 
+    /** Flare burst on start-up and shut-down: three seconds of flame at the top of the structure, visual only. */
+    private static final int FLARE_TICKS = 60;
+    private int flareTicks;
+
+    private void flare(ServerLevel server) {
+        if (flareTicks <= 0 || flareTicks-- % 2 != 0) return;
+        BoundingBox box = box();
+        double x = (box.minX() + box.maxX() + 1) / 2.0, y = box.maxY() + 1.2, z = (box.minZ() + box.maxZ() + 1) / 2.0;
+        if (isEthyleneCracker()) {
+            BlockPos stack = PlantStructure.at(worldPosition, facing(), length - 2, 7, 16);
+            x = stack.getX() + 0.5;
+            y = stack.getY() + 1.05;
+            z = stack.getZ() + 0.5;
+        }
+        float fade = flareTicks / (float) FLARE_TICKS;
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 2 + (int) (6 * fade), 0.15, 0.35 * fade + 0.1, 0.15, 0.03);
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, x, y + 1.2, z, 1, 0.2, 0.3, 0.2, 0.01);
+    }
+
     private void syncWorking() {
         boolean working = isWorking();
         if (working != lastSyncedWorking && level != null && !level.isClientSide()) {
             lastSyncedWorking = working;
+            flareTicks = FLARE_TICKS;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
@@ -746,7 +998,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        if (clock != null) clock.save(output);
         output.putString("IndustrialBatch",batchId);output.putInt("Operations",operations);output.putLong("BatchPaid",batchPaid);output.putInt("BurnTicks",burnTicks);
+        if (!routeBatch.isEmpty()) output.putString("RouteBatch", routeBatch);
+        if (changeover > 0) output.putInt("Changeover", changeover);
         output.putInt("Progress", progress);
         output.putLong("EnergyPerTick", energyPerTick);
         output.putLong("Paid", paid);
@@ -754,11 +1009,19 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         output.store("Mold", ItemResource.OPTIONAL_CODEC, getMold());
         var stored = materials.contents();
         if (!stored.isEmpty()) output.store("Materials", multiblock.MaterialStorage.CODEC, stored);
+        if (bulkStorage != null) {
+            var contents = bulkStorage.contents();
+            if (!contents.isEmpty()) output.store("BulkStorage", logistics.BulkStorage.Contents.CODEC, contents);
+        }
     }
 
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
+        if (bulkStorage != null) {
+            var contents = bulkStorage.contents();
+            if (!contents.isEmpty()) components.set(logistics.BulkStorage.COMPONENT.get(), contents);
+        }
         var stored = materials.contents();
         if (stored.isEmpty()) return;
         CompoundTag tag = new CompoundTag();
@@ -770,6 +1033,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter components) {
         super.applyImplicitComponents(components);
+        if (bulkStorage != null) {
+            bulkStorage.restore(components.getOrDefault(logistics.BulkStorage.COMPONENT.get(), logistics.BulkStorage.Contents.EMPTY));
+        }
         var data = components.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         if (data == null) return;
         var nbt = data.copyTag().get("IuceMaterials");
@@ -782,7 +1048,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        if (clock != null) clock.load(input);
         batchId=input.getStringOr("IndustrialBatch","");operations=input.getIntOr("Operations",0);batchPaid=input.getLongOr("BatchPaid",0);burnTicks=input.getIntOr("BurnTicks",0);
+        routeBatch = input.getStringOr("RouteBatch", "");
+        changeover = Math.clamp(input.getIntOr("Changeover", 0), 0, CHANGEOVER_TICKS);
         progress = input.getIntOr("Progress", 0);
         energyPerTick = input.getLong("EnergyPerTick").orElse(0L);
         paid = input.getLong("Paid").orElse(0L);
@@ -791,6 +1060,9 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         ItemResource mold = input.read("Mold", ItemResource.OPTIONAL_CODEC).orElse(ItemResource.EMPTY);
         moldSlot.set(0, mold, mold.isEmpty() ? 0 : 1);
         materials.restore(input.read("Materials", multiblock.MaterialStorage.CODEC).orElse(Map.of()));
+        if (bulkStorage != null) {
+            bulkStorage.restore(input.read("BulkStorage", logistics.BulkStorage.Contents.CODEC).orElse(logistics.BulkStorage.Contents.EMPTY));
+        }
         materialsFor = null;
         clientWorking = input.getBooleanOr("Working", !pending.isEmpty());
         lastSyncedWorking = !pending.isEmpty();

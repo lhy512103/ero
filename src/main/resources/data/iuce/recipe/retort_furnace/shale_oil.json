@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "retort_furnace",
+  "time": 200,
+  "energy": 9600,
+  "items": [
+    {
+      "item": "iuce:oil_shale",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:spent_shale",
+      "count": 3
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:shale_oil",
+      "amount": 250
+    }
+  ]
+}

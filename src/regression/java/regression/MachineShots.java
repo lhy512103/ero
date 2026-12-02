@@ -1,5 +1,7 @@
 package regression;
 
+import block.ModBlocks;
+import block.LogisticsPortBlock;
 import client.gui.ProcessMachineScreen;
 import machine.process.ProcessMachineBlockEntity;
 import machine.process.ProcessMachineMenu.Page;
@@ -26,7 +28,10 @@ import java.util.Locale;
 public final class MachineShots {
     private MachineShots() {}
 
-    private static final List<String> MACHINES = List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
+    private static final boolean PACKING_ONLY = "machines:packing".equals(System.getProperty("iuce.guideShots"));
+    private static final boolean ME_STOCK = "machines:me-stock".equals(System.getProperty("iuce.guideShots"));
+    private static final boolean ME_ONLY = ME_STOCK || "machines:me".equals(System.getProperty("iuce.guideShots"));
+    private static final List<String> MACHINES = ME_ONLY ? List.of() : PACKING_ONLY ? List.of("case_packer", "palletizer") : List.of("single_screw_extruder", "cooling_tank", "vulcanizer",
         "smokehouse", "film_winder", "haul_off_cutter", "cnc_machining_center", "polymerization_reactor",
         "distillation_column", "lime_kiln", "fermenter", "additive_reactor", "catalyst_prep_tank", "dehydration_reactor",
         "depolymerization_reactor", "oligomerization_reactor", "vcm_converter", "neutralizer", "acetylene_generator",
@@ -38,7 +43,7 @@ public final class MachineShots {
         "compounding_extruder", "dehumidifying_dryer", "high_speed_mixer", "injection_molder", "plastic_granulator",
         "rubber_mixer");
     /** The older machines, opened from their own block; one screenshot each, as they have no tabs. */
-    private static final List<String> OLD = List.of("macerator", "compressor", "extractor", "metal_former",
+    private static final List<String> OLD = ME_ONLY ? List.of("me_coupler") : PACKING_ONLY ? List.of("factory_hub", "order_board", "packing_crate") : List.of("macerator", "compressor", "extractor", "metal_former",
         "electric_furnace", "induction_furnace", "generator", "batbox", "ore_washer", "electrolyzer", "planter",
         "industrial_workbench", "crate", "factory_hub");
     private static final int PER_MACHINE = 100, OPEN = 10, FIRST_PAGE = 40, PER_PAGE = 10;
@@ -120,9 +125,10 @@ public final class MachineShots {
                 int slot = 0;
                 for (ProcessRecipe.ItemInput input : recipe.items()) {
                     if (slot >= machine.def().itemsIn()) break;
-                    var item = input.ingredient().items().findFirst();
-                    if (item.isEmpty()) continue;
-                    handler.set(slot++, ItemResource.of(item.get().value()), Math.min(64, input.count() * 8));
+                    var sample = input.ingredient().display().resolveForFirstStack(
+                        net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+                    if (sample.isEmpty()) continue;
+                    handler.set(slot++, ItemResource.of(sample), Math.min(64, input.count() * 8));
                 }
                 // input tanks get the recipe's fluids, output tanks some of its products, so the gauges show
                 var tanks = machine.getTanks();
@@ -152,6 +158,27 @@ public final class MachineShots {
             placed = pos;
             player.level().setBlockAndUpdate(pos, block.defaultBlockState());
             var entity = player.level().getBlockEntity(pos);
+            if (PACKING_ONLY && entity instanceof blockentity.OrderBoardBlockEntity board) {
+                board.setOwner(player.getUUID());
+                factory.FactoryData.get(player.level()).setStars(player.getUUID(), 2);
+            }
+            if (ME_ONLY && entity instanceof blockentity.MeCouplerBlockEntity coupler) {
+                var level = player.level();
+                var target = pos.relative(coupler.face());
+                if (ME_STOCK) {
+                    level.setBlockAndUpdate(target, ModBlocks.LOGISTICS_PORT_III.get().defaultBlockState()
+                        .setValue(LogisticsPortBlock.FACING, coupler.face()));
+                    level.setBlockAndUpdate(target.relative(coupler.face()), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+                    coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.IRON_INGOT), 1);
+                    coupler.stepStockLevel(1);
+                    coupler.stepStockLevel(1);
+                } else {
+                    level.setBlockAndUpdate(target, ModBlocks.FLUID_INPUT_HATCH.get().defaultBlockState());
+                    coupler.filter().set(0, ItemResource.of(net.minecraft.world.item.Items.WATER_BUCKET), 1);
+                }
+                var power = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse("ae2:creative_energy_cell"));
+                level.setBlockAndUpdate(pos.below(), power.defaultBlockState());
+            }
             if (entity instanceof blockentity.EnergyDisplay provider && provider.getEnergyStorage() instanceof energy.EUEnergyStorageImpl storage) {
                 storage.setEnergy(storage.getMaxEnergyStored() * 3 / 4);
             }
@@ -159,11 +186,12 @@ public final class MachineShots {
         if (phase == OPEN) server.execute(() -> {
             var player = server.getPlayerList().getPlayer(uuid);
             if (player != null && placed != null && player.level().getBlockEntity(placed) instanceof net.minecraft.world.MenuProvider provider) {
-                player.openMenu(provider, placed);
+                if (provider instanceof blockentity.CrateBlockEntity) player.openMenu(provider);
+                else player.openMenu(provider, placed);
             }
         });
         if (phase == FIRST_PAGE + PER_PAGE - 2 && minecraft.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
-            String name = "machine_" + id + ".png";
+            String name = "machine_" + id + (ME_STOCK ? "_stock" : "") + ".png";
             Screenshot.grab(minecraft.gameDirectory, name, minecraft.getMainRenderTarget(), 1, message -> { });
             System.out.println("[MachineShots] " + name);
         }

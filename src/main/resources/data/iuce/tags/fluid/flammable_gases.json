@@ -6,6 +6,16 @@
     "iuce:clean_coke_oven_gas",
     "iuce:furnace_gas",
     "iuce:acetylene",
-    "iuce:hydrogen"
+    "iuce:hydrogen",
+    "iuce:coker_gas",
+    "iuce:flowing_coker_gas",
+    "iuce:methane",
+    "iuce:flowing_methane",
+    "iuce:associated_gas",
+    "iuce:flowing_associated_gas",
+    "iuce:refinery_gas",
+    "iuce:flowing_refinery_gas",
+    "iuce:raffinate_c4",
+    "iuce:flowing_raffinate_c4"
   ]
 }

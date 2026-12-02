@@ -32,6 +32,16 @@ TILE_SIZE = 16
 PAD = 8
 
 SETTINGS = {
+    **{f"blown_film_tower_{height}": {
+        "offset": (0.0, 0.0, 0.0),
+        "tile": True,
+        "emissive": ("glow",),
+        "spinners": {
+            "film_bubble": {"axis": "y", "speed": 0.2, "translucent": True},
+            "winder_front": {"axis": "x", "speed": 1.3},
+            "winder_rear": {"axis": "x", "speed": -1.3},
+        },
+    } for height in (17, 25, 33, 49)},
     "twin_screw_extruder": {
         "offset": (0.0, 0.0, 0.0),
         "tile": True,
@@ -74,8 +84,40 @@ SETTINGS = {
         "emissive": ("glow",),
         "stretch": {"base_length": 17, "bay_first": 2, "bay_last": 2, "stand_first": 3, "stand_every": 2, "stand_last": 3},
     },
+    "extrusion_line": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
+                       "stretch": {"base_length": 17, "bay_first": 5, "bay_last": 8,
+                                   "stand_first": 5, "stand_every": 4, "stand_last": 11}},
+    "polyolefin_complex": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "chlor_alkali_vcm_complex": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    **{"silo_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
+       for h in (17, 33, 49, 65)},
+    "tank_farm": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "astronomical_clock_tower": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
+    "injection_island": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "bio_ethylene_plant": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "waste_heat_power_plant": {"offset": (0.0, 0.0, 0.0), "tile": True},
+    "ethylene_cracker": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
+                         "stretch": {"base_length": 33, "bay_first": 17, "bay_last": 10,
+                                     "stand_first": 17, "stand_every": 4, "stand_last": 11}},
+    # One model per tower height; the burner window glows while the tower runs.
+    **{"atmospheric_distillation_tower_%d" % h: {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)}
+       for h in (17, 25, 33, 49)},
+    # One four-bar linkage in blocks: crank shaft, beam pivot and the beam's tail pin, crank pin at rest
+    # at acos(12 / 132) from straight up. The horse head lifts the carrier by its radius times the swing.
+    "pumpjack": {
+        "offset": (0.0, 0.0, 0.0),
+        "tile": True,
+        "spinners": {
+            name: {"axis": "x", "speed": 0.5, "motion": motion, "phase": 84.7841, **extra,
+                   "linkage": {"crank": [0.5, 2.75, 7.5], "radius": 0.75, "rocker": [0.5, 6.875, 4.5], "pin": [0.5, 6.875, 7.5]}}
+            for name, motion, extra in (
+                ("walking_beam", "rocker", {}),
+                ("pitman", "rod", {}),
+                ("hanger", "hanger", {"amplitude": 3.0375}),
+                ("bridle", "rope", {"amplitude": 3.0375, "length": 3.375}),
+            )
+        } | {"crank": {"axis": "x", "speed": 0.5}},
+    },
 }
 
 

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "hard_hat",
+    "inputs": {
+      "iuce:pp_impact_pellet": 4
+    },
+    "outputs": {
+      "iuce:hard_hat": 1,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:helmet_mold": 0
+    },
+    "energy": 6240,
+    "time": 130,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "crate",
+    "inputs": {
+      "#iuce:grade/injection": 6
+    },
+    "outputs": {
+      "iuce:crate": 1,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:crate_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "toy_brick",
+    "inputs": {
+      "iuce:pla_injection_pellet": 1
+    },
+    "outputs": {
+      "iuce:toy_brick": 8,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:brick_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pipe_fitting",
+    "inputs": {
+      "#iuce:grade/injection": 1
+    },
+    "outputs": {
+      "iuce:pipe_fitting": 4,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:fitting_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "machine_housing",
+    "inputs": {
+      "#iuce:grade/injection": 4
+    },
+    "outputs": {
+      "iuce:machine_housing": 1,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:housing_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pail_body",
+    "inputs": {
+      "#iuce:grade/injection": 4
+    },
+    "outputs": {
+      "iuce:pail_body": 1,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:pail_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pail_lid",
+    "inputs": {
+      "#iuce:grade/injection": 1
+    },
+    "outputs": {
+      "iuce:pail_lid": 2,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:pail_lid_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "drip_emitter",
+    "inputs": {
+      "#iuce:grade/injection": 1
+    },
+    "outputs": {
+      "iuce:drip_emitter": 16,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:emitter_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "lamp_shade",
+    "inputs": {
+      "#iuce:grade/injection": 1
+    },
+    "outputs": {
+      "iuce:lamp_shade": 4,
+      "iuce:sprue": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:lamp_shade_mold": 0
+    },
+    "energy": 2400,
+    "time": 100,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  }
+]

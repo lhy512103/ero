@@ -89,6 +89,13 @@ TERMINAL = set(STATION.values()) | {
     "carbide_furnace_plant",
     "coke_oven_battery",
     "waste_heat_power_plant",
+    "pumpjack",
+    "atmospheric_distillation_tower",
+    "ethylene_cracker",
+    "polyolefin_complex", "chlor_alkali_vcm_complex",
+    "blown_film_tower", "extrusion_line", "injection_island",
+    "greenhouse_film", "packaging_film", "bulk_bag", "stretch_wrap", "pvc_profile",
+    "hard_hat", "raincoat", "packed_pallet",
     "main_feed_segment",
     "melting_segment",
     "side_feed_segment",
@@ -100,22 +107,35 @@ TERMINAL = set(STATION.values()) | {
     "gas_output_hatch",
     # structural building blocks: multiblock parts that also serve for building
     "steel_grating", "steel_stairs", "steel_handrail", "steel_ladder", "process_pipe", "furnace_shell", "tank_shell", "graphite_electrode",
+    # structure-block library for the large plants
+    "column_shell", "column_manway", "column_head", "column_skirt", "reactor_jacket", "agitator_drive", "exchanger_shell", "compressor_casing",
+    "coupling_guard", "furnace_wall", "radiant_coil", "burner_block", "furnace_peephole", "convection_bank", "stack_segment", "tank_wall",
+    "tank_roof", "spiral_stair", "silo_hopper", "bucket_elevator", "bund_wall", "steel_column", "cross_bracing", "pipe_rack",
+    "insulated_pipe", "valve_station", "hazard_plate", "louver_vent", "film_die_block", "bubble_cage", "nip_roll", "collapsing_frame",
+    "barrel_heater", "cooling_trough", "haul_off", "platen", "tie_bar", "hopper_dryer", "arched_window", "cornice",
+    "copper_roof", "clock_face", "floodlight", "aviation_light",
     "generation_hatch",
     "maintenance_hatch",
     "mulch_film_pe", "mulch_film_pla", "mulched_farmland", "waste_film", "drip_pipe",
     "fluid_pipe", "bronze_fluid_pipe", "conveyor_ii", "logistics_port_ii", "bulk_silo", "gas_tank",
+    "conveyor_iii", "logistics_port_iii", "builder_ii",
+    "order_board", "waste_packaging", "silo_tower", "tank_farm", "packing_crate",
+    "astronomical_clock_tower", "clock_masonry", "clock_brass", "clock_glass", "music_roll", "me_coupler",
     "air_compressor", "crate", "toy_brick", "plastic_pail", "drip_emitter", "pipe_fitting",
     "machine_housing", "rigid_pvc_dry_blend", "soft_pvc_dry_blend", "heavy_residue",
     "process_card", "process_design_table", "pla_injection_pellet", "pla_film_pellet",
-    "generator", "geothermal_generator", "industrial_workbench", "pump", "transformer", "chute", "conveyor", "factory_hub",
+    "cast_film_roll", "plastic_fuel_tank", "foam_insulation_board", "foam_padding", "pvc_flooring",
+    "pvc_soft_film", "faux_leather", "plastic_tray", "thermoformed_box", "reinforced_rubber_belt",
+    "rubber_tire", "asphalt_road",
+    "generator", "geothermal_generator", "gas_power_plant", "industrial_workbench", "pump", "transformer", "ev_transformer", "chute", "conveyor", "factory_hub",
     "logistics_port", "silo", "fluid_tank", "configurator",
     "plant_controller", "plant_frame", "plant_drum", "item_input_hatch", "item_output_hatch", "energy_hatch",
-    "energy_hatch_hv", "mill_controller", "repair_bench", "lamp", "converter", "builder", "blueprint_terminal",
+    "energy_hatch_hv", "energy_hatch_ev", "mill_controller", "repair_bench", "lamp", "converter", "builder", "blueprint_terminal",
     "batbox", "cesu", "mfe", "mfsu", "singulary_solar_generator",
     "copper_cable", "tin_cable", "gold_cable", "iron_cable", "glass_cable", "singular_cable",
     "insulated_copper_cable", "insulated_tin_cable", "insulated_gold_cable", "insulated_hv_cable",
     "fission_controller", "fission_controller_front", "reactor_casing", "reactor_casing_back", "reactor_casing_side",
-    "wrench", "cutter", "forge_hammer", "treetap", "electric_wrench", "electric_treetap", "electric_hoe", "guide",
+    "wrench", "cutter", "forge_hammer", "treetap", "electric_wrench", "electric_treetap", "electric_hoe", "guide", "seismic_scanner", "structure_manual",
     "plate_mold", "wire_mold", "rod_mold",
     "ejector_upgrade", "pulling_upgrade", "fluid_ejector_upgrade", "fluid_pulling_upgrade", "energy_storage_upgrade",
     "overclocker_upgrade", "overclocker_upgrade1", "overclocker_upgrade2",
@@ -123,12 +143,12 @@ TERMINAL = set(STATION.values()) | {
     "rubber_sapling", "machine_casing_2", "logo", "coolant",
     # stage 2 utilities: suppliers, their pipes, and by-products that end as boiler fuel or compost
     "boiler", "cooling_tower", "creative_utility_source", "steam_pipe", "cooling_water_pipe", "air_pipe",
-    "bagasse", "distillers_grains",
+    "bagasse", "distillers_grains", "petroleum_coke",
 }
 # Obtained from the world rather than from a recipe.
-WORLD_SOURCES = {"rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
+WORLD_SOURCES = {"oil_shale", "rubber_wood", "rubber_leaves", "rubber_sapling", "raw_latex", "limestone", "rock_salt", "waste_film", "mulched_farmland"}
 # Registered but intentionally unobtainable / not shown.
-NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source"}
+NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source", "structure_manual"}
 # Process machines that only take fluids away (venting, flaring): no output slot or tank on purpose.
 SINKS = {"vent_stack"}
 # Test-only process machines (tools/content/regression.json): never crafted and never used.
@@ -148,6 +168,7 @@ items = set(re.findall(r'register(?:Simple)?Item\(\s*"([a-z0-9_]+)"', java("item
 blocks = set(re.findall(r'register(?:Simple)?Block\(\s*"([a-z0-9_]+)"', java("block/ModBlocks.java")))
 block_item_source = java("block/ModBlockItems.java")
 block_items = {name.lower() for name in re.findall(r"registerBlockItem\(ModBlocks\.([A-Z0-9_]+)\)", block_item_source)}
+block_items.update(re.findall(r'BLOCK_ITEMS\.registerItem\(\s*"([a-z0-9_]+)"', block_item_source))
 block_items |= set(re.findall(r'register(?:Block|Controller)Item\("([a-z0-9_]+)"', block_item_source))
 block_items &= blocks
 all_items = items | block_items
@@ -185,6 +206,7 @@ def check_id(ref, where):
 
 # ------------------------------------------------------------------ 2. recipes
 process_machines = {}   # id -> definition, from the generated iuce/machines/_index*.json
+machine_sources = {}
 for source in PROCESS_SOURCES:
     for index_name in ("iuce/machines/_index.json", "iuce/machines/_index_regression.json"):
         index_path = source + index_name
@@ -204,6 +226,7 @@ for source in PROCESS_SOURCES:
             if definition.get("id") != machine_id:
                 errors.append("%s: id does not match the index" % os.path.relpath(path, ROOT))
             process_machines[machine_id] = definition
+            machine_sources[machine_id] = source
 # Their blocks and block items are registered from the definitions at startup.
 block_items |= set(process_machines)
 all_items |= set(process_machines)
@@ -218,7 +241,7 @@ for machine_id, definition in process_machines.items():
                 errors.append("%s: %s tank of %d mB holds less than one bucket" % (machine_id, key, capacity))
     if definition.get("voltage", "LV") not in VOLTAGE:
         errors.append("%s: unknown voltage %s" % (machine_id, definition.get("voltage")))
-    if not os.path.exists(ASSETS + "blockstates/" + machine_id + ".json"):
+    if not os.path.exists(machine_sources[machine_id] + "assets/iuce/blockstates/" + machine_id + ".json"):
         errors.append("%s: missing blockstate (run tools/gen_content.py)" % machine_id)
 
 recipes = []  # (name, inputs, outputs, station or None)
@@ -227,6 +250,17 @@ by_crafting_shape = defaultdict(list)
 by_process_input = defaultdict(list)
 process_paths = [p for p in glob.glob(RECIPES + "*/*.json")]
 process_paths += [p for p in glob.glob(ROOT + "/src/regression/resources/data/iuce/recipe/*/*.json")]
+
+
+def ingredient_items(ingredient):
+    if isinstance(ingredient, str):
+        return [ingredient]
+    if "children" in ingredient:
+        return list(dict.fromkeys(ref for child in ingredient["children"] for ref in ingredient_items(child)))
+    items = ingredient["items"]
+    return [items] if isinstance(items, str) else items
+
+
 for path in sorted(process_paths):
     name = os.path.relpath(path, RECIPES).replace("\\", "/")[:-5]
     if path.startswith(ROOT + "/src/regression/"):
@@ -243,10 +277,11 @@ for path in sorted(process_paths):
             errors.append("%s: unknown process machine %s" % (name, machine))
             continue
         capacity = definition.get("voltage", "LV")
-        items_in = [entry["item"] if isinstance(entry["item"], str) else entry["item"]["items"] for entry in data.get("items", [])]
+        item_entries = data.get("items", [])
+        items_in = [ref for entry in item_entries for ref in ingredient_items(entry["item"])]
         fluid_counts = [entry["amount"] for entry in data.get("fluids", [])]
-        if len(data.get("items", [])) > definition.get("items_in", 1):
-            errors.append("%s: %s has %d input slots, recipe wants %d" % (name, machine, definition.get("items_in", 1), len(items_in)))
+        if len(item_entries) > definition.get("items_in", 1):
+            errors.append("%s: %s has %d input slots, recipe wants %d" % (name, machine, definition.get("items_in", 1), len(item_entries)))
         for entry in data.get("items", []):
             if entry.get("count", 1) < 1:
                 errors.append("%s: item input count must be positive" % name)
@@ -376,6 +411,20 @@ for entries in flattened.values():
     if len(entries) > 1 and any(shape == "shapeless" for shape, _ in entries):
         errors.append("shaped and shapeless recipes overlap: " + ", ".join(name for _, name in entries))
 
+# Integrated plants can make products that have no single-block recipe.
+for path in sorted(glob.glob(RES + "iuce/plants/batches/*.json")):
+    plant = os.path.basename(path).removesuffix(".json")
+    for batch in json.loads(read(path)):
+        name = plant + "/" + batch["id"]
+        inputs = list(batch["inputs"]) + list(batch["tools"])
+        outputs = list(batch["outputs"])
+        for ref in inputs + outputs:
+            check_id(ref, name)
+        recipes.append((name, inputs, outputs, "iuce:" + plant))
+
+# The fixed daily orders return packaging without a crafting recipe.
+recipes.append(("daily_order", ["iuce:order_board", "iuce:packed_case"], ["iuce:waste_packaging"], None))
+
 # reachability: what can be made starting from ores, world sources and vanilla items
 have = {"iuce:" + block for block in blocks if block.endswith("_ore")} | {"iuce:" + name for name in WORLD_SOURCES}
 tier = {item: 0 for item in have}
@@ -384,7 +433,8 @@ while True:
     round_number += 1
     found = {}
     for name, inputs, outputs, station in recipes:
-        usable = all(ref.startswith("minecraft:") or ref.startswith("#") or ref in have for ref in inputs)
+        # Non-IUCE ingredients come from their own mods; this graph only measures IUCE progression.
+        usable = all(not ref.startswith("iuce:") or ref in have for ref in inputs)
         powered = station is None or (station in have and "iuce:generator" in have)
         if usable and powered:
             for output in outputs:
@@ -398,6 +448,21 @@ for item in sorted({"iuce:" + name for name in all_items - NOT_CRAFTABLE - TEST_
     errors.append("unobtainable: " + item)
 
 used = {ref for _, inputs, _, _ in recipes for ref in inputs}
+pending_tags = [ref for ref in used if ref.startswith("#iuce:")]
+while pending_tags:
+    tag = pending_tags.pop()
+    path = RES + "data/iuce/tags/item/" + tag.removeprefix("#iuce:") + ".json"
+    if not os.path.isfile(path):
+        errors.append("unknown ingredient tag " + tag)
+        continue
+    for value in json.loads(read(path)).get("values", []):
+        ref = value if isinstance(value, str) else value["id"]
+        if ref in used:
+            continue
+        used.add(ref)
+        if ref.startswith("#iuce:"):
+            pending_tags.append(ref)
+
 # A process machine is an end in itself: it only has to be obtainable (checked above).
 for item in sorted(all_items - set(process_machines) - TEST_ONLY):
     if ("iuce:" + item) in used or item in TERMINAL or item.endswith("_block") or item.endswith("_ore"):
@@ -413,14 +478,14 @@ for code in ("zh_cn", "en_us"):
         errors.append("cannot read lang/%s.json" % code)
         languages[code] = {}
 for item in sorted(all_items):
-    if not os.path.exists(ASSETS + "items/" + item + ".json"):
+    if not os.path.exists(machine_sources.get(item, RES) + "assets/iuce/items/" + item + ".json"):
         errors.append("missing item model definition: assets/iuce/items/%s.json" % item)
     key = ("block.iuce." if item in block_items else "item.iuce.") + item
     for code, table in languages.items():
         if key not in table:
             errors.append("missing %s translation: %s" % (code, key))
 for block in sorted(block_items):
-    if not os.path.exists(RES + "data/iuce/loot_table/blocks/" + block + ".json"):
+    if not os.path.exists(machine_sources.get(block, RES) + "data/iuce/loot_table/blocks/" + block + ".json"):
         errors.append("missing loot table (the block would drop nothing): data/iuce/loot_table/blocks/%s.json" % block)
 for path in glob.glob(ROOT + "/src/main/java/**/*.java", recursive=True):
     for key in set(re.findall(r'translatable\("([a-z0-9_.]*\biuce\.[a-z0-9_.]+)"[,)]', read(path))):
@@ -432,7 +497,9 @@ for key in sorted(set(languages["zh_cn"]) - set(languages["en_us"])):
 
 # ------------------------------------------------------------------ 4. guide
 GUIDE = ASSETS + "guide/"
-structures = {os.path.basename(p)[:-5] for p in glob.glob(GUIDE + "structures/*.json")}
+guide_structures = {os.path.basename(p)[:-5] for p in glob.glob(GUIDE + "structures/*.json")}
+structures = guide_structures | {os.path.basename(p)[:-5] for p in glob.glob(RES + "iuce/plants/*.json")
+               if os.path.basename(p)[:-5] in blocks}
 for language_dir in sorted(glob.glob(GUIDE + "*/")):
     language = os.path.basename(os.path.dirname(language_dir))
     if language == "structures":
@@ -472,7 +539,7 @@ for language_dir in sorted(glob.glob(GUIDE + "*/")):
         for machine in re.findall(r"\{recipes:\s*([a-z0-9_]+)", text):
             if machine not in STATION and machine not in process_machines:
                 errors.append("%s: unknown machine type %s" % (where, machine))
-for structure in sorted(structures):
+for structure in sorted(guide_structures):
     data = json.loads(read(GUIDE + "structures/" + structure + ".json"))
     for ref in data.get("palette", {}).values():
         check_id(ref, "guide/structures/" + structure)

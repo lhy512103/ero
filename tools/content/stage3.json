@@ -1,0 +1,442 @@
+{
+  "machines": [
+    {
+      "id": "retort_furnace",
+      "name_en": "Retort Furnace",
+      "name_zh": "干馏炉",
+      "model": "column",
+      "voltage": "MV",
+      "buffer": 20000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 200,
+      "items_in": 1,
+      "items_out": 1,
+      "fluids_in": [],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "three_phase_separator",
+      "name_en": "Three-Phase Separator",
+      "name_zh": "三相分离器",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "gas_processing_unit",
+      "name_en": "Gas Processing Unit",
+      "name_zh": "天然气处理装置",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "desalter",
+      "name_en": "Desalter",
+      "name_zh": "电脱盐罐",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "fired_heater",
+      "name_en": "Fired Heater",
+      "name_zh": "加热炉",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "atmospheric_column_small",
+      "name_en": "Atmospheric Column (Small)",
+      "name_zh": "常压塔（小）",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "vacuum_column",
+      "name_en": "Vacuum Column",
+      "name_zh": "减压塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "delayed_coker",
+      "name_en": "Delayed Coker",
+      "name_zh": "延迟焦化",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 200,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "cracking_furnace",
+      "name_en": "Steam Cracking Furnace",
+      "name_zh": "蒸汽裂解炉",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [8000, 8000],
+      "fluids_out": [8000]
+    },
+    {
+      "id": "carbon_black_reactor",
+      "name_en": "Carbon Black Reactor",
+      "name_zh": "炭黑反应炉",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": []
+    },
+    {
+      "id": "quench_boiler",
+      "name_en": "Quench Boiler",
+      "name_zh": "急冷锅炉",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 50,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "cracked_gas_compressor",
+      "name_en": "Cracked Gas Compressor",
+      "name_zh": "裂解气压缩机",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "caustic_drying_tower",
+      "name_en": "Caustic Wash and Drying Tower",
+      "name_zh": "碱洗干燥塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 60,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "cracker_cold_box",
+      "name_en": "Cracker Cold Box",
+      "name_zh": "裂解冷箱",
+      "model": "box",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    },
+    {
+      "id": "demethanizer",
+      "name_en": "Demethanizer",
+      "name_zh": "脱甲烷塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "deethanizer",
+      "name_en": "Ethylene Fractionation Tower",
+      "name_zh": "脱乙烷／乙烯精馏塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "depropanizer",
+      "name_en": "Propylene Fractionation Tower",
+      "name_zh": "脱丙烷／丙烯精馏塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "debutanizer",
+      "name_en": "Debutanizer",
+      "name_zh": "脱丁烷塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "butadiene_extractor",
+      "name_en": "Butadiene Extractor",
+      "name_zh": "丁二烯抽提塔",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 100,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "aromatics_unit",
+      "name_en": "Aromatics Unit",
+      "name_zh": "芳烃装置",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "styrene_unit",
+      "name_en": "Styrene Unit",
+      "name_zh": "苯乙烯装置",
+      "model": "tank",
+      "voltage": "HV",
+      "buffer": 16000,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "upgrades": 4,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ]
+    }
+  ]
+}

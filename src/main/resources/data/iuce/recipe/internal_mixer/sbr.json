@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "internal_mixer",
+  "time": 100,
+  "energy": 28800,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:sbr_bale",
+      "count": 1
+    },
+    {
+      "item": "iuce:sulfur",
+      "count": 1
+    },
+    {
+      "item": "iuce:carbon_black",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:rubber_compound",
+      "count": 12
+    }
+  ]
+}

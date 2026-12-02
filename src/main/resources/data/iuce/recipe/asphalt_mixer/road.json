@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "asphalt_mixer",
+  "time": 100,
+  "energy": 22400,
+  "fluids": [
+    {
+      "fluid": "iuce:asphalt",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "minecraft:gravel",
+      "count": 4
+    },
+    {
+      "item": "minecraft:sand",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:asphalt_road",
+      "count": 8
+    }
+  ]
+}

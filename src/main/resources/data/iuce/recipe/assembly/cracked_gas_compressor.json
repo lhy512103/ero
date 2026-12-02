@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:machine_casing",
+      "iuce:bronze_rotor",
+      "iuce:machine_casing"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:gas_compressor",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:cracked_gas_compressor",
+    "count": 1
+  }
+}

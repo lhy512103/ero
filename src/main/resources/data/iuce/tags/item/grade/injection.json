@@ -1,7 +1,11 @@
 {
   "values": [
     "iuce:pla_injection_pellet",
-    "iuce:bio_pe_pellet",
-    "iuce:filled_pe_pellet"
+    "iuce:hdpe_injection_pellet",
+    "iuce:filled_pe_pellet",
+    "iuce:gpps_pellet",
+    "iuce:pp_homopolymer_pellet",
+    "iuce:pp_random_pellet",
+    "iuce:pp_impact_pellet"
   ]
 }

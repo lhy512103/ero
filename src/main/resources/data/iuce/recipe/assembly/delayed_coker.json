@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:dense_steel_plate",
+      "iuce:heating_coil",
+      "iuce:dense_steel_plate"
+    ],
+    [
+      "iuce:dense_steel_plate",
+      "iuce:machine_casing",
+      "iuce:dense_steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:delayed_coker",
+    "count": 1
+  }
+}

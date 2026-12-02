@@ -38,7 +38,8 @@ def join_patches(model):
     removed = set()
     for elem in model['elements']:
         match = re.fullmatch(r'(.+)_(north|south|east|west|up|down)_\d+', elem['name'])
-        if match and elem['from'][FACES[match[2]][0]] == elem['to'][FACES[match[2]][0]]:
+        # 网格（mesh）元素没有 from/to，不参与面片合并
+        if match and 'from' in elem and elem['from'][FACES[match[2]][0]] == elem['to'][FACES[match[2]][0]]:
             groups.setdefault(match.groups(), []).append(elem)
     for (_, side), patches in groups.items():
         _, _, horizontal, _, vertical, _ = FACES[side]
@@ -92,7 +93,7 @@ def trim(model):
             elem['to'][0] = elem['origin'][0] + 0.95
     groups, _ = collect_groups(model['outliner'], {group['uuid']: group for group in model['groups']})
     # Spinning groups and repeated sections move against the rest, so their faces are never trimmed against it.
-    moving = (set(SETTINGS[model['name']]['spinners']) | {'tail', 'bay', 'stand'}) if model.get('name') in SETTINGS else set()
+    moving = (set(SETTINGS[model['name']].get('spinners', ())) | {'tail', 'bay', 'stand'}) if model.get('name') in SETTINGS else set()
     frames = [tuple(group for group in groups.get(elem['uuid'], []) if group in moving) for elem in elements]
     glass = {int(tex['id']) for tex in model['textures'] if tex['name'].removesuffix('.png') == 'gt_glass_frame'}
     opaque = [not any(face.get('texture') in glass for face in elem['faces'].values()) for elem in elements]
@@ -101,6 +102,10 @@ def trim(model):
     for index, elem in enumerate(elements):
         fresh = deepcopy(elem)
         extras = []
+        # 网格（mesh）元素没有 from/to，原样保留
+        if 'from' not in elem:
+            result.append(fresh)
+            continue
         low, high = elem['from'], elem['to']
         if elem.get('rotation') or any(start == end for start, end in zip(low, high)):
             result.append(fresh)
@@ -113,7 +118,7 @@ def trim(model):
             rect = (low[horizontal], low[vertical], high[horizontal], high[vertical])
             pieces = [rect]
             for other_index, other in enumerate(elements):
-                if index == other_index or frames[index] != frames[other_index] or other.get('rotation') or not opaque[other_index]:
+                if index == other_index or 'from' not in other or frames[index] != frames[other_index] or other.get('rotation') or not opaque[other_index]:
                     continue
                 lower, upper = other['from'], other['to']
                 if any(first == last for first, last in zip(lower, upper)):

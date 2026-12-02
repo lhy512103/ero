@@ -60,13 +60,35 @@ public final class RegressionTests {
         TESTS.put("live_high_tier_energy", RegressionTests::liveHighTier);
         TESTS.put("transformer_storage_rules", RegressionTests::transformerStorage);
         TESTS.put("transformer_wet_shock", RegressionTests::transformerShock);
+        TESTS.put("ev_transformer_step_down", RegressionTests::evTransformer);
         TESTS.put("upgrade_install_and_stacking", RegressionTests::upgrades);
         TESTS.put("multiblock_panels", RegressionTests::multiblockPanels);
         MachineTests.register(TESTS);
+        TESTS.put("n9_daily_orders", MachineTests::orderBoard);
         ProcessMachineTests.register(TESTS);
         M1LineTests.register(TESTS);
         StressTests.register(TESTS);
         IntegratedPlantTests.register(TESTS);
+        N0Tests.register(TESTS);
+        N1Tests.register(TESTS);
+        N2Tests.register(TESTS);
+        N3Tests.register(TESTS);
+        N6Tests.register(TESTS);
+        N7Tests.register(TESTS);
+        N9StorageTests.register(TESTS);
+        TESTS.put("n10_packing_crate", PackingCrateTest::run);
+        TESTS.put("n10_clock_tower", ClockTowerTest::run);
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            TESTS.put("n10_me_coupler", MeCouplerTest::run);
+            TESTS.put("n10_me_stock", MeCouplerTest::stock);
+        } else TESTS.put("n10_me_coupler", helper -> {
+            var pos = new net.minecraft.core.BlockPos(3, 2, 2);
+            helper.setBlock(pos, block.ModBlocks.ME_COUPLER.get());
+            var coupler = helper.getBlockEntity(pos, blockentity.MeCouplerBlockEntity.class);
+            helper.assertTrue(coupler.connection() == null && coupler.targetKind() == blockentity.MeCouplerBlockEntity.Target.NONE,
+                "The optional terminal must load without AE2 classes");
+            helper.succeed();
+        });
     }
     public static void register(IEventBus bus) {
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");
@@ -76,11 +98,21 @@ public final class RegressionTests {
             var environment = event.registerEnvironment(id("regression"));
             TESTS.forEach((name, function) -> event.registerTest(id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, id(name)),
-                new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"), (name.equals("stress_logistics_2000") || name.equals("factory_benchmark")) ? 100000 : 100, 0, true))));
+                new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"),
+                    switch (name) {
+                        case "stress_logistics_2000", "factory_benchmark" -> 100000;
+                        case "n10_me_coupler" -> 200;
+                        case "n10_me_stock" -> 1000;
+                        default -> 100;
+                    }, 0, true))));
         });
     }
     /** Tests that build a full-size multiblock and need a 24x12x24 arena. */
-    private static final java.util.Set<String> LARGE = java.util.Set.of("open_industrial_multiblocks", "m2_pla_line", "m4_pvc", "m7_drip", "stress_logistics_2000");
+    private static final java.util.Set<String> LARGE = java.util.Set.of("open_industrial_multiblocks", "m2_pla_line", "m4_pvc", "m7_drip", "stress_logistics_2000",
+        "atmospheric_distillation_tower_17", "atmospheric_distillation_tower_25", "atmospheric_distillation_tower_33",
+        "atmospheric_distillation_tower_49", "ethylene_cracker_game_day", "n4_ldpe_routes",
+        "n5_styrenics", "n5_synthetic_rubber", "n6_vcm_chloride_loop", "n6_polyolefin_changeover", "n6_vcm_complex",
+        "n9_silo_17", "n9_silo_33", "n9_silo_49", "n9_silo_65", "n9_tank_farm", "n10_clock_tower");
     private static Identifier id(String name) { return Identifier.fromNamespaceAndPath("iuce", name); }
     private static void check(GameTestHelper helper, boolean value, String message) { helper.assertTrue(value, message); }
     private static MachineBlockEntity machine(GameTestHelper helper, int x, Block block) {
@@ -344,6 +376,32 @@ public final class RegressionTests {
             check(helper, energy(sink).getEnergyStored() == 0, "MV transformer output must not charge an LV storage unit");
             long total = energy(source).getEnergyStored() + transformer.getEnergyStorage().getEnergyStored() + energy(batbox).getEnergyStored();
             check(helper, total == 50000, "Transforming must conserve energy exactly, got " + total);
+            helper.succeed();
+        });
+    }
+    /** The EV transformer steps EV down to HV at sixteen times the output voltage and only accepts higher inputs. */
+    private static void evTransformer(GameTestHelper helper) {
+        var source = machine(helper, 1, ModBlocks.MFSU.get());
+        var transformer = (machine.transformer.TransformerBlockEntity) machine(helper, 2, ModBlocks.EV_TRANSFORMER.get());
+        var target = machine(helper, 3, ModBlocks.MFE.get());
+        var other = machine(helper, 5, ModBlocks.MFSU.get());
+        var same = (machine.transformer.TransformerBlockEntity) machine(helper, 6, ModBlocks.EV_TRANSFORMER.get());
+        same.setOutputVoltage(energy.EUVoltage.EV);
+        check(helper, transformer.getOutputVoltage() == energy.EUVoltage.HV, "EV transformer must default to HV output");
+        check(helper, transformer.getRate() == energy.EUVoltage.HV.getMaxVoltage() * 16, "EV transformer must pass sixteen amperes");
+        check(helper, same.getRate() == energy.EUVoltage.EV.getMaxVoltage() * 16, "EV output must pass sixteen amperes");
+        boolean rejected = false;
+        try { same.setOutputVoltage(energy.EUVoltage.LV); } catch (IllegalArgumentException e) { rejected = true; }
+        check(helper, rejected, "EV transformer must not offer LV output");
+        check(helper, same.cycleOutput() == energy.EUVoltage.HV && same.cycleOutput() == energy.EUVoltage.EV, "EV transformer must cycle between HV and EV");
+        energy(source).setEnergy(1000000);
+        energy(other).setEnergy(1000000);
+        helper.runAfterDelay(40, () -> {
+            check(helper, energy(target).getEnergyStored() > 0, "EV transformer must charge an HV storage unit from EV");
+            check(helper, same.getEnergyStorage().getEnergyStored() == 0, "EV storage must not push into an EV-output transformer");
+            long total = energy(source).getEnergyStored() + transformer.getEnergyStorage().getEnergyStored() + energy(target).getEnergyStored();
+            check(helper, total == 1000000, "EV transforming must conserve energy exactly, got " + total);
+            check(helper, helper.getBlockState(new BlockPos(2, 1, 1)).getValue(MachineBlock.RUNNING), "Working EV transformer must show its active state");
             helper.succeed();
         });
     }

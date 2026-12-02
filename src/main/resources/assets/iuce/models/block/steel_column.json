@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/steel_column",
+    "end": "iuce:block/structure/steel_column_top",
+    "particle": "iuce:block/structure/steel_column"
+  }
+}

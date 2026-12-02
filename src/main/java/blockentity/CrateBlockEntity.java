@@ -71,6 +71,10 @@ public class CrateBlockEntity extends RandomizableContainerBlockEntity {
         return CONTAINER_SIZE;
     }
 
+    @Override public boolean canPlaceItem(int index, ItemStack stack) {
+        return !(stack.getItem() instanceof item.PackingCrateItem);
+    }
+
     @Override
     protected NonNullList<ItemStack> getItems() {
         return this.items;

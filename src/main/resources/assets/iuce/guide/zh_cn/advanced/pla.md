@@ -3,7 +3,7 @@ title: 甘蔗制聚乳酸
 category: advanced
 order: 55
 icon: iuce:pla_film_pellet
-items: iuce:process_design_table, iuce:process_card, iuce:pla_film_pellet, iuce:pla_injection_pellet, iuce:evaporator, iuce:oligomerization_reactor, iuce:depolymerization_reactor, iuce:crystallizer, iuce:polymerization_reactor, iuce:strand_pelletizer, iuce:catalyst_prep_tank
+items: iuce:process_design_table, iuce:process_card, iuce:pla_film_pellet, iuce:pla_injection_pellet, iuce:evaporator, iuce:oligomerization_reactor, iuce:depolymerization_reactor, iuce:crystallizer, iuce:polymerization_reactor, iuce:strand_pelletizer, iuce:catalyst_prep_tank, iuce:lactide, iuce:tin_catalyst
 ---
 
 湿磨机用 4 根甘蔗和 500 mB 水制得糖液。发酵罐装乳酸菌种并接冷却水，把糖液转成乳酸发酵液。浓缩罐、低聚釜和解聚釜都需要蒸汽，解聚釜还需要辛酸亚锡催化剂。

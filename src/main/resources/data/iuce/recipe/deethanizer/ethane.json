@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "deethanizer",
+  "time": 100,
+  "energy": 19200,
+  "fluids": [
+    {
+      "fluid": "iuce:ethane_demethanizer_bottoms",
+      "amount": 840
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ethane_deethanizer_bottoms",
+      "amount": 60
+    },
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 780
+    }
+  ]
+}

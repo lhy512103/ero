@@ -1,0 +1,112 @@
+{
+  "machines": [
+    {
+      "id": "ethylene_chlorinator",
+      "name_en": "Direct Chlorination Reactor",
+      "name_zh": "直接氯化反应器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "base_time": 120,
+      "model": "tank"
+    },
+    {
+      "id": "oxychlorination_reactor",
+      "name_en": "Oxychlorination Reactor",
+      "name_zh": "氧氯化反应器",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000
+      ],
+      "base_time": 140,
+      "model": "tank"
+    },
+    {
+      "id": "edc_distillation_column",
+      "name_en": "EDC Purification Column",
+      "name_zh": "二氯乙烷精馏塔",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "base_time": 100,
+      "model": "column"
+    },
+    {
+      "id": "edc_cracking_furnace",
+      "name_en": "EDC Cracking Furnace",
+      "name_zh": "二氯乙烷裂解炉",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "base_time": 150,
+      "model": "box"
+    },
+    {
+      "id": "edc_quench_boiler",
+      "name_en": "EDC Quench Boiler",
+      "name_zh": "二氯乙烷急冷锅炉",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 0,
+      "fluids_in": [
+        8000,
+        8000
+      ],
+      "fluids_out": [
+        8000,
+        8000,
+        8000
+      ],
+      "base_time": 60,
+      "model": "box"
+    },
+    {
+      "id": "vcm_rectifier",
+      "name_en": "VCM Rectification Column",
+      "name_zh": "氯乙烯精馏塔",
+      "voltage": "HV",
+      "buffer": 32000,
+      "items_in": 0,
+      "items_out": 1,
+      "fluids_in": [
+        8000
+      ],
+      "fluids_out": [
+        8000
+      ],
+      "base_time": 130,
+      "model": "column"
+    }
+  ]
+}

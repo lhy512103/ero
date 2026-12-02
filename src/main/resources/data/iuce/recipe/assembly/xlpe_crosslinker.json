@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:machine_casing",
+      "iuce:film_winder",
+      "iuce:machine_casing"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:advanced_circuit",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:circuit",
+      "iuce:copper_coil",
+      "iuce:insulated_hv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:xlpe_crosslinker",
+    "count": 1
+  }
+}

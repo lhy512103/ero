@@ -1,0 +1,15 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:machine_housing",
+    "iuce:advanced_circuit",
+    "iuce:membrane_cell",
+    "iuce:edc_cracking_furnace",
+    "iuce:maintenance_hatch",
+    "iuce:insulated_ev_cable"
+  ],
+  "result": {
+    "id": "iuce:chlor_alkali_vcm_complex",
+    "count": 1
+  }
+}

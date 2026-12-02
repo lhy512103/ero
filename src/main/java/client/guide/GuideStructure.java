@@ -72,11 +72,12 @@ public final class GuideStructure {
     @Nullable
     public PlantModel model() {
         if (machine == null) return null;
-        return PlantModel.get(switch (machine) {
-            case "mill_controller" -> PlantModel.ROLLING_MILL;
-            case "plant_controller" -> PlantModel.ORE_PLANT;
-            default -> machine;
-        });
+        Block block = controllerOf(machine);
+        if (block == null) return null;
+        BlockState state = block.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false)
+            .setValue(PlantControllerBlock.LENGTH, Math.max(9, machineLength));
+        String model = PlantStructure.formedModel(state);
+        return model == null ? null : PlantModel.get(model);
     }
 
     /**
@@ -130,9 +131,29 @@ public final class GuideStructure {
         Block controller = controllerOf(name);
         if (controller == null) return null;
         if (controller == ModBlocks.MILL_CONTROLLER.get()) return new int[]{9, 17, defaultLength(controller), 1};
-        if (controller == ModBlocks.TWIN_SCREW_EXTRUDER.get()) return new int[]{13, 33, defaultLength(controller), 4};
-        if (controller == ModBlocks.COKE_OVEN_BATTERY.get()) return new int[]{17, 33, defaultLength(controller), 4};
-        return null;
+        BlockState state = controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
+        int min = PlantStructure.minimumLength(state), max = PlantStructure.maximumLength(state);
+        return min < max ? new int[]{min, max, defaultLength(controller), PlantStructure.growsUpward(state) ? 8 : 4} : null;
+    }
+
+    /** Whether the adjustable dimension is the height instead of the depth. */
+    public static boolean growsUpward(String name) {
+        Block controller = controllerOf(name);
+        return controller != null && PlantStructure.growsUpward(controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false));
+    }
+
+    /** Input: a machine name and a length. Output: whether the machine can be built at that length. */
+    public static boolean buildable(String name, int length) {
+        Block controller = controllerOf(name);
+        return controller != null && PlantStructure.buildable(controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false), length);
+    }
+
+    /** Input: an adjustable machine, a length and -1 or 1. Output: the next length that way it can be built at, kept in its range. */
+    public static int step(String name, int length, int direction) {
+        int[] range = lengths(name);
+        int next = length;
+        do next += direction * range[3]; while (next > range[0] && next < range[1] && !buildable(name, next));
+        return Math.clamp(next, range[0], range[1]);
     }
 
     private static int defaultLength(Block controller) {
@@ -163,8 +184,7 @@ public final class GuideStructure {
         if (name.equals("ore_plant") || name.equals("rolling_mill"))
             return Optional.of(plant((name.equals("rolling_mill") ? ModBlocks.MILL_CONTROLLER : ModBlocks.PLANT_CONTROLLER).get()));
         Block named = BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("iuce", name));
-        if (named instanceof PlantControllerBlock && PlantStructure.formedModel(
-                named.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false)) != null)
+        if (named instanceof PlantControllerBlock && PlantStructure.industrialId(named.defaultBlockState()) != null)
             return Optional.of(plant(named));
         Optional<Resource> resource = GuideBook.resource("guide/structures/" + name + ".json");
         if (resource.isEmpty()) return Optional.empty();
@@ -206,7 +226,7 @@ public final class GuideStructure {
         // The book shows the machine facing the reader: controller front towards south-west.
         Direction facing = Direction.SOUTH;
         var state = controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, facing);
-        if (length > 0) state = state.setValue(PlantControllerBlock.LENGTH, Math.clamp(length, 9, 33));
+        if (length > 0) state = state.setValue(PlantControllerBlock.LENGTH, Math.clamp(length, 9, 65));
         var layout = PlantStructure.cells(BlockPos.ZERO, facing, state);
         // The bounds of the parts actually placed: a mill's bounds cover its longest setting.
         var bounds = net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingPositions(
@@ -215,7 +235,7 @@ public final class GuideStructure {
         Map<BlockPos, BlockState> placed = new LinkedHashMap<>();
         placed.put(offset, state);
         for (PlantStructure.Cell cell : layout) {
-            placed.put(cell.pos().offset(offset), cell.part().sample(facing));
+            placed.put(cell.pos().offset(offset), cell.sample(facing));
         }
         List<Cell> cells = new ArrayList<>();
         for (var entry : placed.entrySet()) {

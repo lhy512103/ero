@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "gas_processing_unit",
+  "time": 100,
+  "energy": 25600,
+  "fluids": [
+    {
+      "fluid": "iuce:associated_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:methane",
+      "amount": 650
+    },
+    {
+      "fluid": "iuce:ethane",
+      "amount": 200
+    },
+    {
+      "fluid": "iuce:propane",
+      "amount": 150
+    }
+  ]
+}

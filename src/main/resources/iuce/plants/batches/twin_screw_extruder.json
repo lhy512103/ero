@@ -5,7 +5,7 @@
       "iuce:pe_powder": 4
     },
     "outputs": {
-      "iuce:bio_pe_pellet": 4
+      "iuce:hdpe_injection_pellet": 4
     },
     "fluids": {},
     "products": {},
@@ -61,7 +61,7 @@
   {
     "id": "filled_pe_pellet",
     "inputs": {
-      "iuce:bio_pe_pellet": 6,
+      "iuce:hdpe_injection_pellet": 6,
       "iuce:calcium_carbonate": 2
     },
     "outputs": {
@@ -82,7 +82,7 @@
   {
     "id": "color_masterbatch",
     "inputs": {
-      "iuce:bio_pe_pellet": 4,
+      "iuce:hdpe_injection_pellet": 4,
       "#c:dyes": 4
     },
     "outputs": {
@@ -146,10 +146,10 @@
     "id": "color_bio_pe_pellet",
     "inputs": {
       "iuce:color_masterbatch": 1,
-      "iuce:bio_pe_pellet": 25
+      "iuce:hdpe_injection_pellet": 25
     },
     "outputs": {
-      "iuce:bio_pe_pellet": 25
+      "iuce:hdpe_injection_pellet": 25
     },
     "fluids": {},
     "products": {},

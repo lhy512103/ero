@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "polymer_degasser",
+  "time": 80,
+  "energy": 14080,
+  "fluids": [
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pp_impact_raw_powder",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_impact_powder",
+      "count": 8
+    }
+  ]
+}

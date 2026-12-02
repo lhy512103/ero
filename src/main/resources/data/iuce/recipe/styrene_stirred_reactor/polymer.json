@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "styrene_stirred_reactor",
+  "time": 120,
+  "energy": 38400,
+  "fluids": [
+    {
+      "fluid": "iuce:styrene_prepolymer",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:gpps_melt",
+      "amount": 1000
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

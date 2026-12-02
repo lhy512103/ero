@@ -200,6 +200,91 @@
 191. Changed: The multiblock controller screen now uses side tabs like the small machines instead of a separate side panel.
 192. Changed: The parallel count is hidden on machines without parallel processing.
 193. Added: The multiblock status tab shows a placement bar, a run-history line chart for the last minute and a stored-energy pie chart.
+194. Added: EV insulated cable and EV energy hatch, letting large machines run up to 256 operations in parallel.
+195. Added: Underground oil reservoirs in about one chunk in twelve, and a Seismic Scanner that maps them in a 9×9 chunk area.
+196. Added: Large machines burst a short flare of flame and smoke from their top when they start or stop.
+197. Added: An EV Transformer that steps IV and EV power down to HV or EV with sixteen times the output voltage per tick.
+198. Changed: Insulated EV cable is now made from insulated gold cable and two rubber, so it no longer shares a recipe with insulated gold cable.
+199. Changed: The Seismic Scanner now opens a map screen with a 9×9 chunk heat map, your heading, the richest chunk, a legend and per-chunk details on hover.
+200. Added: Oil Shale, a layered rock that forms large veins between Y 40 and Y 120 and often crops out on hillsides.
+201. Added: An MV Retort Furnace that bakes four oil shale into 250 mB of shale oil and three spent shale, with an animated glowing retort bed and oil receiver.
+202. Added: Four spent shale can be crafted into two gravel.
+203. Added: A Petrochemicals chapter in the guide with an overview and a Retort Furnace page.
+204. Added: A 5×9×9 Pumpjack that uses 128 EU/t and pumps 400 mB of well fluid per second from the oil reservoir under its chunk, with a nodding beam animation.
+205. Added: Light, heavy and gassy well fluids, one for each reservoir type, and produced water.
+206. Added: Feeding 100 mB of produced water into the Pumpjack per stroke reinjects it, so that stroke takes only half as much from the reservoir.
+207. Added: A Pumpjack page in the guide's Petrochemicals chapter.
+208. Added: An HV Three-Phase Separator that splits 1000 mB of well fluid every 2.5 seconds into crude oil, associated gas and produced water, keeping up with one Pumpjack.
+209. Added: Light crude oil, heavy crude oil and associated gas.
+210. Added: Light and gassy well fluids separate into light crude oil, and heavy well fluid into heavy crude oil with more produced water.
+211. Added: A Three-Phase Separator page in the guide's Petrochemicals chapter.
+212. Added: An HV Gas Processing Unit that splits 1000 mB of associated gas every 5 seconds into 650 mB methane, 200 mB ethane and 150 mB propane.
+213. Added: Methane, ethane and propane gases.
+214. Added: A Gas Processing Unit page in the guide's Petrochemicals chapter.
+215. Added: An HV Desalter that washes 1000 mB of light or heavy crude oil with 50 mB of process water every 2.5 seconds into desalted crude and salty wastewater.
+216. Added: An HV Fired Heater that heats 1000 mB of desalted crude every 2.5 seconds by burning 100 mB of refinery gas, methane or associated gas.
+217. Added: An HV Atmospheric Column (Small) that splits 1000 mB of hot crude every 5 seconds into refinery gas, naphtha, diesel and atmospheric residue.
+218. Added: Light crude yields more naphtha and diesel, while heavy crude turns mostly into atmospheric residue.
+219. Added: Desalted and hot crude oils, salty wastewater, refinery gas, naphtha, diesel and atmospheric residue fluids.
+220. Added: Desalter, Fired Heater and Atmospheric Column (Small) pages in the guide's Petrochemicals chapter.
+221. Added: An HV Vacuum Column that splits 1000 mB of atmospheric residue every 5 seconds into vacuum gas oil and vacuum residue.
+222. Added: An HV Delayed Coker that turns 1000 mB of vacuum residue every 10 seconds into petroleum coke, petroleum asphalt and coker gas.
+223. Added: An HV Carbon Black Reactor that turns 250 mB of vacuum gas oil every 5 seconds into 2 carbon black.
+224. Added: The Fired Heater can also burn coker gas, and petroleum coke burns in furnaces like coke.
+225. Added: The Rubber Mixer can mix 4 rubber, 1 sulfur and 1 carbon black into 6 rubber compound.
+226. Added: Vacuum Column, Delayed Coker and Carbon Black Reactor pages in the guide's Petrochemicals chapter.
+227. Added: An HV Gas Power Plant that burns 2 mB of any flammable gas per tick into 256 EU/t, 128000 EU per 1000 mB.
+228. Added: Methane, associated gas and refinery gas now burn in boilers and flare at vent stacks like other fuel gases.
+229. Added: A Gas Power Plant page in the guide's Petrochemicals chapter and a Gas Power Plant section on the Generators page.
+230. Added: An EV Atmospheric Distillation Tower multiblock, built 17, 25, 33 or 49 blocks tall, that desalts and distils crude oil into 3 to 6 cuts with up to 256 batches at once.
+231. Added: Kerosene and heavy gas oil fluids, and a Vacuum Column recipe that splits heavy gas oil into vacuum gas oil and vacuum residue.
+232. Added: An Atmospheric Distillation Tower page in the guide's Petrochemicals chapter.
+233. Added: A formed Atmospheric Distillation Tower now shows an assembled 3D model, with its own column, platforms and heater at each tower height.
+234. Added: Twenty-five petrochemical fluids for the upcoming ethylene cracking line: a separate cracked gas and four fractionation-bottoms cut per feedstock (naphtha, ethane, propane), plus the shared downstream cuts propylene, mixed butanes, pyrolysis gasoline, pyrolysis fuel oil, butadiene, raffinate butanes, benzene, toluene, xylene and styrene.
+235. Fixed: A formed large machine no longer loses its model at some camera angles or distances, where its real geometry overhung the fixed render bounds used for culling.
+236. Added: An HV Steam Cracking Furnace with animated controls and separate cracked gas outputs for naphtha, ethane, and propane.
+237. Fixed: Multiblock hatches face the right way when placed and formed fluid and gas connections sit flush with the casing.
+238. Fixed: Formed multiblock models stay visible when their controller is outside the camera view.
+239. Added: Eleven animated machines separate all three cracked gases and make butadiene, aromatics, and styrene.
+240. Added: Power plants can use cracked fuel oil, raffinate gas, and recovered high-pressure steam.
+241. Added: A stretchable Ethylene Cracker multiblock combines steam cracking and fractionation with an animated control panel.
+242. Improved: The Process Design Table previews card settings and products on an animated writing panel.
+243. Added: Tubular, slurry, and gas-phase polyethylene lines produce seven grades, with existing bio-based pellets converted to HDPE injection grade.
+244. Added: Polypropylene, polystyrene, and styrene-butadiene rubber production lines have dedicated animated machinery.
+245. Added: The ethylene-to-VCM line recycles hydrogen chloride and recovers steam during quenching.
+246. Added: Integrated polymer and chlor-alkali plants use route cards and a 30-second changeover.
+247. Added: New forming machines produce plastic packaging, reinforced rubber belts, asphalt and XLPE-insulated cables.
+248. Added: Large forming plants make blown film, extruded profiles and injection-molded parts.
+249. Added: Wearable raincoats and hard hats provide factory workwear, with hard hats absorbing falling-block impacts.
+250. Added: Conveyor III and Logistics Port III increase transfer rates, and Builder II places 256 blocks per second.
+251. Added: The Case Packer seals 64 products in a case and the Palletizer wraps 64 matching cases onto one pallet.
+252. Added: Earn a third factory star by supplying eight packed products, including two plastics, for eight consecutive minutes.
+253. Added: Daily orders award factory points and return waste packaging on plastic orders.
+254. Added: Expandable silo towers hold bulk items, and tank farms store gases and liquids in four vessels.
+255. Added: Packing crates move the contents of a chest or barrel and preserve each inventory slot when placed.
+256. Added: The astronomical clock tower schedules factory shifts, sends redstone signals, and plays hourly chimes.
+257. Added: ME couplers connect multiblock hatches, factory hubs, and order boards to Applied Energistics 2.
+258. Fixed: Unused animation strips no longer interfere with block texture loading.
+259. Fixed: Processing recipes load correctly on dedicated servers.
+260. Added: ME couplers keep a configurable stock at logistics ports and request crafting for shortages.
+261. Fixed: Tank farm gauges and readouts no longer overlap.
+262. Fixed: The mod name tooltip override works with current JEI versions.
+263. Improved: Each large machine has one JEI structure page where you can change its size and see the matching materials.
+264. Improved: JEI structure previews show the machine name and their buttons play a click sound.
+265. Fixed: Large material counts fit inside their slots.
+266. Improved: The nine newest large machines have detailed assembled models that fill exactly the space of their structure.
+267. Added: Over forty structure blocks such as column shells, tank walls, furnace walls, pipe racks and floodlights build the new large machines.
+268. Improved: Silo towers, tank farms and the astronomical clock tower show an assembled model once formed.
+269. Improved: The 52 newest process machines have redrawn steel fronts and flat metal diagrams that match their function.
+270. Improved: Conveyor III, Logistics Port III, Builder II, the ME coupler, order board, packing crate and new building materials have redrawn models and textures.
+271. Improved: Polymer pellets, rubber goods, molds, formed products, the hard hat and the raincoat have redrawn icons and worn textures.
+272. Improved: The Process Design Table, ME coupler and order board screens use the flat metal panel style.
+273. Improved: Multiblock controller, silo tower, tank farm, astronomical clock tower, order board and Process Design Table screens are redrawn to match the process machine screens.
+274. Improved: Nine refinery machines that only showed an arrow now have process diagrams with animated progress.
+275. Improved: Large machine JEI pages use the same animated progress pictures as process machines.
+276. Removed: The coloured outlines around recipe slots in JEI and the guide.
+277. Added: Guide pages for polyolefin grades, PVC and rubber products, films and pipes, molds and dies, molded goods, packing, intermediates, building materials, multiblock parts, Logistics III and metals.
+278. Improved: Pressing G on almost every stage 3 machine, product and intermediate now opens its guide page.
 
 ### 中文
 
@@ -397,3 +482,88 @@
 191. 优化：多方块控制器界面改用与小机器相同的侧边标签页，不再额外拼接侧面板。
 192. 优化：没有并行的机器不再显示并行数。
 193. 新增：多方块状态页显示结构放置进度条、最近一分钟运行折线图和储能饼图。
+194. 新增：绝缘超高压导线与 EV 能源仓，大机器最多可并行 256 份。
+195. 新增：约十二分之一的区块地下有油藏，地震勘探仪可显示周围 9×9 区块的油藏分布。
+196. 新增：大机器开工或停工时，顶部会喷出短暂的火炬火焰和烟雾。
+197. 新增：EV 变压器，可把 IV、EV 电源降到 HV 或 EV，每 tick 吞吐为输出电压的 16 倍。
+198. 优化：绝缘超高压导线改用绝缘金导线加两块橡胶合成，不再与绝缘金导线共用同一配方。
+199. 优化：地震勘探仪改为打开地图界面，显示 9×9 区块油藏热图、玩家朝向、最富区块与图例，鼠标悬停可查看区块详情。
+200. 新增：油页岩，在 Y 40 到 Y 120 之间成大片矿脉，常在山体岩壁上露头。
+201. 新增：MV 干馏炉，每 4 块油页岩炼出 250 mB 页岩油和 3 份页岩渣，正面有发光的干馏层与油品接收罐动画。
+202. 新增：4 份页岩渣可合成 2 个沙砾。
+203. 新增：指南新增「石油化工」分类，含总览和干馏炉页面。
+204. 新增：5×9×9 抽油机，耗电 128 EU/t，每秒从所在区块的油藏抽出 400 mB 井液，工作时游梁上下点头。
+205. 新增：轻质、重质、含气三种井液（分别对应三种油藏）以及采出水。
+206. 新增：每冲程向抽油机送入 100 mB 采出水即可回注，该冲程只扣一半油藏储量。
+207. 新增：指南「石油化工」分类新增抽油机页面。
+208. 新增：HV 三相分离器，每 2.5 秒把 1000 mB 井液分成原油、伴生气和采出水，正好配一台抽油机。
+209. 新增：轻质原油、重质原油和伴生气三种流体。
+210. 新增：轻质和含气井液分离出轻质原油，重质井液分离出重质原油并带出更多采出水。
+211. 新增：指南「石油化工」分类新增三相分离器页面。
+212. 新增：HV 天然气处理装置，每 5 秒把 1000 mB 伴生气分成 650 mB 甲烷、200 mB 乙烷和 150 mB 丙烷。
+213. 新增：甲烷、乙烷和丙烷三种气体。
+214. 新增：指南「石油化工」分类新增天然气处理装置页面。
+215. 新增：HV 电脱盐罐，每 2.5 秒用 50 mB 工艺水洗涤 1000 mB 轻质或重质原油，产出脱盐原油和含盐污水。
+216. 新增：HV 加热炉，每 2.5 秒烧 100 mB 炼厂气、甲烷或伴生气，把 1000 mB 脱盐原油加热成热原油。
+217. 新增：HV 常压塔（小），每 5 秒把 1000 mB 热原油分成炼厂气、石脑油、柴油和常压渣油。
+218. 新增：轻质原油产出更多石脑油和柴油，重质原油大半变成常压渣油。
+219. 新增：脱盐原油、热原油、含盐污水、炼厂气、石脑油、柴油和常压渣油等流体。
+220. 新增：指南「石油化工」分类新增电脱盐罐、加热炉和常压塔（小）页面。
+221. 新增：HV 减压塔，每 5 秒把 1000 mB 常压渣油分成蜡油和减压渣油。
+222. 新增：HV 延迟焦化，每 10 秒把 1000 mB 减压渣油转化为石油焦、石油沥青和焦化气。
+223. 新增：HV 炭黑反应炉，每 5 秒把 250 mB 蜡油转化为 2 个炭黑。
+224. 新增：加热炉可以烧焦化气，石油焦可以像焦炭一样放进熔炉当燃料。
+225. 新增：密炼机可以用 4 个橡胶、1 个硫磺和 1 个炭黑密炼出 6 个混炼胶。
+226. 新增：指南「石油化工」分类新增减压塔、延迟焦化和炭黑反应炉页面。
+227. 新增：HV 燃气发电机，每 tick 烧 2 mB 可燃气体发 256 EU，每 1000 mB 发 128000 EU。
+228. 新增：甲烷、伴生气和炼厂气现在和其他燃料气一样，可以在锅炉里燃烧，在排放塔点火炬。
+229. 新增：指南「石油化工」分类新增燃气发电机页面，「发电机」页面新增燃气发电机一节。
+230. 新增：EV 常压蒸馏塔多方块，塔高可建 17、25、33 或 49 格，直接把原油脱盐分馏成 3 到 6 路馏分，最多 256 批并行。
+231. 新增：煤油和重柴油两种流体，减压塔新增把重柴油分成蜡油和减压渣油的配方。
+232. 新增：指南「石油化工」分类新增常压蒸馏塔页面。
+233. 新增：常压蒸馏塔成型后显示整机 3D 模型，每种塔高各有一套塔身、平台和加热炉。
+234. 新增：乘烯裂解产线即将用到的 25 种新流体：石脑油、乙烷、丙烷三种原料各自的裂解气和四段精馏釜液，加上共用的丙烯、混合碳四、裂解汽油、裂解燃料油、丁二烯、抽余碳四、苯、甲苯、二甲苯和苯乙烯。
+235. 修复：大型机器成型后的整机模型不再在某些视角或距离下消失，此前它的真实几何会探出用于裁剪判断的固定渲染范围。
+236. 新增：带动态工艺界面的 HV 蒸汽裂解炉，分别产出石脑油、乙烷与丙烷裂解气。
+237. 修复：多方块仓口可按朝向放置，流体和气体仓的成型接管口与外壳齐平。
+238. 修复：控制器离开视野时，成型的多方块整机仍能正常显示。
+239. 新增：十一台带动态工艺界面的机器，可处理三路裂解气并生产丁二烯、芳烃和苯乙烯。
+240. 新增：裂解燃料油、抽余碳四和回收的高压蒸汽可用于发电。
+241. 新增：带动态控制界面的伸缩式乙烯裂解联合装置，集成蒸汽裂解与精馏。
+242. 优化：工艺设计台采用动态写卡界面，可预览工艺选项和产物。
+243. 新增：管式、淤浆和气相聚乙烯产线共生产七个牌号，原生物基颗粒转为 HDPE 注塑级。
+244. 新增：聚丙烯、聚苯乙烯和丁苯橡胶产线配有动态工艺设备。
+245. 新增：乙烯法氯乙烯产线可循环利用氯化氢，并在急冷时回收蒸汽。
+246. 新增：聚烯烃与氯碱联合装置支持工艺卡切换，换线需空载 30 秒。
+247. 新增：成型设备可生产塑料包装、增强橡胶输送带、沥青路面与交联聚乙烯绝缘导线。
+248. 新增：可扩建的大型成型线生产吹塑膜、挤出型材和注塑件。
+249. 新增：可穿戴雨衣与安全帽，安全帽能抵挡坠落方块的冲击。
+250. 新增：三级传送带与物流接口提高运输速率，施工机 II 每秒可放置 256 块。
+251. 新增：装箱机把 64 件制品封装成一箱，码垛机把 64 箱同种制品码成一托。
+252. 新增：连续八分钟供应八种装箱制品且包含至少两种塑料制品，即可获得工厂三星。
+253. 新增：每日订单奖励工厂点数，塑料订单交付后退回废旧包装。
+254. 新增：可扩建筒仓塔存放大宗物品，罐区通过四个罐位存放气体和液体。
+255. 新增：打包箱可搬运单个箱子或木桶的库存，放置后保留原有格位。
+256. 新增：天文钟楼可调度工厂班次、输出红石信号，并用乐谱卷整点报时。
+257. 新增：ME 耦合器可以将多方块仓口、工厂中枢和订单板接入应用能源网络。
+258. 修复：移除影响方块贴图加载的废旧动画条。
+259. 修复：专用服务器可正常读取加工配方。
+260. 新增：ME 耦合器可为物流接口维持设定库存，并自动申请合成缺货物品。
+261. 修复：罐区面板的仪表和读数不再重叠。
+262. 修复：模组名提示可兼容新版 JEI。
+263. 优化：每台大型机器只占一个 JEI 结构页，可在页内切换尺寸并查看对应材料。
+264. 优化：JEI 结构预览显示机器名称，操作按钮时播放点击声。
+265. 修复：大型结构的材料数量显示在各自格内。
+266. 优化：最新的九台大型机器成型后显示精细的整机模型，占位与结构完全一致。
+267. 新增：塔节、储罐壁板、炉膛壁板、管廊支架、泛光灯等四十余种结构方块，用于搭建新的大型机器。
+268. 优化：筒仓塔、罐区和天文钟楼成型后显示整机模型。
+269. 优化：最新的 52 台工艺机器重绘了钢壳正面，以及与功能对应的金属风格示意图。
+270. 优化：三级传送带、三级物流接口、施工机 II、ME 耦合器、订单板、打包箱和新建材重绘了模型与贴图。
+271. 优化：聚合物粒料、橡胶制品、模具、成型制品、安全帽和雨衣重绘了图标与穿戴贴图。
+272. 优化：工艺设计台、ME 耦合器和订单板界面改用金属面板风格。
+273. 优化：多方块控制器、筒仓塔、罐区、天文钟楼、订单板和工艺设计台界面按小机器界面风格重绘。
+274. 优化：九台原本只显示箭头的炼油设备换上了带动画进度的工艺示意图。
+275. 优化：大型机器的 JEI 配方页改用与工艺机器相同的动画进度图。
+276. 移除：JEI 和指南配方里槽位周围的彩色边框。
+277. 新增：聚烯烃牌号、PVC 与橡胶制品、薄膜管材、模具模头、成型制品、包装出货、化工中间品、建材工装、大型机器部件、物流第三层和金属的指南页面。
+278. 优化：阶段 3 的机器、产品和中间品几乎都能按 G 跳到对应指南页面。

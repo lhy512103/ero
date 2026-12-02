@@ -8,6 +8,8 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import recipe.cache.MachineRecipeCache;
 
 import java.util.ArrayList;
@@ -25,13 +27,14 @@ public class RecipeHelper {
         if (level instanceof ServerLevel serverLevel) {
             return serverLevel.recipeAccess();
         }
-        // 客户端：尝试从集成服务器获取
-        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
-        net.minecraft.server.MinecraftServer server = minecraft.getSingleplayerServer();
-        if (server != null) {
-            return server.getRecipeManager();
+        return FMLEnvironment.getDist() == Dist.CLIENT ? ClientRecipes.manager() : null;
+    }
+
+    private static final class ClientRecipes {
+        private static RecipeManager manager() {
+            var server = net.minecraft.client.Minecraft.getInstance().getSingleplayerServer();
+            return server == null ? null : server.getRecipeManager();
         }
-        return null;
     }
 
     /**

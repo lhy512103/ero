@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:machine_casing",
+      "iuce:sheeting_press",
+      "iuce:machine_casing"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:advanced_circuit",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:circuit",
+      "minecraft:piston",
+      "iuce:insulated_hv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:thermoformer",
+    "count": 1
+  }
+}

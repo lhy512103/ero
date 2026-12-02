@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "iuce:item/component/bio_pe_pellet"
-  }
-}

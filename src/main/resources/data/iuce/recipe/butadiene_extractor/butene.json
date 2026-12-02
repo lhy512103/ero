@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "butadiene_extractor",
+  "time": 60,
+  "energy": 7680,
+  "fluids": [
+    {
+      "fluid": "iuce:raffinate_c4",
+      "amount": 55
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:butene",
+      "amount": 40
+    },
+    {
+      "fluid": "iuce:refinery_gas",
+      "amount": 15
+    }
+  ]
+}

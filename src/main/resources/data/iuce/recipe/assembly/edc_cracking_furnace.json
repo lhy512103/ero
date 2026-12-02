@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:machine_casing",
+      "iuce:cracking_furnace",
+      "iuce:machine_casing"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:copper_coil",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:edc_cracking_furnace",
+    "count": 1
+  }
+}

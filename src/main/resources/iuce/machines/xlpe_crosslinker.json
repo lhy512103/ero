@@ -1,0 +1,11 @@
+{
+  "id": "xlpe_crosslinker",
+  "voltage": "HV",
+  "buffer": 32000,
+  "items_in": 2,
+  "items_out": 1,
+  "fluids_in": [],
+  "fluids_out": [],
+  "catalyst_slot": false,
+  "base_time": 125
+}

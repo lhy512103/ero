@@ -788,7 +788,8 @@
       "items_in": 3,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "screw"
     },
     {
       "id": "single_screw_extruder",
@@ -804,7 +805,8 @@
       "items_in": 2,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "screw"
     },
     {
       "id": "cooling_tank",
@@ -820,7 +822,8 @@
       "items_in": 1,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "wave"
     },
     {
       "id": "haul_off_cutter",
@@ -836,7 +839,8 @@
       "items_in": 1,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "saw"
     },
     {
       "id": "film_winder",
@@ -852,7 +856,8 @@
       "items_in": 1,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "winder"
     },
     {
       "id": "coagulation_tank",
@@ -906,7 +911,8 @@
       "items_in": 2,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "smoke"
     },
     {
       "id": "rubber_mixer",
@@ -938,7 +944,8 @@
       "items_in": 1,
       "items_out": 1,
       "fluids_in": [],
-      "fluids_out": []
+      "fluids_out": [],
+      "progress": "press"
     }
   ]
 }

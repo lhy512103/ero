@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "thermoformer",
+  "time": 100,
+  "energy": 22400,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "air"
+  ],
+  "items": [
+    {
+      "item": "iuce:thermoforming_sheet",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:plastic_tray",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:tray_mold"
+  }
+}

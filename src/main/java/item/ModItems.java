@@ -3,6 +3,7 @@ package item;
 import ero.Ero;
 import energy.EUVoltage;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -13,6 +14,11 @@ import java.util.function.Function;
 public class ModItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Ero.MOD_ID);
+
+    static {
+        ITEMS.addAlias(Identifier.fromNamespaceAndPath(Ero.MOD_ID, "bio_pe_pellet"),
+            Identifier.fromNamespaceAndPath(Ero.MOD_ID, "hdpe_injection_pellet"));
+    }
 
     // 锭 (Ingots)
     public static final DeferredItem<Item> TIN_INGOT = registerSimpleItem("tin_ingot");
@@ -185,6 +191,9 @@ public class ModItems {
     public static final DeferredItem<Item> LAMP_SHADE = registerSimpleItem("lamp_shade");
     public static final DeferredItem<Item> ROCK_SALT = registerSimpleItem("rock_salt");
     public static final DeferredItem<Item> COKE = registerSimpleItem("coke");
+    public static final DeferredItem<Item> SPENT_SHALE = registerSimpleItem("spent_shale");
+    public static final DeferredItem<Item> PETROLEUM_COKE = registerSimpleItem("petroleum_coke");
+    public static final DeferredItem<Item> CARBON_BLACK = registerSimpleItem("carbon_black");
     public static final DeferredItem<Item> COKE_DUST = registerSimpleItem("coke_dust");
     public static final DeferredItem<Item> NAPHTHALENE = registerSimpleItem("naphthalene");
     public static final DeferredItem<Item> PITCH = registerSimpleItem("pitch");
@@ -213,7 +222,44 @@ public class ModItems {
     public static final DeferredItem<Item> POLYOLEFIN_CATALYST = registerSimpleItem("polyolefin_catalyst");
     public static final DeferredItem<Item> WET_PE_POWDER = registerSimpleItem("wet_pe_powder");
     public static final DeferredItem<Item> PE_POWDER = registerSimpleItem("pe_powder");
-    public static final DeferredItem<Item> BIO_PE_PELLET = registerSimpleItem("bio_pe_pellet");
+    public static final DeferredItem<Item> HDPE_INJECTION_PELLET = registerSimpleItem("hdpe_injection_pellet");
+    public static final DeferredItem<Item> PE_CABLE_INITIATOR = registerSimpleItem("pe_cable_initiator");
+    public static final DeferredItem<Item> HDPE_INJECTION_POWDER = registerSimpleItem("hdpe_injection_powder");
+    public static final DeferredItem<Item> HDPE_INJECTION_WET_POWDER = registerSimpleItem("hdpe_injection_wet_powder");
+    public static final DeferredItem<Item> HDPE_PIPE_PELLET = registerSimpleItem("hdpe_pipe_pellet");
+    public static final DeferredItem<Item> HDPE_PIPE_POWDER = registerSimpleItem("hdpe_pipe_powder");
+    public static final DeferredItem<Item> HDPE_PIPE_WET_POWDER = registerSimpleItem("hdpe_pipe_wet_powder");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_PELLET = registerSimpleItem("hdpe_blow_molding_pellet");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_POWDER = registerSimpleItem("hdpe_blow_molding_powder");
+    public static final DeferredItem<Item> HDPE_BLOW_MOLDING_WET_POWDER = registerSimpleItem("hdpe_blow_molding_wet_powder");
+    public static final DeferredItem<Item> HDPE_FILM_PELLET = registerSimpleItem("hdpe_film_pellet");
+    public static final DeferredItem<Item> HDPE_FILM_POWDER = registerSimpleItem("hdpe_film_powder");
+    public static final DeferredItem<Item> HDPE_FILM_WET_POWDER = registerSimpleItem("hdpe_film_wet_powder");
+    public static final DeferredItem<Item> HDPE_FILM_RAW_POWDER = registerSimpleItem("hdpe_film_raw_powder");
+    public static final DeferredItem<Item> LDPE_FILM_PELLET = registerSimpleItem("ldpe_film_pellet");
+    public static final DeferredItem<Item> LDPE_FILM_STRAND = registerSimpleItem("ldpe_film_strand");
+    public static final DeferredItem<Item> LDPE_CABLE_PELLET = registerSimpleItem("ldpe_cable_pellet");
+    public static final DeferredItem<Item> LDPE_CABLE_STRAND = registerSimpleItem("ldpe_cable_strand");
+    public static final DeferredItem<Item> LLDPE_FILM_PELLET = registerSimpleItem("lldpe_film_pellet");
+    public static final DeferredItem<Item> LLDPE_FILM_POWDER = registerSimpleItem("lldpe_film_powder");
+    public static final DeferredItem<Item> LLDPE_FILM_RAW_POWDER = registerSimpleItem("lldpe_film_raw_powder");
+    public static final DeferredItem<Item> GPPS_STRAND = registerSimpleItem("gpps_strand");
+    public static final DeferredItem<Item> GPPS_PELLET = registerSimpleItem("gpps_pellet");
+    public static final DeferredItem<Item> EPS_WET_BEADS = registerSimpleItem("eps_wet_beads");
+    public static final DeferredItem<Item> EPS_BEADS = registerSimpleItem("eps_beads");
+    public static final DeferredItem<Item> SBR_COAGULUM = registerSimpleItem("sbr_coagulum");
+    public static final DeferredItem<Item> SBR_DEWATERED_CRUMB = registerSimpleItem("sbr_dewatered_crumb");
+    public static final DeferredItem<Item> SBR_DRY_CRUMB = registerSimpleItem("sbr_dry_crumb");
+    public static final DeferredItem<Item> SBR_BALE = registerSimpleItem("sbr_bale");
+    public static final DeferredItem<Item> PP_HOMOPOLYMER_RAW_POWDER = registerSimpleItem("pp_homopolymer_raw_powder");
+    public static final DeferredItem<Item> PP_HOMOPOLYMER_POWDER = registerSimpleItem("pp_homopolymer_powder");
+    public static final DeferredItem<Item> PP_HOMOPOLYMER_PELLET = registerSimpleItem("pp_homopolymer_pellet");
+    public static final DeferredItem<Item> PP_RANDOM_RAW_POWDER = registerSimpleItem("pp_random_raw_powder");
+    public static final DeferredItem<Item> PP_RANDOM_POWDER = registerSimpleItem("pp_random_powder");
+    public static final DeferredItem<Item> PP_RANDOM_PELLET = registerSimpleItem("pp_random_pellet");
+    public static final DeferredItem<Item> PP_IMPACT_RAW_POWDER = registerSimpleItem("pp_impact_raw_powder");
+    public static final DeferredItem<Item> PP_IMPACT_POWDER = registerSimpleItem("pp_impact_powder");
+    public static final DeferredItem<Item> PP_IMPACT_PELLET = registerSimpleItem("pp_impact_pellet");
     public static final DeferredItem<Item> STRAND = registerSimpleItem("strand");
     public static final DeferredItem<Item> FILLED_PE_PELLET = registerSimpleItem("filled_pe_pellet");
     public static final DeferredItem<Item> RIGID_PVC_PELLET = registerSimpleItem("rigid_pvc_pellet");
@@ -245,6 +291,39 @@ public class ModItems {
     public static final DeferredItem<Item> RUBBER_SEAL = registerSimpleItem("rubber_seal");
     public static final DeferredItem<Item> BELT_MOLD = registerSimpleItem("belt_mold");
     public static final DeferredItem<Item> SEAL_MOLD = registerSimpleItem("seal_mold");
+    public static final DeferredItem<Item> PACKAGING_FILM = registerSimpleItem("packaging_film");
+    public static final DeferredItem<Item> BULK_BAG = registerSimpleItem("bulk_bag");
+    public static final DeferredItem<Item> STRETCH_WRAP = registerSimpleItem("stretch_wrap");
+    public static final DeferredItem<Item> PVC_PROFILE = registerSimpleItem("pvc_profile");
+    public static final DeferredItem<PackedGoodsItem> PACKED_CASE = registerItem("packed_case",
+        properties -> new PackedGoodsItem(properties, 64));
+    public static final DeferredItem<PackedGoodsItem> PACKED_PALLET = registerItem("packed_pallet",
+        properties -> new PackedGoodsItem(properties, 4096));
+    public static final DeferredItem<Item> WASTE_PACKAGING = registerSimpleItem("waste_packaging");
+    public static final DeferredItem<Item> HARD_HAT = registerItem("hard_hat",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.HEAD, "hard_hat", 96));
+    public static final DeferredItem<Item> RAINCOAT = registerItem("raincoat",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.CHEST, "raincoat", 0));
+    public static final DeferredItem<Item> HELMET_MOLD = registerSimpleItem("helmet_mold");
+    public static final DeferredItem<Item> CAST_FILM_ROLL = registerSimpleItem("cast_film_roll");
+    public static final DeferredItem<Item> THERMOFORMING_SHEET = registerSimpleItem("thermoforming_sheet");
+    public static final DeferredItem<Item> PLASTIC_FUEL_TANK = registerSimpleItem("plastic_fuel_tank");
+    public static final DeferredItem<Item> FOAM_PADDING = registerSimpleItem("foam_padding");
+    public static final DeferredItem<Item> PVC_SOFT_FILM = registerSimpleItem("pvc_soft_film");
+    public static final DeferredItem<Item> FAUX_LEATHER = registerSimpleItem("faux_leather");
+    public static final DeferredItem<Item> PLASTIC_TRAY = registerSimpleItem("plastic_tray");
+    public static final DeferredItem<Item> THERMOFORMED_BOX = registerSimpleItem("thermoformed_box");
+    public static final DeferredItem<Item> MILLED_RUBBER = registerSimpleItem("milled_rubber");
+    public static final DeferredItem<Item> UNCURED_RUBBER_SHEET = registerSimpleItem("uncured_rubber_sheet");
+    public static final DeferredItem<Item> REINFORCED_RUBBER_BELT = registerSimpleItem("reinforced_rubber_belt");
+    public static final DeferredItem<Item> RUBBER_TIRE = registerSimpleItem("rubber_tire");
+    public static final DeferredItem<Item> XLPE_INSULATION = registerSimpleItem("xlpe_insulation");
+    public static final DeferredItem<Item> REINFORCED_RUBBER_SHEET = registerSimpleItem("reinforced_rubber_sheet");
+    public static final DeferredItem<Item> SHEET_DIE = registerSimpleItem("sheet_die");
+    public static final DeferredItem<Item> TANK_MOLD = registerSimpleItem("tank_mold");
+    public static final DeferredItem<Item> PACKAGE_MOLD = registerSimpleItem("package_mold");
+    public static final DeferredItem<Item> TRAY_MOLD = registerSimpleItem("tray_mold");
+    public static final DeferredItem<Item> TIRE_MOLD = registerSimpleItem("tire_mold");
     public static final DeferredItem<Item> LACTIDE = registerSimpleItem("lactide");
     public static final DeferredItem<Item> PLA_INJECTION_PELLET = registerSimpleItem("pla_injection_pellet");
     public static final DeferredItem<Item> PLA_FILM_PELLET = registerSimpleItem("pla_film_pellet");
@@ -254,6 +333,7 @@ public class ModItems {
     // 工具 (Tools)
     public static final DeferredItem<GuideItem> GUIDE = registerItem("guide", GuideItem::new);
     public static final DeferredItem<StructureManualItem> STRUCTURE_MANUAL = registerItem("structure_manual", StructureManualItem::new);
+    public static final DeferredItem<SeismicScannerItem> SEISMIC_SCANNER = registerItem("seismic_scanner", SeismicScannerItem::new);
     public static final DeferredItem<CutterItem> CUTTER = registerItem("cutter", CutterItem::new);
     public static final DeferredItem<ForgeHammerItem> FORGE_HAMMER = registerItem("forge_hammer", ForgeHammerItem::new);
     public static final DeferredItem<TreetapItem> TREETAP = registerItem("treetap", TreetapItem::new);
@@ -292,6 +372,7 @@ public class ModItems {
 
     // 一次性电池 (Single-Use Battery) - 注册名复用自 industrialupgrade
     public static final DeferredItem<Item> SINGLE_USE_BATTERY = registerSimpleItem("single_use_battery");
+    public static final DeferredItem<Item> MUSIC_ROLL = registerItem("music_roll", props -> new Item(props.stacksTo(1)));
 
     public static <T extends Item> DeferredItem<T> registerItem(String name, Function<Item.Properties, T> factory) {
         return ITEMS.registerItem(name, factory);

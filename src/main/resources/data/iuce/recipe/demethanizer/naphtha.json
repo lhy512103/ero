@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "demethanizer",
+  "time": 80,
+  "energy": 15360,
+  "fluids": [
+    {
+      "fluid": "iuce:naphtha_chilled_cracked_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:naphtha_demethanizer_bottoms",
+      "amount": 830
+    },
+    {
+      "fluid": "iuce:methane",
+      "amount": 150
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 20
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:tank_shell",
+      "iuce:pump",
+      "iuce:tank_shell"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:distillation_column",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_hv_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:butadiene_extractor",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "iuce:block/structure/agitator_drive",
+    "top": "iuce:block/structure/agitator_drive_top",
+    "bottom": "iuce:block/structure/column_shell_top",
+    "particle": "iuce:block/structure/agitator_drive"
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "greenhouse_film",
+    "inputs": {
+      "iuce:ldpe_film_pellet": 4
+    },
+    "outputs": {
+      "iuce:greenhouse_film": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:film_die": 0
+    },
+    "energy": 38400,
+    "time": 160,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "packaging_film",
+    "inputs": {
+      "iuce:hdpe_film_pellet": 4
+    },
+    "outputs": {
+      "iuce:packaging_film": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:film_die": 0
+    },
+    "energy": 29120,
+    "time": 130,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "bulk_bag",
+    "inputs": {
+      "iuce:lldpe_film_pellet": 4,
+      "iuce:packaging_film": 2
+    },
+    "outputs": {
+      "iuce:bulk_bag": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:film_die": 0
+    },
+    "energy": 46080,
+    "time": 180,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "stretch_wrap",
+    "inputs": {
+      "iuce:lldpe_film_pellet": 4
+    },
+    "outputs": {
+      "iuce:stretch_wrap": 8
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {
+      "iuce:film_die": 0
+    },
+    "energy": 22880,
+    "time": 110,
+    "segments": [],
+    "utilities": [
+      "air",
+      "cooling_water"
+    ]
+  }
+]

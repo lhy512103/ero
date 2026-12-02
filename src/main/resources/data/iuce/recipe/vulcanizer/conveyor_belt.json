@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "vulcanizer",
+  "time": 160,
+  "energy": 17920,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam"
+  ],
+  "items": [
+    {
+      "item": "iuce:reinforced_rubber_sheet",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:reinforced_rubber_belt",
+      "count": 2
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:belt_mold"
+  }
+}

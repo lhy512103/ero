@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "iuce:block/structure/insulated_pipe",
+    "end": "iuce:block/structure/insulated_pipe_end",
+    "particle": "iuce:block/structure/insulated_pipe"
+  }
+}

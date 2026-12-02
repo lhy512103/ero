@@ -63,7 +63,11 @@ for path in sorted(glob.glob(RES + "data/iuce/recipe/*/*.json")):
         for entry in data.get("items", []):
             ref = entry["item"]
             if isinstance(ref, dict):
-                ref = ref["items"] + "=" + json.dumps(ref.get("components", {}), sort_keys=True)
+                if "children" in ref:
+                    refs = {child["items"] for child in ref["children"]}
+                    ref = next(iter(refs)) if len(refs) == 1 else json.dumps(ref, sort_keys=True)
+                else:
+                    ref = ref["items"] + "=" + json.dumps(ref.get("components", {}), sort_keys=True)
             inputs[ref] = inputs.get(ref, 0) + entry.get("count", 1)
         for entry in data.get("fluids", []):
             inputs[entry["fluid"]] = inputs.get(entry["fluid"], 0) + entry["amount"]
@@ -247,8 +251,8 @@ consumed = {ref for recipe in recipes.values() for ref in recipe["in"]}
 for ref in list(consumed):
     if ref.startswith("#"):
         consumed |= tag_values.get(ref[1:], set())
-# Vented and flared fluids have a sink outside the recipes; gas flaring and venting are player moves.
-SINKS = {"iuce:ventable", "iuce:flammable_gases"}
+# Venting, fuel burning and steam generation also consume fluids outside the recipes.
+SINKS = {"iuce:ventable", "iuce:flammable_gases", "iuce:turbine_fuels", "iuce:turbine_steam"}
 for ref, names in sorted(produced.items()):
     if ref in consumed or any(ref in tag_values.get(tag, ()) for tag in SINKS):
         continue

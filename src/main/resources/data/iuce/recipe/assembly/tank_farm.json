@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "iuce:gas_tank",
+    "iuce:fluid_tank",
+    "iuce:advanced_circuit",
+    "iuce:tank_shell",
+    "iuce:process_pipe"
+  ],
+  "result": {
+    "id": "iuce:tank_farm",
+    "count": 1
+  }
+}

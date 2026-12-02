@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "three_phase_separator",
+  "time": 50,
+  "energy": 12800,
+  "fluids": [
+    {
+      "fluid": "iuce:gassy_well_fluid",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:light_crude_oil",
+      "amount": 350
+    },
+    {
+      "fluid": "iuce:associated_gas",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:produced_water",
+      "amount": 250
+    }
+  ]
+}

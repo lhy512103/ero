@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "iuce:tin_plate",
+    "iuce:clock_masonry"
+  ],
+  "result": {
+    "id": "iuce:clock_brass",
+    "count": 8
+  }
+}

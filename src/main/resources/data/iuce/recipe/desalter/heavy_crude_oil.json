@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "desalter",
+  "time": 50,
+  "energy": 6400,
+  "fluids": [
+    {
+      "fluid": "iuce:heavy_crude_oil",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 50
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:desalted_heavy_crude",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:salty_wastewater",
+      "amount": 50
+    }
+  ]
+}

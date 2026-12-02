@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import java.util.*;
@@ -22,34 +23,70 @@ final class IntegratedPlantTests {
             tests.put("plant_"+id,h->run(h,id));
     }
     private static void benchmark(GameTestHelper helper){
-        var server=helper.getLevel().getServer();
-        int i=0;
-        for(String id:List.of("twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant")){
-            var pos=new BlockPos(5,70+15*i++,1);
-            helper.setBlock(pos,block(id).defaultBlockState().setValue(PlantControllerBlock.LEGACY,false));
-            var controller=helper.getBlockEntity(pos,PlantControllerBlockEntity.class);
+        var level = helper.getLevel();
+        var server = level.getServer();
+        var layouts = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery",
+            "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker",
+            "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm",
+            "polyolefin_complex", "chlor_alkali_vcm_complex", "coke_oven_battery");
+        var chunks = new HashSet<ChunkPos>();
+        var plants = new ArrayList<PlantControllerBlockEntity>();
+        var generators = new ArrayList<EnergyHatchBlockEntity>();
+        for (int i = 0; i < layouts.size(); i++) {
+            String id = layouts.get(i);
+            var pos = new BlockPos(8 + 48 * (i % 4), 150 + 55 * (i / 4), 2);
+            var state = block(id).defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
+            var cells = PlantStructure.cells(helper.absolutePos(pos), Direction.NORTH, state);
+            for (var cell : cells) {
+                var chunk = ChunkPos.containing(cell.pos());
+                if (chunks.add(chunk)) level.setChunkForced(chunk.x(), chunk.z(), true);
+            }
+            helper.setBlock(pos, state);
+            var controller = helper.getBlockEntity(pos, PlantControllerBlockEntity.class);
             controller.assembleCreative();
-            helper.assertTrue(controller.isFormed(),"benchmark plant formation");
-            for(var cell:PlantStructure.cells(controller.getBlockPos(),Direction.NORTH,controller.getBlockState())){
-                var entity=helper.getLevel().getBlockEntity(cell.pos());
-                if(cell.part()==PlantStructure.Part.INPUT && entity instanceof HatchBlockEntity hatch)hatch.getInventory().set(0,ItemResource.of(new ItemStack(Items.COAL)),64);
-                if(entity instanceof EnergyHatchBlockEntity hatch)hatch.storage().setEnergy(80000);
+            helper.assertTrue(controller.isFormed(), "Benchmark formation: " + id + " / " + controller.describe().getString());
+            plants.add(controller);
+            for (var cell : cells) {
+                var entity = level.getBlockEntity(cell.pos());
+                if (cell.part() == PlantStructure.Part.INPUT && entity instanceof HatchBlockEntity hatch
+                    && (id.equals("coke_oven_battery") || id.equals("waste_heat_power_plant"))) {
+                    hatch.getInventory().set(0, ItemResource.of(Items.COAL), 64);
+                }
+                if (entity instanceof EnergyHatchBlockEntity hatch) {
+                    if (cell.part() == PlantStructure.Part.GENERATION) generators.add(hatch);
+                    else hatch.storage().setEnergy(hatch.storage().getMaxEnergyStored());
+                }
             }
         }
-        for(int n=0;n<60;n++){
-            var pos=new BlockPos(1+n%10,155,1+n/10);
-            helper.setBlock(pos,block("coking_oven"));
-            var machine=helper.getBlockEntity(pos,machine.process.ProcessMachineBlockEntity.class);
-            ((energy.EUEnergyStorageImpl)machine.getEnergyStorage()).setEnergy(8000);
-            machine.getItemHandler().set(0,ItemResource.of(new ItemStack(Items.COAL)),4);
+        var machines = new ArrayList<machine.process.ProcessMachineBlockEntity>();
+        for (int n = 0; n < 120; n++) {
+            var pos = new BlockPos(1 + n % 10, 105, 1 + n / 10);
+            var chunk = ChunkPos.containing(helper.absolutePos(pos));
+            if (chunks.add(chunk)) level.setChunkForced(chunk.x(), chunk.z(), true);
+            helper.setBlock(pos, block("coking_oven"));
+            var machine = helper.getBlockEntity(pos, machine.process.ProcessMachineBlockEntity.class);
+            ((energy.EUEnergyStorageImpl) machine.getEnergyStorage()).setEnergy(8000);
+            machine.getItemHandler().set(0, ItemResource.of(Items.COAL), 4);
+            machines.add(machine);
         }
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),"spark profiler start --interval 1");
-        helper.runAfterDelay(160,()->{
-            long[] samples=server.getTickTimesNanos().clone();
+        helper.runAfterDelay(35, () -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+            "spark profiler start --interval 1"));
+        helper.runAfterDelay(195, () -> {
+            long running = machines.stream().filter(machine -> machine.isProcessing()).count();
+            long activePlants = plants.stream().filter(plant -> plant.getProgress() > 0 || plant.ready()).count();
+            helper.assertTrue(running == 120 && plants.stream().allMatch(PlantControllerBlockEntity::isFormed)
+                && activePlants >= 2 && generators.stream().anyMatch(hatch -> hatch.storage().getEnergyStored() > 0),
+                "Benchmark load: " + running + " processing machines and " + activePlants + " active plants");
+            long[] samples = server.getTickTimesNanos().clone();
             Arrays.sort(samples);
-            System.out.printf(Locale.ROOT,"[IUCE factory] 60 small + 5 formed, mean %.3f ms/tick, p95 %.3f ms/tick%n",Arrays.stream(samples).average().orElse(0)/1e6,samples[(samples.length*95-1)/100]/1e6);
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),"spark profiler stop --save-to-file");
-            helper.runAfterDelay(500,helper::succeed);
+            System.out.printf(Locale.ROOT, "[IUCE factory] %d running + %d formed (%d active), mean %.3f ms/tick, p95 %.3f ms/tick%n",
+                running, plants.size(), activePlants, Arrays.stream(samples).average().orElse(0) / 1e6,
+                samples[(samples.length * 95 - 1) / 100] / 1e6);
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "spark profiler stop --save-to-file");
+            for (var chunk : chunks) level.setChunkForced(chunk.x(), chunk.z(), false);
+            long stopped = System.nanoTime();
+            helper.succeedWhen(() -> helper.assertTrue(System.nanoTime() - stopped > 3_000_000_000L,
+                "Waiting for local Spark report"));
         });
     }
     private static Block block(String id){return BuiltInRegistries.BLOCK.getValue(Identifier.parse("iuce:"+id));}

@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "edc_cracking_furnace",
+  "time": 150,
+  "energy": 72000,
+  "fluids": [
+    {
+      "fluid": "iuce:purified_edc",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hot_vcm",
+      "amount": 1000
+    }
+  ]
+}

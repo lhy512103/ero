@@ -528,10 +528,25 @@ def ladder():
     state("steel_ladder", variants)
 
 
-def gas_hatch():
-    model("gas_output_hatch", {"parent": "minecraft:block/orientable", "textures": {
-        "front": "iuce:block/gas_output_hatch", "side": "iuce:block/machine/plant/hatch_side", "top": "iuce:block/machine/plant/hatch_top"}})
-    state("gas_output_hatch", {"formed=false": {"model": "iuce:block/gas_output_hatch"}, "formed=true": EMPTY})
+def hatches():
+    fronts = {
+        "item_input_hatch": PLANT_TEX + "input_hatch",
+        "item_output_hatch": PLANT_TEX + "output_hatch",
+        "maintenance_hatch": "iuce:block/maintenance_hatch",
+        "fluid_input_hatch": "iuce:block/fluid_input_hatch",
+        "fluid_output_hatch": "iuce:block/fluid_output_hatch",
+        "gas_output_hatch": "iuce:block/gas_output_hatch",
+    }
+    for name, front in fronts.items():
+        model(name, {"parent": "minecraft:block/orientable", "textures": {
+            "front": front, "side": PLANT_TEX + "hatch_side", "top": PLANT_TEX + "hatch_top"}})
+        rotations = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
+        if name.startswith(("fluid_", "gas_")):
+            rotations.update({"up": {"x": 270}, "down": {"x": 90}})
+        variants = {f"facing={facing},formed=false": {"model": f"iuce:block/{name}", **rotation}
+                    for facing, rotation in rotations.items()}
+        variants["formed=true"] = EMPTY
+        state(name, variants)
 
 
 def segments():
@@ -556,7 +571,7 @@ def main():
     stairs()
     handrail()
     ladder()
-    gas_hatch()
+    hatches()
     segments()
 
 

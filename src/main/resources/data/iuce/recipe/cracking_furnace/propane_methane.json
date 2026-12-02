@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "cracking_furnace",
+  "time": 100,
+  "energy": 25600,
+  "fluids": [
+    {
+      "fluid": "iuce:propane",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:methane",
+      "amount": 100
+    }
+  ],
+  "utilities": [
+    "steam"
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:propane_cracked_gas",
+      "amount": 1000
+    }
+  ]
+}

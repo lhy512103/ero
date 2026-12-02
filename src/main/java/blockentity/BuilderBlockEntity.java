@@ -29,7 +29,9 @@ public class BuilderBlockEntity extends MachineBlockEntity implements EnergyDisp
     public static final int ROUND = 5, BLOCKS_PER_ROUND = 4;
     public static final long COST = 4;
 
-    private final EUEnergyStorageImpl storage = new EUEnergyStorageImpl(4000, EUVoltage.LV);
+    private static final int ADVANCED_BLOCKS_PER_ROUND = 64;
+    private final EUEnergyStorageImpl storage;
+    private final int blocksPerRound;
     private final ItemStacksResourceHandler inventory = new ItemStacksResourceHandler(9) {
         @Override
         public boolean isValid(int index, ItemResource resource) { return isCasing(resource); }
@@ -42,6 +44,9 @@ public class BuilderBlockEntity extends MachineBlockEntity implements EnergyDisp
 
     public BuilderBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BUILDER.get(), pos, state);
+        boolean advanced = state.is(ModBlocks.BUILDER_II.get());
+        storage = new EUEnergyStorageImpl(advanced ? 16000 : 4000, advanced ? EUVoltage.MV : EUVoltage.LV);
+        blocksPerRound = advanced ? ADVANCED_BLOCKS_PER_ROUND : BLOCKS_PER_ROUND;
     }
 
     private static boolean isCasing(ItemResource resource) { return resource.getItem() == ModBlocks.PLANT_CASING.get().asItem(); }
@@ -113,7 +118,7 @@ public class BuilderBlockEntity extends MachineBlockEntity implements EnergyDisp
             if (queue.isEmpty()) return;
         }
         int placed = 0;
-        while (placed < BLOCKS_PER_ROUND && !queue.isEmpty()) {
+        while (placed < blocksPerRound && !queue.isEmpty()) {
             BlockPos pos = queue.peek();
             if (!controller.canFillCasing(pos) || !level.isLoaded(pos) || !level.getBlockState(pos).canBeReplaced()) {
                 queue.poll();

@@ -106,7 +106,8 @@ final class MachineTests {
         tests.put("storage_save_load", MachineTests::storageSaveLoad);
         tests.put("pump_fills_from_water", MachineTests::pump);
         tests.put("machine_output_blocked", MachineTests::outputBlocked);
-        tests.put("builder_completes_structure", MachineTests::builder);
+        tests.put("builder_completes_structure", helper -> builder(helper, false));
+        tests.put("builder_ii_completes_structure", helper -> builder(helper, true));
         tests.put("pipe_network_fluids_channels_rest", MachineTests::networkExtras);
         tests.put("rolling_mill_molds_and_hatch_tiers", MachineTests::rollingMill);
         tests.put("repair_bench_lamp_converter", MachineTests::utilities);
@@ -117,6 +118,7 @@ final class MachineTests {
         tests.put("silo_and_fluid_tank", MachineTests::siloAndTank);
         tests.put("metal_former_molds", MachineTests::molds);
         tests.put("factory_hub_rates_sustained_supply", MachineTests::factoryHub);
+        tests.put("n9_factory_hub_star_three", MachineTests::starThree);
         tests.put("underpowered_machine_slows_down", MachineTests::underpowered);
         tests.put("full_byproduct_slot_stops_machine", MachineTests::byproductBlocks);
         tests.put("conveyor_descends", MachineTests::conveyorDown);
@@ -863,6 +865,94 @@ final class MachineTests {
     }
 
     /** The hub counts minutes of sustained supply, forgives one missed minute, and awards the star. */
+    private static void starThree(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = factory.FactoryData.get(level);
+        var owner = java.util.UUID.randomUUID();
+        data.setStars(owner, 2);
+        var pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FACTORY_HUB.get());
+        var hub = helper.getBlockEntity(pos, blockentity.FactoryHubBlockEntity.class);
+        hub.setOwner(owner, "Test factory");
+        var products = factory.FactoryRating.candidates(2);
+        var plastic = products.stream().filter(factory.FactoryRating::isPlastic).limit(2).toList();
+        var others = products.stream().filter(i -> !factory.FactoryRating.isPlastic(i)).limit(7).toList();
+        check(helper, !hub.accepts(ItemResource.of(plastic.getFirst())), "Loose items must be rejected for the third star");
+        java.util.function.Consumer<java.util.List<net.minecraft.world.item.Item>> supply = list -> {
+            for (int i = 0; i < list.size(); i++) {
+                var variant = new net.minecraft.nbt.CompoundTag();
+                variant.putString("Product", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(list.get(i)).toString());
+                var pallet = new ItemStack(ModItems.PACKED_PALLET.get());
+                pallet.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(variant));
+                hub.getIntake().set(i, ItemResource.of(pallet), 1);
+            }
+            hub.tick();
+        };
+        var onePlastic = new java.util.ArrayList<>(others);
+        onePlastic.add(plastic.getFirst());
+        supply.accept(onePlastic);
+        hub.endMinute();
+        check(helper, hub.getProgressMinutes() == 0, "Eight products with only one plastic must not count");
+        var qualifying = new java.util.ArrayList<>(others.subList(0, 6));
+        qualifying.addAll(plastic);
+        supply.accept(qualifying);
+        hub.endMinute();
+        check(helper, hub.getProgressMinutes() == 1, "Two packed plastic products must qualify");
+        hub.endMinute(); // the first deliveries left one plastic kind with a pallet in stock
+        check(helper, hub.getProgressMinutes() == 0, "The third star requires consecutive minutes");
+        for (int minute = 0; minute < 8; minute++) {
+            supply.accept(qualifying);
+            hub.endMinute();
+        }
+        check(helper, data.stars(owner) == 3, "Eight minutes at 4,096 packed units per product must earn star three");
+        helper.succeed();
+    }
+
+    static void orderBoard(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var data = factory.FactoryData.get(level);
+        var owner = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var clock = level.dimensionType().defaultClock().orElseThrow();
+        long time = level.clockManager().getTotalTicks(clock);
+        try {
+            level.clockManager().setTotalTicks(clock, 0);
+            var pos = new BlockPos(1, 1, 1);
+            helper.setBlock(pos, ModBlocks.ORDER_BOARD.get());
+            var board = helper.getBlockEntity(pos, blockentity.OrderBoardBlockEntity.class);
+            board.setOwner(owner.getUUID());
+            check(helper, board.status() == 0, "Daily orders unlock after the first star");
+            data.setStars(owner.getUUID(), 1);
+            var order = factory.FactoryOrder.DAILY.get(board.orderIndex());
+            var variant = new net.minecraft.nbt.CompoundTag();
+            variant.putString("Product", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(order.product().get().asItem()).toString());
+            var cases = new ItemStack(ModItems.PACKED_CASE.get(), order.cases());
+            cases.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(variant));
+            var capability = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,
+                helper.absolutePos(pos), net.minecraft.core.Direction.UP);
+            check(helper, capability != null, "Order board must expose a delivery capability");
+            try (var tx = Transaction.openRoot()) {
+                check(helper, capability.insert(ItemResource.of(cases), cases.getCount(), tx) == cases.getCount(),
+                    "Automation must accept the requested sealed cases");
+                tx.commit();
+            }
+            var scrap = ItemResource.of(ModItems.WASTE_PACKAGING.get());
+            board.inventory().set(1, scrap, 64);
+            check(helper, !board.deliver(owner) && board.inventory().getAmountAsInt(0) == cases.getCount() && board.points() == 0,
+                "A backed-up scrap slot must preserve the goods and points");
+            board.inventory().set(1, ItemResource.EMPTY, 0);
+            check(helper, board.deliver(owner) && board.points() == order.points()
+                && board.inventory().getAmountAsInt(0) == 0 && board.inventory().getAmountAsInt(1) == order.scrap(),
+                "One accepted delivery must consume cases, award points and return scrap");
+            check(helper, board.status() == 2 && !board.deliver(owner), "The same factory cannot claim twice on one day");
+            level.clockManager().setTotalTicks(clock, 24000);
+            check(helper, board.status() == 1 && board.orderIndex() == 1, "Tomorrow rotates the fixed order pool");
+        } finally {
+            level.clockManager().setTotalTicks(clock, time);
+            data.setStars(owner.getUUID(), 0);
+        }
+        helper.succeed();
+    }
+
     private static void factoryHub(GameTestHelper helper) {
         var level = helper.getLevel();
         var data = factory.FactoryData.get(level);
@@ -1241,7 +1331,7 @@ final class MachineTests {
     }
 
     /** The builder fills in the shell from its own stock, asks the network only for what is missing, then stops. */
-    private static void builder(GameTestHelper helper) {
+    private static void builder(GameTestHelper helper, boolean advanced) {
         var level = helper.getLevel();
         BlockPos controllerPos = new BlockPos(0, 1, 2);
         helper.setBlock(new BlockPos(0, 1, 1), ModBlocks.ITEM_INPUT_HATCH.get());
@@ -1255,9 +1345,9 @@ final class MachineTests {
             && multiblock.PlantStructure.cells(BlockPos.ZERO, net.minecraft.core.Direction.NORTH,
                 millState.setValue(block.PlantControllerBlock.LENGTH, 11)).size() == 193,
             "The blueprint's chosen length must decide the shape of the shell");
-        check(helper, controller.summary() != null && controller.missing().size() == 158, "A 9-long mill with three hatches lacks 158 casing blocks");
+        check(helper, controller.describe() != null && controller.missing().size() == 158, "A 9-long mill with three hatches lacks 158 casing blocks");
 
-        helper.setBlock(new BlockPos(1, 1, 2), ModBlocks.BUILDER.get());
+        helper.setBlock(new BlockPos(1, 1, 2), advanced ? ModBlocks.BUILDER_II.get() : ModBlocks.BUILDER.get());
         var machine = helper.getBlockEntity(new BlockPos(1, 1, 2), blockentity.BuilderBlockEntity.class);
         var casing = ItemResource.of(new ItemStack(ModBlocks.PLANT_CASING.get()));
         check(helper, machine.controller() == controller, "The builder must find the controller next to it");
@@ -1271,7 +1361,8 @@ final class MachineTests {
 
         for (int slot = 0; slot < 3; slot++) put(machine.getItemHandler(), slot, new ItemStack(ModBlocks.PLANT_CASING.get(), 64));
         for (int i = 0; i < 5; i++) machine.tick();
-        check(helper, controller.missing().size() == 154, "One round places four blocks, missing " + controller.missing().size());
+        int expected = advanced ? 64 : 4;
+        check(helper, controller.missing().size() == 158 - expected, "One round must place " + expected + " blocks");
         for (int i = 0; i < 400; i++) {
             energy(machine).setEnergy(4000);
             machine.tick();

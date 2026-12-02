@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "edc_quench_boiler",
+  "time": 60,
+  "energy": 7680,
+  "fluids": [
+    {
+      "fluid": "iuce:hot_vcm",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:crude_ethylene_vcm",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:hydrogen_chloride",
+      "amount": 250
+    },
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 200
+    }
+  ]
+}

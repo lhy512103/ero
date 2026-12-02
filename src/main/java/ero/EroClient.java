@@ -87,18 +87,21 @@ public class EroClient {
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(init.ModMenus.ME_COUPLER.get(), client.gui.MeCouplerScreen::new);
         event.register(init.ModMenus.DESIGN.get(), client.gui.DesignScreen::new);
         event.register(ModMenus.MACERATOR.get(), MaceratorScreen::new);
         event.register(machine.process.ProcessMachines.MENU.get(), client.gui.ProcessMachineScreen::new);
         event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
         event.register(ModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
         event.register(ModMenus.CRATE.get(), client.gui.CrateScreen::new);
+        event.register(ModMenus.SEISMIC_SCANNER.get(), client.gui.SeismicScreen::new);
         event.register(ModMenus.COMPRESSOR.get(), CompressorScreen::new);
         event.register(ModMenus.METAL_FORMER.get(), machine.metal_former.screen.MetalFormerScreen::new);
         event.register(ModMenus.EXTRACTOR.get(), ExtractorScreen::new);
         event.register(ModMenus.INDUCTION_FURNACE.get(), InductionFurnaceScreen::new);
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
         event.register(ModMenus.FACTORY_HUB.get(), client.gui.FactoryHubScreen::new);
+        event.register(ModMenus.ORDER_BOARD.get(), client.gui.OrderBoardScreen::new);
         event.register(ModMenus.MULTIBLOCK.get(), client.gui.MultiblockScreen::new);
         event.register(ModMenus.ORE_WASHER.get(), OreWasherScreen::new);
         event.register(ModMenus.ELECTROLYZER.get(), ElectrolyzerScreen::new);

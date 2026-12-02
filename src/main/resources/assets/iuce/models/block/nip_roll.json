@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "iuce:block/structure/nip_roll",
+    "particle": "iuce:block/structure/nip_roll"
+  }
+}

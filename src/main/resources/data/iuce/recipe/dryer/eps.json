@@ -1,0 +1,23 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 95,
+  "energy": 2280,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam"
+  ],
+  "items": [
+    {
+      "item": "iuce:eps_wet_beads",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:eps_beads",
+      "count": 8
+    }
+  ]
+}

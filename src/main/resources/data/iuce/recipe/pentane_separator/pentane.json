@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "pentane_separator",
+  "time": 70,
+  "energy": 10080,
+  "fluids": [
+    {
+      "fluid": "iuce:naphtha",
+      "amount": 80
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pentane",
+      "amount": 60
+    },
+    {
+      "fluid": "iuce:refinery_gas",
+      "amount": 20
+    }
+  ]
+}

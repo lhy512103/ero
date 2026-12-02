@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    "minecraft:polished_deepslate",
+    "minecraft:polished_deepslate",
+    "minecraft:polished_deepslate",
+    "minecraft:polished_deepslate",
+    "iuce:steel_plate"
+  ],
+  "result": {
+    "id": "iuce:clock_masonry",
+    "count": 12
+  }
+}

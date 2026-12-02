@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "minecraft:copper_ingot",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:steel_plate",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:copper_roof",
+    "count": 8
+  }
+}
