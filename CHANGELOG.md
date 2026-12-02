@@ -310,6 +310,7 @@
 301. Improved: Planters run at noon speed inside an active Aurora field.
 302. Fixed: Diving leggings and fins can be assembled from their shaped recipes.
 303. Improved: The Aurora Tower panel shows its night and power status.
+304. Fixed: Older process machines retain their inventories when an update adds a slot.
 
 ### 中文
 
@@ -617,3 +618,4 @@
 301. 优化：活跃的极光塔范围内，种植机按正午速度运行。
 302. 修复：潜水护腿和脚蹼可按有序配方装配。
 303. 优化：极光塔面板显示等待夜晚、缺电和运行状态。
+304. 修复：更新增加槽位后，旧存档中的工艺机器可正常读取原有库存。

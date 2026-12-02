@@ -53,6 +53,16 @@ public abstract class PoweredMachineBlockEntity extends MachineBlockEntity imple
         this.energyStorage = new EUEnergyStorageImpl(bufferCapacity, voltage);
         this.itemHandler = new ItemStacksResourceHandler(slots) {
             @Override
+            public void deserialize(ValueInput input) {
+                super.deserialize(input);
+                if (size() < slots) {
+                    var expanded = net.minecraft.core.NonNullList.withSize(slots, ItemStack.EMPTY);
+                    for (int i = 0; i < size(); i++) expanded.set(i, stacks.get(i));
+                    setStacks(expanded);
+                }
+            }
+
+            @Override
             protected void onContentsChanged(int index, ItemStack previousContents) {
                 if (index >= PoweredMachineBlockEntity.this.upgradeStart) overclock = null;
                 setChanged();
