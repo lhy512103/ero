@@ -1583,6 +1583,42 @@
       ],
       "fluids_out": [],
       "equipment_schematic": true
+    },
+    {
+      "id": "fuel_reprocessor",
+      "name_en": "Fuel Reprocessor",
+      "name_zh": "燃料后处理装置",
+      "model": "tank",
+      "voltage": "IV",
+      "buffer": 262144,
+      "base_time": 350,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ceramic_kiln",
+      "name_en": "Ceramic Kiln",
+      "name_zh": "陶瓷窑",
+      "model": "box",
+      "voltage": "MV",
+      "buffer": 16000,
+      "base_time": 160,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
     }
   ]
 }

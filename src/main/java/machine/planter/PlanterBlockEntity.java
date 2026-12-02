@@ -320,7 +320,8 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
      */
     public boolean isDaytime() {
         if (level == null) return false;
-        return level.getOverworldClockTime() % 24000 < 12000;
+        return level.getOverworldClockTime() % 24000 < 12000
+            || level instanceof net.minecraft.server.level.ServerLevel server && multiblock.AuroraFields.covers(server, worldPosition);
     }
 
     /**

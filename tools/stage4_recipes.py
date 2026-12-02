@@ -75,6 +75,43 @@ def recipes():
     yield from finishing_recipes(assembly)
     yield from recycling_recipes(assembly)
     yield from products()
+    yield from power()
+
+
+def power():
+    yield assembly("fission_power_plant", ("reactor_casing", "energy_hatch_iv", "reactor_casing"),
+                   ("advanced_circuit", "fission_controller", "advanced_circuit"),
+                   ("steel_plate", "bronze_rotor", "steel_plate"))
+    for tier, core in (("iv", "energy_hatch_iv"), ("zpm", "generation_hatch_iv"), ("uv", "generation_hatch_zpm")):
+        yield assembly("generation_hatch_" + tier, ("refined_steel_ingot", "copper_coil", "refined_steel_ingot"),
+                       ("advanced_circuit", core, "insulated_iv_cable"))
+    yield assembly("fuel_pellet", ("uranium_ingot", "steel_plate"))
+    yield assembly("fuel_rod", ("iron_stick", "fuel_pellet", "iron_stick"))
+    for ancient, suffix in (("irradiant_uranium_ingot", "legacy_fuel"), ("recovered_uranium", "reprocessed_fuel")):
+        name, recipe = assembly("fuel_pellet", (ancient, "steel_plate"))
+        yield name + "_" + suffix, recipe
+    yield assembly("fuel_reprocessor", ("reactor_casing", "advanced_circuit", "reactor_casing"),
+                   ("vacuum_segment", "centrifuge", "insulated_iv_cable"))
+    yield batch("fuel_reprocessor", "spent_fuel", 350, 1536, inputs=(("spent_fuel_rod", 2),),
+                feed=(("process_water", 350),), products=(("waste_water", 250),),
+                outputs=(("recovered_uranium", 1), ("vitrified_waste", 1)))
+    yield assembly("ceramic_kiln", ("refractory_bricks", "electric_furnace", "refractory_bricks"),
+                   ("steel_plate", "circuit", "steel_plate"))
+    yield batch("ceramic_kiln", "porcelain", 160, 96, inputs=(("minecraft:clay_ball", 4), ("minecraft:quartz", 2)),
+                outputs=(("porcelain_insulator", 4),))
+    yield assembly("aurora_tower", ("porcelain_insulator", "ionization_coil", "porcelain_insulator"),
+                   ("pc_optical_pellet", "energy_hatch_iv", "pc_optical_pellet"),
+                   ("advanced_circuit", "plant_casing", "advanced_circuit"))
+    for part, feed, hardware in (
+        ("pressure_vessel_wall", "reactor_casing", "refined_steel_ingot"),
+        ("control_rod_drive", "reactor_casing", "electric_motor"),
+        ("cooling_tower_shell", "tank_shell", "minecraft:white_concrete"),
+        ("ionization_coil", "steel_column", "copper_coil"),
+        ("porcelain_insulator_stack", "porcelain_insulator", "copper_coil"),
+    ):
+        name, recipe = assembly(part, (feed, hardware, feed))
+        recipe["result"]["count"] = 8
+        yield name, recipe
 
 
 def products():

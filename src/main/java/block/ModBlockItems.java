@@ -127,6 +127,9 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> ENERGY_HATCH_HV = registerBlockItem(ModBlocks.ENERGY_HATCH_HV);
     public static final DeferredItem<BlockItem> ENERGY_HATCH_EV = registerBlockItem(ModBlocks.ENERGY_HATCH_EV);
     public static final DeferredItem<BlockItem> ENERGY_HATCH_IV = registerBlockItem(ModBlocks.ENERGY_HATCH_IV);
+    public static final DeferredItem<BlockItem> GENERATION_HATCH_IV = registerBlockItem(ModBlocks.GENERATION_HATCH_IV);
+    public static final DeferredItem<BlockItem> GENERATION_HATCH_ZPM = registerBlockItem(ModBlocks.GENERATION_HATCH_ZPM);
+    public static final DeferredItem<BlockItem> GENERATION_HATCH_UV = registerBlockItem(ModBlocks.GENERATION_HATCH_UV);
     public static final DeferredItem<BlockItem> MILL_CONTROLLER = registerControllerItem("mill_controller", ModBlocks.MILL_CONTROLLER);
     public static final DeferredItem<BlockItem> REPAIR_BENCH = registerBlockItem(ModBlocks.REPAIR_BENCH);
     public static final DeferredItem<BlockItem> PROCESS_DESIGN_TABLE = registerBlockItem(ModBlocks.PROCESS_DESIGN_TABLE);
@@ -188,6 +191,14 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> SPINNING_TOWER = registerBlockItem(ModBlocks.SPINNING_TOWER);
     public static final DeferredItem<BlockItem> COATING_LINE = registerBlockItem(ModBlocks.COATING_LINE);
     public static final DeferredItem<BlockItem> RECYCLING_CENTER = registerBlockItem(ModBlocks.RECYCLING_CENTER);
+    public static final DeferredItem<BlockItem> FISSION_POWER_PLANT = registerBlockItem(ModBlocks.FISSION_POWER_PLANT);
+    public static final DeferredItem<BlockItem> AURORA_TOWER = registerBlockItem(ModBlocks.AURORA_TOWER);
+    public static final DeferredItem<BlockItem> PRESSURE_VESSEL_WALL = registerBlockItem(ModBlocks.PRESSURE_VESSEL_WALL);
+    public static final DeferredItem<BlockItem> CONTROL_ROD_DRIVE = registerBlockItem(ModBlocks.CONTROL_ROD_DRIVE);
+    public static final DeferredItem<BlockItem> COOLING_TOWER_SHELL = registerBlockItem(ModBlocks.COOLING_TOWER_SHELL);
+    public static final DeferredItem<BlockItem> IONIZATION_COIL = registerBlockItem(ModBlocks.IONIZATION_COIL);
+    public static final DeferredItem<BlockItem> PORCELAIN_INSULATOR_STACK = registerBlockItem(ModBlocks.PORCELAIN_INSULATOR_STACK);
+    public static final DeferredItem<BlockItem> VITRIFIED_WASTE = registerBlockItem(ModBlocks.VITRIFIED_WASTE);
     public static final DeferredItem<BlockItem> SORTING_STATION = registerBlockItem(ModBlocks.SORTING_STATION);
     public static final DeferredItem<BlockItem> WPC_FLOOR = registerBlockItem(ModBlocks.WPC_FLOOR);
     public static final DeferredItem<BlockItem> WPC_RAILING = registerBlockItem(ModBlocks.WPC_RAILING);

@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:iron_stick",
+      "iuce:fuel_pellet",
+      "iuce:iron_stick"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fuel_rod",
+    "count": 1
+  }
+}

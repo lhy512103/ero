@@ -252,6 +252,15 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> SPINNING_TOWER = BLOCKS.registerBlock("spinning_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> COATING_LINE = BLOCKS.registerBlock("coating_line", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> RECYCLING_CENTER = BLOCKS.registerBlock("recycling_center", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> FISSION_POWER_PLANT = BLOCKS.registerBlock("fission_power_plant", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> AURORA_TOWER = BLOCKS.registerBlock("aurora_tower", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<StructureBlock> PRESSURE_VESSEL_WALL = BLOCKS.registerBlock("pressure_vessel_wall", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> CONTROL_ROD_DRIVE = BLOCKS.registerBlock("control_rod_drive", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> COOLING_TOWER_SHELL = BLOCKS.registerBlock("cooling_tower_shell", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> IONIZATION_COIL = BLOCKS.registerBlock("ionization_coil", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> PORCELAIN_INSULATOR_STACK = BLOCKS.registerBlock("porcelain_insulator_stack",
+        p -> new StructureBlock(p, Block.box(2, 0, 2, 14, 16, 14)), () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<Block> VITRIFIED_WASTE = BLOCKS.registerBlock("vitrified_waste", Block::new, metalBlockProperties());
     public static final DeferredBlock<MachineBlock> SORTING_STATION = BLOCKS.registerBlock("sorting_station",
         p -> new MachineBlock(p, blockentity.SortingStationBlockEntity::new, ModBlockEntities.SORTING_STATION), machineProperties());
     public static final DeferredBlock<Block> WPC_FLOOR = BLOCKS.registerBlock("wpc_floor", Block::new, metalBlockProperties());
@@ -311,6 +320,12 @@ public class ModBlocks {
     public static final DeferredBlock<MachineBlock> ENERGY_HATCH_EV = BLOCKS.registerBlock("energy_hatch_ev",
         p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
     public static final DeferredBlock<MachineBlock> ENERGY_HATCH_IV = BLOCKS.registerBlock("energy_hatch_iv",
+        p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
+    public static final DeferredBlock<MachineBlock> GENERATION_HATCH_IV = BLOCKS.registerBlock("generation_hatch_iv",
+        p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
+    public static final DeferredBlock<MachineBlock> GENERATION_HATCH_ZPM = BLOCKS.registerBlock("generation_hatch_zpm",
+        p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
+    public static final DeferredBlock<MachineBlock> GENERATION_HATCH_UV = BLOCKS.registerBlock("generation_hatch_uv",
         p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
     public static final DeferredBlock<PlantControllerBlock> MILL_CONTROLLER = BLOCKS.registerBlock("mill_controller",
         PlantControllerBlock::new, machineProperties());

@@ -17,11 +17,15 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class EnergyHatchBlockEntity extends MachineBlockEntity implements EnergyDisplay {
     private final EUEnergyStorageImpl storage;
     private final int parallel;
+    private final boolean generation;
 
     public EnergyHatchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_HATCH.get(), pos, state);
         EUVoltage voltage = EUVoltage.MV;
-        if (state.is(ModBlocks.ENERGY_HATCH_IV.get())) voltage = EUVoltage.IV;
+        generation = generates(state);
+        if (state.is(ModBlocks.GENERATION_HATCH_UV.get())) voltage = EUVoltage.UV;
+        else if (state.is(ModBlocks.GENERATION_HATCH_ZPM.get())) voltage = EUVoltage.ZPM;
+        else if (state.is(ModBlocks.ENERGY_HATCH_IV.get()) || state.is(ModBlocks.GENERATION_HATCH_IV.get())) voltage = EUVoltage.IV;
         else if (state.is(ModBlocks.ENERGY_HATCH_EV.get())) voltage = EUVoltage.EV;
         else if (state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) voltage = EUVoltage.HV;
         int tierFactor = switch (voltage) {
@@ -30,7 +34,9 @@ public class EnergyHatchBlockEntity extends MachineBlockEntity implements Energy
             case HV -> 4;
             default -> 1;
         };
-        storage = new EUEnergyStorageImpl(20_000L * tierFactor, voltage);
+        long capacity = generation ? voltage.getMaxVoltage() * 160L : 20_000L * tierFactor;
+        if (state.is(ModBlocks.GENERATION_HATCH.get())) capacity = 80_000;
+        storage = new EUEnergyStorageImpl(capacity, voltage);
         parallel = 16 * tierFactor;
     }
 
@@ -40,8 +46,13 @@ public class EnergyHatchBlockEntity extends MachineBlockEntity implements Energy
     @Override public String getMachineName() { return "energy_hatch"; }
     @Override public EUEnergyStorage getEnergyStorage() { return storage; }
     public EUEnergyStorageImpl storage() { return storage; }
-    @Override protected boolean canReceiveEU() { return !getBlockState().is(ModBlocks.GENERATION_HATCH.get()); }
-    @Override protected boolean canExtractEU() { return getBlockState().is(ModBlocks.GENERATION_HATCH.get()); }
+    @Override protected boolean canReceiveEU() { return !generation; }
+    @Override protected boolean canExtractEU() { return generation; }
+
+    public static boolean generates(BlockState state) {
+        return state.is(ModBlocks.GENERATION_HATCH.get()) || state.is(ModBlocks.GENERATION_HATCH_IV.get())
+            || state.is(ModBlocks.GENERATION_HATCH_ZPM.get()) || state.is(ModBlocks.GENERATION_HATCH_UV.get());
+    }
 
     @Override
     protected void saveAdditional(ValueOutput output) {

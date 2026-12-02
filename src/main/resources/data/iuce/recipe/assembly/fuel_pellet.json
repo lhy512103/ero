@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:uranium_ingot",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fuel_pellet",
+    "count": 1
+  }
+}

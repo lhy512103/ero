@@ -66,7 +66,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL, STORAGE, CLOCK -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE, CLOCK, FISSION -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
@@ -187,6 +187,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         if (tab == MACHINE) {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
             if (menu.kind() == Kind.CLOCK) clock(g, mouseX, mouseY);
+            else if (menu.kind() == Kind.FISSION) fission(g);
             else if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
             else controller(g, id != null ? id : menu.kind() == Kind.MILL ? "mill_controller" : "plant_controller");
             return;
@@ -197,6 +198,31 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             case MATERIALS -> materials(g, plant);
             default -> build(g, plant, mouseX, mouseY);
         }
+    }
+
+    private void fission(GuiGraphicsExtractor g) {
+        int x = leftPos, y = topPos + TOP;
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel"), x, y, 0, 0, 176, 84, 176, 84);
+        int rods = menu.generated() == 0 ? 0 : switch (menu.length()) {
+            case 17 -> 4;
+            case 25 -> 6;
+            default -> 8;
+        };
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel_rods"), x + 11, y + 9,
+            0, rods * 55, 55, 55, 55, 495);
+        fissionGauge(g, 72, 9, 3, 54, menu.thermalLoad(), AMBER);
+        fissionGauge(g, 105, 14, 11, 33, menu.coolantLevel(), CYAN);
+        fissionGauge(g, 141, 14, 11, 33, menu.steamLevel(), 0xFFDFE9E9);
+        g.text(font, Component.literal(menu.progress() + "%"), x + 13, y + 69, TEXT, false);
+        g.text(font, Component.literal(menu.generated() + " EU/t"), x + 101, y + 63, TEXT, false);
+        var status = Component.translatable("gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(g, status, 8, TOP + 88, LABEL);
+    }
+
+    private void fissionGauge(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int percent, int color) {
+        int filled = height * percent / 100;
+        if (filled > 0) graphics.fill(leftPos + x, topPos + TOP + y + height - filled,
+            leftPos + x + width, topPos + TOP + y + height, color);
     }
 
     private void clock(GuiGraphicsExtractor g, int mx, int my) {

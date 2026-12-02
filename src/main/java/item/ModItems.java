@@ -30,6 +30,11 @@ public class ModItems {
     public static final DeferredItem<Item> NICKEL_INGOT = registerSimpleItem("nickel_ingot");
     public static final DeferredItem<Item> SILVER_INGOT = registerSimpleItem("silver_ingot");
     public static final DeferredItem<Item> URANIUM_INGOT = registerSimpleItem("uranium_ingot");
+    public static final DeferredItem<Item> FUEL_PELLET = registerSimpleItem("fuel_pellet");
+    public static final DeferredItem<Item> FUEL_ROD = registerSimpleItem("fuel_rod");
+    public static final DeferredItem<Item> SPENT_FUEL_ROD = registerSimpleItem("spent_fuel_rod");
+    public static final DeferredItem<Item> RECOVERED_URANIUM = registerSimpleItem("recovered_uranium");
+    public static final DeferredItem<Item> PORCELAIN_INSULATOR = registerSimpleItem("porcelain_insulator");
     public static final DeferredItem<Item> STEEL_INGOT = registerSimpleItem("steel_ingot");
     public static final DeferredItem<Item> REFINED_STEEL_INGOT = registerSimpleItem("refined_steel_ingot");
     public static final DeferredItem<Item> ALLOY_INGOT = registerSimpleItem("alloy_ingot");

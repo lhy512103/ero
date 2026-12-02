@@ -25,6 +25,7 @@ final class Stage4Tests {
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
+        tests.put("p9_fission_scale", Stage4Tests::fissionScale);
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
@@ -183,6 +184,40 @@ final class Stage4Tests {
             "A filter can direct second-generation pellets to the low-grade product line");
         test.assertTrue(inv.getAmountAsInt(blockentity.SortingStationBlockEntity.INPUT) == 0,
             "The sorting operation must remove goods from its input");
+        test.succeed();
+    }
+
+    private static void fissionScale(GameTestHelper test) {
+        var coolantPos = new BlockPos(1, 1, 1);
+        var steamPos = new BlockPos(2, 1, 1);
+        var powerPos = new BlockPos(3, 1, 1);
+        test.setBlock(coolantPos, ModBlocks.FLUID_INPUT_HATCH.get());
+        test.setBlock(steamPos, ModBlocks.GAS_OUTPUT_HATCH.get());
+        var coolant = test.getBlockEntity(coolantPos, blockentity.PlantTankEntity.class);
+        var steam = test.getBlockEntity(steamPos, blockentity.PlantTankEntity.class);
+        var hatches = java.util.List.of(ModBlocks.GENERATION_HATCH_IV, ModBlocks.GENERATION_HATCH_ZPM, ModBlocks.GENERATION_HATCH_UV);
+        int[] dimensions = {17, 25, 33}, ratings = {8192, 131072, 524288};
+        for (int i = 0; i < dimensions.length; i++) {
+            test.setBlock(powerPos, hatches.get(i).get());
+            var output = test.getBlockEntity(powerPos, blockentity.EnergyHatchBlockEntity.class);
+            var fuel = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(1);
+            var waste = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(1);
+            fuel.set(0, ItemResource.of(ModItems.FUEL_ROD.get()), 1);
+            var cycle = new multiblock.FissionCycle();
+            cycle.tick(dimensions[i], output, java.util.List.of(fuel), java.util.List.of(waste),
+                java.util.List.of(coolant), java.util.List.of(steam));
+            test.assertTrue(cycle.generated() == ratings[i] / 8, "Dry operation must derate the plant");
+            test.assertTrue(fuel.getAmountAsInt(0) == 0, "Starting a cycle must consume one fuel rod");
+            var water = coolant.getTanks().getFirst();
+            var vapor = steam.getTanks().getFirst();
+            int expectedFlow = ratings[i] / 8192 * 2;
+            water.fill(ModFluids.chemical("process_water"), expectedFlow);
+            cycle.tick(dimensions[i], output, java.util.List.of(fuel), java.util.List.of(waste),
+                java.util.List.of(coolant), java.util.List.of(steam));
+            test.assertTrue(cycle.generated() == ratings[i], "The cooled plant must supply its rated output at " + dimensions[i]);
+            test.assertTrue(water.isEmpty() && vapor.getAmount() == expectedFlow, "The coolant must leave as piped steam");
+            vapor.drain(expectedFlow);
+        }
         test.succeed();
     }
 }

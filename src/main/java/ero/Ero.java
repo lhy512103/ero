@@ -20,6 +20,7 @@ public class Ero {
 
 
     public Ero(ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, init.ClientOptions.SPEC);
         IEventBus modEventBus = container.getEventBus();
         ModRegistries.registerAll(modEventBus);
         if (Boolean.getBoolean("iuce.regressionTests")) {
@@ -56,6 +57,7 @@ public class Ero {
         NeoForge.EVENT_BUS.addListener(Ero::onPlayerLogin);
         NeoForge.EVENT_BUS.addListener(item.WorkwearItem::protectHead);
         NeoForge.EVENT_BUS.addListener(item.WorkwearItem::extendDive);
+        NeoForge.EVENT_BUS.addListener(multiblock.AuroraFields::preventMonsters);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, block.MulchedFarmland::harvested);
     }
 

@@ -1,0 +1,17 @@
+{
+  "id": "fuel_reprocessor",
+  "voltage": "IV",
+  "buffer": 262144,
+  "base_time": 350,
+  "items_in": 1,
+  "items_out": 2,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [
+    16000
+  ],
+  "fluids_out": [
+    16000
+  ],
+  "equipment_schematic": true
+}

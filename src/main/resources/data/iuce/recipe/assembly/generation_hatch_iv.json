@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:refined_steel_ingot",
+      "iuce:copper_coil",
+      "iuce:refined_steel_ingot"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:energy_hatch_iv",
+      "iuce:insulated_iv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:generation_hatch_iv",
+    "count": 1
+  }
+}

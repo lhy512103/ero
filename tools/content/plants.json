@@ -1129,5 +1129,23 @@
         "cooling_water"
       ]
     }
+  },
+  "fission_power_plant": {
+    "fuel_cycle": {
+      "inputs": {
+        "iuce:fuel_rod": 1
+      },
+      "outputs": {
+        "iuce:spent_fuel_rod": 1
+      },
+      "fluids": {
+        "iuce:process_water": 4800
+      },
+      "products": {
+        "iuce:high_pressure_steam": 4800
+      },
+      "energy": 0,
+      "time": 2400
+    }
   }
 }

@@ -50,6 +50,22 @@ public class PlantControllerBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (!state.is(ModBlocks.AURORA_TOWER.get()) || !state.getValue(FORMED) || !init.ClientOptions.SHOW_AURORA.get()
+            || !(level.getBlockEntity(pos) instanceof PlantControllerBlockEntity controller) || !controller.isWorking()) return;
+        var center = pos.relative(state.getValue(FACING).getOpposite(), 12);
+        double age = level.getGameTime() / 25.0;
+        for (int i = 0; i < 8; i++) {
+            int across = random.nextInt(39) - 19;
+            double offset = Math.sin(across / 9.0 + age) * 6;
+            int color = i % 2 == 0 ? 0x7CB7FC : 0x71F0C5;
+            level.addParticle(new net.minecraft.core.particles.DustParticleOptions(color, 2.5F),
+                center.getX() + across + 0.5, center.getY() + multiblock.AuroraFields.HEIGHT + i / 2.0,
+                center.getZ() + offset + 0.5, 0, 0, 0);
+        }
+    }
+
+    @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override

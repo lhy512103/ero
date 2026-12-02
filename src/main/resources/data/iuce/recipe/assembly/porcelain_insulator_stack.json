@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:porcelain_insulator",
+      "iuce:copper_coil",
+      "iuce:porcelain_insulator"
+    ]
+  ],
+  "result": {
+    "id": "iuce:porcelain_insulator_stack",
+    "count": 8
+  }
+}

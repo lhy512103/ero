@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_column",
+      "iuce:copper_coil",
+      "iuce:steel_column"
+    ]
+  ],
+  "result": {
+    "id": "iuce:ionization_coil",
+    "count": 8
+  }
+}

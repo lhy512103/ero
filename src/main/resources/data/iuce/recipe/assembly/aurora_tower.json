@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:porcelain_insulator",
+      "iuce:ionization_coil",
+      "iuce:porcelain_insulator"
+    ],
+    [
+      "iuce:pc_optical_pellet",
+      "iuce:energy_hatch_iv",
+      "iuce:pc_optical_pellet"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:plant_casing",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:aurora_tower",
+    "count": 1
+  }
+}

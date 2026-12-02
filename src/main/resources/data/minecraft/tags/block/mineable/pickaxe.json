@@ -418,6 +418,19 @@
     "iuce:sorting_station",
     "iuce:pc_blast_panel",
     "iuce:light_pipe",
-    "iuce:nylon_rope"
+    "iuce:nylon_rope",
+    "iuce:fission_power_plant",
+    "iuce:vitrified_waste",
+    "iuce:generation_hatch_iv",
+    "iuce:generation_hatch_zpm",
+    "iuce:generation_hatch_uv",
+    "iuce:fuel_reprocessor",
+    "iuce:aurora_tower",
+    "iuce:pressure_vessel_wall",
+    "iuce:control_rod_drive",
+    "iuce:cooling_tower_shell",
+    "iuce:ionization_coil",
+    "iuce:porcelain_insulator_stack",
+    "iuce:ceramic_kiln"
   ]
 }

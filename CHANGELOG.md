@@ -302,6 +302,8 @@
 293. Added: A programmable sorting station routes items to two outlets, and recycled plastic can become floors, railings, bins and traffic barriers.
 294. Added: Polycarbonate blast panels, daylight pipes, climbing ropes, parachutes and diving equipment use engineering plastics.
 295. Added: Engineering plastic gears reduce machine power use, and copper-clad laminate provides another advanced circuit recipe.
+296. Added: Three fission power plant sizes support cooling, steam recovery and fuel reprocessing.
+297. Added: The powered Aurora Tower suppresses nearby natural monster spawns at night and displays an aurora.
 
 ### 中文
 
@@ -601,3 +603,5 @@
 293. 新增：分流站可用规则将物品送往两侧，再生塑料可以制成地板、护栏、垃圾桶和隔离墩。
 294. 新增：工程塑料可制成透明防爆板、导光管、攀爬绳、降落伞和潜水服。
 295. 新增：工程塑料齿轮可降低机器耗电，环氧覆铜板可用于新的高级电路板配方。
+296. 新增：裂变电站有三档规模，可冷却、回收蒸汽和后处理燃料。
+297. 新增：通电的极光塔可在夜间抑制附近敌对生物自然生成，并显示极光。

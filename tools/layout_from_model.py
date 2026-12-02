@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_plant_fit import surfaces, cell, PLANTS, MODELS  # noqa: E402
 from export_plant_model import SETTINGS  # noqa: E402
 
-KEEP = set("SIOELRMJHQD@_(") | set("lmno")  # ports, controller, ladders (orientation matters)
+KEEP = set("SIOELRMJHQD@_(ικλ") | set("lmno")  # ports, controller, ladders (orientation matters)
 
 # name prefix -> layout symbol (see PlantStructure.Part.SYMBOLS); per plant, then shared defaults.
 SHARED = [
@@ -36,6 +36,7 @@ SHARED = [
     ("quench", "v"), ("tank", "0"), ("roof", "4"), ("hopper", "6"),
 ]
 PARTS = {
+    "fission_power_plant": [("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν")],
     "blown_film_tower": [("glow", ";"), ("film_bubble", "="), ("bubble_cage", "="), ("collapsing", "^"),
                          ("winder", "?"), ("roller", "?"), ("key", "?"), ("nip", "?"), ("air_ring", "-"),
                          ("die", "-"), ("barrel", "~"), ("hopper", "]"), ("drive", "F"), ("cabinet", "C"),

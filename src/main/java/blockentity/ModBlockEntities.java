@@ -132,6 +132,7 @@ public class ModBlockEntities {
                 ModBlocks.BIAXIAL_ORIENTATION_LINE.get(), ModBlocks.SPINNING_TOWER.get(),
                 ModBlocks.COATING_LINE.get(),
                 ModBlocks.RECYCLING_CENTER.get(),
+                ModBlocks.FISSION_POWER_PLANT.get(), ModBlocks.AURORA_TOWER.get(),
                 ModBlocks.SILO_TOWER.get(), ModBlocks.TANK_FARM.get(), ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get())
         );
 
@@ -151,7 +152,9 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH =
         BLOCK_ENTITIES.register("energy_hatch", () ->
-            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.ENERGY_HATCH_IV.get(), ModBlocks.GENERATION_HATCH.get())
+            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(),
+                ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.ENERGY_HATCH_IV.get(), ModBlocks.GENERATION_HATCH.get(),
+                ModBlocks.GENERATION_HATCH_IV.get(), ModBlocks.GENERATION_HATCH_ZPM.get(), ModBlocks.GENERATION_HATCH_UV.get())
         );
 
     public static final Supplier<BlockEntityType<RepairBenchBlockEntity>> REPAIR_BENCH =
