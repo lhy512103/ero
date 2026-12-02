@@ -27,7 +27,7 @@ final class ClockTowerTest {
         var structure = tower.box();
         helper.assertTrue(structure.getXSpan() == 13 && structure.getYSpan() == 49 && structure.getZSpan() == 13, "Clock tower footprint");
         tower.assembleCreative();
-        helper.assertTrue(tower.isFormed() && PlantStructure.renderModel(state) == null, tower.describe().getString());
+        helper.assertTrue(tower.isFormed() && PlantStructure.renderModel(state) != null, tower.describe().getString());
         var evPos = PlantStructure.cells(tower.getBlockPos(), Direction.NORTH, state).stream()
             .filter(cell -> cell.part() == PlantStructure.Part.EV).findFirst().orElseThrow().pos();
         var ev = (EnergyHatchBlockEntity) level.getBlockEntity(evPos);

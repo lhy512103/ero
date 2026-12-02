@@ -33,7 +33,7 @@ final class N7Tests {
         var controller = helper.getBlockEntity(pos, PlantControllerBlockEntity.class);
         controller.assembleCreative();
         helper.assertTrue(controller.isFormed(), block + " must form at " + length + ": " + controller.describe().getString());
-        helper.assertTrue(PlantStructure.formedModel(state) == null, "Structural blocks stay visible");
+        helper.assertTrue(PlantStructure.formedModel(state) != null, "The formed line draws its assembled model");
         return controller;
     }
 

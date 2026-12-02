@@ -84,7 +84,7 @@ final class N9StorageTests {
         var controller = helper.getBlockEntity(pos, PlantControllerBlockEntity.class);
         controller.assembleCreative();
         helper.assertTrue(controller.isFormed(), controller.describe().getString());
-        helper.assertTrue(PlantStructure.renderModel(state) == null, "Every vessel surface stays on its placed structure block");
+        helper.assertTrue(PlantStructure.renderModel(state) != null, "The formed vessel draws its assembled model");
         return controller;
     }
 
