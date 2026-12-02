@@ -320,6 +320,7 @@
 311. Improved: Fission stations now have separate coastal, inland and twin-tower site layouts with matching construction footprints.
 312. Improved: Assembled multiblocks reuse static geometry and release their world rendering resources when disabled or when leaving a save.
 313. Fixed: Turning off a pinned construction preview now clears it immediately, even while aiming at its controller.
+314. Fixed: Overlapping surfaces on assembled large machines no longer flicker.
 
 ### 中文
 
@@ -637,3 +638,4 @@
 311. 优化：裂变电站分为滨水、内陆单塔和大型双塔三套独立厂区，搭建时即可辨认厂房、取水渠与开关场。
 312. 优化：成型多方块复用静态模型，关闭显示或退出存档时释放世界渲染资源。
 313. 修复：关闭固定的搭建预览后，即使继续瞄准控制器也会立即停止投影。
+314. 修复：成型后大型机器模型的重叠表面不再闪烁。

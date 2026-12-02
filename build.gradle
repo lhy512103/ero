@@ -113,6 +113,7 @@ neoForge {
                 if (providers.gradleProperty('sparkBenchmark').isPresent()) systemProperty 'iuce.sparkBenchmark', 'true'
                 if (providers.gradleProperty('factoryBenchmark').isPresent()) systemProperty 'iuce.factoryBenchmark', 'true'
                 if (providers.gradleProperty('stage4Benchmark').isPresent()) systemProperty 'iuce.stage4Benchmark', 'true'
+                if (providers.gradleProperty('onlyTests').isPresent()) systemProperty 'iuce.onlyTests', providers.gradleProperty('onlyTests').get()
             }
         }
 

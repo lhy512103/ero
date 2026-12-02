@@ -43,6 +43,57 @@ final class Stage4Tests {
         tests.put("p8_diving_gear_recipes", Stage4Tests::divingGearRecipes);
         tests.put("p10_container_round_trip", Stage4Tests::dockRoundTrip);
         tests.put("p10_star_4", Stage4Tests::fourStars);
+        tests.put("p9_formed_parts_hidden", Stage4Tests::formedPartsHidden);
+    }
+
+    /** Every modelled plant, at every length it builds at, must hide each block of its layout once formed. */
+    private static void formedPartsHidden(GameTestHelper test) {
+        var level = test.getLevel();
+        var facing = net.minecraft.core.Direction.NORTH;
+        var origin = test.absolutePos(new BlockPos(0, 0, 0)).offset(4000, 0, 4000).atY(level.getMinY() + 80);
+        var failures = new java.util.ArrayList<String>();
+        for (var holder : ModBlocks.BLOCKS.getEntries()) {
+            if (!(holder.get() instanceof block.PlantControllerBlock) || holder.get() instanceof block.ClockTowerBlock) continue;
+            var base = holder.get().defaultBlockState().setValue(block.PlantControllerBlock.LEGACY, false);
+            if (multiblock.PlantStructure.industrialId(base) == null) continue;
+            var lengths = new java.util.TreeSet<Integer>();
+            for (int length = 9; length <= 129; length++) {
+                var state = base.setValue(block.PlantControllerBlock.LENGTH, length);
+                if (multiblock.PlantStructure.buildable(state, length) && multiblock.PlantStructure.length(state) == length) lengths.add(length);
+            }
+            if (lengths.isEmpty()) lengths.add(multiblock.PlantStructure.length(base));
+            for (int length : lengths) {
+                var state = base.setValue(block.PlantControllerBlock.LENGTH, length);
+                if (multiblock.PlantStructure.formedModel(state) == null) continue;
+                var box = multiblock.PlantStructure.bounds(origin, facing, state);
+                for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++)
+                    for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) level.getChunk(x, z);
+                level.setBlockAndUpdate(origin, state);
+                var plant = (blockentity.PlantControllerBlockEntity) level.getBlockEntity(origin);
+                plant.assembleCreative();
+                for (int i = 0; i < 4 && !plant.isFormed(); i++) plant.tick();
+                var cells = multiblock.PlantStructure.cells(origin, facing, level.getBlockState(origin));
+                long shown = 0;
+                String sample = "";
+                for (var cell : cells) {
+                    var part = level.getBlockState(cell.pos());
+                    if (part.isAir()) continue;
+                    boolean hidden = part.getProperties().stream().anyMatch(p -> p.getName().equals("formed") && Boolean.TRUE.equals(part.getValue(p)));
+                    if (!hidden) {
+                        if (shown++ == 0) sample = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(part.getBlock()) + " " + cell.part();
+                    }
+                }
+                String name = holder.getId().getPath() + "_" + length;
+                if (!plant.isFormed()) failures.add(name + " did not form: " + plant.describe().getString());
+                else if (shown > 0) failures.add(name + " shows " + shown + "/" + cells.size() + " blocks, e.g. " + sample);
+                System.out.println("[FormedParts] checked " + name + " cells=" + cells.size() + " shown=" + shown + " formed=" + plant.isFormed());
+                level.removeBlock(origin, false);
+                for (var cell : cells) level.setBlock(cell.pos(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+        }
+        failures.forEach(f -> System.out.println("[FormedParts] " + f));
+        test.assertTrue(failures.isEmpty(), "Formed plants left blocks visible: " + failures);
+        test.succeed();
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {

@@ -92,6 +92,11 @@ public final class RegressionTests {
         });
     }
     public static void register(IEventBus bus) {
+        String only = System.getProperty("iuce.onlyTests");
+        if (only != null && !only.isBlank()) {
+            var keep = java.util.Set.of(only.split(","));
+            TESTS.keySet().retainAll(keep);
+        }
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");
         TESTS.forEach((name, function) -> functions.register(name, () -> function));
         functions.register(bus);
