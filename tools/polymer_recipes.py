@@ -109,7 +109,7 @@ def solid_finishing(resin):
 
 
 def gas_phase():
-    yield batch("air_rectifier", "nitrogen", 100, 96, products=(("nitrogen", 1000),),
+    yield batch("air_rectifier", "nitrogen", 100, 96, products=(("nitrogen", 1000), ("oxygen", 250)),
                 utilities=("air",))
     yield batch("butadiene_extractor", "butene", 60, 128,
                 feed=(("raffinate_c4", 55),), products=(("butene", 40), ("refinery_gas", 15)))

@@ -31,10 +31,10 @@ public final class PlantStructure {
         TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK,
         INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME,
         BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE,
-        COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT;
+        COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT, IV;
 
         /** Layout symbol of each part, in declaration order. */
-        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:";
+        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:_";
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -61,6 +61,7 @@ public final class PlantStructure {
                 case GENERATION -> ModBlocks.GENERATION_HATCH.get().defaultBlockState();
                 case HV -> ModBlocks.ENERGY_HATCH_HV.get().defaultBlockState();
                 case EV -> ModBlocks.ENERGY_HATCH_EV.get().defaultBlockState();
+                case IV -> ModBlocks.ENERGY_HATCH_IV.get().defaultBlockState();
                 case CLOCK_MASONRY -> ModBlocks.CLOCK_MASONRY.get().defaultBlockState();
                 case CLOCK_BRASS -> ModBlocks.CLOCK_BRASS.get().defaultBlockState();
                 case CLOCK_GLASS -> ModBlocks.CLOCK_GLASS.get().defaultBlockState();
@@ -151,9 +152,9 @@ public final class PlantStructure {
             return switch (this) {
                 case SOCKET -> state.is(ModBlocks.PLANT_CASING.get()) || state.is(ModBlocks.ITEM_INPUT_HATCH.get())
                     || state.is(ModBlocks.ITEM_OUTPUT_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH.get())
-                    || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
-                case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
-                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV,
+                    || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get()) || state.is(ModBlocks.ENERGY_HATCH_IV.get());
+                case POWER -> state.getBlock() instanceof EnergyHatchBlock && !state.is(ModBlocks.GENERATION_HATCH.get());
+                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV, IV,
                      GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS,
                      COLUMN_SHELL, COLUMN_MANWAY, COLUMN_HEAD, COLUMN_SKIRT, REACTOR_JACKET, AGITATOR_DRIVE, EXCHANGER_SHELL, COMPRESSOR_CASING, COUPLING_GUARD, FURNACE_WALL, RADIANT_COIL, BURNER_BLOCK, FURNACE_PEEPHOLE, CONVECTION_BANK, STACK_SEGMENT, TANK_WALL, TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK, INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME, BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE, COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT ->
                     state.is(sample(facing).getBlock());

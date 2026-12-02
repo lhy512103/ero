@@ -281,7 +281,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         else if (!scanParts.get(pos).accepts(state, facing())) {
             scanFailure = Component.translatable("message.iuce.plant.wrong_part", pos.toShortString(), scanParts.get(pos).sample(facing()).getBlock().getName());
         }
-        else if (state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) energyHatches.add(pos);
+        else if (state.getBlock() instanceof block.EnergyHatchBlock) energyHatches.add(pos);
         else if(state.is(ModBlocks.FLUID_INPUT_HATCH.get())) fluidIn.add(pos);
         else if(state.is(ModBlocks.FLUID_OUTPUT_HATCH.get())) fluidOut.add(pos);
         else if(state.is(ModBlocks.GAS_OUTPUT_HATCH.get())) gasOut.add(pos);

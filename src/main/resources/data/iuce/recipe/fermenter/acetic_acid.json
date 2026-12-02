@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "fermenter",
+  "time": 200,
+  "energy": 4800,
+  "fluids": [
+    {
+      "fluid": "iuce:ethanol",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:acetic_acid",
+      "amount": 440
+    }
+  ],
+  "utilities": [
+    "air",
+    "cooling_water"
+  ]
+}

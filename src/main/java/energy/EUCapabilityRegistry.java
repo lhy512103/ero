@@ -36,6 +36,7 @@ public final class EUCapabilityRegistry {
         // 储能箱
         register(event, ModBlockEntities.TRANSFORMER.get());
         register(event, ModBlockEntities.EV_TRANSFORMER.get());
+        register(event, ModBlockEntities.IV_TRANSFORMER.get());
         register(event, ModBlockEntities.BATBOX.get());
         register(event, ModBlockEntities.CESU.get());
         register(event, ModBlockEntities.MFE.get());
@@ -83,6 +84,7 @@ public final class EUCapabilityRegistry {
         registerCable(event, ModBlockEntities.IRON_CABLE.get());
         registerCable(event, ModBlockEntities.GLASS_CABLE.get());
         registerCable(event, ModBlockEntities.SINGULAR_CABLE.get());
+        registerCable(event, ModBlockEntities.INSULATED_IV_CABLE.get());
 
         // 充电电池物品能量能力
         registerBatteryItems(event);

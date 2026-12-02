@@ -130,6 +130,8 @@ public class ModBlocks {
         TransformerBlock::new, machineProperties());
     public static final DeferredBlock<EvTransformerBlock> EV_TRANSFORMER = BLOCKS.registerBlock("ev_transformer",
         EvTransformerBlock::new, machineProperties());
+    public static final DeferredBlock<IvTransformerBlock> IV_TRANSFORMER = BLOCKS.registerBlock("iv_transformer",
+        IvTransformerBlock::new, machineProperties());
     public static final DeferredBlock<ChuteBlock> CHUTE = BLOCKS.registerBlock("chute",
         ChuteBlock::new, () -> machineProperties().get().destroyTime(2.0f).noOcclusion());
     public static final DeferredBlock<Block> ASPHALT_ROAD = BLOCKS.registerBlock("asphalt_road", Block::new,
@@ -263,6 +265,8 @@ public class ModBlocks {
     public static final DeferredBlock<StructureBlock> MIXING_SEGMENT = BLOCKS.registerBlock("mixing_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> VENTING_SEGMENT = BLOCKS.registerBlock("venting_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> DIE_SEGMENT = BLOCKS.registerBlock("die_segment", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> VACUUM_SEGMENT = BLOCKS.registerBlock("vacuum_segment", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<StructureBlock> FILTER_SEGMENT = BLOCKS.registerBlock("filter_segment", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<PlantTankBlock> FLUID_INPUT_HATCH = BLOCKS.registerBlock("fluid_input_hatch", PlantTankBlock::new, machineProperties());
     public static final DeferredBlock<PlantTankBlock> FLUID_OUTPUT_HATCH = BLOCKS.registerBlock("fluid_output_hatch", PlantTankBlock::new, machineProperties());
     public static final DeferredBlock<PlantTankBlock> GAS_OUTPUT_HATCH = BLOCKS.registerBlock("gas_output_hatch", PlantTankBlock::new, machineProperties());
@@ -277,6 +281,8 @@ public class ModBlocks {
     public static final DeferredBlock<MachineBlock> ENERGY_HATCH_HV = BLOCKS.registerBlock("energy_hatch_hv",
         p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
     public static final DeferredBlock<MachineBlock> ENERGY_HATCH_EV = BLOCKS.registerBlock("energy_hatch_ev",
+        p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
+    public static final DeferredBlock<MachineBlock> ENERGY_HATCH_IV = BLOCKS.registerBlock("energy_hatch_iv",
         p -> new EnergyHatchBlock(p, blockentity.EnergyHatchBlockEntity::new, ModBlockEntities.ENERGY_HATCH), machineProperties());
     public static final DeferredBlock<PlantControllerBlock> MILL_CONTROLLER = BLOCKS.registerBlock("mill_controller",
         PlantControllerBlock::new, machineProperties());
@@ -408,6 +414,8 @@ public class ModBlocks {
         p -> new CableBlock(p, EUVoltage.HV, 0.25F, ModBlockEntities.INSULATED_HV_CABLE), cableProperties());
     public static final DeferredBlock<CableBlock> INSULATED_EV_CABLE = BLOCKS.registerBlock("insulated_ev_cable",
         p -> new CableBlock(p, EUVoltage.EV, 0.25F, ModBlockEntities.INSULATED_EV_CABLE), cableProperties());
+    public static final DeferredBlock<CableBlock> INSULATED_IV_CABLE = BLOCKS.registerBlock("insulated_iv_cable",
+        p -> new CableBlock(p, EUVoltage.IV, 0.25F, ModBlockEntities.INSULATED_IV_CABLE), cableProperties());
 
     // 橡胶树 (Rubber Tree)
     public static final DeferredBlock<RubberWood> RUBBER_WOOD = BLOCKS.registerBlock("rubber_wood",

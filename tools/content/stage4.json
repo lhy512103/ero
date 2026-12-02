@@ -1,0 +1,128 @@
+{
+  "machines": [
+    {
+      "id": "steam_reformer",
+      "name_en": "Steam Reformer",
+      "name_zh": "蒸汽重整炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "methanol_reactor",
+      "name_en": "Methanol Reactor",
+      "name_zh": "甲醇合成塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ammonia_converter",
+      "name_en": "Ammonia Converter",
+      "name_zh": "合成氨塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nitric_acid_plant",
+      "name_en": "Nitric Acid Plant",
+      "name_zh": "硝酸装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "sulfuric_acid_plant",
+      "name_en": "Sulfuric Acid Plant",
+      "name_zh": "硫酸装置",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 32768,
+      "base_time": 120,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "fcc_unit",
+      "name_en": "Fluid Catalytic Cracker",
+      "name_zh": "催化裂化装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000,
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    }
+  ]
+}

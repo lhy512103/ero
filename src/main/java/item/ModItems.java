@@ -24,6 +24,7 @@ public class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> ZINC_INGOT = registerSimpleItem("zinc_ingot");
     public static final DeferredItem<Item> ALUMINIUM_INGOT = registerSimpleItem("aluminium_ingot");
+    public static final DeferredItem<Item> IV_CONDUCTOR = registerSimpleItem("iv_conductor");
     public static final DeferredItem<Item> COBALT_INGOT = registerSimpleItem("cobalt_ingot");
     public static final DeferredItem<Item> LEAD_INGOT = registerSimpleItem("lead_ingot");
     public static final DeferredItem<Item> NICKEL_INGOT = registerSimpleItem("nickel_ingot");
@@ -204,6 +205,9 @@ public class ModItems {
     public static final DeferredItem<Item> CALCIUM_CARBIDE = registerSimpleItem("calcium_carbide");
     public static final DeferredItem<Item> CARBIDE_SLAG = registerSimpleItem("carbide_slag");
     public static final DeferredItem<Item> CARBON_ELECTRODE = ITEMS.registerSimpleItem("carbon_electrode", p -> p.durability(64));
+    public static final DeferredItem<Item> REFORMING_CATALYST = registerSimpleItem("reforming_catalyst");
+    public static final DeferredItem<Item> SILVER_CATALYST = registerSimpleItem("silver_catalyst");
+    public static final DeferredItem<Item> FCC_CATALYST = registerSimpleItem("fcc_catalyst");
     public static final DeferredItem<Item> CAUSTIC_SODA = registerSimpleItem("caustic_soda");
     public static final DeferredItem<Item> ACTIVATED_CARBON = registerSimpleItem("activated_carbon");
     public static final DeferredItem<Item> MERCURY_FREE_CATALYST = ITEMS.registerSimpleItem("mercury_free_catalyst", p -> p.durability(256));

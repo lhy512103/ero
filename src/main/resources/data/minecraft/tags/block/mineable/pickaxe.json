@@ -312,6 +312,17 @@
     "iuce:copper_roof",
     "iuce:clock_face",
     "iuce:floodlight",
-    "iuce:aviation_light"
+    "iuce:aviation_light",
+    "iuce:iv_transformer",
+    "iuce:energy_hatch_iv",
+    "iuce:insulated_iv_cable",
+    "iuce:vacuum_segment",
+    "iuce:filter_segment",
+    "iuce:ammonia_converter",
+    "iuce:fcc_unit",
+    "iuce:methanol_reactor",
+    "iuce:nitric_acid_plant",
+    "iuce:steam_reformer",
+    "iuce:sulfuric_acid_plant"
   ]
 }

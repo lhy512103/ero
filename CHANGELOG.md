@@ -285,6 +285,9 @@
 276. Removed: The coloured outlines around recipe slots in JEI and the guide.
 277. Added: Guide pages for polyolefin grades, PVC and rubber products, films and pipes, molds and dies, molded goods, packing, intermediates, building materials, multiblock parts, Logistics III and metals.
 278. Improved: Pressing G on almost every stage 3 machine, product and intermediate now opens its guide page.
+279. Added: IV cables, transformers and energy hatches expand power distribution and multiblock parallel processing.
+280. Added: Twin-screw extruders accept vacuum devolatilization and screen-changer segments.
+281. Added: Six chemical machines and updated air separation and fermentation produce methanol, acids and more refinery products.
 
 ### 中文
 
@@ -567,3 +570,6 @@
 276. 移除：JEI 和指南配方里槽位周围的彩色边框。
 277. 新增：聚烯烃牌号、PVC 与橡胶制品、薄膜管材、模具模头、成型制品、包装出货、化工中间品、建材工装、大型机器部件、物流第三层和金属的指南页面。
 278. 优化：阶段 3 的机器、产品和中间品几乎都能按 G 跳到对应指南页面。
+279. 新增：IV 导线、变压器和能源仓提高了配电能力与多方块并行数。
+280. 新增：双螺杆挤出机可以安装真空脱挥段和过滤段。
+281. 新增：六台化工机器以及扩展后的空分与发酵配方可以生产甲醇、酸和更多炼油产物。

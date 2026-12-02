@@ -1,0 +1,11 @@
+{
+  "type": "iuce:machine",
+  "machine_type": "metal_former_extruding",
+  "input": "iuce:aluminium_stick",
+  "result": {
+    "id": "iuce:iv_conductor",
+    "count": 2
+  },
+  "energy": 3200,
+  "time": 100
+}

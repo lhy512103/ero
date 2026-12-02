@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:insulated_iv_cable",
+      "iuce:advanced_circuit",
+      "iuce:insulated_iv_cable"
+    ],
+    [
+      "iuce:copper_coil",
+      "iuce:ev_transformer",
+      "iuce:copper_coil"
+    ],
+    [
+      "iuce:insulated_iv_cable",
+      "iuce:advanced_circuit",
+      "iuce:insulated_iv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:iv_transformer",
+    "count": 1
+  }
+}

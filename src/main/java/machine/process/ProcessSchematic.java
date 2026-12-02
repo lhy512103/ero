@@ -269,7 +269,7 @@ public record ProcessSchematic(String id, int energyX, List<Pos> inputs, List<Po
 
     /** The schematic for {@code def}, or null if it has none or its slots no longer match the definition. */
     public static ProcessSchematic of(ProcessMachineDef def) {
-        if (EQUIPMENT.contains(def.id())) return equipment(def);
+        if (def.equipmentSchematic() || EQUIPMENT.contains(def.id())) return equipment(def);
         ProcessSchematic s = ALL.get(def.id());
         if (s == null) return null;
         boolean fits = s.inputs.size() == def.itemsIn() && s.outputs.size() == def.itemsOut()

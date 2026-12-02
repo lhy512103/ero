@@ -8,6 +8,10 @@
     {
       "fluid": "iuce:nitrogen",
       "amount": 1000
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 250
     }
   ],
   "utilities": [

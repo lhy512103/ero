@@ -10,6 +10,7 @@
       "items_out": 0,
       "fluids_in": [],
       "fluids_out": [
+        8000,
         8000
       ],
       "catalyst_slot": false,

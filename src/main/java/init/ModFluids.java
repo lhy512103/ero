@@ -214,7 +214,17 @@ public class ModFluids {
         liquid("crude_edc", 0xFFBBC5A0),
         liquid("purified_edc", 0xFFDCE3C0),
         gas("hot_vcm", 0xFFD8A57A),
-        gas("crude_ethylene_vcm", 0xFFC7D2AF));
+        gas("crude_ethylene_vcm", 0xFFC7D2AF),
+        gas("oxygen", 0xFFA9D1EF),
+        gas("syngas", 0xFFD7CCB7),
+        gas("methanol_purge_gas", 0xFFC8B7A5),
+        liquid("methanol", 0xFFE0E9EA),
+        gas("ammonia", 0xFFBFDCE6),
+        liquid("nitric_acid", 0xFFF1DBA0),
+        liquid("sulfuric_acid", 0xFFE2CC87),
+        liquid("gasoline", 0xFFE7BD65),
+        gas("lpg", 0xFFD0C2A7),
+        liquid("acetic_acid", 0xFFD5E8E4));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

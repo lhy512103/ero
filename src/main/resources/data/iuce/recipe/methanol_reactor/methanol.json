@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "methanol_reactor",
+  "time": 120,
+  "energy": 67200,
+  "fluids": [
+    {
+      "fluid": "iuce:syngas",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:methanol",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:methanol_purge_gas",
+      "amount": 80
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

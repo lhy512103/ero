@@ -20,10 +20,18 @@ public class EnergyHatchBlockEntity extends MachineBlockEntity implements Energy
 
     public EnergyHatchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_HATCH.get(), pos, state);
-        boolean ev = state.is(ModBlocks.ENERGY_HATCH_EV.get());
-        boolean hv = state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.GENERATION_HATCH.get());
-        this.storage = new EUEnergyStorageImpl(ev ? 320_000 : hv ? 80_000 : 20_000, ev ? EUVoltage.EV : hv ? EUVoltage.HV : EUVoltage.MV);
-        this.parallel = ev ? 256 : hv ? 64 : 16;
+        EUVoltage voltage = EUVoltage.MV;
+        if (state.is(ModBlocks.ENERGY_HATCH_IV.get())) voltage = EUVoltage.IV;
+        else if (state.is(ModBlocks.ENERGY_HATCH_EV.get())) voltage = EUVoltage.EV;
+        else if (state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) voltage = EUVoltage.HV;
+        int tierFactor = switch (voltage) {
+            case IV -> 64;
+            case EV -> 16;
+            case HV -> 4;
+            default -> 1;
+        };
+        storage = new EUEnergyStorageImpl(20_000L * tierFactor, voltage);
+        parallel = 16 * tierFactor;
     }
 
     /** Operations a machine powered through this hatch runs in parallel. */

@@ -2,6 +2,8 @@
   "values": [
     "#iuce:flammable_gases",
     "iuce:pyrolysis_fuel_oil",
-    "iuce:flowing_pyrolysis_fuel_oil"
+    "iuce:flowing_pyrolysis_fuel_oil",
+    "iuce:gasoline",
+    "iuce:flowing_gasoline"
   ]
 }

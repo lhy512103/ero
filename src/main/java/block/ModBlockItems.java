@@ -55,6 +55,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INDUCTION_FURNACE = registerBlockItem(ModBlocks.INDUCTION_FURNACE);
     public static final DeferredItem<BlockItem> TRANSFORMER = registerBlockItem(ModBlocks.TRANSFORMER);
     public static final DeferredItem<BlockItem> EV_TRANSFORMER = registerBlockItem(ModBlocks.EV_TRANSFORMER);
+    public static final DeferredItem<BlockItem> IV_TRANSFORMER = registerBlockItem(ModBlocks.IV_TRANSFORMER);
     public static final DeferredItem<BlockItem> CHUTE = registerBlockItem(ModBlocks.CHUTE);
     public static final DeferredItem<BlockItem> CONVEYOR = registerBlockItem(ModBlocks.CONVEYOR);
     public static final DeferredItem<BlockItem> FACTORY_HUB = registerBlockItem(ModBlocks.FACTORY_HUB);
@@ -125,6 +126,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> ENERGY_HATCH = registerBlockItem(ModBlocks.ENERGY_HATCH);
     public static final DeferredItem<BlockItem> ENERGY_HATCH_HV = registerBlockItem(ModBlocks.ENERGY_HATCH_HV);
     public static final DeferredItem<BlockItem> ENERGY_HATCH_EV = registerBlockItem(ModBlocks.ENERGY_HATCH_EV);
+    public static final DeferredItem<BlockItem> ENERGY_HATCH_IV = registerBlockItem(ModBlocks.ENERGY_HATCH_IV);
     public static final DeferredItem<BlockItem> MILL_CONTROLLER = registerControllerItem("mill_controller", ModBlocks.MILL_CONTROLLER);
     public static final DeferredItem<BlockItem> REPAIR_BENCH = registerBlockItem(ModBlocks.REPAIR_BENCH);
     public static final DeferredItem<BlockItem> PROCESS_DESIGN_TABLE = registerBlockItem(ModBlocks.PROCESS_DESIGN_TABLE);
@@ -195,6 +197,8 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> SIDE_FEED_SEGMENT = registerBlockItem(ModBlocks.SIDE_FEED_SEGMENT);
     public static final DeferredItem<BlockItem> MIXING_SEGMENT = registerBlockItem(ModBlocks.MIXING_SEGMENT);
     public static final DeferredItem<BlockItem> VENTING_SEGMENT = registerBlockItem(ModBlocks.VENTING_SEGMENT);
+    public static final DeferredItem<BlockItem> VACUUM_SEGMENT = registerBlockItem(ModBlocks.VACUUM_SEGMENT);
+    public static final DeferredItem<BlockItem> FILTER_SEGMENT = registerBlockItem(ModBlocks.FILTER_SEGMENT);
     public static final DeferredItem<BlockItem> DIE_SEGMENT = registerBlockItem(ModBlocks.DIE_SEGMENT);
     public static final DeferredItem<BlockItem> FLUID_INPUT_HATCH = registerBlockItem(ModBlocks.FLUID_INPUT_HATCH);
     public static final DeferredItem<BlockItem> FLUID_OUTPUT_HATCH = registerBlockItem(ModBlocks.FLUID_OUTPUT_HATCH);
@@ -235,6 +239,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INSULATED_GOLD_CABLE = registerBlockItem(ModBlocks.INSULATED_GOLD_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_HV_CABLE = registerBlockItem(ModBlocks.INSULATED_HV_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_EV_CABLE = registerBlockItem(ModBlocks.INSULATED_EV_CABLE);
+    public static final DeferredItem<BlockItem> INSULATED_IV_CABLE = registerBlockItem(ModBlocks.INSULATED_IV_CABLE);
 
     // 橡胶树 (Rubber Tree)
     public static final DeferredItem<BlockItem> RUBBER_WOOD = registerBlockItem(ModBlocks.RUBBER_WOOD);

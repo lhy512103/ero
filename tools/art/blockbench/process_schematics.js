@@ -17,7 +17,7 @@
 
     // ---- machine table: id, itemsIn, catalyst, card, itemsOut, fluidsIn, fluidsOut, interior, tint
     const MACHINES = [
-        ['air_rectifier', 0, false, false, 0, 0, 1, 'column', 'ABCEE1'],
+        ['air_rectifier', 0, false, false, 0, 0, 2, 'column', 'ABCEE1'],
         ['pe_primary_compressor', 0, false, false, 0, 1, 1, 'rotor', 'BEA47C'],
         ['pe_high_pressure_compressor', 0, false, false, 0, 1, 1, 'piston', 'D38760'],
         ['pe_tubular_reactor', 1, false, false, 0, 1, 1, 'coil', 'EAAC67'],

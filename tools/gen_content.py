@@ -226,6 +226,10 @@ from packing_recipes import recipes as packing_recipes
 for name, recipe in packing_recipes(ROOT):
     write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
 
+from stage4_recipes import recipes as stage4_recipes
+for name, recipe in stage4_recipes():
+    write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
+
 from plant_recipes import compile_plants
 for plant, batches in compile_plants(ROOT).items():
     write(MAIN + "iuce/plants/batches/" + plant + ".json", batches)

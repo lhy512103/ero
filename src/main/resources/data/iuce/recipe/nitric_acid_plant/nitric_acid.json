@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "nitric_acid_plant",
+  "time": 130,
+  "energy": 74880,
+  "fluids": [
+    {
+      "fluid": "iuce:ammonia",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 180
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 180
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:nitric_acid",
+      "amount": 600
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:silver_catalyst"
+  }
+}

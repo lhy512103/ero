@@ -71,7 +71,7 @@ VOLTAGE = {"ULV": 8, "LV": 32, "MV": 128, "HV": 512, "EV": 2048, "IV": 8192,
 PROCESS_SOURCES = (RES, ROOT + "/src/regression/resources/")
 # Whoever supplies these arrives with M1; a recipe may reference them, nothing else checks them.
 UTILITIES = {"steam", "cooling_water", "lubricant", "air"}
-SEGMENTS = {"side_feed", "screen", "filter", "die"}
+SEGMENTS = {"side_feed", "screen", "filter", "die", "vacuum"}
 CARD_OPTIONS = 4          # each option may be set from 1 to this level
 CARD_SLOTS_MAX = 8        # module slots on a process card
 
@@ -84,6 +84,7 @@ for plant, batches in compile_plants(ROOT).items():
             raise SystemExit("Stale integrated plant batches: " + plant)
 
 TERMINAL = set(STATION.values()) | {
+    "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "vacuum_segment", "filter_segment",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

@@ -135,9 +135,14 @@ public class ModBlockEntities {
             new BlockEntityType<>(HatchBlockEntity::new, false, ModBlocks.ITEM_INPUT_HATCH.get(), ModBlocks.ITEM_OUTPUT_HATCH.get(), ModBlocks.MAINTENANCE_HATCH.get())
         );
 
+    public static final Supplier<BlockEntityType<machine.transformer.IvTransformerBlockEntity>> IV_TRANSFORMER =
+        BLOCK_ENTITIES.register("iv_transformer", () ->
+            new BlockEntityType<>(machine.transformer.IvTransformerBlockEntity::new, false, ModBlocks.IV_TRANSFORMER.get())
+        );
+
     public static final Supplier<BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH =
         BLOCK_ENTITIES.register("energy_hatch", () ->
-            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.GENERATION_HATCH.get())
+            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.ENERGY_HATCH_IV.get(), ModBlocks.GENERATION_HATCH.get())
         );
 
     public static final Supplier<BlockEntityType<RepairBenchBlockEntity>> REPAIR_BENCH =
@@ -310,6 +315,10 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<CableBlockEntity>> INSULATED_EV_CABLE =
         BLOCK_ENTITIES.register("insulated_ev_cable", () ->
             new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_EV_CABLE.get())
+        );
+    public static final Supplier<BlockEntityType<CableBlockEntity>> INSULATED_IV_CABLE =
+        BLOCK_ENTITIES.register("insulated_iv_cable", () ->
+            new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_IV_CABLE.get())
         );
 
     // 裂变反应堆控制器 (Fission Controller)
