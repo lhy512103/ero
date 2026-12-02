@@ -163,8 +163,8 @@ public final class UtilityNetwork {
                 for (Utility utility : Utility.values()) {
                     int shares = supplier.shares(utility);
                     if (shares <= 0) continue;
-                    left.merge(utility, shares, Integer::sum);
-                    totals.merge(utility, shares, Integer::sum);
+                    left.merge(utility, shares, UtilityNetwork::sumShares);
+                    totals.merge(utility, shares, UtilityNetwork::sumShares);
                 }
             }
 
@@ -218,6 +218,8 @@ public final class UtilityNetwork {
             }
         }
     }
+
+    private static int sumShares(int a, int b) { return (int)Math.min(Integer.MAX_VALUE, (long)a+b); }
 
     /** Walks machines and fluid pipes reachable from {@code start}; returns the machines, not the pipes. */
     private List<BlockPos> walk(BlockPos start, Set<BlockPos> walked, List<UtilitySupplier> suppliers) {

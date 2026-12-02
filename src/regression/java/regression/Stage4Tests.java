@@ -25,6 +25,11 @@ final class Stage4Tests {
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("p3_pet_bottle_finish", Stage4Tests::petBottleFinish);
         tests.put("p3_eg_loop", Stage4Tests::glycolLoop);
+        tests.put("p3_pet_bottle_from_crude", Stage4LineTests::crudeBottles);
+        tests.put("p4_four_circulation_loops", Stage4LineTests::circulation);
+        tests.put("p3_piped_polyester_loops", Stage4LineTests::polyesterPipes);
+        tests.put("p7_chemical_loop", Stage4LineTests::recycledPolyethylene);
+        tests.put("p7_physical_loop", Stage4LineTests::physicalRecycling);
         tests.put("p3_ssp_nitrogen_loop", Stage4Tests::nitrogenLoop);
         tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
@@ -215,16 +220,21 @@ final class Stage4Tests {
         var power = (blockentity.EnergyHatchBlockEntity) level.getBlockEntity(part(cells, multiblock.PlantStructure.Part.HV));
         var card = machine.process.ProcessCards.write(new recipe.ProcessRecipe.CardRequirement("abs_blend", Map.of("abs_grade", 1)));
         service.getInventory().set(0, ItemResource.of(card), 1);
-        first.getInventory().set(0, ItemResource.of(ModItems.ABS_GRAFT_POWDER.get()), 4);
+        var lines = Stage4LineTests.absFeeds(test);
+        lines.deliver("abs_graft_powder",4,first);
         for (int tick = 0; tick < 20; tick++) plant.tick();
         test.assertTrue(plant.missingInput() == InputStatus.item(ModItems.SAN_RESIN.get()),
             "A stopped second feed must name SAN resin: " + plant.describe().getString() + " (" + plant.missingInput() + ")");
-        second.getInventory().set(0, ItemResource.of(ModItems.SAN_RESIN.get()), 8);
-        power.storage().setEnergy(power.storage().getMaxEnergyStored());
-        for (int tick = 0; tick < 160; tick++) plant.tick();
+        for (int batch = 0; batch < 6; batch++) {
+            if (batch > 0) lines.deliver("abs_graft_powder",4,first);
+            lines.deliver("san_resin",8,second);
+            power.storage().setEnergy(power.storage().getMaxEnergyStored());
+            for (int tick = 0; tick < 160; tick++) plant.tick();
+        }
         var inventory = output.getInventory();
         test.assertTrue(inventory.getResource(0).is(ModItems.ABS_GENERAL_PELLET.get())
-            && inventory.getAmountAsInt(0) == 12, "Both feeds and the ABS card must produce a balanced batch");
+            && java.util.stream.IntStream.range(0,inventory.size()).map(inventory::getAmountAsInt).sum() == 72,
+            "The paired lines must supply six balanced batches");
         test.succeed();
     }
 
