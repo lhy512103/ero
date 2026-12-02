@@ -1571,5 +1571,14 @@
   "block.iuce.sorting_station": "Sorting Station",
   "gui.iuce.sorting.left": "Left outlet",
   "gui.iuce.sorting.right": "Right outlet",
-  "gui.iuce.sorting.input": "Incoming items"
+  "gui.iuce.sorting.input": "Incoming items",
+  "block.iuce.pc_blast_panel": "Polycarbonate Blast Panel",
+  "block.iuce.light_pipe": "Daylight Pipe",
+  "block.iuce.nylon_rope": "Nylon Rope",
+  "item.iuce.nylon_parachute": "Nylon Parachute",
+  "item.iuce.engineering_gear": "Engineering Plastic Gear",
+  "item.iuce.diving_helmet": "Diving Helmet",
+  "item.iuce.diving_suit": "Diving Jacket",
+  "item.iuce.diving_leggings": "Diving Leggings",
+  "item.iuce.diving_fins": "Diving Fins"
 }

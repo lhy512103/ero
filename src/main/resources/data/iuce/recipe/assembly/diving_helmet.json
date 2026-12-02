@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:silicone_rubber",
+      "iuce:pc_optical_pellet",
+      "iuce:silicone_rubber"
+    ],
+    [
+      "iuce:silicone_seal",
+      "minecraft:glass",
+      "iuce:silicone_seal"
+    ]
+  ],
+  "result": {
+    "id": "iuce:diving_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "injection_molder",
+  "time": 120,
+  "energy": 14400,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:pa66_chip",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:engineering_gear",
+      "count": 2
+    },
+    {
+      "id": "iuce:sprue",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:gear_mold"
+  }
+}

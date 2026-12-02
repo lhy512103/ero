@@ -1,0 +1,24 @@
+{
+  "type": "iuce:crafting",
+  "input": [
+    [
+      "minecraft:redstone",
+      "iuce:copper_clad_laminate",
+      "minecraft:redstone"
+    ],
+    [
+      "iuce:silver_plate",
+      "iuce:circuit",
+      "iuce:silver_plate"
+    ],
+    [
+      "minecraft:lapis_lazuli",
+      "minecraft:glowstone_dust",
+      "minecraft:lapis_lazuli"
+    ]
+  ],
+  "result": {
+    "id": "iuce:advanced_circuit",
+    "count": 1
+  }
+}

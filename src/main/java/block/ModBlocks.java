@@ -268,6 +268,12 @@ public class ModBlocks {
         p -> new StorageBlock(p, true), metalBlockProperties());
     public static final DeferredBlock<Block> PMMA_SHEET = BLOCKS.registerBlock("pmma_sheet", Block::new,
         () -> BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GLASS).noOcclusion());
+    public static final DeferredBlock<Block> PC_BLAST_PANEL = BLOCKS.registerBlock("pc_blast_panel", Block::new,
+        () -> BlockBehaviour.Properties.of().strength(4.0F, 1200.0F).sound(SoundType.GLASS).noOcclusion());
+    public static final DeferredBlock<Block> NYLON_ROPE = BLOCKS.registerBlock("nylon_rope", Block::new,
+        () -> BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.WOOL).noCollision().noOcclusion());
+    public static final DeferredBlock<LightPipeBlock> LIGHT_PIPE = BLOCKS.registerBlock("light_pipe", LightPipeBlock::new,
+        () -> BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredBlock<PlantControllerBlock> SILO_TOWER = BLOCKS.registerBlock("silo_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> TANK_FARM = BLOCKS.registerBlock("tank_farm", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<ClockTowerBlock> ASTRONOMICAL_CLOCK_TOWER =

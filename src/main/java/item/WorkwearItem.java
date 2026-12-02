@@ -9,6 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /** Factory clothing with its own worn texture. The hard hat wears down on falling-block impacts. */
 public final class WorkwearItem extends Item {
@@ -31,6 +33,18 @@ public final class WorkwearItem extends Item {
         if (source.is(DamageTypes.FALLING_BLOCK) || source.is(DamageTypes.FALLING_ANVIL) || source.is(DamageTypes.FALLING_STALACTITE)) {
             event.setCanceled(true);
             helmet.hurtAndBreak(1, entity, EquipmentSlot.HEAD);
+        }
+    }
+
+    public static void extendDive(LivingBreatheEvent event) {
+        var entity = event.getEntity();
+        if (!(entity instanceof net.minecraft.world.entity.player.Player) || event.canBreathe() || entity.tickCount % 2 != 0 || !entity.isInWater()
+            || entity.getAttributeValue(Attributes.OXYGEN_BONUS) > 0) return;
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.DIVING_HELMET.get())
+            && entity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.DIVING_SUIT.get())
+            && entity.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.DIVING_LEGGINGS.get())
+            && entity.getItemBySlot(EquipmentSlot.FEET).is(ModItems.DIVING_FINS.get())) {
+            event.setConsumeAirAmount(0);
         }
     }
 }

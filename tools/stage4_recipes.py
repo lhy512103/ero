@@ -74,6 +74,31 @@ def recipes():
     yield from forming_recipes(assembly)
     yield from finishing_recipes(assembly)
     yield from recycling_recipes(assembly)
+    yield from products()
+
+
+def products():
+    yield batch("injection_molder", "engineering_gear", 120, 120, inputs=(("pa66_chip", 6),),
+                outputs=(("engineering_gear", 2), ("sprue", 1)), catalyst="gear_mold", utilities=("cooling_water",))
+    yield assembly("pc_blast_panel", ("pc_optical_pellet", "glass_fiber_cloth", "pc_optical_pellet"),
+                   ("pc_optical_pellet", "minecraft:glass", "pc_optical_pellet"))
+    yield assembly("light_pipe", ("pc_optical_pellet", "minecraft:glass", "pc_optical_pellet"),
+                   ("aluminium_foil", "minecraft:glass", "aluminium_foil"))
+    yield assembly("nylon_rope", ("nylon_yarn",), ("nylon_yarn",), ("nylon_yarn",))
+    yield assembly("nylon_parachute", ("parachute_cloth", "parachute_cloth", "parachute_cloth"),
+                   ("nylon_rope", "minecraft:leather", "nylon_rope"))
+    yield assembly("diving_helmet", ("silicone_rubber", "pc_optical_pellet", "silicone_rubber"),
+                   ("silicone_seal", "minecraft:glass", "silicone_seal"))
+    yield assembly("diving_suit", ("silicone_rubber", "fabric_backing", "silicone_rubber"),
+                   ("silicone_rubber", "silicone_seal", "silicone_rubber"))
+    yield assembly("diving_leggings", ("silicone_rubber", "silicone_seal", "silicone_rubber"),
+                   ("silicone_rubber", "", "silicone_rubber"))
+    yield assembly("diving_fins", ("nylon_yarn", "", "nylon_yarn"), ("silicone_rubber", "", "silicone_rubber"))
+    name, alternative = assembly("advanced_circuit", ("minecraft:redstone", "copper_clad_laminate", "minecraft:redstone"),
+                                 ("silver_plate", "circuit", "silver_plate"),
+                                 ("minecraft:lapis_lazuli", "minecraft:glowstone_dust", "minecraft:lapis_lazuli"))
+    alternative["type"] = "iuce:crafting"
+    yield name + "_laminate", alternative
 
 
 def monomers():

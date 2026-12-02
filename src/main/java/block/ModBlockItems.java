@@ -195,9 +195,13 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> TRAFFIC_BARRIER = registerBlockItem(ModBlocks.TRAFFIC_BARRIER);
     public static final DeferredItem<BlockItem> SEALED_STORAGE_TANK = registerBlockItem(ModBlocks.SEALED_STORAGE_TANK);
     public static final DeferredItem<BlockItem> FRP_GRATING = registerBlockItem(ModBlocks.FRP_GRATING);
-    public static final DeferredItem<BlockItem> PLASTIC_FLOAT = registerBlockItem(ModBlocks.PLASTIC_FLOAT);
+    public static final DeferredItem<BlockItem> PLASTIC_FLOAT = BLOCK_ITEMS.registerItem("plastic_float",
+        p -> new net.minecraft.world.item.PlaceOnWaterBlockItem(ModBlocks.PLASTIC_FLOAT.get(), p.useBlockDescriptionPrefix()));
     public static final DeferredItem<BlockItem> ROTOMOLDED_TANK = registerBlockItem(ModBlocks.ROTOMOLDED_TANK);
     public static final DeferredItem<BlockItem> PMMA_SHEET = registerBlockItem(ModBlocks.PMMA_SHEET);
+    public static final DeferredItem<BlockItem> PC_BLAST_PANEL = registerBlockItem(ModBlocks.PC_BLAST_PANEL);
+    public static final DeferredItem<BlockItem> NYLON_ROPE = registerBlockItem(ModBlocks.NYLON_ROPE);
+    public static final DeferredItem<BlockItem> LIGHT_PIPE = registerBlockItem(ModBlocks.LIGHT_PIPE);
     public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
     public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);
     public static final DeferredItem<BlockItem> ASTRONOMICAL_CLOCK_TOWER = registerBlockItem(ModBlocks.ASTRONOMICAL_CLOCK_TOWER);

@@ -415,6 +415,9 @@
     "iuce:pyrolysis_furnace",
     "iuce:pyrolysis_oil_hydrotreater",
     "iuce:trommel_screen",
-    "iuce:sorting_station"
+    "iuce:sorting_station",
+    "iuce:pc_blast_panel",
+    "iuce:light_pipe",
+    "iuce:nylon_rope"
   ]
 }

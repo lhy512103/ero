@@ -93,6 +93,8 @@ TERMINAL = set(STATION.values()) | {
     "aluminium_foil", "plastic_float", "rotomolded_tank", "plastic_boat_hull", "gear_mold",
     "coating_line", "sealed_storage_tank", "chrome_trim", "packaging_bag", "electric_fan", "rc_car",
     "recycling_center", "sorting_station", "wpc_floor", "wpc_railing", "trash_bin", "traffic_barrier",
+    "pc_blast_panel", "light_pipe", "nylon_rope", "nylon_parachute",
+    "diving_helmet", "diving_suit", "diving_leggings", "diving_fins", "engineering_gear",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

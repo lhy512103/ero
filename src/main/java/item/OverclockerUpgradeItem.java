@@ -70,16 +70,19 @@ public class OverclockerUpgradeItem extends UpgradeItem {
         int start = machine.getUpgradeSlotStart();
         int count = 0;
         double time = 1, energy = 1;
-        for (int slot = start; slot < start + machine.getUpgradeSlotCount() && count < MAX_STACK; slot++) {
+        boolean gear = false;
+        for (int slot = start; slot < start + machine.getUpgradeSlotCount(); slot++) {
             if (handler.getAmountAsInt(slot) <= 0) continue;
             ItemResource resource = handler.getResource(slot);
-            if (resource.getItem() instanceof OverclockerUpgradeItem upgrade) {
+            if (resource.is(ModItems.ENGINEERING_GEAR.get())) gear = true;
+            if (count < MAX_STACK && resource.getItem() instanceof OverclockerUpgradeItem upgrade) {
                 time *= upgrade.timeFactor();
                 energy *= upgrade.energyFactor();
                 count++;
             }
         }
-        return count == 0 ? Effect.NONE : new Effect(time, energy);
+        if (gear) energy *= 0.95;
+        return count == 0 && !gear ? Effect.NONE : new Effect(time, energy);
     }
 
     @Override

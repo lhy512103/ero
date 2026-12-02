@@ -1571,5 +1571,14 @@
   "block.iuce.sorting_station": "分流站",
   "gui.iuce.sorting.left": "左侧出料",
   "gui.iuce.sorting.right": "右侧出料",
-  "gui.iuce.sorting.input": "待分流物品"
+  "gui.iuce.sorting.input": "待分流物品",
+  "block.iuce.pc_blast_panel": "聚碳酸酯防爆板",
+  "block.iuce.light_pipe": "导光管",
+  "block.iuce.nylon_rope": "尼龙绳",
+  "item.iuce.nylon_parachute": "尼龙降落伞",
+  "item.iuce.engineering_gear": "工程塑料齿轮",
+  "item.iuce.diving_helmet": "潜水头盔",
+  "item.iuce.diving_suit": "潜水上衣",
+  "item.iuce.diving_leggings": "潜水裤",
+  "item.iuce.diving_fins": "潜水脚蹼"
 }

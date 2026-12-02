@@ -419,6 +419,19 @@ public class ModItems {
         properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.HEAD, "hard_hat", 96));
     public static final DeferredItem<Item> RAINCOAT = registerItem("raincoat",
         properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.CHEST, "raincoat", 0));
+    public static final DeferredItem<Item> DIVING_HELMET = registerItem("diving_helmet",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.HEAD, "diving_suit", 0));
+    public static final DeferredItem<Item> DIVING_SUIT = registerItem("diving_suit",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.CHEST, "diving_suit", 0));
+    public static final DeferredItem<Item> DIVING_LEGGINGS = registerItem("diving_leggings",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.LEGS, "diving_suit", 0));
+    public static final DeferredItem<Item> DIVING_FINS = registerItem("diving_fins",
+        properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.FEET, "diving_suit", 0));
+    public static final DeferredItem<NylonParachuteItem> NYLON_PARACHUTE = registerItem("nylon_parachute", NylonParachuteItem::new);
+    public static final DeferredItem<UpgradeItem> ENGINEERING_GEAR = registerItem("engineering_gear",
+        properties -> new UpgradeItem(properties) {
+            @Override protected boolean needsBinding() { return false; }
+        });
     public static final DeferredItem<Item> HELMET_MOLD = registerSimpleItem("helmet_mold");
     public static final DeferredItem<Item> CAST_FILM_ROLL = registerSimpleItem("cast_film_roll");
     public static final DeferredItem<Item> THERMOFORMING_SHEET = registerSimpleItem("thermoforming_sheet");

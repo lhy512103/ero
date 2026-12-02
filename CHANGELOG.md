@@ -300,6 +300,8 @@
 291. Added: Sorting and washing equipment recovers first- and second-generation plastic pellets from waste.
 292. Added: The Recycling Center separates mixed waste for pyrolysis, and clean PET flakes can return to bottle production.
 293. Added: A programmable sorting station routes items to two outlets, and recycled plastic can become floors, railings, bins and traffic barriers.
+294. Added: Polycarbonate blast panels, daylight pipes, climbing ropes, parachutes and diving equipment use engineering plastics.
+295. Added: Engineering plastic gears reduce machine power use, and copper-clad laminate provides another advanced circuit recipe.
 
 ### 中文
 
@@ -597,3 +599,5 @@
 291. 新增：分选和清洗设备可以把废塑料加工成一代和二代再生粒料。
 292. 新增：综合回收站可分出混合塑料供热解，透明 PET 瓶片可回到瓶用产线。
 293. 新增：分流站可用规则将物品送往两侧，再生塑料可以制成地板、护栏、垃圾桶和隔离墩。
+294. 新增：工程塑料可制成透明防爆板、导光管、攀爬绳、降落伞和潜水服。
+295. 新增：工程塑料齿轮可降低机器耗电，环氧覆铜板可用于新的高级电路板配方。
