@@ -732,5 +732,130 @@
         "cooling_water"
       ]
     }
+  },
+  "biaxial_orientation_line": {
+    "pet": {
+      "steps": [
+        [
+          "cast_film_line/sheet_pet",
+          1
+        ],
+        [
+          "mdo_stretcher/pet",
+          1
+        ],
+        [
+          "tenter_frame/pet",
+          1
+        ],
+        [
+          "film_slitter/pet",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "pp": {
+      "steps": [
+        [
+          "cast_film_line/sheet_pp",
+          1
+        ],
+        [
+          "mdo_stretcher/pp",
+          1
+        ],
+        [
+          "tenter_frame/pp",
+          1
+        ],
+        [
+          "film_slitter/pp",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    }
+  },
+  "spinning_tower": {
+    "pet": {
+      "steps": [
+        [
+          "melt_spinner/pet",
+          1
+        ],
+        [
+          "draw_texturing_machine/pet",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "industrial": {
+      "steps": [
+        [
+          "melt_spinner/industrial",
+          1
+        ],
+        [
+          "draw_texturing_machine/industrial",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "nylon": {
+      "steps": [
+        [
+          "melt_spinner/nylon",
+          1
+        ],
+        [
+          "draw_texturing_machine/nylon",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "pp": {
+      "steps": [
+        [
+          "melt_spinner/pp",
+          1
+        ],
+        [
+          "draw_texturing_machine/pp",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    },
+    "direct_pet": {
+      "inputs": {},
+      "outputs": {
+        "iuce:polyester_yarn": 6
+      },
+      "fluids": {
+        "iuce:pet_melt": 600
+      },
+      "products": {},
+      "energy": 75000,
+      "time": 240,
+      "utilities": [
+        "cooling_water"
+      ]
+    }
   }
 }

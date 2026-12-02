@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "loom",
+  "time": 140,
+  "energy": 13440,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:industrial_yarn",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:fabric_backing",
+      "count": 3
+    }
+  ]
+}

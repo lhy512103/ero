@@ -248,6 +248,13 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> INJECTION_ISLAND = BLOCKS.registerBlock("injection_island", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> POLYESTER_COMPLEX = BLOCKS.registerBlock("polyester_complex", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> SSP_TOWER = BLOCKS.registerBlock("ssp_tower", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> BIAXIAL_ORIENTATION_LINE = BLOCKS.registerBlock("biaxial_orientation_line", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> SPINNING_TOWER = BLOCKS.registerBlock("spinning_tower", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<Block> FRP_GRATING = BLOCKS.registerBlock("frp_grating",
+        p -> new StructureBlock(p, Block.box(0, 0, 0, 16, 2, 16)), () -> metalBlockProperties().get().noOcclusion());
+    public static final DeferredBlock<Block> PLASTIC_FLOAT = BLOCKS.registerBlock("plastic_float", Block::new, metalBlockProperties());
+    public static final DeferredBlock<StorageBlock> ROTOMOLDED_TANK = BLOCKS.registerBlock("rotomolded_tank",
+        p -> new StorageBlock(p, true), metalBlockProperties());
     public static final DeferredBlock<Block> PMMA_SHEET = BLOCKS.registerBlock("pmma_sheet", Block::new,
         () -> BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredBlock<PlantControllerBlock> SILO_TOWER = BLOCKS.registerBlock("silo_tower", PlantControllerBlock::new, machineProperties());

@@ -210,12 +210,12 @@ public final class PlantStructure {
         return switch(id) {
             case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
         "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower",
-        "polyester_complex", "ssp_tower" -> id;
+        "polyester_complex", "ssp_tower", "biaxial_orientation_line", "spinning_tower" -> id;
             default -> null;
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex", "biaxial_orientation_line");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;
@@ -242,7 +242,11 @@ public final class PlantStructure {
         var d=definition(state);
         if(d.layouts()!=null && d.maximum()==0) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? Math.clamp(state.getValue(PlantControllerBlock.LENGTH),9,17)
             : state.getValue(PlantControllerBlock.LEGACY)?5:ORE_LENGTH;
-        return Math.clamp(state.getValue(PlantControllerBlock.LENGTH),d.minimum(),d.maximum());
+        int requested = Math.clamp(state.getValue(PlantControllerBlock.LENGTH), d.minimum(), d.maximum());
+        if (d.layouts() != null) {
+            while (requested > d.minimum() && !d.layouts().containsKey(Integer.toString(requested))) requested--;
+        }
+        return requested;
     }
     public static int minimumLength(BlockState state) { return definition(state).minimum(); }
     public static int maximumLength(BlockState state) { return definition(state).maximum(); }
@@ -263,7 +267,11 @@ public final class PlantStructure {
     }
     /** Input: a controller and a length. Output: whether its structure can be built at that length. */
     public static boolean buildable(BlockState state, int length) {
-        var tiers = definition(state).tiers();
+        var definition = definition(state);
+        if (definition.layouts() != null && definition.maximum() > 0) {
+            return definition.layouts().containsKey(Integer.toString(length));
+        }
+        var tiers = definition.tiers();
         return tiers == null || tiers.stream().anyMatch(t -> t.height() == length);
     }
     public static List<Cell> cells(BlockPos origin,Direction facing,BlockState state) {

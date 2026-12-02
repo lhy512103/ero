@@ -184,6 +184,11 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> INJECTION_ISLAND = registerBlockItem(ModBlocks.INJECTION_ISLAND);
     public static final DeferredItem<BlockItem> POLYESTER_COMPLEX = registerBlockItem(ModBlocks.POLYESTER_COMPLEX);
     public static final DeferredItem<BlockItem> SSP_TOWER = registerBlockItem(ModBlocks.SSP_TOWER);
+    public static final DeferredItem<BlockItem> BIAXIAL_ORIENTATION_LINE = registerBlockItem(ModBlocks.BIAXIAL_ORIENTATION_LINE);
+    public static final DeferredItem<BlockItem> SPINNING_TOWER = registerBlockItem(ModBlocks.SPINNING_TOWER);
+    public static final DeferredItem<BlockItem> FRP_GRATING = registerBlockItem(ModBlocks.FRP_GRATING);
+    public static final DeferredItem<BlockItem> PLASTIC_FLOAT = registerBlockItem(ModBlocks.PLASTIC_FLOAT);
+    public static final DeferredItem<BlockItem> ROTOMOLDED_TANK = registerBlockItem(ModBlocks.ROTOMOLDED_TANK);
     public static final DeferredItem<BlockItem> PMMA_SHEET = registerBlockItem(ModBlocks.PMMA_SHEET);
     public static final DeferredItem<BlockItem> SILO_TOWER = registerBlockItem(ModBlocks.SILO_TOWER);
     public static final DeferredItem<BlockItem> TANK_FARM = registerBlockItem(ModBlocks.TANK_FARM);

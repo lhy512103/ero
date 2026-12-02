@@ -23,6 +23,7 @@ final class Stage4Tests {
         tests.put("p3_pet_bottle_finish", Stage4Tests::petBottleFinish);
         tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
+        tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
@@ -141,5 +142,21 @@ final class Stage4Tests {
 
     private static BlockPos part(java.util.List<multiblock.PlantStructure.Cell> cells, multiblock.PlantStructure.Part part) {
         return cells.stream().filter(cell -> cell.part() == part).findFirst().orElseThrow().pos();
+    }
+
+    private static void formedLineLengths(GameTestHelper test) {
+        var base = ModBlocks.BIAXIAL_ORIENTATION_LINE.get().defaultBlockState()
+            .setValue(block.PlantControllerBlock.LEGACY, false);
+        for (int length : new int[]{65, 97, 129}) {
+            var state = base.setValue(block.PlantControllerBlock.LENGTH, length);
+            var cells = multiblock.PlantStructure.cells(BlockPos.ZERO, net.minecraft.core.Direction.NORTH, state);
+            test.assertTrue(multiblock.PlantStructure.length(state) == length, "The controller must retain length " + length);
+            test.assertTrue(cells.stream().anyMatch(cell -> cell.part() == multiblock.PlantStructure.Part.OUTPUT
+                && cell.pos().getZ() == length - 1), "The outlet must move with the stretched model tail");
+            test.assertTrue(multiblock.PlantStructure.formedModel(state).equals("biaxial_orientation_line"),
+                "Each length must use the stretchable model");
+        }
+        test.assertTrue(!multiblock.PlantStructure.buildable(base, 96), "The increment buttons must skip layouts that do not exist");
+        test.succeed();
     }
 }

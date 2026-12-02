@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "iuce:block/plastic_float",
+    "bottom": "iuce:block/plastic_float",
+    "side": "iuce:block/plastic_float_side"
+  }
+}

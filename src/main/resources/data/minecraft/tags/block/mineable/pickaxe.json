@@ -368,6 +368,21 @@
     "iuce:pc_transesterifier",
     "iuce:pmma_casting_cell",
     "iuce:pmma_prepolymerizer",
-    "iuce:san_reactor"
+    "iuce:san_reactor",
+    "iuce:biaxial_orientation_line",
+    "iuce:spinning_tower",
+    "iuce:plastic_float",
+    "iuce:rotomolded_tank",
+    "iuce:frp_grating",
+    "iuce:compression_press",
+    "iuce:draw_texturing_machine",
+    "iuce:film_slitter",
+    "iuce:glass_fiber_furnace",
+    "iuce:loom",
+    "iuce:mdo_stretcher",
+    "iuce:melt_spinner",
+    "iuce:pultruder",
+    "iuce:rotomolder",
+    "iuce:tenter_frame"
   ]
 }

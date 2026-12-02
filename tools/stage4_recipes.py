@@ -1,6 +1,7 @@
 """Stage 4 process and assembly recipes."""
 from polymer_recipes import batch, item
 from stage4_engineering import recipes as engineering_recipes
+from stage4_forming import recipes as forming_recipes
 
 
 def assembly(name, *rows):
@@ -68,6 +69,7 @@ def recipes():
     yield from monomers()
     yield from pet()
     yield from engineering_recipes(assembly)
+    yield from forming_recipes(assembly)
 
 
 def monomers():

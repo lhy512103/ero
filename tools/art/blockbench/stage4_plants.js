@@ -269,7 +269,7 @@
             }
             hbeam(shape('frame', false), [L - 6, 110, z0 + 8], [R + 6, 110, z0 + 8], 6);
             sweep('oven_exhaust', fillet([[8, 96, z0 + 8], [8, 128, z0 + 8], [R - 10, 128, z0 + 8], [R - 10, 140, z0 + 8]], 4, 4), 4, 'insul', {seg: 10});
-            box(shape('burner', false), [R + 6, 16, z0 + 2], [R + 18, 44, z0 + 14], {all: 'blue', up: 'cabinet'}, ['down']);
+            box(shape('burner', false), [R + 6, 16, z0 + 2], [R + 16, 44, z0 + 14], {all: 'blue', up: 'cabinet'}, ['down']);
             beacon(R + 12, 44, z0 + 8);
         }
     }

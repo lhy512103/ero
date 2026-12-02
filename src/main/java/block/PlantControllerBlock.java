@@ -42,7 +42,7 @@ public class PlantControllerBlock extends BaseEntityBlock {
     public static final BooleanProperty LEGACY = BooleanProperty.create("legacy");
     /** Length the structure is built to; only the rolling mill uses anything but the minimum. Set from the controller panel. */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty LENGTH =
-        net.minecraft.world.level.block.state.properties.IntegerProperty.create("length", 9, 65);
+        net.minecraft.world.level.block.state.properties.IntegerProperty.create("length", 9, 129);
 
     public PlantControllerBlock(Properties properties) {
         super(properties);

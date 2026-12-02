@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "mdo_stretcher",
+  "time": 140,
+  "energy": 179200,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pp_cast_sheet",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_mdo_film",
+      "count": 6
+    }
+  ]
+}

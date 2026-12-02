@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "draw_texturing_machine",
+  "time": 120,
+  "energy": 46080,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:industrial_poy",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:industrial_yarn",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "rotomolder",
+  "time": 200,
+  "energy": 128000,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam",
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:hdpe_blow_molding_powder",
+      "count": 16
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:plastic_float",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:float_mold"
+  }
+}

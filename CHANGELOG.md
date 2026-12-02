@@ -293,6 +293,8 @@
 284. Improved: Process machines and multiblock controllers name missing feedstocks, and the PET reactor explains when chips need crystallization.
 285. Added: Engineering plastic lines make ABS, PA66, polycarbonate, acrylic, silicone and epoxy.
 286. Added: A second feed hatch and design cards let the twin-screw extruder make three ABS grades.
+287. Added: Film stretching, melt spinning, rotational molding and fiberglass machines produce new films, fabrics and building materials.
+288. Added: The Biaxial Orientation Line and Spinning Tower combine multiple processing steps in expandable structures.
 
 ### 中文
 
@@ -583,3 +585,5 @@
 284. 优化：工艺机器和多方块控制器会标出缺少的原料，PET 增粘反应器会提示先对切片结晶。
 285. 新增：工程塑料产线可生产 ABS、PA66、聚碳酸酯、有机玻璃、有机硅和环氧。
 286. 新增：双螺杆挤出机可通过第二个主喂料仓和工艺卡生产三种 ABS 牌号。
+287. 新增：薄膜拉伸、熔融纺丝、滚塑和玻纤设备可生产新薄膜、织物和建材。
+288. 新增：双向拉伸线与纺丝塔可扩建，并能在一台设备中完成多道工序。

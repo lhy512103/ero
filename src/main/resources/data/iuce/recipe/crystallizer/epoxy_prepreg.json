@@ -1,0 +1,19 @@
+{
+  "type": "iuce:process",
+  "machine": "crystallizer",
+  "time": 100,
+  "energy": 2400,
+  "fluids": [
+    {
+      "fluid": "iuce:liquid_epoxy",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [],
+  "results": [
+    {
+      "id": "iuce:solid_epoxy",
+      "count": 4
+    }
+  ]
+}

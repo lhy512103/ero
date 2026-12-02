@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "glass_fiber_furnace",
+  "time": 160,
+  "energy": 92160,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "minecraft:glass",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:glass_fiber",
+      "count": 6
+    }
+  ]
+}

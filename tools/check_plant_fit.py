@@ -7,7 +7,7 @@ For each tools/models/<model>.bbmodel the boxes of its meshes and cubes are mapp
 (cell i spans x (i - w//2)*16 .. +16, depth d spans z d*16 .. +16, layer y spans y*16 .. +16).
 Reports cells the model reaches that the layout leaves empty (clipping into the player's blocks) and
 layout cells the model never touches (blocks left floating once the model replaces them).
-Stretching plants are checked at their minimum length.
+Stretching plants default to their minimum length. Pass a name as model:length for a specific layout.
 """
 import json
 import sys
@@ -25,7 +25,7 @@ MODELS = ROOT / "tools/models"
 ALIAS = {"rolling_mill": "mill", "ore_processing_plant": "ore"}
 
 
-def layout_for(model):
+def layout_for(model, length=None):
     model = ALIAS.get(model, model)
     base, _, tail = model.rpartition("_")
     if tail.isdigit() and (PLANTS / f"{base}.json").exists():
@@ -34,7 +34,9 @@ def layout_for(model):
     d = json.loads((PLANTS / f"{model}.json").read_text(encoding="utf-8"))
     if d.get("layers"):
         return d["layers"]
-    key = str(d.get("minimum") or 0)
+    key = str(length if length is not None else d.get("minimum") or 0)
+    if length is not None:
+        return d["layouts"][key]
     return d["layouts"].get(key) or next(iter(d["layouts"].values()))
 
 
@@ -90,8 +92,8 @@ def cell(c, centre):
     return int(c // 16)
 
 
-def check(model):
-    layers = layout_for(model)
+def check(model, length=None):
+    layers = layout_for(model, length)
     h, dep, w = len(layers), len(layers[0]), len(layers[0][0])
     half = w // 2
     touched, clip = set(), {}
@@ -101,8 +103,10 @@ def check(model):
         return 0 <= y < h and 0 <= d < dep and 0 <= i < w and layers[y][d][i] != "."
 
     def shifts(section):
-        if section in ("head", "tail") or not st:
+        if section == "head" or not st:
             return [0]
+        if section == "tail":
+            return [(dep - st["base_length"]) * 16]
         first, last = st["bay_first"], dep - st["bay_last"]
         def stand(d):
             lo, every = st["stand_first"], st["stand_every"]
@@ -151,7 +155,8 @@ if __name__ == "__main__":
     ok = True
     for n in names:
         try:
-            ok &= check(n)
+            model, _, length = n.partition(":")
+            ok &= check(model, int(length) if length else None)
         except (KeyError, FileNotFoundError) as ex:
             print(f"{n}: skipped ({ex})")
     sys.exit(0 if ok else 1)

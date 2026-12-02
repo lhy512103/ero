@@ -118,7 +118,8 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<FluidTankBlockEntity>> FLUID_TANK =
         BLOCK_ENTITIES.register("fluid_tank", () ->
-            new BlockEntityType<>(FluidTankBlockEntity::new, false, ModBlocks.FLUID_TANK.get(), ModBlocks.GAS_TANK.get())
+            new BlockEntityType<>(FluidTankBlockEntity::new, false, ModBlocks.FLUID_TANK.get(),
+                ModBlocks.GAS_TANK.get(), ModBlocks.ROTOMOLDED_TANK.get())
         );
 
     public static final Supplier<BlockEntityType<PlantControllerBlockEntity>> PLANT_CONTROLLER =
@@ -128,6 +129,7 @@ public class ModBlockEntities {
                 ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get(), ModBlocks.ETHYLENE_CRACKER.get(), ModBlocks.POLYOLEFIN_COMPLEX.get(), ModBlocks.CHLOR_ALKALI_VCM_COMPLEX.get(),
                 ModBlocks.BLOWN_FILM_TOWER.get(), ModBlocks.EXTRUSION_LINE.get(), ModBlocks.INJECTION_ISLAND.get(),
                 ModBlocks.POLYESTER_COMPLEX.get(), ModBlocks.SSP_TOWER.get(),
+                ModBlocks.BIAXIAL_ORIENTATION_LINE.get(), ModBlocks.SPINNING_TOWER.get(),
                 ModBlocks.SILO_TOWER.get(), ModBlocks.TANK_FARM.get(), ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get())
         );
 

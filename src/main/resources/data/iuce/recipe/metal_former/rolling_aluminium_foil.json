@@ -1,0 +1,11 @@
+{
+  "type": "iuce:machine",
+  "machine_type": "metal_former_rolling",
+  "input": "iuce:aluminium_plate",
+  "result": {
+    "id": "iuce:aluminium_foil",
+    "count": 4
+  },
+  "energy": 3200,
+  "time": 100
+}

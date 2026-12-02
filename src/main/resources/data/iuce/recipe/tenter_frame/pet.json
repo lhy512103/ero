@@ -1,0 +1,32 @@
+{
+  "type": "iuce:process",
+  "machine": "tenter_frame",
+  "time": 160,
+  "energy": 245760,
+  "fluids": [
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 100
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:mdo_film",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:bopet_film_roll",
+      "count": 6
+    }
+  ]
+}

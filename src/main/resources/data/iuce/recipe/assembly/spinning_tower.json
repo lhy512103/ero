@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:melt_spinner",
+      "iuce:plant_casing",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:draw_texturing_machine",
+      "iuce:energy_hatch_iv",
+      "iuce:column_shell"
+    ]
+  ],
+  "result": {
+    "id": "iuce:spinning_tower",
+    "count": 1
+  }
+}
