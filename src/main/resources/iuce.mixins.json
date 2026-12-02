@@ -3,5 +3,6 @@
   "minVersion": "0.8",
   "package": "iuce.mixin",
   "mixins": ["NylonLeashMixin"],
+  "client": ["PreviewChanges"],
   "injectors": {"defaultRequire": 1}
 }

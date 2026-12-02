@@ -29,6 +29,15 @@ public final class GuideStructureRenderer extends PictureInPictureRenderer<Guide
     private final List<BlockStateModelPart> parts = new ArrayList<>();
     private final RandomSource random = RandomSource.create();
     private final QuadInstance instance = new QuadInstance();
+    private GuideStructureRenderState last;
+
+    @Override
+    protected boolean textureIsReadyToBlit(GuideStructureRenderState view) {
+        return last != null && view.structure() == last.structure() && view.highlight() == null && last.highlight() == null
+            && view.layers() == last.layers() && view.formed() == last.formed() && view.scale() == last.scale()
+            && view.centre().equals(last.centre()) && view.pitch() == last.pitch() && view.yaw() == last.yaw()
+            && (!view.formed() || view.spin() == last.spin());
+    }
 
     public GuideStructureRenderer(MultiBufferSource.BufferSource bufferSource) {
         super(bufferSource);
@@ -46,6 +55,7 @@ public final class GuideStructureRenderer extends PictureInPictureRenderer<Guide
 
     @Override
     protected void renderToTexture(GuideStructureRenderState state, PoseStack poseStack) {
+        last = state;
         Minecraft.getInstance().gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D);
         GuideStructure structure = state.structure();
         // GUI y runs down; turning half round about z puts the sky on top, as the entity preview does.

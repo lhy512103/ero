@@ -37,6 +37,10 @@ public final class GuideShots {
     private static int redrawStage, sceneTick;
 
     public static void register() {
+        if ("projection-benchmark".equals(System.getProperty("iuce.guideShots"))) {
+            ProjectionBenchmark.register();
+            return;
+        }
         if ("recipe-interactions".equals(System.getProperty("iuce.guideShots"))) {
             client.guide.GuideRecipeChecks.register();
             return;
