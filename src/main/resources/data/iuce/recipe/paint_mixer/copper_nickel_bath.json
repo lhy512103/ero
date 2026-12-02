@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "paint_mixer",
+  "time": 100,
+  "energy": 35200,
+  "fluids": [
+    {
+      "fluid": "iuce:deionized_water",
+      "amount": 640
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:copper_nickel_bath",
+      "amount": 640
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:nickel_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 1
+    }
+  ]
+}

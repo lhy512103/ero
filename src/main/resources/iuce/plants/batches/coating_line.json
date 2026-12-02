@@ -1,0 +1,25 @@
+[
+  {
+    "id": "painted_housing",
+    "inputs": {
+      "iuce:welded_housing": 1
+    },
+    "outputs": {
+      "iuce:painted_housing": 1
+    },
+    "fluids": {
+      "iuce:oxygen": 100,
+      "iuce:industrial_paint": 400
+    },
+    "products": {
+      "iuce:paint_overspray": 120
+    },
+    "tools": {},
+    "energy": 116480,
+    "time": 480,
+    "segments": [],
+    "utilities": [
+      "steam"
+    ]
+  }
+]

@@ -295,6 +295,8 @@
 286. Added: A second feed hatch and design cards let the twin-screw extruder make three ABS grades.
 287. Added: Film stretching, melt spinning, rotational molding and fiberglass machines produce new films, fabrics and building materials.
 288. Added: The Biaxial Orientation Line and Spinning Tower combine multiple processing steps in expandable structures.
+289. Added: Coating, plating, printing and welding machines make finished housings, trim, packaging and sealed tanks.
+290. Added: Electric fans and RC cars can be assembled at the industrial workbench.
 
 ### 中文
 
@@ -587,3 +589,5 @@
 286. 新增：双螺杆挤出机可通过第二个主喂料仓和工艺卡生产三种 ABS 牌号。
 287. 新增：薄膜拉伸、熔融纺丝、滚塑和玻纤设备可生产新薄膜、织物和建材。
 288. 新增：双向拉伸线与纺丝塔可扩建，并能在一台设备中完成多道工序。
+289. 新增：涂装、电镀、印刷和焊接设备可加工外壳、饰件、包装和密封储罐。
+290. 新增：工业工作台可以装配电风扇和遥控车。

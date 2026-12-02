@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "laminator",
+  "time": 120,
+  "energy": 53760,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:printed_film",
+      "count": 4
+    },
+    {
+      "item": "iuce:aluminium_foil",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:laminated_film",
+      "count": 4
+    }
+  ]
+}

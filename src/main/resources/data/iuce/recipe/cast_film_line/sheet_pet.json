@@ -20,6 +20,10 @@
       "count": 6
     }
   ],
+  "rejects": {
+    "iuce:pet_bottle_chip": "needs_film_grade",
+    "iuce:pet_fiber_chip": "needs_film_grade"
+  },
   "catalyst": {
     "item": "iuce:sheet_die"
   }

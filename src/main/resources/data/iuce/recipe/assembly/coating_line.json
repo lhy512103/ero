@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:surface_pretreater",
+      "iuce:plant_casing",
+      "iuce:paint_booth"
+    ],
+    [
+      "iuce:curing_oven",
+      "iuce:energy_hatch_iv",
+      "iuce:louver_vent"
+    ]
+  ],
+  "result": {
+    "id": "iuce:coating_line",
+    "count": 1
+  }
+}

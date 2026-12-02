@@ -39,7 +39,7 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
             .map(entry -> new ProcessRecipe.FluidOutput(BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey())), entry.getValue()))
             .toList();
         return new ProcessRecipe(plant, List.of(), List.of(), Optional.empty(), Optional.of(card),
-            utilities, segments, items, fluids, energy, time);
+            utilities, segments, items, fluids, energy, time, Map.of());
     }
     private static final Map<String,List<PlantBatch>> CACHE=new HashMap<>();
     public static synchronized List<PlantBatch> all(String plant) {

@@ -1,0 +1,41 @@
+{
+  "type": "iuce:process",
+  "machine": "plating_tank",
+  "time": 120,
+  "energy": 59520,
+  "fluids": [
+    {
+      "fluid": "iuce:sulfuric_acid",
+      "amount": 160
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:spent_plating_bath",
+      "amount": 100
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:platable_abs",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:etched_abs",
+      "count": 1
+    }
+  ],
+  "rejects": {
+    "iuce:abs_general_pellet": "needs_plating_grade",
+    "iuce:abs_high_impact_pellet": "needs_plating_grade",
+    "iuce:abs_housing_half": "needs_plating_grade"
+  },
+  "card": {
+    "family": "plating_stage",
+    "options": {
+      "plating_pass": 1
+    }
+  }
+}

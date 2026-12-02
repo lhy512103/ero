@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "solvent_recovery_tower",
+  "time": 80,
+  "energy": 1920,
+  "fluids": [
+    {
+      "fluid": "iuce:paint_overspray",
+      "amount": 600
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:acetone",
+      "amount": 300
+    }
+  ]
+}

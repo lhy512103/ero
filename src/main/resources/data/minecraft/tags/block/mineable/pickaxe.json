@@ -383,6 +383,19 @@
     "iuce:melt_spinner",
     "iuce:pultruder",
     "iuce:rotomolder",
-    "iuce:tenter_frame"
+    "iuce:tenter_frame",
+    "iuce:coating_line",
+    "iuce:sealed_storage_tank",
+    "iuce:bag_maker",
+    "iuce:curing_oven",
+    "iuce:gravure_printer",
+    "iuce:hot_plate_welder",
+    "iuce:laminator",
+    "iuce:laser_marker",
+    "iuce:paint_booth",
+    "iuce:paint_mixer",
+    "iuce:plating_tank",
+    "iuce:surface_pretreater",
+    "iuce:ultrasonic_welder"
   ]
 }

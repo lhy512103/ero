@@ -31,7 +31,9 @@ def recipes(assembly):
     ):
         film = "bo" + resin + "_film_roll"
         yield batch("cast_film_line", "sheet_" + resin, 120, 272, inputs=((feed, 6),),
-                    outputs=((cast, 6),), catalyst="sheet_die", utilities=("cooling_water",))
+                    outputs=((cast, 6),), catalyst="sheet_die", utilities=("cooling_water",),
+                    rejects={"pet_bottle_chip": "needs_film_grade", "pet_fiber_chip": "needs_film_grade"}
+                    if resin == "pet" else None)
         yield batch("mdo_stretcher", resin, 140, 1280, inputs=((cast, 6),), outputs=((drawn, 6),))
         yield batch("tenter_frame", resin, 160, 1536, inputs=((drawn, 6),),
                     feed=(("high_pressure_steam", 100), ("process_water", 200)),

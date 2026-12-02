@@ -16,12 +16,14 @@ def stack_output(name, count):
 
 
 def batch(machine, suffix, ticks, eut, *, feed=(), products=(), inputs=(), outputs=(),
-          utilities=(), card=None, catalyst=None):
+          utilities=(), card=None, catalyst=None, rejects=None):
     recipe = process(machine, ticks, eut, feed, products, utilities)
     if inputs:
         recipe["items"] = [stack_input(*entry) for entry in inputs]
     if outputs:
         recipe["results"] = [stack_output(*entry) for entry in outputs]
+    if rejects:
+        recipe["rejects"] = {item(name): hint for name, hint in rejects.items()}
     if card:
         family, options = card
         recipe["card"] = {"family": family, "options": options}

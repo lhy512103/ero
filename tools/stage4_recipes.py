@@ -2,6 +2,7 @@
 from polymer_recipes import batch, item
 from stage4_engineering import recipes as engineering_recipes
 from stage4_forming import recipes as forming_recipes
+from stage4_finishing import recipes as finishing_recipes
 
 
 def assembly(name, *rows):
@@ -70,6 +71,7 @@ def recipes():
     yield from pet()
     yield from engineering_recipes(assembly)
     yield from forming_recipes(assembly)
+    yield from finishing_recipes(assembly)
 
 
 def monomers():
@@ -198,7 +200,8 @@ def pet():
                 outputs=(("pet_crystallized_chip", 6),))
     yield batch("ssp_reactor", "pet_bottle_chip", 800, 768,
                 inputs=(("pet_crystallized_chip", 6),), feed=(("nitrogen", 1000),),
-                outputs=(("pet_bottle_chip", 6),), products=(("aldehyde_nitrogen", 1000),))
+                outputs=(("pet_bottle_chip", 6),), products=(("aldehyde_nitrogen", 1000),),
+                rejects={"pet_fiber_chip": "needs_crystallization"})
     yield batch("nitrogen_purifier", "nitrogen", 90, 352, feed=(("aldehyde_nitrogen", 1000),),
                 products=(("nitrogen", 990), ("aldehyde_offgas", 10)), catalyst="activated_carbon")
     yield batch("dryer", "pet_industrial_chip", 320, 24,

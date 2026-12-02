@@ -210,7 +210,7 @@ public final class PlantStructure {
         return switch(id) {
             case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
         "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower",
-        "polyester_complex", "ssp_tower", "biaxial_orientation_line", "spinning_tower" -> id;
+        "polyester_complex", "ssp_tower", "biaxial_orientation_line", "spinning_tower", "coating_line" -> id;
             default -> null;
         };
     }

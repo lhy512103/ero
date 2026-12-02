@@ -267,7 +267,13 @@ public class ModFluids {
         liquid("pc_melt", 0xFFC8C9ED),
         liquid("pmma_prepolymer", 0xFFC7DEEB),
         liquid("silicone_oil", 0xFFE1ECE6),
-        liquid("liquid_epoxy", 0xFFD7BB96));
+        liquid("liquid_epoxy", 0xFFD7BB96),
+        liquid("industrial_paint", 0xFF9CA7C9),
+        liquid("paint_overspray", 0xFFA292AA),
+        liquid("nickel_plating_bath", 0xFFB5D0A9),
+        liquid("copper_nickel_bath", 0xFF87AAC0),
+        liquid("chrome_finish_bath", 0xFFC6B4DB),
+        liquid("spent_plating_bath", 0xFF7F9492));
 
     private static final List<DeferredHolder<FluidType, FluidType>> TYPES = new ArrayList<>();
     private static final List<DeferredHolder<Fluid, ? extends FlowingFluid>> STILL = new ArrayList<>();

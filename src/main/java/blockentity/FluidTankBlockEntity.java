@@ -25,7 +25,8 @@ public class FluidTankBlockEntity extends BlockEntity {
         super(ModBlockEntities.FLUID_TANK.get(), pos, state);
         boolean gas = state.is(block.ModBlocks.GAS_TANK.get());
         boolean large = state.is(block.ModBlocks.ROTOMOLDED_TANK.get());
-        tank = new MachineTank(gas || large ? 64_000 : CAPACITY,
+        int capacity = state.is(block.ModBlocks.SEALED_STORAGE_TANK.get()) ? 128_000 : gas || large ? 64_000 : CAPACITY;
+        tank = new MachineTank(capacity,
             resource -> !gas || resource.getFluid().getFluidType().getDensity() < 0, this::setChanged);
     }
 

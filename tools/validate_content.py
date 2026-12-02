@@ -72,7 +72,7 @@ PROCESS_SOURCES = (RES, ROOT + "/src/regression/resources/")
 # Whoever supplies these arrives with M1; a recipe may reference them, nothing else checks them.
 UTILITIES = {"steam", "cooling_water", "lubricant", "air", "vacuum"}
 SEGMENTS = {"side_feed", "screen", "filter", "die", "vacuum"}
-CARD_OPTIONS = 4          # each option may be set from 1 to this level
+CARD_OPTIONS = 5          # each option may be set from 1 to this level
 CARD_SLOTS_MAX = 8        # module slots on a process card
 
 # Items that are an end in themselves: machines, tools, upgrades, fuel, decoration.
@@ -91,6 +91,7 @@ TERMINAL = set(STATION.values()) | {
     "biaxial_orientation_line", "spinning_tower", "finished_bopp_film_roll", "finished_bopet_film_roll",
     "filter_cloth", "canvas", "parachute_cloth", "frp_profile", "frp_grating", "copper_clad_laminate",
     "aluminium_foil", "plastic_float", "rotomolded_tank", "plastic_boat_hull", "gear_mold",
+    "coating_line", "sealed_storage_tank", "chrome_trim", "packaging_bag", "electric_fan", "rc_car",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

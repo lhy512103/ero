@@ -1,0 +1,17 @@
+{
+  "id": "plating_tank",
+  "voltage": "EV",
+  "buffer": 65536,
+  "base_time": 120,
+  "items_in": 1,
+  "items_out": 1,
+  "catalyst_slot": false,
+  "card_slot": true,
+  "fluids_in": [
+    16000
+  ],
+  "fluids_out": [
+    16000
+  ],
+  "equipment_schematic": true
+}

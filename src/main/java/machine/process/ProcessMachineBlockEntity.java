@@ -51,7 +51,8 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
 
     /** Reasons a machine is not running, in the order they are checked. Index = sync id. */
     public static final List<String> REASONS = List.of("", "no_recipe", "no_card", "wrong_card", "no_catalyst",
-        "missing_input", "missing_utility", "missing_segment", "output_full", "tank_full", "needs_drying", "needs_crystallization");
+        "missing_input", "missing_utility", "missing_segment", "output_full", "tank_full", "needs_drying",
+        "needs_crystallization", "needs_film_grade", "needs_plating_grade");
     public static final List<String> MOLDS = List.of("crate", "pail", "pail_lid", "brick", "fitting", "housing", "emitter", "lamp_shade",
         "pipe_die", "film_die", "coating_die", "belt_mold", "seal_mold",
         "sheet_die", "tank_mold", "package_mold", "tray_mold", "tire_mold", "helmet_mold");
@@ -387,8 +388,13 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     /** Empty when {@code recipe} can run now, else the first reason it cannot (see {@link #REASONS}). */
     private String check(ProcessRecipe recipe) {
         if (!recipe.segments().isEmpty()) return "missing_segment";   // only multiblock extruders have segments
-        if (def.id().equals("ssp_reactor") && itemHandler.getResource(0).is(ModItems.PET_FIBER_CHIP.get())) {
-            return "needs_crystallization";
+        if (!recipe.rejects().isEmpty()) {
+            for (int slot : getInputSlots()) {
+                var resource = itemHandler.getResource(slot);
+                if (resource.isEmpty()) continue;
+                String hint = recipe.rejects().get(resource.getItem());
+                if (hint != null) return hint;
+            }
         }
         int hits = countPresentInputs(recipe);
         int needed = recipe.items().size() + recipe.fluids().size();

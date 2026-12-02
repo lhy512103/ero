@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:tie_bar",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:electric_motor",
+      "iuce:calender",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_ev_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:laminator",
+    "count": 1
+  }
+}

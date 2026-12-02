@@ -26,5 +26,8 @@
       "id": "iuce:pet_bottle_chip",
       "count": 6
     }
-  ]
+  ],
+  "rejects": {
+    "iuce:pet_fiber_chip": "needs_crystallization"
+  }
 }

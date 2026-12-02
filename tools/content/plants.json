@@ -857,5 +857,30 @@
         "cooling_water"
       ]
     }
+  },
+  "coating_line": {
+    "painted_housing": {
+      "steps": [
+        [
+          "surface_pretreater/pretreated_housing",
+          1
+        ],
+        [
+          "paint_booth/primed_housing",
+          1
+        ],
+        [
+          "paint_booth/wet_painted_housing",
+          1
+        ],
+        [
+          "curing_oven/painted_housing",
+          1
+        ]
+      ],
+      "utilities": [
+        "steam"
+      ]
+    }
   }
 }

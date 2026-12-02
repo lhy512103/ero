@@ -186,6 +186,8 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> SSP_TOWER = registerBlockItem(ModBlocks.SSP_TOWER);
     public static final DeferredItem<BlockItem> BIAXIAL_ORIENTATION_LINE = registerBlockItem(ModBlocks.BIAXIAL_ORIENTATION_LINE);
     public static final DeferredItem<BlockItem> SPINNING_TOWER = registerBlockItem(ModBlocks.SPINNING_TOWER);
+    public static final DeferredItem<BlockItem> COATING_LINE = registerBlockItem(ModBlocks.COATING_LINE);
+    public static final DeferredItem<BlockItem> SEALED_STORAGE_TANK = registerBlockItem(ModBlocks.SEALED_STORAGE_TANK);
     public static final DeferredItem<BlockItem> FRP_GRATING = registerBlockItem(ModBlocks.FRP_GRATING);
     public static final DeferredItem<BlockItem> PLASTIC_FLOAT = registerBlockItem(ModBlocks.PLASTIC_FLOAT);
     public static final DeferredItem<BlockItem> ROTOMOLDED_TANK = registerBlockItem(ModBlocks.ROTOMOLDED_TANK);

@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:bone_meal",
+      "iuce:carbon_black"
+    ]
+  ],
+  "result": {
+    "id": "iuce:pigment",
+    "count": 1
+  }
+}

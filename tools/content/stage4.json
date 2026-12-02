@@ -1162,6 +1162,196 @@
       "fluids_in": [],
       "fluids_out": [],
       "equipment_schematic": true
+    },
+    {
+      "id": "paint_mixer",
+      "name_en": "Paint Mixer",
+      "name_zh": "调漆罐",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 2,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "surface_pretreater",
+      "name_en": "Surface Pretreater",
+      "name_zh": "前处理机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "paint_booth",
+      "name_en": "Paint Booth",
+      "name_zh": "喷房",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "curing_oven",
+      "name_en": "Curing Oven",
+      "name_zh": "固化炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "plating_tank",
+      "name_en": "Plating Tank",
+      "name_zh": "电镀槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "gravure_printer",
+      "name_en": "Gravure Printer",
+      "name_zh": "凹版印刷机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "laminator",
+      "name_en": "Laminator",
+      "name_zh": "复合机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "bag_maker",
+      "name_en": "Bag Maker",
+      "name_zh": "制袋机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "laser_marker",
+      "name_en": "Laser Marker",
+      "name_zh": "激光打标机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ultrasonic_welder",
+      "name_en": "Ultrasonic Welder",
+      "name_zh": "超声波焊接机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "hot_plate_welder",
+      "name_en": "Hot-Plate Welder",
+      "name_zh": "热板焊接机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
     }
   ]
 }
