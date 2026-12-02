@@ -111,8 +111,7 @@ SETTINGS = {
     "recycling_center": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
                          "spinners": {"belt_tail": {"axis": "x", "speed": 1.2}, "belt_head": {"axis": "x", "speed": 1.2},
                                       **{f"paddle_{k}": {"axis": "z", "speed": 0.7} for k in range(1, 5)}}},
-    **{f"fission_power_plant_{n}": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",),
-                                    "spinners": {"cooling_fan": {"axis": "y", "speed": 0.6}}} for n in (17, 25, 33)},
+    **{f"fission_power_plant_{n}": {"offset": (0.0, 0.0, 0.0), "tile": True} for n in (41, 73, 113)},
     "tank_farm": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "astronomical_clock_tower": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
     "injection_island": {"offset": (0.0, 0.0, 0.0), "tile": True, "emissive": ("glow",)},
@@ -373,8 +372,6 @@ def export(name):
     }
     if quads:
         out["quads"] = trim_coplanar(quads)
-    if name.startswith("fission_power_plant_"):
-        out["unit_spacing"] = int(name.rsplit("_", 1)[1])
     if "stretch" in settings:
         out["stretch"] = settings["stretch"]
     model_out.parent.mkdir(parents=True, exist_ok=True)

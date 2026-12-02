@@ -45,7 +45,9 @@ PARTS = {
     "recycling_center": [("sorting_belt", "Ψ"), ("incline_belt", "Ψ"), ("belt_", "Ψ"), ("scanner", "Ω"),
                          ("glow_scan", "Ω"), ("shredder_motor", "F"), ("shredder", "Φ"), ("bag_opener", "Φ"),
                          ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
-    "fission_power_plant": [("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν"),
+    "fission_power_plant": [("yard_frame", "9"), ("yard_brace", "#"), ("service_yard", "c"), ("road", "c"), ("control_house", "+"), ("drive_enclosure", "ν"),
+                            ("pump_house", "+"), ("service_building", "+"), ("cooling_water", "p"),
+                            ("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν"),
                             ("basin", "ξ"), ("intake", "ξ"), ("turbine_hall", "+"), ("hall_rib", "9"),
                             ("equipment_hatch", "b"), ("transformer", "e"), ("insulator", "π"),
                             ("steam_generator", "v"), ("steam_line", "%"), ("hot_leg", "p"), ("crane_ring", "*")],
@@ -185,6 +187,12 @@ def derive(plant, model, old, length=None):
 def main(plant, write):
     path = PLANTS / f"{plant}.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    if plant == "fission_power_plant":
+        from fission_layout import build
+        data = build(MODELS, symbol)
+        if write:
+            path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
+        return data
     tiers = [t["height"] for t in data.get("tiers", [])]
     if data.get("layouts"):
         for key, old in list(data["layouts"].items()):

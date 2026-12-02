@@ -207,8 +207,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int x = leftPos, y = topPos + TOP;
         g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel"), x, y, 0, 0, 176, 84, 176, 84);
         int rods = menu.generated() == 0 ? 0 : switch (menu.length()) {
-            case 17 -> 4;
-            case 25 -> 6;
+            case 41 -> 4;
+            case 73 -> 6;
             default -> 8;
         };
         g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel_rods"), x + 11, y + 9,

@@ -100,6 +100,40 @@ def cell(c, centre):
     return int(c // 16)
 
 
+def missed_by_sampling(model, gaps, half):
+    """Check thin shell crossings against the exported triangles using the separating axis test."""
+    missing = {(i-half, y, z) for i, z, y in gaps}
+    runtime = ROOT / "src/main/resources/assets/iuce/models/multiblock" / (model + ".json")
+    if not missing or not runtime.exists():
+        return gaps
+
+    def cross(a, b):
+        return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+    for quad in json.loads(runtime.read_text(encoding="utf8")).get("quads", []):
+        corners = [quad["v"][i:i+3] for i in range(0, 32, 8)]
+        for tri in (corners[:3], [corners[0], corners[2], corners[3]]):
+            low = [min(p[i] for p in tri) for i in range(3)]
+            high = [max(p[i] for p in tri) for i in range(3)]
+            candidates = [p for p in missing if all(p[i]-1e-6 <= high[i] and p[i]+1.000001 >= low[i] for i in range(3))]
+            if not candidates:
+                continue
+            edges = [tuple(b-a for a, b in zip(tri[j-1], tri[j])) for j in range(3)]
+            normal = cross(edges[0], edges[1])
+            if sum(x*x for x in normal) < 1e-16:
+                continue
+            axes = [normal] + [cross(e, a) for e in edges for a in ((1,0,0),(0,1,0),(0,0,1))]
+            for axis in axes:
+                projection = [sum(a*b for a, b in zip(p, axis)) for p in tri]
+                radius = .500001 * sum(abs(a) for a in axis)
+                lo, hi = min(projection)-radius, max(projection)+radius
+                candidates = [p for p in candidates if lo <= sum((v+.5)*a for v, a in zip(p, axis)) <= hi]
+                if not candidates:
+                    break
+            missing.difference_update(candidates)
+    return [(i, z, y) for i, z, y in gaps if (i-half, y, z) in missing]
+
+
 def check(model, length=None):
     layers = layout_for(model, length)
     h, dep, w = len(layers), len(layers[0]), len(layers[0][0])
@@ -150,6 +184,8 @@ def check(model, length=None):
                 if layers[y][d][i] != "." and (i, d, y) not in reach}
     gaps = [(i, d, y) for y in range(h) for d in range(dep) for i in range(w)
             if layers[y][d][i] != "." and (i, d, y) not in touched]
+    if model.startswith("fission_power_plant_"):
+        gaps = missed_by_sampling(model, gaps, half)
     print(f"{model}: {w}x{dep}x{h}, clipping {len(clip)} cells, floating {len(gaps)} cells")
     for (i, d, y), name in sorted(clip.items(), key=lambda kv: (kv[0][2], kv[0][1], kv[0][0]))[:12]:
         print(f"  clip  x{i} d{d} y{y} by {name}")

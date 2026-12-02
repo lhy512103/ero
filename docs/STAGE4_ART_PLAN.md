@@ -164,7 +164,7 @@
 | `spinning_tower` | 纺丝塔 | 7×33×7 → 49 | 纺丝箱 + 卷绕 | ◆ |
 | `coating_line` | 涂装线 | 9×9×33 → 65 | 喷房 + 固化 | ◆ |
 | `recycling_center` | 综合回收站 | 17×13×33 | 分选 + 清洗造粒 | ◆ |
-| `fission_power_plant` | 裂变电站 | 51×17×17 → 363×33×33 | 堆芯 + 蒸汽发生器 | ◆ |
+| `fission_power_plant` | 裂变电站 | 43×41×25 → 75×73×44 → 115×113×67 | 堆芯 + 蒸汽发生器 | ◆ |
 | `aurora_tower` | 极光塔 | 25×97×25 | 电离线圈 + 夜空 | ◆ |
 | `container_dock` | 装柜码头 | 33×17×65 | 托盘 + 集装箱吊运 | ◆ |
 
@@ -270,6 +270,8 @@
 
 ## 8. 整机模型（9 台）
 
+裂变厂区源文件在 `tools/art/blockbench/fission_sites.js`。在 Blockbench 中依次加载 `core.js`、`plants.js`、`stage4_plants.js` 和该文件，然后调用 `IUCEPlants.build("fission_power_plant_113")`。其余两档的后缀为 41 和 73。导出三份模型后运行 `python tools/layout_from_model.py fission_power_plant --write`，按每座厂区的实际表面生成搭建图。
+
 | ID | 外观要点 | 动的部分 | 发光 |
 | --- | --- | --- | --- |
 | `polyester_complex` | 三座酯化釜、卧式终缩聚釜、真空总管、切粒机，楼梯平台 | 搅拌电机 | 釜顶状态灯 |
@@ -280,7 +282,7 @@
 | `coating_line` | 前处理槽、吊挂件、喷房、烘箱和出件台，中段滚动扩建 | — | — |
 | `aurora_tower` | 锥形桁架、陶瓷绝缘串、铜线圈与顶部电极 | — | 电极 |
 | `container_dock` | 双门式吊机、轨道、驾驶室、吊具和集装箱堆场 | — | — |
-| `fission_power_plant` | 安全壳穹顶、蒸汽发生器、双曲冷却塔；按规模分三档 | 冷却塔顶风机 | 堆芯观察窗的切伦科夫蓝光 |
+| `fission_power_plant` | 滨水取水渠、内陆单塔和大型双塔三种厂区，共用汽机大厅与独立开关场 | — | — |
 
 ---
 

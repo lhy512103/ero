@@ -26,19 +26,19 @@ public final class FissionCycle {
 
     public static EUVoltage voltage(int size) {
         return switch (size) {
-            case 17 -> EUVoltage.IV;
-            case 25 -> EUVoltage.ZPM;
-            case 33 -> EUVoltage.UV;
+            case 41 -> EUVoltage.IV;
+            case 73 -> EUVoltage.ZPM;
+            case 113 -> EUVoltage.UV;
             default -> throw new IllegalArgumentException("Invalid fission plant size " + size);
         };
     }
 
-    /** Each unit has its own turbine and generator outlet along the front of the station. */
+    /** Electrical circuits available on the station switchboard. */
     public static int units(int size) {
         return switch (size) {
-            case 17 -> 3;
-            case 25 -> 5;
-            case 33 -> 11;
+            case 41 -> 3;
+            case 73 -> 5;
+            case 113 -> 11;
             default -> throw new IllegalArgumentException("Invalid fission plant size " + size);
         };
     }

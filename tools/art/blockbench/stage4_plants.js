@@ -1,6 +1,6 @@
 // Stage 4 formed large-machine models (docs/STAGE4_ART_PLAN.md section 8), built with the plants.js helpers
 // in the same steel chemical-plant style. Load core.js, plants.js and this file, then
-//   IUCEPlants.build('polyester_complex')    // or biaxial_orientation_line, recycling_center, fission_power_plant_17/25/33
+//   IUCEPlants.build('polyester_complex')    // or biaxial_orientation_line, recycling_center
 // and run tools/clean_plant_geometry.py <name> and tools/export_plant_model.py <name>.
 // Every machine runs towards +z from the controller block at 0..16 and is centred on it across x.
 (function () {
@@ -433,128 +433,17 @@
         beacon(X(15) + 8, 60, z(31));
     };
 
-    // ---- Fission power plant, 17^3, 25^3 or 33^3: the containment with its viewing window glowing
-    // Cherenkov blue, two steam generators, the turbine hall and the hyperbolic cooling tower with its fan.
-    // Laid out in size-17 pixels from the controller (x across from 8, z back from 0) and scaled with the plant:
-    // containment front west, steam generators beside it, turbine hall east with the control building in front
-    // and the switchyard behind, cooling tower back west. Every line runs from one piece into another.
-    for (const size of [17, 25, 33]) BUILD['fission_power_plant_' + size] = function () {
-        const w = size, s = size / 17;
-        const px = v => 8 + v * s, pz = v => v * s, n = v => v * s;
-        const fr = shape('frame', false);
-        const row = [...'.'.repeat(size)], mid = w >> 1;
-        [['@', 0], ['I', -1], ['O', 1], ['L', -2], ['R', 2], ['S', -3], ['M', 3], ['Q', 4]].forEach(([c, k]) => row[mid + k] = c);
-        front(w, row.join(''), 0);
-        skid(w, 0, w, 1, size);
-
-        // containment
-        const cx = px(-62), cz = pz(92), r = n(56), hc = n(110);
-        band('containment_base', cx, cz, r - 1, r + n(5), 16, 28, 'concrete', 32);
-        tube('containment', cx, cz, r, 28, 28 + hc, 'dome', {seg: 32, cap: false});
-        sweep('containment', [[cx, 28 + hc, cz], [cx, 28 + hc + r, cz]], d => r * Math.sqrt(Math.max(0, 1 - (d / r) ** 2)), 'dome',
-            {seg: 32, noTile: true, cap: false, extra: [r * 0.3, r * 0.55, r * 0.75, r * 0.9, r * 0.97], open: true});
-        for (let y = 28 + 40; y < 28 + hc - 10; y += 40) band('containment_band', cx, cz, r - 0.2, r + 1.2, y, y + 2, 'frame', 32);
-        band('crane_ring', cx, cz, r - 0.2, r + 3, 28 + hc - 6, 28 + hc, 'hazard', 32);
-        beacon(cx, 28 + hc + r - 1, cz);
-        // viewing window on the front, its frame let into the wall
-        const ww = n(14), wz = cz - Math.sqrt(r * r - ww * ww);
-        box(shape('window_frame', false), [cx - ww - 3, 40, cz - r - 3], [cx + ww + 3, 40 + ww * 1.6 + 6, wz + 2], 'cast');
-        box(shape('glow_core', false), [cx - ww, 43, cz - r - 3.4], [cx + ww, 37 + ww * 1.6 + 6, cz - r - 3], 'cherenkov');
-        // equipment hatch west of the window
-        const h0 = n(34), h1 = n(20), hz = cz - Math.sqrt(r * r - h0 * h0);
-        box(shape('equipment_hatch', false), [cx - h0, 28, cz - r - 6], [cx - h1, 28 + n(30), hz + 2], {all: 'cast', north: 'door'});
-
-        // steam generators, each fed from the containment by a hot leg
-        const gx = px(24), gr = n(14), gh = n(120), gzs = [pz(62), pz(122)];
-        for (const gz of gzs) {
-            vessel('steam_generator', gx, gz, gr, 16, gh, 'vessel', n(8), true);
-            for (let y = 50; y < gh - 6; y += 36) band('steam_generator_band', gx, gz, gr - 0.2, gr + 1.2, y, y + 2, 'blue', 24);
-            const surf = cx + Math.sqrt(r * r - (gz - cz) ** 2);
-            sweep('hot_leg', [[surf - 4, 54, gz], [gx - gr + 3, 54, gz]], n(5), 'orange', {seg: 12, cap: false});
-            box(shape('hot_leg_flange', false), [surf - 2, 54 - n(7), gz - n(7)], [surf + 2, 54 + n(7), gz + n(7)], 'cast');
-        }
-
-        // turbine hall; the steam lines go up out of the generator heads, across and down into its roof
-        const hx0 = px(54), hx1 = px(128), hz0 = pz(58), hz1 = pz(170), hy = n(84);
-        box(shape('turbine_hall', false), [hx0, 16, hz0], [hx1, hy, hz1], {all: 'cabinet', up: 'cabinet_top'}, ['down']);
-        box(shape('turbine_hall_roof', false), [hx0 - 2, hy, hz0 - 2], [hx1 + 2, hy + 4, hz1 + 2], 'frame');
-        for (let zz = hz0 + 12; zz < hz1 - 8; zz += 24) box(shape('hall_rib', false), [hx0 - 1.5, 16, zz], [hx0, hy, zz + 3], 'blue');
-        for (const gz of gzs) {
-            const top = gh + n(8), sx = px(76);
-            sweep('steam_line', fillet([[gx, top - 4, gz], [gx, hy + n(40), gz], [sx, hy + n(40), gz], [sx, hy + 2, gz]], n(8), 4), n(4), 'insul', {seg: 10});
-        }
-        // control building in front of the hall
-        box(shape('control_house', false), [px(60), 16, pz(18)], [px(124), n(54), pz(50)], {all: 'cabinet', north: 'panel', up: 'cabinet_top'}, ['down'], {north: true});
-        beacon(px(92), n(54), pz(34));
-        // switchyard behind the hall, cabled into its back wall
-        for (const k of [0, 1]) {
-            const tx = px(70 + k * 30), tz = pz(186);
-            box(shape('transformer', false), [tx, 16, tz], [tx + n(22), n(40), tz + n(20)], {all: 'tank', up: 'cabinet_top'}, ['down']);
-            for (const f of [0.25, 0.5, 0.75]) tube('insulator', tx + n(22) * f, tz + n(10), n(2), n(40), n(54), 'ceramic', {seg: 8, cap: 'copper', open: true});
-            sweep('bus_duct', [[tx + n(11), n(30), tz + 2], [tx + n(11), n(30), hz1 - 2]], n(3), 'cast', {seg: 8});
-        }
-
-        // cooling tower back west on its basin, the fan on two beams across the throat
-        const tx = px(-56), tz = pz(212), R0 = n(54), H = n(200);
-        const prof = d => R0 * (0.62 + 0.38 * ((d / H - 0.72) / 0.72) ** 2);
-        box(shape('basin', false), [tx - R0 - 4, 16, tz - R0 - 4], [tx + R0 + 4, 22, tz + R0 + 4], {all: 'concrete', up: 'water'}, ['down']);
-        const toe = prof(24);
-        const ring = shape('cooling_tower_shell', true), lining = shape('cooling_tower_lining', true);
-        const lip = shape('cooling_tower_rim', false);
-        const segments = 48, courses = 24, wall = Math.max(2, n(2));
-        function vertex(k, j, inset) {
-            const a = k * Math.PI * 2 / segments, radius = prof(24 + H * j / courses) - inset;
-            return [tx + Math.cos(a) * radius, 40 + H * j / courses, tz + Math.sin(a) * radius];
-        }
-        const uv = [[0, 0], [16, 0], [16, 16], [0, 16]];
-        for (let k = 0; k < segments; k++) {
-            for (let j = 0; j < courses; j++) {
-                ring.face([vertex(k,j,0), vertex(k,j+1,0), vertex(k+1,j+1,0), vertex(k+1,j,0)], 'concrete', uv);
-                lining.face([vertex(k+1,j,wall), vertex(k+1,j+1,wall), vertex(k,j+1,wall), vertex(k,j,wall)], 'concrete', uv);
-            }
-            lip.face([vertex(k,courses,0), vertex(k,courses,wall), vertex(k+1,courses,wall), vertex(k+1,courses,0)], 'concrete', uv);
-            lip.face([vertex(k,0,wall), vertex(k,0,0), vertex(k+1,0,0), vertex(k+1,0,wall)], 'concrete', uv);
-        }
-        band('basin_foundation', tx, tz, R0 - n(8), R0 + n(2), 18, 25, 'concrete', 48);
-        band('intake_ring_beam', tx, tz, toe - wall - 1, toe + 1, 37, 41, 'concrete', 48);
-        for (let k = 0; k < 16; k++) {
-            const a = k / 16 * Math.PI * 2;
-            const foot = [tx + Math.cos(a) * (R0 - 3), 24, tz + Math.sin(a) * (R0 - 3)];
-            for (const offset of [-0.16, 0.16]) {
-                sweep('intake_pier', [foot, [tx + Math.cos(a+offset)*(toe-1),39,tz + Math.sin(a+offset)*(toe-1)]],
-                    n(2.4), 'concrete', {seg: 6, cap: false, open: true});
-            }
-        }
-        for (let lane = -3; lane <= 3; lane++) {
-            const dx = lane * toe / 4, dz = Math.sqrt((toe-wall)**2 - dx**2);
-            box(shape('distribution_launder', false), [tx+dx-1.5,31,tz-dz], [tx+dx+1.5,34,tz+dz], 'cast');
-        }
-        const fy = 40 + H - 6, reach = prof(H + 18) - 1;
-        hbeam(fr, [tx - reach, fy - 4, tz], [tx + reach, fy - 4, tz], 4);
-        hbeam(fr, [tx, fy - 4, tz - reach], [tx, fy - 4, tz + reach], 4);
-        within('cooling_fan', [tx, fy, tz], () => {
-            tube('cooling_fan_hub', tx, tz, n(6), fy - 2, fy + 4, 'cast', {seg: 16, cap: 'cast', open: true});
-            for (let k = 0; k < 6; k++) {
-                const a = k / 6 * Math.PI * 2, L = reach - 8;
-                strut('cooling_fan_blade', [tx + Math.cos(a) * n(6), fy + 1, tz + Math.sin(a) * n(6)], [tx + Math.cos(a) * L, fy + 1, tz + Math.sin(a) * L], 2.2 * s);
-            }
-        });
-        // condenser cooling water: out of the hall's west wall, west behind the generators, down into the basin
-        sweep('cooling_water', fillet([[hx0 + 4, 30, pz(160)], [px(10), 30, pz(160)], [px(10), 30, tz], [tx + R0, 30, tz], [tx + R0, 19, tz]], n(6), 4), n(4), 'water', {seg: 12});
-    };
-
     const BIG = {
         polyester_complex: ['paste_mixer', 'esterifier', 'finisher', 'finisher_motor', 'glycol_column', 'hotwell', 'chip_silo', 'control_house',
             'strand_die', 'strand_bath', 'pelletiser'],
         biaxial_orientation_line: ['drive_motor', 'drive_gearbox', 'flat_die', 'water_bath', 'mdo_frame', 'cabinet', 'oven', 'burner', 'winder_arm'],
         recycling_center: ['bag_opener', 'bag_opener_motor', 'shredder', 'shredder_motor', 'float_tank', 'friction_washer', 'dryer', 'extruder_bed',
             'extruder_gearbox', 'pelletiser', 'control_house', 'sort_cabin', 'dryer'],
-        fission: ['containment', 'containment_base', 'steam_generator', 'turbine_hall', 'transformer', 'cooling_tower', 'basin', 'control_house'],
     };
     window.IUCEStage4Plants = {check, BIG, report: () => {
         const out = {};
-        for (const n of ['polyester_complex', 'biaxial_orientation_line', 'recycling_center', 'fission_power_plant_17', 'fission_power_plant_25', 'fission_power_plant_33'])
-            out[n] = check(n, BIG[n.startsWith('fission') ? 'fission' : n]);
+        for (const n of ['polyester_complex', 'biaxial_orientation_line', 'recycling_center'])
+            out[n] = check(n, BIG[n]);
         return out;
     }};
     return 'stage 4 plants loaded';

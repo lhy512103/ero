@@ -36,6 +36,7 @@ final class Stage4Tests {
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
         tests.put("p8_boat_and_rope", Stage4Tests::boatAndRope);
+        tests.put("p9_station_layouts", Stage4Tests::stationLayouts);
         tests.put("p9_fission_scale", Stage4Tests::fissionScale);
         tests.put("p9_fission_busbar", Stage4Tests::stationBusbar);
         tests.put("p9_aurora_planter", Stage4Tests::auroraPlanter);
@@ -283,6 +284,41 @@ final class Stage4Tests {
         test.succeed();
     }
 
+    private static void stationLayouts(GameTestHelper test) {
+        var pos = new BlockPos(3, 40, 3);
+        var origin = test.absolutePos(pos);
+        var station = ModBlocks.FISSION_POWER_PLANT.get().defaultBlockState().setValue(block.PlantControllerBlock.LEGACY, false);
+        int[] depths = {41, 73, 113}, widths = {43, 75, 115}, heights = {25, 44, 67}, circuits = {3, 5, 11};
+        for (int i = 0; i < depths.length; i++) {
+            var state = station.setValue(block.PlantControllerBlock.LENGTH, depths[i]);
+            for (var facing : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                var box = multiblock.PlantStructure.bounds(origin, facing, state);
+                boolean acrossX = facing.getAxis() == net.minecraft.core.Direction.Axis.Z;
+                test.assertTrue(box.getXSpan() == (acrossX ? widths[i] : depths[i]) && box.getYSpan() == heights[i]
+                    && box.getZSpan() == (acrossX ? depths[i] : widths[i]), "Station envelope rotated incorrectly");
+                var cells = multiblock.PlantStructure.cells(origin, facing, state);
+                test.assertTrue(cells.stream().allMatch(cell -> box.isInside(cell.pos()))
+                    && cells.stream().filter(cell -> blockentity.EnergyHatchBlockEntity.generates(cell.sample(facing))).count() == circuits[i],
+                    "Station must contain its entire layout and all generator circuits");
+            }
+        }
+        var level = test.getLevel();
+        var old = station.setValue(block.PlantControllerBlock.FORMED, true).setValue(block.PlantControllerBlock.LENGTH, 17);
+        test.setBlock(pos, old);
+        var controller = test.getBlockEntity(pos, blockentity.PlantControllerBlockEntity.class);
+        var wing = pos.east(24);
+        test.setBlock(wing, ModBlocks.PLANT_CASING.get().defaultBlockState().setValue(block.PlantCasingBlock.FORMED,true));
+        var tag = controller.saveWithoutMetadata(level.registryAccess());
+        tag.remove("StationCampus");
+        controller.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(
+            net.minecraft.util.ProblemReporter.DISCARDING,level.registryAccess(),tag));
+        for (int tick = 0; tick < 14; tick++) controller.tick();
+        test.assertTrue(!test.getBlockState(wing).getValue(block.PlantCasingBlock.FORMED)
+            && test.getBlockState(pos).getValue(block.PlantControllerBlock.LENGTH)==41,
+            "Loading a legacy station must restore the outer hidden blocks before rebuilding");
+        test.succeed();
+    }
+
     private static void fissionScale(GameTestHelper test) {
         var coolantPos = new BlockPos(1, 1, 1);
         var steamPos = new BlockPos(2, 1, 1);
@@ -292,7 +328,7 @@ final class Stage4Tests {
         var coolant = test.getBlockEntity(coolantPos, blockentity.PlantTankEntity.class);
         var steam = test.getBlockEntity(steamPos, blockentity.PlantTankEntity.class);
         var hatches = java.util.List.of(ModBlocks.GENERATION_HATCH_IV, ModBlocks.GENERATION_HATCH_ZPM, ModBlocks.GENERATION_HATCH_UV);
-        int[] dimensions = {17, 25, 33}, ratings = {393216, 10485760, 92274688}, units = {3, 5, 11};
+        int[] dimensions = {41, 73, 113}, ratings = {393216, 10485760, 92274688}, units = {3, 5, 11};
         for (int i = 0; i < dimensions.length; i++) {
             var outputs = new java.util.ArrayList<blockentity.EnergyHatchBlockEntity>();
             for (int outlet = 0; outlet < units[i]; outlet++) {

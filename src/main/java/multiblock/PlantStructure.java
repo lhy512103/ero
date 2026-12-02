@@ -278,7 +278,11 @@ public final class PlantStructure {
         var d=definition(state);
         if(d.layouts()!=null && d.maximum()==0) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? Math.clamp(state.getValue(PlantControllerBlock.LENGTH),9,17)
             : state.getValue(PlantControllerBlock.LEGACY)?5:ORE_LENGTH;
-        int requested = Math.clamp(state.getValue(PlantControllerBlock.LENGTH), d.minimum(), d.maximum());
+        int selected = state.getValue(PlantControllerBlock.LENGTH);
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get()) && selected < d.minimum()) {
+            return switch (selected) { case 25 -> 73; case 33 -> 113; default -> d.minimum(); };
+        }
+        int requested = Math.clamp(selected, d.minimum(), d.maximum());
         if (d.layouts() != null) {
             while (requested > d.minimum() && !d.layouts().containsKey(Integer.toString(requested))) requested--;
         }
@@ -348,17 +352,6 @@ public final class PlantStructure {
                 cells.add(new Cell(at(origin, facing, depth, x - row.length() / 2, y + d.base_y()), part, outward));
             }
         }
-        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) {
-            var unit = List.copyOf(cells);
-            int wings = FissionCycle.units(length) / 2;
-            Direction across = facing.getClockWise();
-            for (int index = -wings; index <= wings; index++) {
-                if (index == 0) continue;
-                int offset = index * length;
-                cells.add(new Cell(origin.relative(across, offset), Part.CASING, facing));
-                for (Cell cell : unit) cells.add(new Cell(cell.pos().relative(across, offset), cell.part(), cell.portFacing()));
-            }
-        }
         return List.copyOf(cells);
     }
     public static BoundingBox bounds(BlockPos origin,Direction facing,BlockState state) {
@@ -372,7 +365,6 @@ public final class PlantStructure {
         if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) max = length(state);
         var layers=d.layersAt(max);
         int radius=layers.getFirst().getFirst().length()/2;
-        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) radius += FissionCycle.units(max) / 2 * max;
         return BoundingBox.fromCorners(at(origin,facing,0,-radius,d.base_y()),at(origin,facing,max-1,radius,d.base_y()+layers.size()-1));
     }
 }

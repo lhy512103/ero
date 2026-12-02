@@ -135,6 +135,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Nullable private final multiblock.ClockTowerSchedule clock;
     @Nullable private final multiblock.FissionCycle fission;
     @Nullable private final multiblock.ContainerDockCycle dock;
+    // Before the campus layouts, formed stations hid parts across a wide row of substations.
+    private int oldStationDepth, oldStationColumn;
     private boolean shiftPaused;
     private boolean auroraWorking;
     @Nullable public multiblock.ClockTowerSchedule clock() { return clock; }
@@ -266,6 +268,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
+        if (level instanceof ServerLevel server)
+            while (oldStationDepth != 0) restoreOldStation(server, false);
         setFormedParts(state, false);
         if (level != null && !getMold().isEmpty())
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), swapMold(ItemStack.EMPTY));
@@ -351,6 +355,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if (level == null || level.isClientSide()) return;
         boolean hide = value && PlantStructure.formedModel(controllerState) != null;
         Direction facing = controllerState.getValue(PlantControllerBlock.FACING);
+        if (fission != null) {
+            for (var cell : layout()) setHidden(cell.pos(), hide);
+            return;
+        }
         java.util.Set<BlockPos> own = new java.util.HashSet<>();
         for (PlantStructure.Cell cell : PlantStructure.cells(worldPosition, facing, controllerState)) {
             own.add(cell.pos());
@@ -363,10 +371,17 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             if (own.contains(pos) || pos.equals(worldPosition)) continue;
             if (!level.isLoaded(pos)) continue;
             BlockState part = level.getBlockState(pos);
-            if (!part.hasProperty(PlantControllerBlock.FORMED) || !part.getValue(PlantControllerBlock.FORMED)) continue;
+            if (!isHiddenPart(part)) continue;
             if (MultiblockManager.hiddenByOther(level, worldPosition, pos)) continue;
             setHidden(pos.immutable(), false);
         }
+    }
+
+    private static boolean isHiddenPart(BlockState state) {
+        return !(state.getBlock() instanceof PlantControllerBlock)
+            && state.getBlock().getStateDefinition().getProperty("formed") instanceof net.minecraft.world.level.block.state.properties.BooleanProperty flag
+            && state.getValue(flag)
+            && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("iuce");
     }
 
     private void setHidden(BlockPos pos, boolean hide) {
@@ -631,8 +646,45 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         return Component.translatable(starved ? "message.iuce.plant.starved" : "message.iuce.plant.working", progress * 100 / DURATION);
     }
 
+    private void restoreOldStation(ServerLevel server, boolean updateController) {
+        int width = oldStationDepth * (oldStationDepth == 33 ? 11 : oldStationDepth == 25 ? 5 : 3);
+        int end = Math.min(width, oldStationColumn + 4);
+        for (int column = oldStationColumn; column < end; column++) {
+            for (int depth = 0; depth < oldStationDepth; depth++) {
+                var base = PlantStructure.at(worldPosition, facing(), depth, column-width/2, 0);
+                // Formerly assembled cells may be outside the player's current view distance.
+                var chunk = server.getChunkAt(base);
+                var pos = base.mutable();
+                for (int y = 0; y < oldStationDepth; y++) {
+                    pos.setY(base.getY()+y);
+                    var state = chunk.getBlockState(pos);
+                    if (isHiddenPart(state) && !MultiblockManager.hiddenByOther(server, worldPosition, pos)) {
+                        setHidden(pos.immutable(), false);
+                    }
+                }
+            }
+        }
+        oldStationColumn = end;
+        if (end == width) {
+            int depth = oldStationDepth == 33 ? 113 : oldStationDepth == 25 ? 73 : 41;
+            oldStationDepth = oldStationColumn = 0;
+            if (updateController) {
+                server.setBlockAndUpdate(worldPosition, getBlockState().setValue(PlantControllerBlock.FORMED, false)
+                    .setValue(PlantControllerBlock.LENGTH, depth));
+                structureDirty = true;
+            }
+        } else if (updateController && getBlockState().getValue(PlantControllerBlock.FORMED)) {
+            server.setBlockAndUpdate(worldPosition, getBlockState().setValue(PlantControllerBlock.FORMED, false));
+        }
+        setChanged();
+    }
+
     public void tick() {
         if (!(level instanceof ServerLevel server)) return;
+        if (oldStationDepth != 0) {
+            restoreOldStation(server, true);
+            return;
+        }
         if (structureDirty) beginScan();
         if (scan != null) {
             if (!scan.step(level, StructureScan.BUDGET, this::visit)) {
@@ -1107,7 +1159,14 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         if (clock != null) clock.save(output);
-        if (fission != null) fission.save(output);
+        if (fission != null) {
+            fission.save(output);
+            output.putBoolean("StationCampus", true);
+            if (oldStationDepth != 0) {
+                output.putInt("OldStationDepth", oldStationDepth);
+                output.putInt("OldStationColumn", oldStationColumn);
+            }
+        }
         if (dock != null) dock.save(output);
         output.putString("IndustrialBatch",batchId);output.putInt("Operations",operations);output.putLong("BatchPaid",batchPaid);output.putInt("BurnTicks",burnTicks);
         if (!routeBatch.isEmpty()) output.putString("RouteBatch", routeBatch);
@@ -1159,7 +1218,17 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         if (clock != null) clock.load(input);
-        if (fission != null) fission.load(input);
+        if (fission != null) {
+            fission.load(input);
+            var state = getBlockState();
+            int previous = input.getIntOr("OldStationDepth", 0);
+            if (previous == 0 && !input.getBooleanOr("StationCampus", false) && state.getValue(PlantControllerBlock.FORMED)) {
+                int raw = state.getValue(PlantControllerBlock.LENGTH);
+                previous = raw == 9 ? 17 : raw;
+            }
+            oldStationDepth = previous == 17 || previous == 25 || previous == 33 ? previous : 0;
+            oldStationColumn = Math.max(0, input.getIntOr("OldStationColumn", 0));
+        }
         if (dock != null) dock.load(input);
         batchId=input.getStringOr("IndustrialBatch","");operations=input.getIntOr("Operations",0);batchPaid=input.getLongOr("BatchPaid",0);burnTicks=input.getIntOr("BurnTicks",0);
         routeBatch = input.getStringOr("RouteBatch", "");

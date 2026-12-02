@@ -317,6 +317,7 @@
 308. Fixed: Cooling towers now have visible interior walls, basins and foundations, and overlapping opaque machine surfaces no longer compete at the same depth.
 309. Improved: Fission stations now span up to 363 blocks and deliver up to 92,274,688 EU/t through individual generator outlets and station busbars.
 310. Fixed: Connecting multiple high-capacity utility sources no longer interrupts supply to process machines.
+311. Improved: Fission stations now have separate coastal, inland and twin-tower site layouts with matching construction footprints.
 
 ### 中文
 
@@ -631,3 +632,4 @@
 308. 修复：冷却塔补齐内壁、集水池与落地基础，整机模型的重叠表面经过裁切以消除共面闪烁。
 309. 优化：裂变电站最大宽度增至 363 格，通过分机组发电仓和电站母线可输出 92,274,688 EU/t。
 310. 修复：多个大容量公用工程源并联时，工艺机器可持续获得供应。
+311. 优化：裂变电站分为滨水、内陆单塔和大型双塔三套独立厂区，搭建时即可辨认厂房、取水渠与开关场。
