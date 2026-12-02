@@ -1632,5 +1632,17 @@
   "block.iuce.overhead_conveyor": "Overhead Conveyor",
   "block.iuce.sorting_belt": "Sorting Belt",
   "block.iuce.optical_scanner": "Optical Scanner",
-  "block.iuce.shredder_housing": "Shredder Housing"
+  "block.iuce.shredder_housing": "Shredder Housing",
+  "block.iuce.containment_concrete": "Containment Concrete",
+  "block.iuce.station_concrete": "Station Concrete",
+  "block.iuce.turbine_cladding": "Turbine Hall Cladding",
+  "block.iuce.fascia_panel": "Fascia Panel",
+  "block.iuce.curtain_glazing": "Curtain Wall Glazing",
+  "block.iuce.seam_roof": "Standing Seam Roof",
+  "block.iuce.station_paving": "Station Paving",
+  "block.iuce.landscape_turf": "Landscape Turf",
+  "block.iuce.hedge": "Ornamental Hedge",
+  "block.iuce.vent_stack_segment": "Vent Stack Segment",
+  "block.iuce.power_transformer": "Main Transformer",
+  "block.iuce.station_road": "Station Road"
 }

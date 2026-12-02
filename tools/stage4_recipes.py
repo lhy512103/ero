@@ -23,6 +23,23 @@ STRUCTURE_PARTS = (
 )
 
 
+# Fission station building materials: (id, English, Chinese, recipe row); all are connected blocks.
+STATION_PARTS = (
+    ("containment_concrete", "Containment Concrete", "安全壳混凝土", ("minecraft:white_concrete", "refined_steel_ingot", "minecraft:white_concrete")),
+    ("station_concrete", "Station Concrete", "厂房混凝土", ("minecraft:light_gray_concrete", "steel_plate", "minecraft:light_gray_concrete")),
+    ("turbine_cladding", "Turbine Hall Cladding", "汽机厂房压型板", ("steel_plate", "minecraft:white_dye", "steel_plate")),
+    ("fascia_panel", "Fascia Panel", "檐口饰板", ("steel_plate", "minecraft:blue_dye", "steel_plate")),
+    ("curtain_glazing", "Curtain Wall Glazing", "幕墙玻璃", ("minecraft:glass", "steel_plate", "minecraft:glass")),
+    ("seam_roof", "Standing Seam Roof", "直立锁边屋面", ("steel_plate", "minecraft:gray_dye", "steel_plate")),
+    ("station_road", "Station Road", "厂区道路", ("minecraft:black_concrete_powder", "minecraft:gravel", "minecraft:black_concrete_powder")),
+    ("station_paving", "Station Paving", "厂区铺装", ("minecraft:smooth_stone", "minecraft:gravel", "minecraft:smooth_stone")),
+    ("landscape_turf", "Landscape Turf", "绿化草坪", ("minecraft:moss_block", "minecraft:dirt", "minecraft:moss_block")),
+    ("hedge", "Ornamental Hedge", "绿化灌木", ("minecraft:oak_leaves", "minecraft:stick", "minecraft:oak_leaves")),
+    ("vent_stack_segment", "Vent Stack Segment", "排风烟囱段", ("steel_plate", "minecraft:red_dye", "steel_plate")),
+    ("power_transformer", "Main Transformer", "主变压器", ("steel_plate", "copper_coil", "steel_plate")),
+)
+
+
 def assembly(name, *rows):
     return "assembly/" + name, {
         "type": "iuce:standard_crafting",
@@ -97,6 +114,10 @@ def recipes():
     yield from logistics()
     for name, _, _, component in STRUCTURE_PARTS:
         id_, recipe = assembly(name, ("steel_plate", component, "steel_plate"))
+        recipe["result"]["count"] = 8
+        yield id_, recipe
+    for name, _, _, row in STATION_PARTS:
+        id_, recipe = assembly(name, row)
         recipe["result"]["count"] = 8
         yield id_, recipe
 

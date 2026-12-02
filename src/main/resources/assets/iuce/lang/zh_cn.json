@@ -1632,5 +1632,17 @@
   "block.iuce.overhead_conveyor": "悬挂输送轨",
   "block.iuce.sorting_belt": "分选输送带",
   "block.iuce.optical_scanner": "光学扫描器",
-  "block.iuce.shredder_housing": "破碎机外壳"
+  "block.iuce.shredder_housing": "破碎机外壳",
+  "block.iuce.containment_concrete": "安全壳混凝土",
+  "block.iuce.station_concrete": "厂房混凝土",
+  "block.iuce.turbine_cladding": "汽机厂房压型板",
+  "block.iuce.fascia_panel": "檐口饰板",
+  "block.iuce.curtain_glazing": "幕墙玻璃",
+  "block.iuce.seam_roof": "直立锁边屋面",
+  "block.iuce.station_paving": "厂区铺装",
+  "block.iuce.landscape_turf": "绿化草坪",
+  "block.iuce.hedge": "绿化灌木",
+  "block.iuce.vent_stack_segment": "排风烟囱段",
+  "block.iuce.power_transformer": "主变压器",
+  "block.iuce.station_road": "厂区道路"
 }

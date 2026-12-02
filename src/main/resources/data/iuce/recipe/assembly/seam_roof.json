@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:gray_dye",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:seam_roof",
+    "count": 8
+  }
+}

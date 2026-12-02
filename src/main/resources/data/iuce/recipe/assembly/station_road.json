@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:black_concrete_powder",
+      "minecraft:gravel",
+      "minecraft:black_concrete_powder"
+    ]
+  ],
+  "result": {
+    "id": "iuce:station_road",
+    "count": 8
+  }
+}

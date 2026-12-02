@@ -102,6 +102,7 @@ TERMINAL = set(STATION.values()) | {
     "esterifier_shell", "vacuum_header", "ssp_hopper", "stretch_roll", "tenter_rail", "tenter_hood",
     "spin_beam", "quench_cabinet", "paint_booth_wall", "overhead_conveyor", "sorting_belt",
     "optical_scanner", "shredder_housing",
+    "containment_concrete", "station_concrete", "turbine_cladding", "fascia_panel", "curtain_glazing", "seam_roof", "station_road", "station_paving", "landscape_turf", "hedge", "vent_stack_segment", "power_transformer",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

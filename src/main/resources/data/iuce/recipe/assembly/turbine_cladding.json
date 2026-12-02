@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:white_dye",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:turbine_cladding",
+    "count": 8
+  }
+}

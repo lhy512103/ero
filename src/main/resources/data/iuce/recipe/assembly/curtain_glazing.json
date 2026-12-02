@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:glass",
+      "iuce:steel_plate",
+      "minecraft:glass"
+    ]
+  ],
+  "result": {
+    "id": "iuce:curtain_glazing",
+    "count": 8
+  }
+}

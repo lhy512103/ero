@@ -449,6 +449,18 @@
     "iuce:overhead_conveyor",
     "iuce:sorting_belt",
     "iuce:optical_scanner",
-    "iuce:shredder_housing"
+    "iuce:shredder_housing",
+    "iuce:containment_concrete",
+    "iuce:station_concrete",
+    "iuce:turbine_cladding",
+    "iuce:fascia_panel",
+    "iuce:curtain_glazing",
+    "iuce:seam_roof",
+    "iuce:station_paving",
+    "iuce:landscape_turf",
+    "iuce:hedge",
+    "iuce:vent_stack_segment",
+    "iuce:power_transformer",
+    "iuce:station_road"
   ]
 }

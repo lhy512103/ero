@@ -275,7 +275,32 @@ public class ModBlocks {
     public static final DeferredBlock<StructureBlock> SHREDDER_HOUSING = BLOCKS.registerBlock("shredder_housing", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> PRESSURE_VESSEL_WALL = BLOCKS.registerBlock("pressure_vessel_wall", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> CONTROL_ROD_DRIVE = BLOCKS.registerBlock("control_rod_drive", StructureBlock::new, metalBlockProperties());
-    public static final DeferredBlock<StructureBlock> COOLING_TOWER_SHELL = BLOCKS.registerBlock("cooling_tower_shell", StructureBlock::new, metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> COOLING_TOWER_SHELL = BLOCKS.registerBlock("cooling_tower_shell",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.COOLING_TOWER_SHELL.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> CONTAINMENT_CONCRETE = BLOCKS.registerBlock("containment_concrete",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.CONTAINMENT_CONCRETE.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> STATION_CONCRETE = BLOCKS.registerBlock("station_concrete",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.STATION_CONCRETE.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> TURBINE_CLADDING = BLOCKS.registerBlock("turbine_cladding",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.TURBINE_CLADDING.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> FASCIA_PANEL = BLOCKS.registerBlock("fascia_panel",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.FASCIA_PANEL.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> CURTAIN_GLAZING = BLOCKS.registerBlock("curtain_glazing",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.CURTAIN_GLAZING.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> SEAM_ROOF = BLOCKS.registerBlock("seam_roof",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.SEAM_ROOF.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> STATION_ROAD = BLOCKS.registerBlock("station_road",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.STATION_ROAD.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> STATION_PAVING = BLOCKS.registerBlock("station_paving",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.STATION_PAVING.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> LANDSCAPE_TURF = BLOCKS.registerBlock("landscape_turf",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.LANDSCAPE_TURF.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> HEDGE = BLOCKS.registerBlock("hedge",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.HEDGE.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> VENT_STACK_SEGMENT = BLOCKS.registerBlock("vent_stack_segment",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.VENT_STACK_SEGMENT.get())), metalBlockProperties());
+    public static final DeferredBlock<ConnectedStructureBlock> POWER_TRANSFORMER = BLOCKS.registerBlock("power_transformer",
+        p -> new ConnectedStructureBlock(p, s -> s.is(ModBlocks.POWER_TRANSFORMER.get())), metalBlockProperties());
     public static final DeferredBlock<StructureBlock> IONIZATION_COIL = BLOCKS.registerBlock("ionization_coil", StructureBlock::new, metalBlockProperties());
     public static final DeferredBlock<StructureBlock> PORCELAIN_INSULATOR_STACK = BLOCKS.registerBlock("porcelain_insulator_stack",
         p -> new StructureBlock(p, Block.box(2, 0, 2, 14, 16, 14)), () -> metalBlockProperties().get().noOcclusion());
