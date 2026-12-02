@@ -168,6 +168,7 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> CONVEYOR_III = registerBlockItem(ModBlocks.CONVEYOR_III);
     public static final DeferredItem<BlockItem> LOGISTICS_PORT_II = registerBlockItem(ModBlocks.LOGISTICS_PORT_II);
     public static final DeferredItem<BlockItem> LOGISTICS_PORT_III = registerBlockItem(ModBlocks.LOGISTICS_PORT_III);
+    public static final DeferredItem<BlockItem> LOGISTICS_PORT_IV = registerBlockItem(ModBlocks.LOGISTICS_PORT_IV);
     public static final DeferredItem<BlockItem> BULK_SILO = registerBlockItem(ModBlocks.BULK_SILO);
     public static final DeferredItem<BlockItem> GAS_TANK = registerBlockItem(ModBlocks.GAS_TANK);
     public static final DeferredItem<BlockItem> FLUID_PIPE = registerBlockItem(ModBlocks.FLUID_PIPE);
@@ -193,6 +194,9 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> RECYCLING_CENTER = registerBlockItem(ModBlocks.RECYCLING_CENTER);
     public static final DeferredItem<BlockItem> FISSION_POWER_PLANT = registerBlockItem(ModBlocks.FISSION_POWER_PLANT);
     public static final DeferredItem<BlockItem> AURORA_TOWER = registerBlockItem(ModBlocks.AURORA_TOWER);
+    public static final DeferredItem<BlockItem> CONTAINER_DOCK = registerBlockItem(ModBlocks.CONTAINER_DOCK);
+    public static final DeferredItem<BlockItem> GANTRY_RAIL = registerBlockItem(ModBlocks.GANTRY_RAIL);
+    public static final DeferredItem<BlockItem> CONTAINER_WALL = registerBlockItem(ModBlocks.CONTAINER_WALL);
     public static final DeferredItem<BlockItem> PRESSURE_VESSEL_WALL = registerBlockItem(ModBlocks.PRESSURE_VESSEL_WALL);
     public static final DeferredItem<BlockItem> CONTROL_ROD_DRIVE = registerBlockItem(ModBlocks.CONTROL_ROD_DRIVE);
     public static final DeferredItem<BlockItem> COOLING_TOWER_SHELL = registerBlockItem(ModBlocks.COOLING_TOWER_SHELL);

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "iuce:block/logistics_port_iv"
+    },
+    "facing=east": {
+      "model": "iuce:block/logistics_port_iv",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "iuce:block/logistics_port_iv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "iuce:block/logistics_port_iv",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "iuce:block/logistics_port_iv",
+      "x": -90
+    },
+    "facing=down": {
+      "model": "iuce:block/logistics_port_iv",
+      "x": 90
+    }
+  }
+}

@@ -100,7 +100,8 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<LogisticsPortBlockEntity>> LOGISTICS_PORT =
         BLOCK_ENTITIES.register("logistics_port", () ->
-            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get())
+            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(),
+                ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get(), ModBlocks.LOGISTICS_PORT_IV.get())
         );
 
     public static final Supplier<BlockEntityType<MeCouplerBlockEntity>> ME_COUPLER = BLOCK_ENTITIES.register("me_coupler",
@@ -133,6 +134,7 @@ public class ModBlockEntities {
                 ModBlocks.COATING_LINE.get(),
                 ModBlocks.RECYCLING_CENTER.get(),
                 ModBlocks.FISSION_POWER_PLANT.get(), ModBlocks.AURORA_TOWER.get(),
+                ModBlocks.CONTAINER_DOCK.get(),
                 ModBlocks.SILO_TOWER.get(), ModBlocks.TANK_FARM.get(), ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get())
         );
 

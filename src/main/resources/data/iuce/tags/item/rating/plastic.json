@@ -5,6 +5,18 @@
     "iuce:foam_insulation_board",
     "iuce:packaging_film",
     "iuce:plastic_tray",
-    "iuce:pvc_profile"
+    "iuce:pvc_profile",
+    "iuce:bottled_water",
+    "iuce:electric_fan",
+    "iuce:rc_car",
+    "iuce:pc_blast_panel",
+    "iuce:finished_bopet_film_roll",
+    "iuce:finished_bopp_film_roll",
+    "iuce:wpc_floor",
+    "iuce:wpc_railing",
+    "iuce:trash_bin",
+    "iuce:traffic_barrier",
+    "iuce:packaging_bag",
+    "iuce:frp_grating"
   ]
 }

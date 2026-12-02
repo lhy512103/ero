@@ -431,6 +431,10 @@
     "iuce:cooling_tower_shell",
     "iuce:ionization_coil",
     "iuce:porcelain_insulator_stack",
-    "iuce:ceramic_kiln"
+    "iuce:ceramic_kiln",
+    "iuce:container_dock",
+    "iuce:logistics_port_iv",
+    "iuce:gantry_rail",
+    "iuce:container_wall"
   ]
 }

@@ -76,6 +76,19 @@ def recipes():
     yield from recycling_recipes(assembly)
     yield from products()
     yield from power()
+    yield from logistics()
+
+
+def logistics():
+    yield assembly("logistics_port_iv", ("iv_conductor", "advanced_circuit", "iv_conductor"),
+                   ("insulated_iv_cable", "logistics_port_iii", "insulated_iv_cable"))
+    yield assembly("container_dock", ("gantry_rail", "builder_ii", "gantry_rail"),
+                   ("logistics_port_iv", "energy_hatch_iv", "container_wall"),
+                   ("refined_steel_ingot", "plant_casing", "refined_steel_ingot"))
+    for name, material in (("gantry_rail", "hazard_plate"), ("container_wall", "checker_plate")):
+        id_, recipe = assembly(name, ("steel_plate", material, "steel_plate"))
+        recipe["result"]["count"] = 8
+        yield id_, recipe
 
 
 def power():

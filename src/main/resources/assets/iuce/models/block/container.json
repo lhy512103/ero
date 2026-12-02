@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "iuce:block/container",
+    "down": "iuce:block/container",
+    "up": "iuce:block/container",
+    "east": "iuce:block/container",
+    "west": "iuce:block/container",
+    "north": "iuce:block/container_end",
+    "south": "iuce:block/container_end"
+  }
+}

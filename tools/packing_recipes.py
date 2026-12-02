@@ -1,4 +1,4 @@
-"""Pack each third-star product by the case, then put 64 matching cases on a pallet."""
+"""Pack rating and order products by the case, then put 64 matching cases on a pallet."""
 import json
 from pathlib import Path
 
@@ -6,8 +6,10 @@ from polymer_recipes import batch
 
 
 def recipes(root):
-    tag = Path(root) / "src/main/resources/data/iuce/tags/item/rating/star_3.json"
-    for product in json.loads(tag.read_text(encoding="utf8"))["values"]:
+    tags = Path(root) / "src/main/resources/data/iuce/tags/item/rating"
+    products = dict.fromkeys(ref for tier in (3, 4)
+                             for ref in json.loads((tags / f"star_{tier}.json").read_text(encoding="utf8"))["values"])
+    for product in products:
         variant = {"minecraft:custom_data": {"Product": product}}
         suffix = product.split(":", 1)[1]
         case_name, case = batch("case_packer", suffix, 40, 48,

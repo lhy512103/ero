@@ -419,6 +419,8 @@ public class ModItems {
         properties -> new PackedGoodsItem(properties, 64));
     public static final DeferredItem<PackedGoodsItem> PACKED_PALLET = registerItem("packed_pallet",
         properties -> new PackedGoodsItem(properties, 4096));
+    public static final DeferredItem<PackedGoodsItem> CONTAINER = registerItem("container",
+        properties -> new PackedGoodsItem(properties, multiblock.ContainerDockCycle.CONTAINER_UNITS));
     public static final DeferredItem<Item> WASTE_PACKAGING = registerSimpleItem("waste_packaging");
     public static final DeferredItem<Item> HARD_HAT = registerItem("hard_hat",
         properties -> new WorkwearItem(properties, net.minecraft.world.entity.EquipmentSlot.HEAD, "hard_hat", 96));

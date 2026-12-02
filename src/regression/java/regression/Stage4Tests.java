@@ -26,6 +26,8 @@ final class Stage4Tests {
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
         tests.put("p9_fission_scale", Stage4Tests::fissionScale);
+        tests.put("p10_container_round_trip", Stage4Tests::dockRoundTrip);
+        tests.put("p10_star_4", Stage4Tests::fourStars);
     }
 
     private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
@@ -219,5 +221,72 @@ final class Stage4Tests {
             vapor.drain(expectedFlow);
         }
         test.succeed();
+    }
+
+    private static void dockRoundTrip(GameTestHelper test) {
+        var inA = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(2);
+        var inB = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(2);
+        var output = new net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler(2);
+        var pallet = item.PackedGoodsItem.pack(ModItems.PACKED_PALLET.get(), ModItems.BOTTLED_WATER.get());
+        var resource = ItemResource.of(pallet);
+        inA.set(0, resource, 32);
+        inB.set(0, resource, 31);
+        inB.set(1, ItemResource.of(item.PackedGoodsItem.pack(ModItems.PACKED_PALLET.get(), ModItems.RC_CAR.get())), 1);
+        var dock = new multiblock.ContainerDockCycle();
+        var inputs = java.util.List.of(inA, inB);
+        var outputs = java.util.List.of(output);
+        for (int i = 0; i < 130; i++) dock.tick(inputs, outputs, () -> 8192);
+        test.assertTrue(!dock.working() && inA.getAmountAsInt(0) == 32 && inB.getAmountAsInt(0) == 31,
+            "Different products must never combine into one container");
+        inB.set(0, resource, 32);
+        for (int i = 0; i < 130; i++) dock.tick(inputs, outputs, () -> 8192);
+        var container = output.getResource(0).toStack(1);
+        var contents = item.PackedGoodsItem.contents(container);
+        test.assertTrue(contents != null && contents.units() == 262144 && contents.product() == ModItems.BOTTLED_WATER.get(),
+            "A shipping container must contain the same product as its 64 pallets");
+        inA.set(0, ItemResource.of(container), 1);
+        output.set(0, ItemResource.EMPTY, 0);
+        for (int i = 0; i < 130; i++) dock.tick(inputs, outputs, () -> 8192);
+        test.assertTrue(output.getResource(0).equals(resource) && output.getAmountAsInt(0) == 64,
+            "Unloading the container must return all 64 matching pallets");
+        test.succeed();
+    }
+
+    private static void fourStars(GameTestHelper test) {
+        var owner = test.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var data = factory.FactoryData.get(test.getLevel());
+        data.setStars(owner.getUUID(), 3);
+        var pos = new BlockPos(1, 1, 1);
+        test.setBlock(pos, ModBlocks.FACTORY_HUB.get());
+        var hub = test.getBlockEntity(pos, blockentity.FactoryHubBlockEntity.class);
+        hub.setOwner(owner.getUUID(), "Stage 4");
+        try {
+            var candidates = factory.FactoryRating.candidates(3);
+            var stock = candidates.stream().filter(item -> !factory.FactoryRating.isRecycled(item)).limit(10).toList();
+            test.assertTrue(stock.size() == 10, "Fourth star needs a selectable group of ten ordinary products");
+            for (Item product : stock) fillHub(hub, product);
+            hub.endMinute();
+            test.assertTrue(hub.getProgressMinutes() == 0, "Ten products without any recycled product must not count");
+            var recycled = candidates.stream().filter(factory.FactoryRating::isRecycled).findFirst().orElseThrow();
+            fillHub(hub, recycled);
+            for (int minute = 0; minute < 10; minute++) {
+                for (Item product : stock) {
+                    if (hub.getStock(product) < 65_536) fillHub(hub, product);
+                }
+                if (hub.getStock(recycled) < 65_536) fillHub(hub, recycled);
+                hub.endMinute();
+            }
+            test.assertTrue(hub.getStars() == 4 && hub.recycledShare() > 0,
+                "Ten qualifying minutes with recycled product must award the fourth star");
+        } finally {
+            data.setStars(owner.getUUID(), 0);
+        }
+        test.succeed();
+    }
+
+    private static void fillHub(blockentity.FactoryHubBlockEntity hub, Item product) {
+        var container = item.PackedGoodsItem.pack(ModItems.CONTAINER.get(), product);
+        hub.getIntake().set(0, ItemResource.of(container), 1);
+        hub.tick();
     }
 }

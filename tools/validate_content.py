@@ -98,6 +98,7 @@ TERMINAL = set(STATION.values()) | {
     "fission_power_plant", "generation_hatch_uv", "vitrified_waste", "fuel_rod",
     "aurora_tower", "pressure_vessel_wall", "control_rod_drive", "cooling_tower_shell",
     "ionization_coil", "porcelain_insulator_stack",
+    "logistics_port_iv", "container_dock", "gantry_rail", "container_wall", "container",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",

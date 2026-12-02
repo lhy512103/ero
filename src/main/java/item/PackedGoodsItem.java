@@ -25,6 +25,14 @@ public final class PackedGoodsItem extends Item {
 
     public record Contents(Item product, int units) {}
 
+    public static ItemStack pack(PackedGoodsItem packageItem, Item product) {
+        var stack = new ItemStack(packageItem);
+        var tag = new net.minecraft.nbt.CompoundTag();
+        tag.putString("Product", BuiltInRegistries.ITEM.getKey(product).toString());
+        stack.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+        return stack;
+    }
+
     @Nullable
     public static Contents contents(ItemStack stack) {
         if (!(stack.getItem() instanceof PackedGoodsItem goods)) return null;

@@ -24,20 +24,25 @@ public final class FactoryRating {
      * @param rate    items of each product used up per minute
      * @param minutes consecutive minutes the supply has to last
      */
-    public record Tier(int kinds, int rate, int minutes, int plasticKinds) {
-        /** A hub stores at most two minutes' worth of each product. */
-        public int capacity() { return rate * 2; }
+    public record Tier(int kinds, int rate, int minutes, int plasticKinds, int recycledKinds) {
+        /** The hub accepts up to two minutes of stock or one container at the fourth tier. */
+        public int capacity() { return recycledKinds > 0 ? multiblock.ContainerDockCycle.CONTAINER_UNITS : rate * 2; }
         public boolean packedOnly() { return plasticKinds > 0; }
-        public boolean enough(int stocked, int plasticStocked) {
-            return stocked >= kinds && plasticStocked >= plasticKinds;
+        public boolean enough(int stocked, int plasticStocked, int recycledStocked) {
+            return stocked >= kinds && plasticStocked >= plasticKinds && recycledStocked >= recycledKinds;
         }
     }
 
     /** Requirements for the first star, the second star, ... Later stars come with later phases. */
-    private static final Tier[] TIERS = {new Tier(3, 16, 5, 0), new Tier(5, 256, 6, 0), new Tier(8, 4096, 8, 2)};
+    private static final Tier[] TIERS = {
+        new Tier(3, 16, 5, 0, 0), new Tier(5, 256, 6, 0, 0), new Tier(8, 4096, 8, 2, 0),
+        new Tier(10, 65_536, 10, 2, 1)
+    };
     private static final TagKey<Item> PLASTIC = TagKey.create(Registries.ITEM, Identifier.parse("iuce:rating/plastic"));
+    private static final TagKey<Item> RECYCLED = TagKey.create(Registries.ITEM, Identifier.parse("iuce:rating/recycled"));
 
-    public static boolean isPlastic(Item item) { return item.builtInRegistryHolder().is(PLASTIC); }
+    public static boolean isPlastic(Item item) { return item.builtInRegistryHolder().is(PLASTIC) || isRecycled(item); }
+    public static boolean isRecycled(Item item) { return item.builtInRegistryHolder().is(RECYCLED); }
 
     public static final int MAX_STARS = 5;
     /** The hub screen shows this many products at most. */

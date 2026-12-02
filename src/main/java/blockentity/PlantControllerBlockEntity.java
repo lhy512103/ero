@@ -129,14 +129,17 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         bulkStorage = logistics.BulkStorage.create(this, state);
         clock = state.is(ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get()) ? new multiblock.ClockTowerSchedule(this) : null;
         fission = state.is(ModBlocks.FISSION_POWER_PLANT.get()) ? new multiblock.FissionCycle() : null;
+        dock = state.is(ModBlocks.CONTAINER_DOCK.get()) ? new multiblock.ContainerDockCycle() : null;
     }
 
     @Nullable private final multiblock.ClockTowerSchedule clock;
     @Nullable private final multiblock.FissionCycle fission;
+    @Nullable private final multiblock.ContainerDockCycle dock;
     private boolean shiftPaused;
     private boolean auroraWorking;
     @Nullable public multiblock.ClockTowerSchedule clock() { return clock; }
     @Nullable public multiblock.FissionCycle fission() { return fission; }
+    @Nullable public multiblock.ContainerDockCycle dock() { return dock; }
     public boolean shiftPaused() { return shiftPaused; }
 
     @Nullable public logistics.BulkStorage bulkStorage() { return bulkStorage; }
@@ -154,10 +157,11 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean isFormed() { return formed || (level != null && level.isClientSide() && getBlockState().getValue(PlantControllerBlock.FORMED)); }
     public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !shiftPaused &&
         (!pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0 || pumping
-            || fission != null && fission.generated() > 0 || auroraWorking)); }
+            || fission != null && fission.generated() > 0 || dock != null && dock.working() || auroraWorking)); }
     public int getProgress() { return progress; }
     public int progressPercent() {
         if (fission != null) return fission.progress();
+        if (dock != null) return dock.progress();
         int duration = DURATION;
         if (!batchId.isEmpty() && industrial() != null) {
             for (var batch : multiblock.PlantBatch.all(industrial())) {
@@ -606,6 +610,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean canProcess(ItemResource resource) {
         if (isAurora()) return false;
         if (fission != null) return formed && resource.is(item.ModItems.FUEL_ROD.get());
+        if (dock != null) return formed && (resource.is(item.ModItems.PACKED_PALLET.get()) || resource.is(item.ModItems.CONTAINER.get()))
+            && item.PackedGoodsItem.contents(resource.toStack(1)) != null;
         if(formed && industrial()!=null) return getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get()) || multiblock.PlantBatch.all(industrial()).stream().anyMatch(b->b.inputs().keySet().stream().anyMatch(k->multiblock.PlantBatch.matches(resource.toStack(1),k)));
         return formed && level instanceof ServerLevel server && ProcessChain.get(server, steps(), resource.getItem()).isPresent();
     }
@@ -720,6 +726,15 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     }
 
     private void industrialTick(ServerLevel server) {
+        if (dock != null) {
+            if (dock.working() || server.getGameTime() % 10 == 0) {
+                long cost = multiblock.ContainerDockCycle.EU_PER_TICK;
+                if (dock.tick(inventories(inputHatches), inventories(outputHatches), () -> hatchEnergy()[0] >= cost ? drawEnergy(cost) : 0)) {
+                    setChanged();
+                }
+            }
+            return;
+        }
         if (fission != null) {
             if (!energyHatches.isEmpty() && level.getBlockEntity(energyHatches.getFirst()) instanceof EnergyHatchBlockEntity output) {
                 int previousLoad = fission.load();
@@ -1087,6 +1102,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         super.saveAdditional(output);
         if (clock != null) clock.save(output);
         if (fission != null) fission.save(output);
+        if (dock != null) dock.save(output);
         output.putString("IndustrialBatch",batchId);output.putInt("Operations",operations);output.putLong("BatchPaid",batchPaid);output.putInt("BurnTicks",burnTicks);
         if (!routeBatch.isEmpty()) output.putString("RouteBatch", routeBatch);
         if (changeover > 0) output.putInt("Changeover", changeover);
@@ -1138,6 +1154,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         super.loadAdditional(input);
         if (clock != null) clock.load(input);
         if (fission != null) fission.load(input);
+        if (dock != null) dock.load(input);
         batchId=input.getStringOr("IndustrialBatch","");operations=input.getIntOr("Operations",0);batchPaid=input.getLongOr("BatchPaid",0);burnTicks=input.getIntOr("BurnTicks",0);
         routeBatch = input.getStringOr("RouteBatch", "");
         changeover = Math.clamp(input.getIntOr("Changeover", 0), 0, CHANGEOVER_TICKS);

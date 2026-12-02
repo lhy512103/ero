@@ -1598,5 +1598,14 @@
   "block.iuce.cooling_tower_shell": "冷却塔壳",
   "block.iuce.ionization_coil": "电离线圈",
   "block.iuce.porcelain_insulator_stack": "瓷绝缘子串",
-  "block.iuce.ceramic_kiln": "陶瓷窑"
+  "block.iuce.ceramic_kiln": "陶瓷窑",
+  "block.iuce.container_dock": "装柜码头",
+  "block.iuce.logistics_port_iv": "物流接口 IV",
+  "block.iuce.gantry_rail": "门吊轨道",
+  "block.iuce.container_wall": "集装箱壁",
+  "item.iuce.container": "集装箱",
+  "gui.iuce.hub.recycled_hint": "装箱 · 两种塑料 · 一种再生制品",
+  "gui.iuce.hub.recycled_share": "再生塑料交付占比：%s%%",
+  "gui.iuce.order_board.containers": "%s 个集装箱 · +%s 积分",
+  "gui.iuce.order_board.recycle_full": "请清空废旧包装槽"
 }

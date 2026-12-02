@@ -304,6 +304,8 @@
 295. Added: Engineering plastic gears reduce machine power use, and copper-clad laminate provides another advanced circuit recipe.
 296. Added: Three fission power plant sizes support cooling, steam recovery and fuel reprocessing.
 297. Added: The powered Aurora Tower suppresses nearby natural monster spawns at night and displays an aurora.
+298. Added: Logistics Port IV and the Container Dock move and pack goods in larger units.
+299. Added: Fourth-star factory ratings require packed goods and recycled products, and the order board offers new contracts.
 
 ### 中文
 
@@ -605,3 +607,5 @@
 295. 新增：工程塑料齿轮可降低机器耗电，环氧覆铜板可用于新的高级电路板配方。
 296. 新增：裂变电站有三档规模，可冷却、回收蒸汽和后处理燃料。
 297. 新增：通电的极光塔可在夜间抑制附近敌对生物自然生成，并显示极光。
+298. 新增：四级物流接口与装柜码头支持更高吞吐和集装箱装卸。
+299. 新增：四星工厂评级要求包装交付和再生制品，订单板增加新的合同。

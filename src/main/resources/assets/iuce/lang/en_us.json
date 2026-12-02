@@ -1598,5 +1598,14 @@
   "block.iuce.cooling_tower_shell": "Cooling Tower Shell",
   "block.iuce.ionization_coil": "Ionization Coil",
   "block.iuce.porcelain_insulator_stack": "Porcelain Insulator Stack",
-  "block.iuce.ceramic_kiln": "Ceramic Kiln"
+  "block.iuce.ceramic_kiln": "Ceramic Kiln",
+  "block.iuce.container_dock": "Container Dock",
+  "block.iuce.logistics_port_iv": "Logistics Port IV",
+  "block.iuce.gantry_rail": "Gantry Rail",
+  "block.iuce.container_wall": "Container Wall",
+  "item.iuce.container": "Shipping Container",
+  "gui.iuce.hub.recycled_hint": "Packed • 2 plastics • 1 recycled",
+  "gui.iuce.hub.recycled_share": "Recycled deliveries: %s%%",
+  "gui.iuce.order_board.containers": "%s containers • +%s points",
+  "gui.iuce.order_board.recycle_full": "Clear the waste packaging slot"
 }

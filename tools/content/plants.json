@@ -1147,5 +1147,27 @@
       "energy": 0,
       "time": 2400
     }
+  },
+  "container_dock": {
+    "pack": {
+      "inputs": {
+        "iuce:packed_pallet": 64
+      },
+      "outputs": {
+        "iuce:container": 1
+      },
+      "energy": 1048576,
+      "time": 128
+    },
+    "unpack": {
+      "inputs": {
+        "iuce:container": 1
+      },
+      "outputs": {
+        "iuce:packed_pallet": 64
+      },
+      "energy": 1048576,
+      "time": 128
+    }
   }
 }

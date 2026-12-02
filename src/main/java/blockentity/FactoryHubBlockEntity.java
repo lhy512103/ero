@@ -48,6 +48,7 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
     private String ownerName = "";
     private final Map<Item, Integer> stock = new HashMap<>();
     private int ticks, minutes, misses;
+    private long plasticDelivered, recycledDelivered;
     @Nullable private List<Item> candidates;
     private int candidatesFor = -1;
 
@@ -77,6 +78,7 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
     public int getMisses() { return misses; }
     public int getSecondsIntoMinute() { return ticks / 20; }
     public int getStock(Item item) { return stock.getOrDefault(item, 0); }
+    public int recycledShare() { return plasticDelivered == 0 ? 0 : (int) (recycledDelivered * 100.0 / plasticDelivered); }
     public UUID getOwner() { return owner; }
 
     public void setOwner(UUID owner, String name) {
@@ -105,7 +107,7 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
         if (tier == null || resource.isEmpty()) return false;
         if (!tier.packedOnly()) return candidates(stars).contains(resource.getItem());
         var contents = PackedGoodsItem.contents(resource.toStack(1));
-        return contents != null && candidates(stars).contains(contents.product());
+        return contents != null && contents.units() <= tier.capacity() && candidates(stars).contains(contents.product());
     }
 
     public void tick() {
@@ -119,7 +121,8 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
             ItemResource resource = intake.getResource(slot);
             var packageContents = tier != null && tier.packedOnly() ? PackedGoodsItem.contents(resource.toStack(1)) : null;
             Item product = packageContents == null ? resource.getItem() : packageContents.product();
-            if (tier == null || !wanted.contains(product) || (tier.packedOnly() && packageContents == null)) {
+            if (tier == null || !wanted.contains(product)
+                || (tier.packedOnly() && (packageContents == null || packageContents.units() > tier.capacity()))) {
                 // no longer asked for (the factory was promoted): hand it back
                 intake.set(slot, ItemResource.EMPTY, 0);
                 Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), resource.toStack(amount));
@@ -129,6 +132,8 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
             int moved = Math.min(amount, (tier.capacity() - getStock(product)) / units);
             if (moved <= 0) continue;
             stock.merge(product, moved * units, Integer::sum);
+            if (FactoryRating.isPlastic(product)) plasticDelivered += (long) moved * units;
+            if (FactoryRating.isRecycled(product)) recycledDelivered += (long) moved * units;
             intake.set(slot, amount == moved ? ItemResource.EMPTY : resource, amount - moved);
         }
         if (tier != null && ++ticks >= MINUTE) {
@@ -145,13 +150,14 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
         FactoryRating.Tier tier = FactoryRating.tier(stars);
         if (tier == null) return;
         List<Item> wanted = candidates(stars);
-        int supplied = 0, plastics = 0;
+        int supplied = 0, plastics = 0, recycled = 0;
         for (Item item : wanted) {
             if (getStock(item) < tier.rate()) continue;
             supplied++;
             if (FactoryRating.isPlastic(item)) plastics++;
+            if (FactoryRating.isRecycled(item)) recycled++;
         }
-        if (tier.enough(supplied, plastics)) {
+        if (tier.enough(supplied, plastics, recycled)) {
             for (Item item : wanted) if (getStock(item) >= tier.rate()) stock.merge(item, -tier.rate(), Integer::sum);
             minutes++;
             misses = 0;
@@ -204,6 +210,8 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
         output.putInt("Ticks", ticks);
         output.putInt("Minutes", minutes);
         output.putInt("Misses", misses);
+        output.putLong("PlasticDelivered", plasticDelivered);
+        output.putLong("RecycledDelivered", recycledDelivered);
         output.store("Stock", STOCK_CODEC, stock);
         intake.serialize(output);
     }
@@ -216,6 +224,8 @@ public class FactoryHubBlockEntity extends BlockEntity implements MenuProvider {
         ticks = input.getIntOr("Ticks", 0);
         minutes = input.getIntOr("Minutes", 0);
         misses = input.getIntOr("Misses", 0);
+        plasticDelivered = Math.max(0, input.getLongOr("PlasticDelivered", 0));
+        recycledDelivered = Math.clamp(input.getLongOr("RecycledDelivered", 0), 0, plasticDelivered);
         stock.clear();
         input.read("Stock", STOCK_CODEC).ifPresent(stock::putAll);
         intake.deserialize(input);

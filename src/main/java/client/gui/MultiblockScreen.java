@@ -66,7 +66,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL, STORAGE, CLOCK, FISSION -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE, CLOCK, FISSION, DOCK -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
@@ -188,6 +188,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
             if (menu.kind() == Kind.CLOCK) clock(g, mouseX, mouseY);
             else if (menu.kind() == Kind.FISSION) fission(g);
+            else if (menu.kind() == Kind.DOCK) dock(g);
             else if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
             else controller(g, id != null ? id : menu.kind() == Kind.MILL ? "mill_controller" : "plant_controller");
             return;
@@ -223,6 +224,23 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int filled = height * percent / 100;
         if (filled > 0) graphics.fill(leftPos + x, topPos + TOP + y + height - filled,
             leftPos + x + width, topPos + TOP + y + height, color);
+    }
+
+    private void dock(GuiGraphicsExtractor graphics) {
+        int x = leftPos, y = topPos + TOP;
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_panel"), x, y, 0, 0, 176, 84, 176, 84);
+        int progress = menu.progress();
+        int loaded = progress * 64 / 100;
+        if (menu.unloading()) loaded = 64 - loaded;
+        for (int slot = 0; slot < loaded; slot++) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_crate"),
+                x + 80 + slot % 8 * 9, y + 25 + slot / 8 * 6, 0, 0, 8, 5, 8, 5);
+        }
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_trolley"),
+            x + 62 + progress * 90 / 100, y + 10, 0, 0, 12, 10, 12, 10);
+        graphics.text(font, Component.literal(progress + "%"), x + 12, y + 68, TEXT, false);
+        var status = Component.translatable("gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(graphics, status, 8, TOP + 88, LABEL);
     }
 
     private void clock(GuiGraphicsExtractor g, int mx, int my) {

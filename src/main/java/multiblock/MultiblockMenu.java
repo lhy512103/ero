@@ -24,7 +24,7 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
-    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK, FISSION }
+    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK, FISSION, DOCK }
     public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED }
     public static final int ROLL_X = 145, ROLL_Y = 61;
     public static final int CLOCK_START_DOWN = 10, CLOCK_START_UP = 11, CLOCK_END_DOWN = 12, CLOCK_END_UP = 13, CLOCK_MELODY = 14;
@@ -42,6 +42,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot missingInput = DataSlot.standalone();
     private final DataSlot generationLow = DataSlot.standalone(), generationHigh = DataSlot.standalone();
     private final DataSlot thermalLoad = DataSlot.standalone(), coolantLevel = DataSlot.standalone(), steamLevel = DataSlot.standalone();
+    private final DataSlot unloading = DataSlot.standalone();
     private final DataSlot clockMinute = DataSlot.standalone(), shiftStart = DataSlot.standalone(), shiftEnd = DataSlot.standalone();
     // Data slots travel as 16-bit values, so EU readings are split into two halves.
     private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
@@ -91,7 +92,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private static Kind kindOf(BlockEntity target) {
         return switch (target) {
             case PlantControllerBlockEntity plant -> plant.clock() != null ? Kind.CLOCK
-                : plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL : plant.fission() != null ? Kind.FISSION : Kind.PLANT;
+                : plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL
+                    : plant.fission() != null ? Kind.FISSION : plant.dock() != null ? Kind.DOCK : Kind.PLANT;
             case HatchBlockEntity hatch -> hatch.isOutput() ? Kind.OUTPUT : Kind.INPUT;
             case EnergyHatchBlockEntity ignored -> Kind.ENERGY;
             default -> throw new IllegalArgumentException("Not a multiblock terminal: " + target);
@@ -177,14 +179,16 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             addDataSlot(coolantLevel);
             addDataSlot(steamLevel);
         }
+        if (kind == Kind.DOCK) addDataSlot(unloading);
         updateReadings();
     }
 
     public static boolean isController(Kind kind) {
-        return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE || kind == Kind.CLOCK || kind == Kind.FISSION;
+        return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE || kind == Kind.CLOCK
+            || kind == Kind.FISSION || kind == Kind.DOCK;
     }
     public static int height(Kind kind) {
-        return kind == Kind.FISSION ? 211 : isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT;
+        return kind == Kind.FISSION || kind == Kind.DOCK ? 211 : isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT;
     }
     public static int inventoryY(Kind kind) { return height(kind) - 82; }
 
@@ -223,6 +227,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 coolantLevel.set(plant.fissionTankLevel(true));
                 steamLevel.set(plant.fissionTankLevel(false));
             }
+            if (kind == Kind.DOCK && plant.dock() != null) unloading.set(plant.dock().unloading() ? 1 : 0);
             var store = plant.materials();
             kindCount.set(Math.min(KINDS, store.size()));
             int i = 0;
@@ -336,6 +341,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public int thermalLoad() { return thermalLoad.get(); }
     public int coolantLevel() { return coolantLevel.get(); }
     public int steamLevel() { return steamLevel.get(); }
+    public boolean unloading() { return unloading.get() != 0; }
     public int changeoverSeconds() { return changeover.get(); }
     public int progress() { return progress.get(); }
     public int parallel() { return parallel.get(); }

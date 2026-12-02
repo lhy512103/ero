@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pack",
+    "inputs": {
+      "iuce:packed_pallet": 64
+    },
+    "outputs": {
+      "iuce:container": 1
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 1048576,
+    "time": 128,
+    "segments": []
+  },
+  {
+    "id": "unpack",
+    "inputs": {
+      "iuce:container": 1
+    },
+    "outputs": {
+      "iuce:packed_pallet": 64
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 1048576,
+    "time": 128,
+    "segments": []
+  }
+]
