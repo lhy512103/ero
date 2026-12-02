@@ -44,6 +44,7 @@ public class EroClient {
         container.getEventBus().addListener((AddClientReloadListenersEvent event) -> event.addListener(
             Identifier.fromNamespaceAndPath("iuce", "plant_models"),
             (net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
+                client.FormedPlantMeshes.release();
                 client.PlantModel.invalidate();
                 client.StructureProjection.invalidate();
             }));
@@ -68,6 +69,9 @@ public class EroClient {
         // 手持传送带、滑槽时显示摆放预览和方向箭头
         NeoForge.EVENT_BUS.addListener(client.PlacementPreview::onOutline);
         // 准星对着未成型的大机器控制器时，标出还缺的方块
+        container.getEventBus().addListener(client.FormedPlantMeshes::register);
+        NeoForge.EVENT_BUS.addListener(client.FormedPlantMeshes::draw);
+        NeoForge.EVENT_BUS.addListener(client.StructureProjection::unload);
         NeoForge.EVENT_BUS.addListener(client.StructureProjection::leave);
         NeoForge.EVENT_BUS.addListener(client.StructureProjection::onRenderLevel);
     }

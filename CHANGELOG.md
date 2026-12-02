@@ -318,6 +318,8 @@
 309. Improved: Fission stations now span up to 363 blocks and deliver up to 92,274,688 EU/t through individual generator outlets and station busbars.
 310. Fixed: Connecting multiple high-capacity utility sources no longer interrupts supply to process machines.
 311. Improved: Fission stations now have separate coastal, inland and twin-tower site layouts with matching construction footprints.
+312. Improved: Assembled multiblocks reuse static geometry and release their world rendering resources when disabled or when leaving a save.
+313. Fixed: Turning off a pinned construction preview now clears it immediately, even while aiming at its controller.
 
 ### 中文
 
@@ -633,3 +635,5 @@
 309. 优化：裂变电站最大宽度增至 363 格，通过分机组发电仓和电站母线可输出 92,274,688 EU/t。
 310. 修复：多个大容量公用工程源并联时，工艺机器可持续获得供应。
 311. 优化：裂变电站分为滨水、内陆单塔和大型双塔三套独立厂区，搭建时即可辨认厂房、取水渠与开关场。
+312. 优化：成型多方块复用静态模型，关闭显示或退出存档时释放世界渲染资源。
+313. 修复：关闭固定的搭建预览后，即使继续瞄准控制器也会立即停止投影。

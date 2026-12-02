@@ -108,11 +108,7 @@ public final class PlantModel {
     /** Corners of everything the model draws at its base length, in blocks. */
     public final Vector3f min = new Vector3f(Float.MAX_VALUE), max = new Vector3f(-Float.MAX_VALUE);
 
-    public final int unitSpacing, wingUnits;
-
-    private PlantModel(Identifier texture, Map<String, Section> sections, Stretch stretch, int unitSpacing) {
-        this.unitSpacing = unitSpacing;
-        this.wingUnits = unitSpacing == 0 ? 0 : multiblock.FissionCycle.units(unitSpacing) / 2;
+    private PlantModel(Identifier texture, Map<String, Section> sections, Stretch stretch) {
         this.texture = texture;
         this.sections = sections;
         this.stretch = stretch;
@@ -124,8 +120,6 @@ public final class PlantModel {
                 for (Quad quad : spinner.quads()) extend(quad, spinner.pivot().x, spinner.pivot().y, spinner.pivot().z);
             }
         }
-        min.x -= wingUnits * unitSpacing;
-        max.x += wingUnits * unitSpacing;
     }
 
     private void extend(Quad quad, float dx, float dy, float dz) {
@@ -136,6 +130,12 @@ public final class PlantModel {
             min.min(corner);
             max.max(corner);
         }
+    }
+
+    static void releaseTextures() {
+        var textures = Minecraft.getInstance().getTextureManager();
+        CACHE.values().forEach(model -> model.ifPresent(mesh -> textures.release(mesh.texture)));
+        invalidate();
     }
 
     public static void invalidate() {
@@ -252,8 +252,7 @@ public final class PlantModel {
                     GsonHelper.getAsInt(s, "stand_every"), GsonHelper.getAsInt(s, "stand_last"));
             }
             return Optional.of(new PlantModel(
-                Identifier.fromNamespaceAndPath("iuce", "textures/entity/" + name + ".png"), Map.copyOf(sections), stretch,
-                GsonHelper.getAsInt(root, "unit_spacing", 0)));
+                Identifier.fromNamespaceAndPath("iuce", "textures/entity/" + name + ".png"), Map.copyOf(sections), stretch));
         } catch (Exception e) {
             return Optional.empty();
         }

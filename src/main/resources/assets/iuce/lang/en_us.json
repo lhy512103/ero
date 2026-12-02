@@ -1,4 +1,12 @@
 {
+  "config.jade.plugin_iuce.processing_machine": "Process machine",
+  "config.jade.plugin_iuce.upgrade_info": "Installed upgrades",
+  "config.jade.plugin_iuce.machine_energy": "Machine energy",
+  "config.jade.plugin_iuce.fluid_info": "Fluid contents",
+  "config.jade.plugin_iuce.cable_energy": "Cable energy",
+  "config.jade.plugin_iuce.generator_energy": "Generator energy",
+  "iuce.configuration.showFormedModels": "Show formed multiblock models",
+  "iuce.configuration.showStructurePreviews": "Show construction previews",
   "item.iuce.plastic_chest_boat": "Plastic Cargo Boat",
   "entity.iuce.plastic_chest_boat": "Plastic Cargo Boat",
   "item.iuce.steamed_coke_dust": "Steam-treated Coke Dust",

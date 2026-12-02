@@ -20,7 +20,7 @@ import java.util.Set;
 public final class ProjectionBenchmark {
     private static BlockPos origin;
     private static int age, cap, cells;
-    private static boolean vsync, measuring;
+    private static boolean vsync, measuring, pauseOnBlur;
     private static long last;
     private static final ArrayList<Double> frames = new ArrayList<>();
 
@@ -43,6 +43,7 @@ public final class ProjectionBenchmark {
         if (age==40) {
             cap=mc.options.framerateLimit().get(); vsync=mc.options.enableVsync().get();
             mc.options.framerateLimit().set(260); mc.options.enableVsync().set(false);
+            pauseOnBlur=mc.options.pauseOnLostFocus;
             mc.options.pauseOnLostFocus=false;
             origin=mc.player.blockPosition().atY(135).south(360);
             var server=mc.getSingleplayerServer();
@@ -58,8 +59,8 @@ public final class ProjectionBenchmark {
                 player.teleportTo(world,origin.getX()+47,origin.getY()+26,origin.getZ()-26,Set.of(),48,18,true);
             });
         }
-        if (age==160 || age==360) { frames.clear(); measuring=true; }
-        if (age==260 || age==460) {
+        if (age==160 || age==360 || age==560) { frames.clear(); measuring=true; }
+        if (age==260 || age==460 || age==660) {
             measuring=false;
             if (mc.getFramerateLimitTracker().getFramerateLimit() != 260)
                 throw new IllegalStateException("Frame limiter active during projection benchmark");
@@ -68,11 +69,20 @@ public final class ProjectionBenchmark {
             if(frames.isEmpty()) throw new IllegalStateException("No rendered frames");
             Collections.sort(frames);
             System.out.printf(Locale.ROOT,"[ProjectionBenchmark] %s cells=%d frames=%d median=%.3fms p95=%.3fms%n",
-                age==260?"off":"on",cells,frames.size(),frames.get(frames.size()/2),frames.get((frames.size()*95-1)/100));
+                age==260?"off":age==460?"on":"off-after",cells,frames.size(),frames.get(frames.size()/2),frames.get((frames.size()*95-1)/100));
+            if (age==660 && StructureProjection.hasBuffers()) throw new IllegalStateException("Buffers survived the disabled interval");
             StructureProjection.togglePin(origin);
+            if (age==460 && StructureProjection.hasBuffers()) throw new IllegalStateException("Unpin retained buffers");
         }
-        if (age==462) {
+        if (age>=700) {
+            if (StructureProjection.uploadedCells(origin)!=cells && age<1000) return;
+            if (!StructureProjection.hasBuffers()) throw new IllegalStateException("No live preview before quit");
+            mc.options.pauseOnLostFocus=pauseOnBlur;
             mc.options.framerateLimit().set(cap); mc.options.enableVsync().set(vsync);
+            mc.disconnectFromWorld(net.minecraft.network.chat.Component.literal("Preview lifecycle regression"));
+            if (StructureProjection.hasBuffers() || client.FormedPlantMeshes.hasBuffers() || StructureProjection.pinned(origin))
+                throw new IllegalStateException("Renderer retained state after logout");
+            System.out.println("[ProjectionBenchmark] PASS unpin, disabled interval and world exit");
             mc.stop();
         }
     }

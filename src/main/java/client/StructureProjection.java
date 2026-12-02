@@ -34,6 +34,9 @@ public final class StructureProjection {
     private StructureProjection() {}
     private static final Set<BlockPos> PINNED = new HashSet<>();
     private static final Map<BlockPos, Preview> CACHE = new HashMap<>();
+    private static final Set<BlockPos> MUTED = new HashSet<>();
+    private static final PlantIndices lineIndices = new PlantIndices();
+    public static boolean hasBuffers() { return !CACHE.isEmpty() || lineIndices.allocated(); }
     private static final Direction[] SIDES = Direction.values();
     private static ClientLevel world;
 
@@ -46,15 +49,26 @@ public final class StructureProjection {
     }
 
     public static void togglePin(BlockPos pos) {
-        if (!PINNED.remove(pos)) PINNED.add(pos.immutable());
+        if (PINNED.remove(pos)) {
+            MUTED.add(pos.immutable());
+            var removed = CACHE.remove(pos);
+            if (removed != null) removed.close();
+            if (CACHE.isEmpty()) lineIndices.close();
+        } else {
+            MUTED.remove(pos);
+            PINNED.add(pos.immutable());
+        }
     }
 
     public static void invalidate() {
         CACHE.values().forEach(Preview::close);
         CACHE.clear();
+        lineIndices.close();
     }
 
     public static void changed(BlockPos pos) {
+        if (world != null && MUTED.contains(pos) && !(world.getBlockState(pos).getBlock() instanceof PlantControllerBlock)) MUTED.remove(pos);
+
         for (var preview : CACHE.values()) {
             var section = preview.sections.get(SectionPos.of(pos));
             if (section != null && preview.expected.containsKey(pos)) preview.dirty.add(section);
@@ -67,10 +81,20 @@ public final class StructureProjection {
         }
     }
 
-    public static void leave(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ClientLevel) resetWorld();
+    }
+
+    public static void leave(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) { resetWorld(); }
+
+    private static void resetWorld() {
         invalidate();
         PINNED.clear();
+        MUTED.clear();
         world = null;
+        FormedPlantMeshes.release();
+        PlantModel.releaseTextures();
+        client.guide.GuideBook.invalidate();
     }
 
     public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentBlocks event) {
@@ -79,23 +103,35 @@ public final class StructureProjection {
         if (world != level) {
             invalidate();
             PINNED.clear();
+            MUTED.clear();
             world = level;
         }
-        if (level == null) return;
+        if (level == null || !init.ClientOptions.SHOW_STRUCTURE_PREVIEWS.get()) {
+            if (hasBuffers()) invalidate();
+            return;
+        }
         BlockPos hovered = mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
             && level.getBlockState(hit.getBlockPos()).getBlock() instanceof PlantControllerBlock ? hit.getBlockPos() : null;
+        if (MUTED.contains(hovered)) hovered = null;
         if (hovered == null && PINNED.isEmpty() && CACHE.isEmpty()) return;
         PINNED.removeIf(pos -> level.isLoaded(pos) && !(level.getBlockState(pos).getBlock() instanceof PlantControllerBlock));
         var visible = new ArrayList<Section>();
-        long now = level.getGameTime();
-        for (var pos : PINNED) collect(level, pos, now, visible);
-        if (hovered != null && !PINNED.contains(hovered)) collect(level, hovered, now, visible);
-        CACHE.values().removeIf(preview -> {
-            if (now - preview.lastSeen <= 20) return false;
-            preview.close();
+        var activeHover = hovered;
+        CACHE.entrySet().removeIf(entry -> {
+            var pos = entry.getKey();
+            if ((pos.equals(activeHover) || PINNED.contains(pos)) && level.isLoaded(pos)
+                && level.getBlockState(pos).getBlock() instanceof PlantControllerBlock
+                && !level.getBlockState(pos).getValue(PlantControllerBlock.FORMED)) return false;
+            entry.getValue().close();
             return true;
         });
-        if (visible.isEmpty()) return;
+        var frustum = event.getLevelRenderState().cameraRenderState.cullFrustum;
+        for (var pos : PINNED) collect(level, pos, frustum, visible);
+        if (hovered != null && !PINNED.contains(hovered)) collect(level, hovered, frustum, visible);
+        if (visible.isEmpty()) {
+            if (CACHE.isEmpty()) lineIndices.close();
+            return;
+        }
         Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
         visible.sort(Comparator.comparingDouble((Section section) -> section.center.distanceToSqr(camera)).reversed());
         var view = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(event.getPoseStack().last().pose());
@@ -115,7 +151,7 @@ public final class StructureProjection {
         draw(visible, RenderTypes.lines(), camera, false);
     }
 
-    private static void collect(ClientLevel level, BlockPos pos, long now, List<Section> visible) {
+    private static void collect(ClientLevel level, BlockPos pos, net.minecraft.client.renderer.culling.Frustum frustum, List<Section> visible) {
         if (!level.isLoaded(pos)) return;
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.FORMED)) return;
@@ -125,11 +161,10 @@ public final class StructureProjection {
             preview = new Preview(pos, state);
             CACHE.put(pos.immutable(), preview);
         }
-        preview.lastSeen = now;
         float width = Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth;
         if (!preview.dirty.isEmpty() || width != preview.lineWidth) preview.refresh(level, width);
         preview.uploadPending(level, width);
-        for (Section section : preview.sections.values()) if (section.lines != null) visible.add(section);
+        for (Section section : preview.sections.values()) if (section.lines != null && frustum.isVisible(section.bounds)) visible.add(section);
     }
 
     private static final class Preview {
@@ -140,7 +175,6 @@ public final class StructureProjection {
         final Map<SectionPos,Section> sections = new HashMap<>();
         final Set<Section> dirty = new HashSet<>();
         final Set<Section> pending = new LinkedHashSet<>();
-        long lastSeen;
         float lineWidth;
 
         Preview(BlockPos pos, BlockState state) {
@@ -200,6 +234,7 @@ public final class StructureProjection {
     private static final class Section {
         final BlockPos origin;
         final Vec3 center;
+        final net.minecraft.world.phys.AABB bounds;
         final List<PlantStructure.Cell> cells = new ArrayList<>();
         BlockState[] actual;
         Mesh ghosts, lines;
@@ -208,6 +243,7 @@ public final class StructureProjection {
 
         Section(SectionPos section) {
             origin = section.origin();
+            bounds = new net.minecraft.world.phys.AABB(origin).expandTowards(15,15,15).inflate(1);
             center = Vec3.atCenterOf(section.center());
         }
 
@@ -346,13 +382,12 @@ public final class StructureProjection {
         var target = type.outputTarget().getRenderTarget();
         var color = RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : target.getColorTextureView();
         var depth = RenderSystem.outputDepthTextureOverride != null ? RenderSystem.outputDepthTextureOverride : target.getDepthTextureView();
-        var shared = RenderSystem.getSequentialBuffer(type.mode());
         int max = 0;
         for (var section : sections) {
             if (ghosts && section.ghosts != null) section.ghosts.sort(camera.subtract(Vec3.atLowerCornerOf(section.origin)));
             if (!ghosts) max = Math.max(max,section.lines.count);
         }
-        var indexBuffer = ghosts ? null : shared.getBuffer(max);
+        var indexBuffer = ghosts ? null : lineIndices.get(max,true);
         try (var pass = device.createCommandEncoder().createRenderPass(() -> "IUCE structure preview",color,OptionalInt.empty(),depth,OptionalDouble.empty())) {
             RenderSystem.bindDefaultUniforms(pass);
             pass.setPipeline(type.pipeline());
@@ -366,7 +401,7 @@ public final class StructureProjection {
                 Mesh mesh = ghosts ? section.ghosts : section.lines;
                 if (mesh == null) continue;
                 pass.setUniform("DynamicTransforms",section.transform);
-                pass.setIndexBuffer(ghosts ? mesh.indices : indexBuffer, ghosts ? mesh.sorting.indexType() : shared.type());
+                pass.setIndexBuffer(ghosts ? mesh.indices : indexBuffer, ghosts ? mesh.sorting.indexType() : lineIndices.type());
                 pass.setVertexBuffer(0,mesh.vertices);
                 pass.drawIndexed(0,0,mesh.count,1);
             }

@@ -1,4 +1,12 @@
 {
+  "config.jade.plugin_iuce.processing_machine": "工艺机器",
+  "config.jade.plugin_iuce.upgrade_info": "已安装的升级件",
+  "config.jade.plugin_iuce.machine_energy": "机器储能",
+  "config.jade.plugin_iuce.fluid_info": "流体存量",
+  "config.jade.plugin_iuce.cable_energy": "导线电量",
+  "config.jade.plugin_iuce.generator_energy": "发电机储能",
+  "iuce.configuration.showFormedModels": "显示成型多方块模型",
+  "iuce.configuration.showStructurePreviews": "显示搭建预览",
   "item.iuce.plastic_chest_boat": "塑料货船",
   "entity.iuce.plastic_chest_boat": "塑料货船",
   "item.iuce.steamed_coke_dust": "蒸汽处理焦粉",
