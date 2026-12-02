@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "injection_molder",
+  "time": 140,
+  "energy": 13440,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:pet_bottle_chip",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_preform",
+      "count": 5
+    },
+    {
+      "id": "iuce:sprue",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:preform_mold"
+  }
+}

@@ -7,7 +7,7 @@ public class ProcessMachineBlock extends MachineBlock {
     private final ProcessMachineDef def;
 
     public ProcessMachineBlock(Properties properties, ProcessMachineDef def) {
-        super(properties, ProcessMachineBlockEntity::new, ProcessMachines.BLOCK_ENTITY);
+        super(properties, ProcessMachines::createBlockEntity, ProcessMachines.BLOCK_ENTITY);
         this.def = def;
     }
 

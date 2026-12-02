@@ -609,7 +609,7 @@
     // ---- the 84 machines: id, itemsIn, catalyst, card, itemsOut, fluidsIn, fluidsOut, interior, tint, fitting
     const LIST = [
         // P0-P1 basic chemicals
-        ['vacuum_pump', 0, false, false, 0, 1, 1, 'rotor', 'A2B4C8', 'motor'],
+        ['vacuum_pump', 0, false, false, 0, 0, 0, 'rotor', 'A2B4C8', 'motor'],
         ['steam_reformer', 0, true, false, 0, 2, 1, 'furnace', 'E39A6A', 'stack'],
         ['methanol_reactor', 0, true, false, 0, 1, 2, 'column', 'B8C9A2', 'condenser'],
         ['ammonia_converter', 0, true, false, 0, 2, 1, 'coil', 'A6B8D6', 'relief'],
@@ -649,7 +649,7 @@
         ['eg_recovery_column', 0, false, false, 0, 1, 2, 'column', 'B0D8D0', 'condenser'],
         ['ssp_reactor', 1, false, false, 1, 1, 1, 'bin', 'CFD6EA', 'hopper'],
         ['nitrogen_purifier', 0, true, false, 0, 1, 2, 'bed', 'A4C0D8', 'relief'],
-        ['stretch_blow_molder', 1, true, false, 1, 0, 0, 'molder', '9CC8E0', 'lamp'],
+        ['stretch_blow_molder', 1, true, false, 1, 1, 0, 'molder', '9CC8E0', 'lamp'],
         ['graft_reactor', 0, false, false, 0, 3, 1, 'emulsion', 'D8B48C', 'motor'],
         ['san_reactor', 0, false, false, 0, 2, 1, 'anchor', 'C4C0A4', 'motor'],
         ['nylon_salt_tank', 1, false, false, 1, 2, 0, 'slurry', 'D4D8C0', 'motor'],

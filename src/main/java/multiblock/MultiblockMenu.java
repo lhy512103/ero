@@ -39,6 +39,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot parallel = DataSlot.standalone();
     private final DataSlot length = DataSlot.standalone();
     private final DataSlot changeover = DataSlot.standalone();
+    private final DataSlot missingInput = DataSlot.standalone();
     private final DataSlot clockMinute = DataSlot.standalone(), shiftStart = DataSlot.standalone(), shiftEnd = DataSlot.standalone();
     // Data slots travel as 16-bit values, so EU readings are split into two halves.
     private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
@@ -166,6 +167,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 for (int j = 0; j < reading.length; j++) addDataSlot(reading[j] = DataSlot.standalone());
             }
         }
+        addDataSlot(missingInput);
         updateReadings();
     }
 
@@ -186,6 +188,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             else if (plant.isWorking()) current = plant.isBlocked() ? Status.BLOCKED : plant.isStarved() ? Status.LOW_POWER : Status.RUNNING;
             else current = plant.isMill() && plant.getMold().isEmpty() ? Status.NO_MOLD : Status.IDLE;
             changeover.set((plant.changeoverTicks() + 19) / 20);
+            missingInput.set(plant.missingInput());
             status.set(current.ordinal());
             progress.set(plant.progressPercent());
             parallel.set(plant.isFormed() ? plant.getParallel() : 0);
@@ -306,6 +309,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
 
     public Kind kind() { return kind; }
     public Status status() { return Status.values()[status.get()]; }
+    public int missingInput() { return missingInput.get(); }
     public int changeoverSeconds() { return changeover.get(); }
     public int progress() { return progress.get(); }
     public int parallel() { return parallel.get(); }

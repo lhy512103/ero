@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 320,
+  "energy": 7680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_bottle_chip",
+      "count": 12
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_industrial_chip",
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "strand_pelletizer",
+  "time": 100,
+  "energy": 2400,
+  "fluids": [
+    {
+      "fluid": "iuce:pet_melt",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_fiber_chip",
+      "count": 10
+    }
+  ]
+}

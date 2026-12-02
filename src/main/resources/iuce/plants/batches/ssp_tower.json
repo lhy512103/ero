@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bottle",
+    "inputs": {
+      "iuce:pet_fiber_chip": 6
+    },
+    "outputs": {
+      "iuce:pet_bottle_chip": 6
+    },
+    "fluids": {
+      "iuce:nitrogen": 10
+    },
+    "products": {
+      "iuce:aldehyde_offgas": 10
+    },
+    "tools": {
+      "iuce:activated_carbon": 0
+    },
+    "energy": 325440,
+    "time": 1090,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  }
+]

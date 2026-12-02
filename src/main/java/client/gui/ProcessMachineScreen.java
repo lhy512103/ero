@@ -343,7 +343,9 @@ public class ProcessMachineScreen extends AbstractContainerScreen<ProcessMachine
             text = reason.equals("missing_utility") && menu.shortUtility() != null
                 ? Component.translatable("gui.iuce.utility.shortage",
                     Component.translatable(menu.shortUtility().nameKey()), menu.needShares(), menu.haveShares())
-                : Component.translatable("tooltip.iuce.status." + reason);
+                : reason.equals("missing_input") && menu.missingInput() != 0
+                    ? recipe.InputStatus.message(menu.missingInput())
+                    : Component.translatable("tooltip.iuce.status." + reason);
             color = reason.equals("no_recipe") ? AMBER : RED;
         } else if (menu.maxProgress() > 0 && menu.progress() > 0) {
             text = Component.translatable("gui.iuce.process.running", menu.progress() * 100 / menu.maxProgress());

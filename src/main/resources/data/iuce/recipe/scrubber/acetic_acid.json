@@ -1,0 +1,21 @@
+{
+  "type": "iuce:process",
+  "machine": "scrubber",
+  "time": 100,
+  "energy": 2400,
+  "fluids": [
+    {
+      "fluid": "iuce:acetic_acid_vapor",
+      "amount": 970
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:acetic_acid",
+      "amount": 970
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

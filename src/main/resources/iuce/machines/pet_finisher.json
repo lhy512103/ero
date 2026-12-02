@@ -1,0 +1,18 @@
+{
+  "id": "pet_finisher",
+  "voltage": "EV",
+  "buffer": 65536,
+  "base_time": 200,
+  "items_in": 0,
+  "items_out": 0,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [
+    16000
+  ],
+  "fluids_out": [
+    16000,
+    16000
+  ],
+  "equipment_schematic": true
+}

@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "distillation_column",
+  "time": 120,
+  "energy": 2880,
+  "fluids": [
+    {
+      "fluid": "iuce:crude_silane",
+      "amount": 750
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:dimethyldichlorosilane",
+      "amount": 700
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:heavy_residue",
+      "count": 1
+    }
+  ]
+}

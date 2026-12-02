@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_plant_fit import surfaces, cell, PLANTS, MODELS  # noqa: E402
 from export_plant_model import SETTINGS  # noqa: E402
 
-KEEP = set("SIOELRMJHQD@") | set("lmno")  # ports, controller, ladders (orientation matters)
+KEEP = set("SIOELRMJHQD@_") | set("lmno")  # ports, controller, ladders (orientation matters)
 
 # name prefix -> layout symbol (see PlantStructure.Part.SYMBOLS); per plant, then shared defaults.
 SHARED = [

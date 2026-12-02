@@ -614,5 +614,64 @@
         "cooling_water"
       ]
     }
+  },
+  "polyester_complex": {
+    "fiber": {
+      "steps": [
+        [
+          "pet_slurry_tank/pet_slurry",
+          1
+        ],
+        [
+          "pet_esterifier/first",
+          1
+        ],
+        [
+          "pet_esterifier/second",
+          1
+        ],
+        [
+          "pet_prepolymerizer/pet_oligomer",
+          1
+        ],
+        [
+          "pet_finisher/pet_melt",
+          1
+        ],
+        [
+          "eg_recovery_column/ethylene_glycol",
+          2
+        ],
+        [
+          "strand_pelletizer/pet_fiber_chip",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water",
+        "vacuum"
+      ]
+    }
+  },
+  "ssp_tower": {
+    "bottle": {
+      "steps": [
+        [
+          "dehumidifying_dryer/pet_crystallized_chip",
+          1
+        ],
+        [
+          "ssp_reactor/pet_bottle_chip",
+          1
+        ],
+        [
+          "nitrogen_purifier/nitrogen",
+          1
+        ]
+      ],
+      "utilities": [
+        "cooling_water"
+      ]
+    }
   }
 }

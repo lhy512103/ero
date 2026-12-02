@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "cyclohexane_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:benzene",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 220
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:cyclohexane",
+      "amount": 600
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

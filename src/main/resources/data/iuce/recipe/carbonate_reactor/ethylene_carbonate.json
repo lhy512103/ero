@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "carbonate_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_oxide",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:carbon_dioxide",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ethylene_carbonate",
+      "amount": 550
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

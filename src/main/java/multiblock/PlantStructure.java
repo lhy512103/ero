@@ -208,12 +208,13 @@ public final class PlantStructure {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
             case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
-        "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower" -> id;
+        "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower",
+        "polyester_complex", "ssp_tower" -> id;
             default -> null;
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;

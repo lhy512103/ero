@@ -52,11 +52,19 @@ public final class ProcessMachines {
         loadIndex("_index.json", true);
         loadIndex("_index_regression.json", false);
         BLOCK_ENTITY = ModBlockEntities.BLOCK_ENTITIES.register("process_machine", () -> new BlockEntityType<>(
-            ProcessMachineBlockEntity::new, false,
+            ProcessMachines::createBlockEntity, false,
             ENTRIES.values().stream().map(entry -> entry.block().get()).toArray(net.minecraft.world.level.block.Block[]::new)));
         MENU = ModMenus.MENUS.register("process_machine", () -> IMenuTypeExtension.create(
             (IContainerFactory<ProcessMachineMenu>) (id, inv, data) -> new ProcessMachineMenu(id, inv,
                 (ProcessMachineBlockEntity) inv.player.level().getBlockEntity(data.readBlockPos()))));
+    }
+
+    static ProcessMachineBlockEntity createBlockEntity(net.minecraft.core.BlockPos pos,
+                                                       net.minecraft.world.level.block.state.BlockState state) {
+        if (((ProcessMachineBlock) state.getBlock()).def().id().equals("vacuum_pump")) {
+            return new VacuumPumpBlockEntity(pos, state);
+        }
+        return new ProcessMachineBlockEntity(pos, state);
     }
 
     private static void loadIndex(String name, boolean required) {

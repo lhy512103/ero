@@ -1,0 +1,108 @@
+package regression;
+
+import block.ModBlocks;
+import energy.EUEnergyStorageImpl;
+import fluid.MachineTank;
+import init.ModFluids;
+import item.ModItems;
+import machine.process.ProcessMachineBlockEntity;
+import machine.process.ProcessMachines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import recipe.InputStatus;
+
+import java.util.Map;
+import java.util.function.Consumer;
+
+final class Stage4Tests {
+    private Stage4Tests() {}
+
+    static void register(Map<String, Consumer<GameTestHelper>> tests) {
+        tests.put("p3_pet_bottle_finish", Stage4Tests::petBottleFinish);
+        tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
+    }
+
+    private static ProcessMachineBlockEntity place(GameTestHelper test, String id, BlockPos pos) {
+        test.setBlock(pos, ProcessMachines.get(id).block().get());
+        return test.getBlockEntity(pos, ProcessMachineBlockEntity.class);
+    }
+
+    private static void feed(ProcessMachineBlockEntity machine, int slot, Item item, int amount) {
+        machine.getItemHandler().set(slot, ItemResource.of(item), amount);
+    }
+
+    private static int product(ProcessMachineBlockEntity machine, Item item) {
+        var inventory = machine.getItemHandler();
+        int count = 0;
+        for (int slot : machine.getOutputSlots()) {
+            if (inventory.getResource(slot).is(item)) count += inventory.getAmountAsInt(slot);
+        }
+        return count;
+    }
+
+    private static void run(ProcessMachineBlockEntity machine, int ticks) {
+        var energy = (EUEnergyStorageImpl) machine.getEnergyStorage();
+        for (int i = 0; i < ticks; i++) {
+            energy.setEnergy(energy.getMaxEnergyStored());
+            machine.tick();
+        }
+    }
+
+    private static void petBottleFinish(GameTestHelper test) {
+        var ssp = place(test, "ssp_reactor", new BlockPos(1, 1, 1));
+        feed(ssp, 0, ModItems.PET_FIBER_CHIP.get(), 6);
+        run(ssp, 2);
+        test.assertTrue(ssp.reason().equals("needs_crystallization"), "SSP must reject uncrystallized chips with a grade hint");
+        feed(ssp, 0, ModItems.PET_CRYSTALLIZED_CHIP.get(), 6);
+        run(ssp, 2);
+        test.assertTrue(ssp.missingInput() == InputStatus.fluid(ModFluids.chemical("nitrogen")),
+            "The nitrogen supply must be named when the chips are present");
+        ssp.getTanks().getFirst().fill(ModFluids.chemical("nitrogen"), 1000);
+        run(ssp, 801);
+        int chips = product(ssp, ModItems.PET_BOTTLE_CHIP.get());
+        test.assertTrue(chips == 6, "SSP must produce six bottle-grade chips");
+
+        var injector = place(test, "injection_molder", new BlockPos(1, 1, 2));
+        test.setBlock(new BlockPos(2, 1, 2), ModBlocks.CREATIVE_UTILITY_SOURCE.get());
+        feed(injector, 0, ModItems.PET_BOTTLE_CHIP.get(), chips);
+        feed(injector, injector.def().catalystIndex(), ModItems.PREFORM_MOLD.get(), 1);
+        run(injector, 142);
+        int preforms = product(injector, ModItems.PET_PREFORM.get());
+        test.assertTrue(preforms == 5, "The preform mold must produce five preforms");
+
+        var blower = place(test, "stretch_blow_molder", new BlockPos(1, 1, 3));
+        feed(blower, 0, ModItems.PET_PREFORM.get(), preforms);
+        feed(blower, blower.def().catalystIndex(), ModItems.PREFORM_MOLD.get(), 1);
+        run(blower, 132);
+        int bottles = product(blower, ModItems.PET_BOTTLE.get());
+        test.assertTrue(bottles == 5, "The blower must form five PET bottles");
+        var filler = place(test, "stretch_blow_molder", new BlockPos(2, 1, 3));
+        feed(filler, 0, ModItems.PET_BOTTLE.get(), bottles);
+        filler.getTanks().getFirst().fill(ModFluids.chemical("process_water"), 1000);
+        run(filler, 82);
+        test.assertTrue(product(filler, ModItems.BOTTLED_WATER.get()) == bottles,
+            "The PET bottles must fill from piped process water");
+        test.succeed();
+    }
+
+    private static void vacuumRequired(GameTestHelper test) {
+        var finisher = place(test, "pet_finisher", new BlockPos(1, 1, 1));
+        finisher.getTanks().getFirst().fill(ModFluids.chemical("pet_oligomer"), 1150);
+        run(finisher, 8);
+        test.assertTrue(finisher.reason().equals("missing_utility"), "The finisher must wait for vacuum");
+        var pump = place(test, "vacuum_pump", new BlockPos(2, 1, 1));
+        var energy = (EUEnergyStorageImpl) pump.getEnergyStorage();
+        energy.setEnergy(energy.getMaxEnergyStored());
+        test.runAfterDelay(25, () -> {
+            run(finisher, 220);
+            pump.tick();
+            int amount = finisher.getTanks().stream()
+                .filter(tank -> tank.getResource().getFluid().isSame(ModFluids.chemical("pet_melt")))
+                .mapToInt(MachineTank::getAmount).sum();
+            test.assertTrue(amount == 1000, "A powered adjacent vacuum pump must let the finisher complete");
+            test.succeed();
+        });
+    }
+}

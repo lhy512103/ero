@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:vacuum_segment",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:electric_motor",
+      "iuce:air_compressor",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_ev_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:vacuum_pump",
+    "count": 1
+  }
+}

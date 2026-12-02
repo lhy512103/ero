@@ -29,6 +29,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import recipe.ProcessRecipe;
+import recipe.InputStatus;
 import recipe.cache.ProcessRecipeCache;
 
 import javax.annotation.Nullable;
@@ -50,7 +51,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
 
     /** Reasons a machine is not running, in the order they are checked. Index = sync id. */
     public static final List<String> REASONS = List.of("", "no_recipe", "no_card", "wrong_card", "no_catalyst",
-        "missing_input", "missing_utility", "missing_segment", "output_full", "tank_full", "needs_drying");
+        "missing_input", "missing_utility", "missing_segment", "output_full", "tank_full", "needs_drying", "needs_crystallization");
     public static final List<String> MOLDS = List.of("crate", "pail", "pail_lid", "brick", "fitting", "housing", "emitter", "lamp_shade",
         "pipe_die", "film_die", "coating_die", "belt_mold", "seal_mold",
         "sheet_die", "tank_mold", "package_mold", "tray_mold", "tire_mold", "helmet_mold");
@@ -89,6 +90,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     @Nullable private RecipeHolder<ProcessRecipe> current;
     private boolean searchNeeded = true;
     private String reason = "";
+    private int missingInput;
     /** Shares of each utility the recipes currently worth running would occupy; empty while running. */
     private final EnumMap<Utility, Integer> wanted = new EnumMap<>(Utility.class);
     /** The last demand reported to the network, so an unchanged one is not reported again. */
@@ -302,6 +304,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     /** One pass over the recipes; true when one of them started. Leaves the demand of the closest one. */
     private boolean scan() {
         reason = "";
+        missingInput = 0;
         int best = 0;
         for (RecipeHolder<ProcessRecipe> holder : ProcessRecipeCache.recipes(level, def.id())) {
             if (def.id().equals("cnc_machining_center") && !holder.id().identifier().getPath().endsWith("/" + MOLDS.get(mold))) continue;
@@ -319,6 +322,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
             if (rank > best && rank > 1) {
                 best = rank;
                 reason = why;
+                missingInput = "missing_input".equals(why) ? firstMissingInput(holder.value()) : 0;
             }
         }
         if (reason.isEmpty() && !inputsEmpty()) reason = "no_recipe";
@@ -372,6 +376,7 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     /** Shares of {@link #shortUtility()} still free at the suppliers; the machine asked for {@link #neededShares()}. */
     public int freeShares() { return freeShares; }
     public int neededShares() { return neededShares; }
+    public int missingInput() { return missingInput; }
 
     private boolean inputsEmpty() {
         for (int slot : getInputSlots()) if (itemHandler.getAmountAsInt(slot) > 0) return false;
@@ -382,6 +387,9 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
     /** Empty when {@code recipe} can run now, else the first reason it cannot (see {@link #REASONS}). */
     private String check(ProcessRecipe recipe) {
         if (!recipe.segments().isEmpty()) return "missing_segment";   // only multiblock extruders have segments
+        if (def.id().equals("ssp_reactor") && itemHandler.getResource(0).is(ModItems.PET_FIBER_CHIP.get())) {
+            return "needs_crystallization";
+        }
         int hits = countPresentInputs(recipe);
         int needed = recipe.items().size() + recipe.fluids().size();
         if (hits == 0 && needed > 0) return "no_recipe";                // nothing of this recipe is here
@@ -441,8 +449,13 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
         return hits;
     }
 
-    /** Whether every item entry can be paid from the input slots, an item counted only once. */
     private boolean itemsAvailable(ProcessRecipe recipe) {
+        return firstUnavailableItem(recipe) == null;
+    }
+
+    /** The first unpaid entry. Counts each stocked item only once. */
+    @Nullable
+    private ProcessRecipe.ItemInput firstUnavailableItem(ProcessRecipe recipe) {
         int[] slots = getInputSlots();
         int[] left = new int[slots.length];
         for (int i = 0; i < slots.length; i++) left[i] = itemHandler.getAmountAsInt(slots[i]);
@@ -454,15 +467,19 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
                 left[i] -= take;
                 needed -= take;
             }
-            if (needed > 0) return false;
+            if (needed > 0) return input;
         }
-        return true;
+        return null;
     }
 
     /** For each fluid entry, a distinct input tank holding enough of it; null when there is none. */
     @Nullable
     private int[] assignTanks(ProcessRecipe recipe) {
         int[] assigned = new int[recipe.fluids().size()];
+        return assignTanks(recipe, assigned) < 0 ? assigned : null;
+    }
+
+    private int assignTanks(ProcessRecipe recipe, int[] assigned) {
         boolean[] used = new boolean[getInputTankCount()];
         for (int f = 0; f < assigned.length; f++) {
             ProcessRecipe.FluidInput input = recipe.fluids().get(f);
@@ -475,9 +492,18 @@ public class ProcessMachineBlockEntity extends PoweredMachineBlockEntity impleme
                     break;
                 }
             }
-            if (assigned[f] < 0) return null;
+            if (assigned[f] < 0) return f;
         }
-        return assigned;
+        return -1;
+    }
+
+    private int firstMissingInput(ProcessRecipe recipe) {
+        var item = firstUnavailableItem(recipe);
+        if (item != null) return item.ingredient().items().findFirst().map(holder -> InputStatus.item(holder.value())).orElse(0);
+        int fluid = assignTanks(recipe, new int[recipe.fluids().size()]);
+        if (fluid < 0) return 0;
+        return recipe.fluids().get(fluid).ingredient().fluids().stream().findFirst()
+            .map(holder -> InputStatus.fluid(holder.value())).orElse(0);
     }
 
     /**

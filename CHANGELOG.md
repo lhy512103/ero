@@ -288,6 +288,9 @@
 279. Added: IV cables, transformers and energy hatches expand power distribution and multiblock parallel processing.
 280. Added: Twin-screw extruders accept vacuum devolatilization and screen-changer segments.
 281. Added: Six chemical machines and updated air separation and fermentation produce methanol, acids and more refinery products.
+282. Added: Twenty-four chemical machines make feedstocks for PET, ABS, nylon, polycarbonate, acrylic, silicone and epoxy.
+283. Added: The PET processing line, Polyester Complex and solid-state polymerization tower produce graded chips, bottles and bottled water.
+284. Improved: Process machines and multiblock controllers name missing feedstocks, and the PET reactor explains when chips need crystallization.
 
 ### 中文
 
@@ -573,3 +576,6 @@
 279. 新增：IV 导线、变压器和能源仓提高了配电能力与多方块并行数。
 280. 新增：双螺杆挤出机可以安装真空脱挥段和过滤段。
 281. 新增：六台化工机器以及扩展后的空分与发酵配方可以生产甲醇、酸和更多炼油产物。
+282. 新增：二十四台化工设备可制备 PET、ABS、尼龙、聚碳酸酯、有机玻璃、有机硅和环氧的原料。
+283. 新增：PET 产线、聚酯联合装置和固相增粘塔可生产各牌号切片、PET 瓶与瓶装水。
+284. 优化：工艺机器和多方块控制器会标出缺少的原料，PET 增粘反应器会提示先对切片结晶。

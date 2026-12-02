@@ -62,6 +62,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private String routeBatch = "";
     private int changeover;
     private int operations, burnTicks;
+    private int missingInput;
     /** True while the pumpjack runs a paid stroke; drives the nodding beam. Not saved: the next tick sets it again. */
     private boolean pumping;
     private long batchPaid;
@@ -167,6 +168,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean isStarved() { return starved || stageStatus.equals("message.iuce.plant.starved"); }
     public boolean isWaitingForUtilities() { return stageStatus.equals("message.iuce.plant.waiting_utilities"); }
     public boolean isWaitingForRoute() { return stageStatus.equals("message.iuce.plant.choose_route"); }
+    public int missingInput() { return formed && !shiftPaused ? missingInput : 0; }
     public int changeoverTicks() { return changeover; }
     public void markStructureDirty() { structureDirty = true; }
 
@@ -599,6 +601,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public Component describe() {
         if (scan != null) return Component.translatable("message.iuce.plant.scanning");
         if (!formed) return Component.translatable("message.iuce.plant.unformed", problem);
+        if (missingInput() != 0) return recipe.InputStatus.message(missingInput());
         if(!stageStatus.isEmpty()) return Component.translatable(stageStatus);
         if (isMill() && getMold().isEmpty()) return Component.translatable("message.iuce.plant.no_mold");
         if (pending.isEmpty()) return Component.translatable("message.iuce.plant.idle", parallel);
@@ -673,6 +676,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         String industrial = industrial();
         boolean routed = PlantBatch.ROUTED_PLANTS.contains(industrial);
         if (!routed && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        missingInput = 0;
         var recipes = PlantBatch.all(industrial);
         List<ItemStacksResourceHandler> maintenance = inventories(service);
         PlantBatch route = null;
@@ -688,7 +692,11 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             for(var recipe:recipes){
                 if (route != null && route != recipe) continue;
                 if(recipe.height()!=0 && recipe.height()!=length)continue;
-                if(!recipe.transfer(ports,1,false))continue;
+                if (!recipe.transfer(ports, 1, false)) {
+                    if (missingInput == 0) missingInput = recipe.missingInput(ports, 1, route != null);
+                    continue;
+                }
+                missingInput = 0;
                 if(!screwSegments.containsAll(recipe.segments())){stageStatus="message.iuce.plant.missing_segments";continue;}
                 if (!utilitiesReady(server, recipe.utilities())) {
                     stageStatus = "message.iuce.plant.waiting_utilities";
@@ -704,6 +712,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         }else for(var recipe:recipes)if(recipe.id().equals(batchId)){selected=recipe;break;}
         if(selected==null){batchId="";UtilityNetwork.of(server).setDemand(worldPosition, Map.of());return;}
         if(!screwSegments.containsAll(selected.segments()) || !selected.transfer(ports,operations,false)){
+            missingInput = selected.missingInput(ports, operations, true);
             stageStatus = screwSegments.containsAll(selected.segments()) ? "message.iuce.plant.batch_stalled" : "message.iuce.plant.missing_segments";
             UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
             return;

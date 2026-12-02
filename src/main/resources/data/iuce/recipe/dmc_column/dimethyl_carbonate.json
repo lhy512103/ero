@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "dmc_column",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_carbonate",
+      "amount": 550
+    },
+    {
+      "fluid": "iuce:methanol",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:dimethyl_carbonate",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:ethylene_glycol",
+      "amount": 420
+    }
+  ]
+}

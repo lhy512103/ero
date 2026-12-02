@@ -70,7 +70,7 @@ VOLTAGE = {"ULV": 8, "LV": 32, "MV": 128, "HV": 512, "EV": 2048, "IV": 8192,
 # Process machines (iuce:process) come from the generated definitions, not from STATION.
 PROCESS_SOURCES = (RES, ROOT + "/src/regression/resources/")
 # Whoever supplies these arrives with M1; a recipe may reference them, nothing else checks them.
-UTILITIES = {"steam", "cooling_water", "lubricant", "air"}
+UTILITIES = {"steam", "cooling_water", "lubricant", "air", "vacuum"}
 SEGMENTS = {"side_feed", "screen", "filter", "die", "vacuum"}
 CARD_OPTIONS = 4          # each option may be set from 1 to this level
 CARD_SLOTS_MAX = 8        # module slots on a process card
@@ -85,6 +85,7 @@ for plant, batches in compile_plants(ROOT).items():
 
 TERMINAL = set(STATION.values()) | {
     "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "vacuum_segment", "filter_segment",
+    "polyester_complex", "ssp_tower", "bisphenol_a", "bottled_water", "pet_film_chip", "pet_industrial_chip",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",
@@ -151,7 +152,7 @@ WORLD_SOURCES = {"oil_shale", "rubber_wood", "rubber_leaves", "rubber_sapling", 
 # Registered but intentionally unobtainable / not shown.
 NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source", "structure_manual"}
 # Process machines that only take fluids away (venting, flaring): no output slot or tank on purpose.
-SINKS = {"vent_stack"}
+SINKS = {"vent_stack", "vacuum_pump"}
 # Test-only process machines (tools/content/regression.json): never crafted and never used.
 TEST_ONLY = {"test_press"}
 

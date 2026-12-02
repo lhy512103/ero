@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "ka_oil_oxidizer",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:cyclohexane",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ka_oil",
+      "amount": 740
+    }
+  ]
+}

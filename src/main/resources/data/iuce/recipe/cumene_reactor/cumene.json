@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "cumene_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:benzene",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:propylene",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:cumene",
+      "amount": 570
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

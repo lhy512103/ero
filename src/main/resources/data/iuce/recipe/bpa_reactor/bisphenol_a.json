@@ -1,0 +1,31 @@
+{
+  "type": "iuce:process",
+  "machine": "bpa_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:phenol",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:acetone",
+      "amount": 280
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 160
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:bisphenol_a",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

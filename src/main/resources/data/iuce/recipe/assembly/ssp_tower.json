@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:crystallizer",
+      "iuce:plant_casing",
+      "iuce:column_shell"
+    ],
+    [
+      "iuce:ssp_reactor",
+      "iuce:energy_hatch_iv",
+      "iuce:nitrogen_purifier"
+    ]
+  ],
+  "result": {
+    "id": "iuce:ssp_tower",
+    "count": 1
+  }
+}

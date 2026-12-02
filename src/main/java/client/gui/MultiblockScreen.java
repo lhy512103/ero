@@ -92,8 +92,9 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
             List.of(Component.translatable("gui.iuce.multiblock.progress", percent)));
         energy(g, 8, 26, 7, 52, menu.energy(), menu.capacity());
-        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT),
-            menu.changeoverSeconds());
+        var state = menu.missingInput() != 0 ? recipe.InputStatus.message(menu.missingInput())
+            : Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT), menu.changeoverSeconds());
+        if (menu.missingInput() != 0) color = AMBER;
         int x = leftPos + 8, y = topPos + 85, w = imageWidth - 16;
         inset(g, x, y, w, 10, SCREEN);
         g.text(font, font.plainSubstrByWidth(state.getString(), w - 50), x + 2, y + 1, color, false);

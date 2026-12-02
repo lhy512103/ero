@@ -246,6 +246,8 @@ public class ModBlocks {
     public static final DeferredBlock<PlantControllerBlock> BLOWN_FILM_TOWER = BLOCKS.registerBlock("blown_film_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> EXTRUSION_LINE = BLOCKS.registerBlock("extrusion_line", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> INJECTION_ISLAND = BLOCKS.registerBlock("injection_island", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> POLYESTER_COMPLEX = BLOCKS.registerBlock("polyester_complex", PlantControllerBlock::new, machineProperties());
+    public static final DeferredBlock<PlantControllerBlock> SSP_TOWER = BLOCKS.registerBlock("ssp_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> SILO_TOWER = BLOCKS.registerBlock("silo_tower", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<PlantControllerBlock> TANK_FARM = BLOCKS.registerBlock("tank_farm", PlantControllerBlock::new, machineProperties());
     public static final DeferredBlock<ClockTowerBlock> ASTRONOMICAL_CLOCK_TOWER =

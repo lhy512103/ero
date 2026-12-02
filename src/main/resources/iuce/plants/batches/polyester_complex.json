@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fiber",
+    "inputs": {
+      "iuce:pta_powder": 8
+    },
+    "outputs": {
+      "iuce:pet_fiber_chip": 10
+    },
+    "fluids": {
+      "iuce:ethylene_glycol": 804
+    },
+    "products": {
+      "iuce:waste_water": 400,
+      "iuce:diethylene_glycol": 4
+    },
+    "tools": {},
+    "energy": 251440,
+    "time": 1080,
+    "segments": [],
+    "utilities": [
+      "cooling_water",
+      "vacuum"
+    ]
+  }
+]

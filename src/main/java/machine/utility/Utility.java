@@ -3,14 +3,15 @@ package machine.utility;
 import com.mojang.serialization.Codec;
 
 /**
- * The three utilities a recipe may ask for while it runs. They are not fluids that travel in pipes:
+ * Utility supplies a recipe may ask for while it runs. They are not fluids that travel in pipes:
  * a machine next to a supplier (or to a run of fluid pipes that ends at one) simply needs one
  * <em>share</em> of the utility, and a supplier hands out a fixed number of shares.
  */
 public enum Utility {
     STEAM("steam"),
     COOLING_WATER("cooling_water"),
-    AIR("air");
+    AIR("air"),
+    VACUUM("vacuum");
 
     /** Serialized by name in the pipe block's codec. */
     public static final Codec<Utility> CODEC = Codec.STRING.xmap(Utility::of, Utility::id);

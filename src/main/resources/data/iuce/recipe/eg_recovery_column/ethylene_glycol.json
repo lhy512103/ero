@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "eg_recovery_column",
+  "time": 140,
+  "energy": 62720,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_glycol_vapor",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ethylene_glycol",
+      "amount": 98
+    },
+    {
+      "fluid": "iuce:diethylene_glycol",
+      "amount": 2
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

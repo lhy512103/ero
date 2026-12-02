@@ -70,6 +70,7 @@ public final class RegressionTests {
         StressTests.register(TESTS);
         IntegratedPlantTests.register(TESTS);
         N0Tests.register(TESTS);
+        Stage4Tests.register(TESTS);
         N1Tests.register(TESTS);
         N2Tests.register(TESTS);
         N3Tests.register(TESTS);

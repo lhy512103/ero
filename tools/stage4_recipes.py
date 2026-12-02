@@ -64,3 +64,150 @@ def recipes():
                 products=(("gasoline", 480), ("propylene", 220), ("lpg", 180), ("high_pressure_steam", 100)))
     yield batch("fermenter", "acetic_acid", 200, 24, feed=(("ethanol", 500),),
                 products=(("acetic_acid", 440),), utilities=("air", "cooling_water"))
+    yield from monomers()
+    yield from pet()
+
+
+def monomers():
+    """Each row describes one machine's default process and the assembly it upgrades from."""
+    columns = (
+        ("px_separator", "para_xylene", "distillation_column", None,
+         (("xylene", 500),), (("para_xylene", 320), ("xylene_raffinate", 160)), (), ()),
+        ("pta_oxidizer", "crude_pta", "polymerization_reactor", "reforming_catalyst",
+         (("para_xylene", 400), ("oxygen", 250), ("acetic_acid", 1000)), (("acetic_acid_vapor", 970),),
+         (), (("crude_pta", 6),)),
+        ("pta_hydrorefiner", "pta_powder", "pta_oxidizer", "reforming_catalyst",
+         (("hydrogen", 200), ("process_water", 350)), (("waste_water", 250),),
+         (("crude_pta", 6),), (("pta_powder", 6),)),
+        ("eo_reactor", "ethylene_oxide", "ethylene_chlorinator", "silver_catalyst",
+         (("ethylene", 350), ("oxygen", 200)), (("ethylene_oxide", 420), ("carbon_dioxide", 100)), (), ()),
+        ("eo_hydrator", "ethylene_glycol", "distillation_column", None,
+         (("ethylene_oxide", 420), ("process_water", 220)), (("ethylene_glycol", 600), ("diethylene_glycol", 20)), (), ()),
+        ("carbonate_reactor", "ethylene_carbonate", "polymerization_reactor", "reforming_catalyst",
+         (("ethylene_oxide", 400), ("carbon_dioxide", 200)), (("ethylene_carbonate", 550),), (), ()),
+        ("dmc_column", "dimethyl_carbonate", "distillation_column", None,
+         (("ethylene_carbonate", 550), ("methanol", 500)), (("dimethyl_carbonate", 600), ("ethylene_glycol", 420)), (), ()),
+        ("dpc_reactor", "diphenyl_carbonate", "polymerization_reactor", "reforming_catalyst",
+         (("dimethyl_carbonate", 600), ("phenol", 600)), (("diphenyl_carbonate", 660), ("methanol", 490)), (), ()),
+        ("cumene_reactor", "cumene", "aromatics_unit", "reforming_catalyst",
+         (("benzene", 400), ("propylene", 200)), (("cumene", 570),), (), ()),
+        ("phenol_unit", "phenol", "polymerization_reactor", None,
+         (("cumene", 570), ("oxygen", 230)), (("phenol", 500), ("acetone", 280)), (), ()),
+        ("bpa_reactor", "bisphenol_a", "crystallizer", "reforming_catalyst",
+         (("phenol", 500), ("acetone", 280)), (("waste_water", 160),), (), (("bisphenol_a", 6),)),
+        ("ammoxidation_reactor", "acrylonitrile", "ammonia_converter", "ammoxidation_catalyst",
+         (("propylene", 400), ("ammonia", 300), ("oxygen", 200)), (("acrylonitrile", 500), ("acetonitrile", 150)),
+         (), (("ammonium_sulfate", 2),)),
+        ("cyclohexane_reactor", "cyclohexane", "polymerization_reactor", "reforming_catalyst",
+         (("benzene", 400), ("hydrogen", 220)), (("cyclohexane", 600),), (), ()),
+        ("ka_oil_oxidizer", "ka_oil", "distillation_column", None,
+         (("cyclohexane", 600), ("oxygen", 200)), (("ka_oil", 740),), (), ()),
+        ("adipic_acid_reactor", "adipic_acid", "polymerization_reactor", None,
+         (("ka_oil", 740), ("nitric_acid", 300)), (), (), (("adipic_acid", 6),)),
+        ("adiponitrile_reactor", "adiponitrile", "polymerization_reactor", "reforming_catalyst",
+         (("ammonia", 300),), (("adiponitrile", 480), ("waste_water", 180)), (("adipic_acid", 6),), ()),
+        ("hmda_reactor", "hexamethylenediamine", "cyclohexane_reactor", "reforming_catalyst",
+         (("adiponitrile", 480), ("hydrogen", 250)), (("hexamethylenediamine", 700),), (), ()),
+        ("mma_oxidizer", "methacrylic_acid", "polymerization_reactor", "reforming_catalyst",
+         (("raffinate_c4", 400), ("oxygen", 230)), (("methacrylic_acid", 500),), (), ()),
+        ("mma_esterifier", "methyl_methacrylate", "distillation_column", None,
+         (("methacrylic_acid", 500), ("methanol", 250)), (("methyl_methacrylate", 600), ("waste_water", 100)), (), ()),
+        ("silicon_furnace", "industrial_silicon", "electric_furnace", None,
+         (), (("carbon_dioxide", 350),), (("minecraft:quartz", 5), ("carbon_electrode", 1)), (("industrial_silicon", 4),)),
+        ("methyl_chloride_reactor", "methyl_chloride", "ethylene_chlorinator", "reforming_catalyst",
+         (("methanol", 450), ("hydrogen_chloride", 500)), (("methyl_chloride", 700), ("waste_water", 220)), (), ()),
+        ("direct_process_reactor", "crude_silane", "fluidized_bed_reactor", "reforming_catalyst",
+         (("methyl_chloride", 700),), (("crude_silane", 750),), (("industrial_silicon", 4),), ()),
+        ("silane_hydrolyzer", "siloxane", "polymerization_reactor", None,
+         (("dimethyldichlorosilane", 700), ("process_water", 300)), (("siloxane", 470), ("hydrogen_chloride", 480)), (), ()),
+        ("ech_unit", "epichlorohydrin", "ethylene_chlorinator", None,
+         (("propylene", 400), ("chlorine", 300), ("caustic_solution", 400)), (("epichlorohydrin", 550), ("raw_brine", 500)),
+         (), ()),
+    )
+    fittings = {
+        "px_separator": "filter_segment", "pta_oxidizer": "agitator_drive", "eo_hydrator": "cooling_trough",
+        "carbonate_reactor": "copper_coil", "dmc_column": "spiral_stair", "dpc_reactor": "valve_station",
+        "phenol_unit": "exchanger_shell", "cyclohexane_reactor": "compressor_casing",
+        "ka_oil_oxidizer": "reactor_jacket", "adipic_acid_reactor": "column_manway",
+        "adiponitrile_reactor": "column_shell", "mma_oxidizer": "radiant_coil",
+        "mma_esterifier": "column_head", "silane_hydrolyzer": "insulated_pipe",
+    }
+    for machine, result, body, catalyst, feeds, products, inputs, outputs in columns:
+        yield assembly(machine, ("steel_plate", catalyst or "machine_casing", "steel_plate"),
+                       ("electric_motor", body, fittings.get(machine, "process_pipe")),
+                       ("advanced_circuit", "insulated_ev_cable", "advanced_circuit"))
+        yield batch(machine, result, 160, 640, feed=feeds, products=products,
+                    inputs=inputs, outputs=outputs, catalyst=catalyst)
+
+    yield assembly("ammoxidation_catalyst", ("activated_alumina", "minecraft:iron_ingot", "activated_alumina"))
+    yield batch("scrubber", "acetic_acid", 100, 24, feed=(("acetic_acid_vapor", 970),),
+                products=(("acetic_acid", 970),), utilities=("cooling_water",))
+    yield batch("distillation_column", "dimethyldichlorosilane", 120, 24, feed=(("crude_silane", 750),),
+                products=(("dimethyldichlorosilane", 700),), outputs=(("heavy_residue", 1),))
+    yield batch("dryer", "fertilizer", 60, 24, inputs=(("ammonium_sulfate", 2),),
+                outputs=(("minecraft:bone_meal", 6),))
+
+
+def pet():
+    for name, component, base in (
+        ("vacuum_pump", "vacuum_segment", "air_compressor"),
+        ("pet_slurry_tank", "agitator_drive", "polymerization_reactor"),
+        ("pet_esterifier", "reactor_jacket", "polymerization_reactor"),
+        ("pet_prepolymerizer", "insulated_pipe", "pet_esterifier"),
+        ("pet_finisher", "vacuum_pump", "pet_prepolymerizer"),
+        ("eg_recovery_column", "exchanger_shell", "distillation_column"),
+        ("ssp_reactor", "hopper_dryer", "dehumidifying_dryer"),
+        ("nitrogen_purifier", "filter_segment", "air_rectifier"),
+        ("stretch_blow_molder", "preform_mold", "extrusion_blow_molder"),
+    ):
+        yield assembly(name, ("steel_plate", component, "steel_plate"),
+                       ("electric_motor", base, "process_pipe"),
+                       ("advanced_circuit", "insulated_ev_cable", "advanced_circuit"))
+    yield assembly("preform_mold", ("steel_plate", "iron_stick", "steel_plate"),
+                   ("steel_plate", "steel_plate", "steel_plate"))
+    yield assembly("polyester_complex", ("pet_esterifier", "plant_casing", "pet_slurry_tank"),
+                   ("pet_finisher", "energy_hatch_iv", "eg_recovery_column"))
+    yield assembly("ssp_tower", ("crystallizer", "plant_casing", "column_shell"),
+                   ("ssp_reactor", "energy_hatch_iv", "nitrogen_purifier"))
+    yield batch("pet_slurry_tank", "pet_slurry", 100, 320,
+                inputs=(("pta_powder", 8),), feed=(("ethylene_glycol", 1000),), products=(("pet_slurry", 1800),))
+    yield batch("pet_esterifier", "first", 120, 512, feed=(("pet_slurry", 1800),),
+                products=(("pet_first_ester", 1450), ("waste_water", 300)),
+                card=("pet_esterification", {"esterification_pass": 1}))
+    yield batch("pet_esterifier", "second", 120, 512, feed=(("pet_first_ester", 1450),),
+                products=(("pet_second_ester", 1300), ("waste_water", 100)),
+                card=("pet_esterification", {"esterification_pass": 2}))
+    yield batch("pet_prepolymerizer", "pet_oligomer", 160, 576, feed=(("pet_second_ester", 1300),),
+                products=(("pet_oligomer", 1150), ("ethylene_glycol_vapor", 100)))
+    yield batch("pet_finisher", "pet_melt", 200, 640, feed=(("pet_oligomer", 1150),),
+                products=(("pet_melt", 1000), ("ethylene_glycol_vapor", 100)), utilities=("vacuum",))
+    yield batch("eg_recovery_column", "ethylene_glycol", 140, 448, feed=(("ethylene_glycol_vapor", 100),),
+                products=(("ethylene_glycol", 98), ("diethylene_glycol", 2)), utilities=("cooling_water",))
+    yield batch("strand_pelletizer", "pet_fiber_chip", 100, 24, feed=(("pet_melt", 1000),),
+                outputs=(("pet_fiber_chip", 10),), utilities=("cooling_water",))
+    yield batch("dryer", "pet_film_chip", 150, 24, inputs=(("pet_fiber_chip", 10),),
+                outputs=(("pet_film_chip", 10),))
+    yield batch("crystallizer", "pet_crystallized_chip", 160, 24, feed=(("pet_melt", 600),),
+                outputs=(("pet_crystallized_chip", 6),), utilities=("cooling_water",))
+    yield batch("dehumidifying_dryer", "pet_crystallized_chip", 200, 24, inputs=(("pet_fiber_chip", 6),),
+                outputs=(("pet_crystallized_chip", 6),))
+    yield batch("ssp_reactor", "pet_bottle_chip", 800, 768,
+                inputs=(("pet_crystallized_chip", 6),), feed=(("nitrogen", 1000),),
+                outputs=(("pet_bottle_chip", 6),), products=(("aldehyde_nitrogen", 1000),))
+    yield batch("nitrogen_purifier", "nitrogen", 90, 352, feed=(("aldehyde_nitrogen", 1000),),
+                products=(("nitrogen", 990), ("aldehyde_offgas", 10)), catalyst="activated_carbon")
+    yield batch("dryer", "pet_industrial_chip", 320, 24,
+                inputs=(("pet_bottle_chip", 12),), outputs=(("pet_industrial_chip", 10),))
+    yield batch("injection_molder", "pet_preform", 140, 96,
+                inputs=(("pet_bottle_chip", 6),), outputs=(("pet_preform", 5), ("sprue", 1)),
+                catalyst="preform_mold", utilities=("cooling_water",))
+    yield batch("stretch_blow_molder", "pet_bottle", 130, 512, inputs=(("pet_preform", 5),),
+                outputs=(("pet_bottle", 5),), catalyst="preform_mold", utilities=("air", "cooling_water"))
+    yield batch("stretch_blow_molder", "bottled_water", 80, 192, inputs=(("pet_bottle", 5),),
+                feed=(("process_water", 1000),), outputs=(("bottled_water", 5),))
+    yield batch("vent_stack", "aldehyde_offgas", 20, 0, feed=(("aldehyde_offgas", 10),))
+    yield batch("vent_stack", "oxygen", 20, 0, feed=(("oxygen", 250),))
+    yield batch("vent_stack", "glycol_residue", 20, 0, feed=(("diethylene_glycol", 20),))
+    yield batch("scrubber", "process_effluent", 80, 24, feed=(("waste_water", 250),),
+                products=(("process_water", 200),))
+    yield batch("vent_stack", "process_effluent", 20, 0, feed=(("waste_water", 100),))

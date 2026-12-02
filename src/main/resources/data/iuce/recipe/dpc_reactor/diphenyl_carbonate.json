@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "dpc_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:dimethyl_carbonate",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:phenol",
+      "amount": 600
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:diphenyl_carbonate",
+      "amount": 660
+    },
+    {
+      "fluid": "iuce:methanol",
+      "amount": 490
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

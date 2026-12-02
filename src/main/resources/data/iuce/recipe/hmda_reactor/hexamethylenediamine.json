@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "hmda_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:adiponitrile",
+      "amount": 480
+    },
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:hexamethylenediamine",
+      "amount": 700
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

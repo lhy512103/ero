@@ -1,0 +1,18 @@
+{
+  "type": "iuce:process",
+  "machine": "scrubber",
+  "time": 80,
+  "energy": 1920,
+  "fluids": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 200
+    }
+  ]
+}

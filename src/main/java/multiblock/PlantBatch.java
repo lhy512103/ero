@@ -16,6 +16,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.*;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import recipe.ProcessRecipe;
+import recipe.InputStatus;
 
 /** One run of an integrated plant. {@code height} is the only tower height it runs at, or 0 for every length. */
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
@@ -55,6 +56,41 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
     }
     public record Ports(List<ItemStacksResourceHandler> in,List<ItemStacksResourceHandler> out,
                         List<ItemStacksResourceHandler> maintenance,List<PlantTankEntity> supply,List<PlantTankEntity> drain,List<PlantTankEntity> vent) {}
+
+    /** Names a shortage in a selected route or a route with at least one matching input. */
+    public int missingInput(Ports ports, int batches, boolean selected) {
+        boolean stocked = false;
+        int missing = 0;
+        for (var entry : inputs.entrySet()) {
+            long available = 0;
+            for (var inventory : ports.in) {
+                for (int slot = 0; slot < inventory.size(); slot++) {
+                    var stored = inventory.getResource(slot);
+                    if (!stored.isEmpty() && matches(stored.toStack(1), entry.getKey())) {
+                        available += inventory.getAmountAsInt(slot);
+                    }
+                }
+            }
+            stocked |= available > 0;
+            if (missing == 0 && available < (long) entry.getValue() * batches && !entry.getKey().startsWith("#")) {
+                missing = InputStatus.item(BuiltInRegistries.ITEM.getValue(Identifier.parse(entry.getKey())));
+            }
+        }
+        for (var entry : fluids.entrySet()) {
+            var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey()));
+            var resource = FluidResource.of(fluid);
+            long available = 0;
+            for (var hatch : ports.supply) {
+                for (var tank : hatch.getTanks()) {
+                    if (tank.getResource().equals(resource)) available += tank.getAmount();
+                }
+            }
+            stocked |= available > 0;
+            if (missing == 0 && available < (long) entry.getValue() * batches) missing = InputStatus.fluid(fluid);
+        }
+        return selected || stocked ? missing : 0;
+    }
+
     public boolean transfer(Ports ports,int batches,boolean commit) {
         try(var tx=Transaction.openRoot()){
             net.minecraft.world.item.DyeColor color=null;
