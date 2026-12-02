@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:reactor_jacket",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:esterifier_shell",
+    "count": 8
+  }
+}

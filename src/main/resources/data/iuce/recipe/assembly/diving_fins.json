@@ -3,12 +3,12 @@
   "input": [
     [
       "iuce:nylon_yarn",
-      "minecraft:air",
+      "",
       "iuce:nylon_yarn"
     ],
     [
       "iuce:silicone_rubber",
-      "minecraft:air",
+      "",
       "iuce:silicone_rubber"
     ]
   ],

@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:exchanger_shell",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:quench_cabinet",
+    "count": 8
+  }
+}

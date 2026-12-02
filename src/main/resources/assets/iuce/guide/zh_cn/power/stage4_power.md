@@ -14,10 +14,14 @@ items: iuce:fission_power_plant, iuce:aurora_tower, iuce:generation_hatch_iv, iu
 
 {recipe: iuce:fission_power_plant, iuce:fuel_rod, iuce:fuel_reprocessor/spent_fuel}
 
+{structure: fission_power_plant | 切换三种规模查看容器、冷却塔与发电仓。}
+
 ## 极光塔
 
 陶瓷窑生产瓷绝缘子。极光塔用瓷绝缘子串、电离线圈、光学级聚碳酸酯和 IV 配电设备建成。
 
-塔每晚消耗 8 192 EU/t。通电时压制 128 格范围内敌对生物的自然生成，种植机的界面按人工日照显示。客户端设置可关闭塔顶的极光效果。室外作物仍按游戏原版的光照条件生长。
+塔每晚消耗 8 192 EU/t。通电时压制 128 格范围内敌对生物的自然生成，种植机按正午的三倍速度和白天的能耗运行。客户端设置可关闭塔顶的极光效果。室外作物仍按游戏原版的光照条件生长。
 
 {recipe: iuce:ceramic_kiln/porcelain, iuce:aurora_tower}
+
+{structure: aurora_tower | 查看电离线圈、绝缘子串和 IV 能源仓。}

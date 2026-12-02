@@ -1195,6 +1195,7 @@
   "block.iuce.clock_glass": "钟面玻璃",
   "item.iuce.music_roll": "乐谱卷",
   "gui.iuce.multiblock.status.off_shift": "班次暂停",
+  "gui.iuce.multiblock.status.wait_night": "等待夜晚",
   "gui.iuce.clock.on_shift": "开班中",
   "gui.iuce.clock.off_shift": "已收班",
   "gui.iuce.clock.start": "开班",
@@ -1607,5 +1608,18 @@
   "gui.iuce.hub.recycled_hint": "装箱 · 两种塑料 · 一种再生制品",
   "gui.iuce.hub.recycled_share": "再生塑料交付占比：%s%%",
   "gui.iuce.order_board.containers": "%s 个集装箱 · +%s 积分",
-  "gui.iuce.order_board.recycle_full": "请清空废旧包装槽"
+  "gui.iuce.order_board.recycle_full": "请清空废旧包装槽",
+  "block.iuce.esterifier_shell": "酯化釜外壳",
+  "block.iuce.vacuum_header": "真空集管",
+  "block.iuce.ssp_hopper": "固相增粘料斗",
+  "block.iuce.stretch_roll": "拉伸辊",
+  "block.iuce.tenter_rail": "拉幅导轨",
+  "block.iuce.tenter_hood": "拉幅机罩",
+  "block.iuce.spin_beam": "纺丝箱体",
+  "block.iuce.quench_cabinet": "冷却风柜",
+  "block.iuce.paint_booth_wall": "喷漆室壁板",
+  "block.iuce.overhead_conveyor": "悬挂输送轨",
+  "block.iuce.sorting_belt": "分选输送带",
+  "block.iuce.optical_scanner": "光学扫描器",
+  "block.iuce.shredder_housing": "破碎机外壳"
 }

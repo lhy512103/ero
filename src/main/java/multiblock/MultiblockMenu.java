@@ -25,7 +25,7 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
     public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK, FISSION, DOCK }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED, WAIT_NIGHT }
     public static final int ROLL_X = 145, ROLL_Y = 61;
     public static final int CLOCK_START_DOWN = 10, CLOCK_START_UP = 11, CLOCK_END_DOWN = 12, CLOCK_END_UP = 13, CLOCK_MELODY = 14;
 
@@ -198,6 +198,9 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             if (plant.isScanning()) current = Status.CHECKING;
             else if (!plant.isFormed()) current = Status.INCOMPLETE;
             else if (plant.clock() != null) current = plant.clock().powered() ? Status.RUNNING : Status.LOW_POWER;
+            else if (plant.isAurora() && plant.getLevel() instanceof net.minecraft.server.level.ServerLevel server) {
+                current = !AuroraFields.night(server) ? Status.WAIT_NIGHT : plant.isWorking() ? Status.RUNNING : Status.LOW_POWER;
+            }
             else if (plant.shiftPaused()) current = Status.OFF_SHIFT;
             else if (plant.isWaitingForRoute()) current = Status.NO_ROUTE;
             else if (plant.changeoverTicks() > 0) current = Status.CHANGEOVER;
@@ -208,8 +211,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             changeover.set((plant.changeoverTicks() + 19) / 20);
             missingInput.set(plant.missingInput());
             status.set(current.ordinal());
-            progress.set(plant.progressPercent());
-            parallel.set(plant.isFormed() ? plant.getParallel() : 0);
+            progress.set(plant.isAurora() ? (current == Status.RUNNING ? 100 : 0) : plant.progressPercent());
+            parallel.set(plant.isFormed() && !plant.isAurora() ? plant.getParallel() : 0);
             length.set(PlantControllerBlockEntity.targetLength(plant.getBlockState()));
             long[] energy = plant.hatchEnergy();
             setEnergy(energy[0], energy[1]);

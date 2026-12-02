@@ -33,10 +33,11 @@ public final class PlantStructure {
         BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE,
         COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT, IV, SECOND_FEED, GENERATION_IV, GENERATION_ZPM, GENERATION_UV,
         PRESSURE_VESSEL_WALL, CONTROL_ROD_DRIVE, COOLING_TOWER_SHELL, IONIZATION_COIL, PORCELAIN_INSULATOR_STACK,
-        GANTRY_RAIL, CONTAINER_WALL;
+        GANTRY_RAIL, CONTAINER_WALL, ESTERIFIER_SHELL, VACUUM_HEADER, SSP_HOPPER, STRETCH_ROLL, TENTER_RAIL, TENTER_HOOD,
+        SPIN_BEAM, QUENCH_CABINET, PAINT_BOOTH_WALL, OVERHEAD_CONVEYOR, SORTING_BELT, OPTICAL_SCANNER, SHREDDER_HOUSING;
 
         /** Layout symbol of each part, in declaration order. */
-        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:_(ικλμνξοπρσ";
+        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:_(ικλμνξοπρσαβγδεζηθΛΞΨΩΦ";
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -74,6 +75,19 @@ public final class PlantStructure {
                 case PORCELAIN_INSULATOR_STACK -> ModBlocks.PORCELAIN_INSULATOR_STACK.get().defaultBlockState();
                 case GANTRY_RAIL -> ModBlocks.GANTRY_RAIL.get().defaultBlockState();
                 case CONTAINER_WALL -> ModBlocks.CONTAINER_WALL.get().defaultBlockState();
+                case ESTERIFIER_SHELL -> ModBlocks.ESTERIFIER_SHELL.get().defaultBlockState();
+                case VACUUM_HEADER -> ModBlocks.VACUUM_HEADER.get().defaultBlockState();
+                case SSP_HOPPER -> ModBlocks.SSP_HOPPER.get().defaultBlockState();
+                case STRETCH_ROLL -> ModBlocks.STRETCH_ROLL.get().defaultBlockState();
+                case TENTER_RAIL -> ModBlocks.TENTER_RAIL.get().defaultBlockState();
+                case TENTER_HOOD -> ModBlocks.TENTER_HOOD.get().defaultBlockState();
+                case SPIN_BEAM -> ModBlocks.SPIN_BEAM.get().defaultBlockState();
+                case QUENCH_CABINET -> ModBlocks.QUENCH_CABINET.get().defaultBlockState();
+                case PAINT_BOOTH_WALL -> ModBlocks.PAINT_BOOTH_WALL.get().defaultBlockState();
+                case OVERHEAD_CONVEYOR -> ModBlocks.OVERHEAD_CONVEYOR.get().defaultBlockState();
+                case SORTING_BELT -> ModBlocks.SORTING_BELT.get().defaultBlockState();
+                case OPTICAL_SCANNER -> ModBlocks.OPTICAL_SCANNER.get().defaultBlockState();
+                case SHREDDER_HOUSING -> ModBlocks.SHREDDER_HOUSING.get().defaultBlockState();
                 case CLOCK_MASONRY -> ModBlocks.CLOCK_MASONRY.get().defaultBlockState();
                 case CLOCK_BRASS -> ModBlocks.CLOCK_BRASS.get().defaultBlockState();
                 case CLOCK_GLASS -> ModBlocks.CLOCK_GLASS.get().defaultBlockState();
@@ -170,6 +184,8 @@ public final class PlantStructure {
                 case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV, IV,
                      GENERATION_IV, GENERATION_ZPM, GENERATION_UV, PRESSURE_VESSEL_WALL, CONTROL_ROD_DRIVE,
                      COOLING_TOWER_SHELL, IONIZATION_COIL, PORCELAIN_INSULATOR_STACK, GANTRY_RAIL, CONTAINER_WALL,
+                     ESTERIFIER_SHELL, VACUUM_HEADER, SSP_HOPPER, STRETCH_ROLL, TENTER_RAIL, TENTER_HOOD,
+                     SPIN_BEAM, QUENCH_CABINET, PAINT_BOOTH_WALL, OVERHEAD_CONVEYOR, SORTING_BELT, OPTICAL_SCANNER, SHREDDER_HOUSING,
                      GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS,
                      COLUMN_SHELL, COLUMN_MANWAY, COLUMN_HEAD, COLUMN_SKIRT, REACTOR_JACKET, AGITATOR_DRIVE, EXCHANGER_SHELL, COMPRESSOR_CASING, COUPLING_GUARD, FURNACE_WALL, RADIANT_COIL, BURNER_BLOCK, FURNACE_PEEPHOLE, CONVECTION_BANK, STACK_SEGMENT, TANK_WALL, TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK, INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME, BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE, COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT ->
                     state.is(sample(facing).getBlock());

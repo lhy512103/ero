@@ -1195,6 +1195,7 @@
   "block.iuce.clock_glass": "Clock Dial Glass",
   "item.iuce.music_roll": "Music Roll",
   "gui.iuce.multiblock.status.off_shift": "Paused between shifts",
+  "gui.iuce.multiblock.status.wait_night": "Waiting for night",
   "gui.iuce.clock.on_shift": "Shift in progress",
   "gui.iuce.clock.off_shift": "Between shifts",
   "gui.iuce.clock.start": "Start",
@@ -1607,5 +1608,18 @@
   "gui.iuce.hub.recycled_hint": "Packed • 2 plastics • 1 recycled",
   "gui.iuce.hub.recycled_share": "Recycled deliveries: %s%%",
   "gui.iuce.order_board.containers": "%s containers • +%s points",
-  "gui.iuce.order_board.recycle_full": "Clear the waste packaging slot"
+  "gui.iuce.order_board.recycle_full": "Clear the waste packaging slot",
+  "block.iuce.esterifier_shell": "Esterifier Shell",
+  "block.iuce.vacuum_header": "Vacuum Header",
+  "block.iuce.ssp_hopper": "SSP Hopper",
+  "block.iuce.stretch_roll": "Stretch Roll",
+  "block.iuce.tenter_rail": "Tenter Rail",
+  "block.iuce.tenter_hood": "Tenter Hood",
+  "block.iuce.spin_beam": "Spin Beam",
+  "block.iuce.quench_cabinet": "Quench Cabinet",
+  "block.iuce.paint_booth_wall": "Paint Booth Wall",
+  "block.iuce.overhead_conveyor": "Overhead Conveyor",
+  "block.iuce.sorting_belt": "Sorting Belt",
+  "block.iuce.optical_scanner": "Optical Scanner",
+  "block.iuce.shredder_housing": "Shredder Housing"
 }

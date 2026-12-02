@@ -12,7 +12,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import recipe.InputStatus;
+import recipe.ProcessRecipe.CardRequirement;
+import machine.process.ProcessCards;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -21,11 +24,15 @@ final class Stage4Tests {
 
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("p3_pet_bottle_finish", Stage4Tests::petBottleFinish);
+        tests.put("p3_eg_loop", Stage4Tests::glycolLoop);
+        tests.put("p3_ssp_nitrogen_loop", Stage4Tests::nitrogenLoop);
         tests.put("p3_vacuum_required", Stage4Tests::vacuumRequired);
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
         tests.put("p9_fission_scale", Stage4Tests::fissionScale);
+        tests.put("p9_aurora_planter", Stage4Tests::auroraPlanter);
+        tests.put("p8_diving_gear_recipes", Stage4Tests::divingGearRecipes);
         tests.put("p10_container_round_trip", Stage4Tests::dockRoundTrip);
         tests.put("p10_star_4", Stage4Tests::fourStars);
     }
@@ -110,6 +117,81 @@ final class Stage4Tests {
             test.assertTrue(amount == 1000, "A powered adjacent vacuum pump must let the finisher complete");
             test.succeed();
         });
+    }
+
+    private static void nitrogenLoop(GameTestHelper test) {
+        var ssp = place(test, "ssp_reactor", new BlockPos(1, 1, 1));
+        var purifier = place(test, "nitrogen_purifier", new BlockPos(2, 1, 1));
+        feed(purifier, purifier.def().catalystIndex(), ModItems.ACTIVATED_CARBON.get(), 1);
+        var nitrogen = ModFluids.chemical("nitrogen");
+        var exhaust = ModFluids.chemical("aldehyde_nitrogen");
+        var reservoir = ssp.getTanks().getFirst();
+        int makeup = 0, bottles = 0, purged = 0;
+        int charges = 48;
+        for (int batch = 0; batch < charges; batch++) {
+            makeup += reservoir.fill(nitrogen, batch == 0 ? 1000 : 10);
+            feed(ssp, 0, ModItems.PET_CRYSTALLIZED_CHIP.get(), 6);
+            run(ssp, 900);
+            test.assertTrue(M1LineTests.pump(ssp, 0, purifier, 0, exhaust, 1000) == 1000,
+                "Each SSP batch must release 1000 mB of spent nitrogen");
+            run(purifier, 100);
+            test.assertTrue(M1LineTests.pump(purifier, 0, ssp, 0, nitrogen, 1000) == 990 && reservoir.getAmount() == 990,
+                "Each purification must return exactly 990 mB of nitrogen");
+            purged += M1LineTests.output(purifier, 1).drain(10);
+            bottles += product(ssp, ModItems.PET_BOTTLE_CHIP.get());
+            ssp.getItemHandler().set(ssp.def().outputStart(), ItemResource.EMPTY, 0);
+        }
+        test.assertTrue(makeup == 1000 + 47 * 10 && purged == 480 && bottles == 288,
+            "Two days of charges must retain the circulating nitrogen and purge only the declared loss");
+        test.succeed();
+    }
+
+    private static void glycolLoop(GameTestHelper test) {
+        var slurry = place(test, "pet_slurry_tank", new BlockPos(1, 1, 1));
+        var first = place(test, "pet_esterifier", new BlockPos(2, 1, 1));
+        var second = place(test, "pet_esterifier", new BlockPos(3, 1, 1));
+        var prepolymer = place(test, "pet_prepolymerizer", new BlockPos(4, 1, 1));
+        var finisher = place(test, "pet_finisher", new BlockPos(5, 1, 1));
+        var recovery = place(test, "eg_recovery_column", new BlockPos(6, 1, 1));
+        test.setBlock(new BlockPos(5, 1, 2), ModBlocks.CREATIVE_UTILITY_SOURCE.get());
+        test.setBlock(new BlockPos(6, 1, 2), ModBlocks.CREATIVE_UTILITY_SOURCE.get());
+        for (var esterifier : List.of(first, second)) {
+            int stage = esterifier == first ? 1 : 2;
+            var card = ProcessCards.write(new CardRequirement("pet_esterification", Map.of("esterification_pass", stage)));
+            esterifier.getItemHandler().set(esterifier.def().cardIndex(), ItemResource.of(card), 1);
+        }
+        var glycol = ModFluids.chemical("ethylene_glycol");
+        var slurryFluid = ModFluids.chemical("pet_slurry");
+        var firstEster = ModFluids.chemical("pet_first_ester");
+        var secondEster = ModFluids.chemical("pet_second_ester");
+        var oligomer = ModFluids.chemical("pet_oligomer");
+        var vapor = ModFluids.chemical("ethylene_glycol_vapor");
+        var reservoir = slurry.getTanks().getFirst();
+        var machines = List.of(slurry, first, second, prepolymer, finisher, recovery);
+        int makeup = 0, melt = 0, purge = 0;
+        for (int batch = 0; batch < 48; batch++) {
+            makeup += reservoir.fill(glycol, batch == 0 ? 1000 : 804);
+            feed(slurry, 0, ModItems.PTA_POWDER.get(), 8);
+            for (int tick = 0; tick < 1000; tick++) {
+                for (var machine : machines) run(machine, 1);
+                if (tick % 4 != 0) continue;
+                M1LineTests.pump(slurry, 0, first, 0, slurryFluid, 1800);
+                M1LineTests.pump(first, 0, second, 0, firstEster, 1450);
+                M1LineTests.pump(second, 0, prepolymer, 0, secondEster, 1300);
+                M1LineTests.pump(prepolymer, 0, finisher, 0, oligomer, 1150);
+                M1LineTests.pump(prepolymer, 1, recovery, 0, vapor, 100);
+                M1LineTests.pump(finisher, 1, recovery, 0, vapor, 100);
+            }
+            M1LineTests.output(first, 1).drain(300);
+            M1LineTests.output(second, 1).drain(100);
+            melt += M1LineTests.output(finisher, 0).drain(1000);
+            purge += M1LineTests.output(recovery, 1).drain(4);
+            test.assertTrue(M1LineTests.pump(recovery, 0, slurry, 0, glycol, 200) == 196 && reservoir.getAmount() == 196,
+                "Each polyester batch must circulate 196 mB and leave exactly 804 mB of glycol to replace");
+        }
+        test.assertTrue(makeup == 1000 + 47 * 804 && melt == 48_000 && purge == 192,
+            "Repeated polyester charges must maintain their glycol inventory and remove the declared residue");
+        test.succeed();
     }
 
     private static void absBlend(GameTestHelper test) {
@@ -249,6 +331,40 @@ final class Stage4Tests {
         for (int i = 0; i < 130; i++) dock.tick(inputs, outputs, () -> 8192);
         test.assertTrue(output.getResource(0).equals(resource) && output.getAmountAsInt(0) == 64,
             "Unloading the container must return all 64 matching pallets");
+        test.succeed();
+    }
+
+    private static void auroraPlanter(GameTestHelper test) {
+        var pos = new BlockPos(1, 1, 1);
+        test.setBlock(pos, ModBlocks.PLANTER.get());
+        var planter = test.getBlockEntity(pos, machine.planter.PlanterBlockEntity.class);
+        var level = test.getLevel();
+        var clock = level.registryAccess().getOrThrow(net.minecraft.world.clock.WorldClocks.OVERWORLD);
+        var manager = level.clockManager();
+        long previous = manager.getTotalTicks(clock);
+        var base = planter.getBlockPos().east();
+        try {
+            manager.setTotalTicks(clock, 18_000);
+            test.assertTrue(!planter.isDaytime() && planter.getSpeedMultiplierPercent() == 100,
+                "The planter must run at night speed without the tower");
+            multiblock.AuroraFields.set(level, base, true);
+            test.assertTrue(planter.isDaytime() && planter.getSpeedMultiplierPercent() == 300,
+                "An active Aurora field must give nearby planters their noon speed");
+        } finally {
+            multiblock.AuroraFields.set(level, base, false);
+            manager.setTotalTicks(clock, previous);
+        }
+        test.succeed();
+    }
+
+    private static void divingGearRecipes(GameTestHelper test) {
+        for (String part : java.util.List.of("diving_leggings", "diving_fins")) {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                net.minecraft.resources.Identifier.parse("iuce:assembly/" + part));
+            var recipe = test.getLevel().recipeAccess().byKey(key).orElseThrow().value();
+            test.assertTrue(recipe instanceof recipe.CraftingRecipe craft && craft.isShaped(),
+                part + " must load as a shaped recipe with empty slots");
+        }
         test.succeed();
     }
 

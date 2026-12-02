@@ -435,6 +435,19 @@
     "iuce:container_dock",
     "iuce:logistics_port_iv",
     "iuce:gantry_rail",
-    "iuce:container_wall"
+    "iuce:container_wall",
+    "iuce:esterifier_shell",
+    "iuce:vacuum_header",
+    "iuce:ssp_hopper",
+    "iuce:stretch_roll",
+    "iuce:tenter_rail",
+    "iuce:tenter_hood",
+    "iuce:spin_beam",
+    "iuce:quench_cabinet",
+    "iuce:paint_booth_wall",
+    "iuce:overhead_conveyor",
+    "iuce:sorting_belt",
+    "iuce:optical_scanner",
+    "iuce:shredder_housing"
   ]
 }

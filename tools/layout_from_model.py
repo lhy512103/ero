@@ -36,6 +36,15 @@ SHARED = [
     ("quench", "v"), ("tank", "0"), ("roof", "4"), ("hopper", "6"),
 ]
 PARTS = {
+    "polyester_complex": [("esterifier", "α"), ("vacuum_header", "β"), ("header_drop", "β"),
+                          ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
+    "biaxial_orientation_line": [("mdo_frame", "9"), ("mdo_hood", "ζ"), ("mdo_", "δ"), ("chill_roll", "δ"),
+                                 ("cooling_roll", "δ"), ("tenter_rail", "ε"), ("tenter_clip", "ε"),
+                                 ("oven_exhaust", "%"), ("oven_post", "9"), ("oven", "ζ"),
+                                 ("glow_beacon", ":"), ("beacon_cap", ":")],
+    "recycling_center": [("sorting_belt", "Ψ"), ("incline_belt", "Ψ"), ("belt_", "Ψ"), ("scanner", "Ω"),
+                         ("glow_scan", "Ω"), ("shredder_motor", "F"), ("shredder", "Φ"), ("bag_opener", "Φ"),
+                         ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
     "fission_power_plant": [("containment", "μ"), ("cooling_tower", "ξ"), ("glow_core", "ν")],
     "blown_film_tower": [("glow", ";"), ("film_bubble", "="), ("bubble_cage", "="), ("collapsing", "^"),
                          ("winder", "?"), ("roller", "?"), ("key", "?"), ("nip", "?"), ("air_ring", "-"),

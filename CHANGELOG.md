@@ -306,6 +306,10 @@
 297. Added: The powered Aurora Tower suppresses nearby natural monster spawns at night and displays an aurora.
 298. Added: Logistics Port IV and the Container Dock move and pack goods in larger units.
 299. Added: Fourth-star factory ratings require packed goods and recycled products, and the order board offers new contracts.
+300. Added: Stage 4 structures, guide pages and JEI layout entries cover polyester, stretching, spinning, coating, recycling, fission, aurora and container-dock plants.
+301. Improved: Planters run at noon speed inside an active Aurora field.
+302. Fixed: Diving leggings and fins can be assembled from their shaped recipes.
+303. Improved: The Aurora Tower panel shows its night and power status.
 
 ### 中文
 
@@ -609,3 +613,7 @@
 297. 新增：通电的极光塔可在夜间抑制附近敌对生物自然生成，并显示极光。
 298. 新增：四级物流接口与装柜码头支持更高吞吐和集装箱装卸。
 299. 新增：四星工厂评级要求包装交付和再生制品，订单板增加新的合同。
+300. 新增：阶段 4 结构方块、指南页面和 JEI 布局覆盖聚酯、拉伸、纺丝、涂装、回收、裂变、极光与装柜码头。
+301. 优化：活跃的极光塔范围内，种植机按正午速度运行。
+302. 修复：潜水护腿和脚蹼可按有序配方装配。
+303. 优化：极光塔面板显示等待夜晚、缺电和运行状态。

@@ -6,10 +6,27 @@ from stage4_finishing import recipes as finishing_recipes
 from stage4_recycling import recipes as recycling_recipes
 
 
+STRUCTURE_PARTS = (
+    ("esterifier_shell", "Esterifier Shell", "酯化釜外壳", "reactor_jacket"),
+    ("vacuum_header", "Vacuum Header", "真空集管", "insulated_pipe"),
+    ("ssp_hopper", "SSP Hopper", "固相增粘料斗", "hopper_dryer"),
+    ("stretch_roll", "Stretch Roll", "拉伸辊", "nip_roll"),
+    ("tenter_rail", "Tenter Rail", "拉幅导轨", "steel_column"),
+    ("tenter_hood", "Tenter Hood", "拉幅机罩", "louver_vent"),
+    ("spin_beam", "Spin Beam", "纺丝箱体", "tie_bar"),
+    ("quench_cabinet", "Quench Cabinet", "冷却风柜", "exchanger_shell"),
+    ("paint_booth_wall", "Paint Booth Wall", "喷漆室壁板", "column_shell"),
+    ("overhead_conveyor", "Overhead Conveyor", "悬挂输送轨", "pipe_rack"),
+    ("sorting_belt", "Sorting Belt", "分选输送带", "haul_off"),
+    ("optical_scanner", "Optical Scanner", "光学扫描器", "pc_optical_pellet"),
+    ("shredder_housing", "Shredder Housing", "破碎机外壳", "compressor_casing"),
+)
+
+
 def assembly(name, *rows):
     return "assembly/" + name, {
         "type": "iuce:standard_crafting",
-        "input": [[item(value) if value else "minecraft:air" for value in row] for row in rows],
+        "input": [[item(value) if value else "" for value in row] for row in rows],
         "result": {"id": item(name), "count": 1},
     }
 
@@ -77,6 +94,10 @@ def recipes():
     yield from products()
     yield from power()
     yield from logistics()
+    for name, _, _, component in STRUCTURE_PARTS:
+        id_, recipe = assembly(name, ("steel_plate", component, "steel_plate"))
+        recipe["result"]["count"] = 8
+        yield id_, recipe
 
 
 def logistics():

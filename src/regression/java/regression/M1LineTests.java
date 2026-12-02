@@ -122,7 +122,7 @@ final class M1LineTests {
         return machine.getTanks().get(index);
     }
 
-    private static MachineTank output(ProcessMachineBlockEntity machine, int index) {
+    static MachineTank output(ProcessMachineBlockEntity machine, int index) {
         return machine.getTanks().get(machine.getInputTankCount() + index);
     }
 
@@ -143,7 +143,7 @@ final class M1LineTests {
     }
 
     /** Carries a product tank into the next machine's input tank, the way a pump would. */
-    private static int pump(ProcessMachineBlockEntity from, int fromTank, ProcessMachineBlockEntity to, int toTank,
+    static int pump(ProcessMachineBlockEntity from, int fromTank, ProcessMachineBlockEntity to, int toTank,
                             Fluid fluid, int amount) {
         var source = output(from, fromTank);
         return source.isEmpty() ? 0 : transfer(source, input(to, toTank), fluid, amount);

@@ -3,7 +3,7 @@ title: PET 聚酯与瓶线
 category: plastic
 order: 55
 icon: iuce:pet_bottle
-items: iuce:vacuum_pump, iuce:pet_slurry_tank, iuce:pet_esterifier, iuce:pet_prepolymerizer, iuce:pet_finisher, iuce:eg_recovery_column, iuce:ssp_reactor, iuce:nitrogen_purifier, iuce:stretch_blow_molder, iuce:polyester_complex, iuce:ssp_tower, iuce:pet_fiber_chip, iuce:pet_film_chip, iuce:pet_crystallized_chip, iuce:pet_bottle_chip, iuce:pet_industrial_chip, iuce:preform_mold, iuce:pet_preform, iuce:pet_bottle, iuce:bottled_water
+items: iuce:vacuum_pump, iuce:pet_slurry_tank, iuce:pet_esterifier, iuce:pet_prepolymerizer, iuce:pet_finisher, iuce:eg_recovery_column, iuce:ssp_reactor, iuce:nitrogen_purifier, iuce:stretch_blow_molder, iuce:polyester_complex, iuce:ssp_tower, iuce:pet_fiber_chip, iuce:pet_film_chip, iuce:pet_crystallized_chip, iuce:pet_bottle_chip, iuce:pet_industrial_chip, iuce:preform_mold, iuce:pet_preform, iuce:pet_bottle, iuce:bottled_water, iuce:esterifier_shell, iuce:vacuum_header, iuce:ssp_hopper
 ---
 
 ## 熔融缩聚
@@ -22,6 +22,10 @@ items: iuce:vacuum_pump, iuce:pet_slurry_tank, iuce:pet_esterifier, iuce:pet_pre
 
 ## 联合装置
 
-聚酯联合装置生产纤维级切片，固相增粘塔将它加工成瓶级切片。连接两台装置的运输线上留缓冲空间，再从两边分别接入公用工程。按 G 打开控制器指南，通过控制器的建造页投影和核对布局。
+聚酯联合装置生产纤维级切片。先把切片结晶，再送固相增粘塔制成瓶级切片。连接两台装置的运输线上留缓冲空间，再从两边分别接入公用工程。按 G 打开控制器指南，通过控制器的建造页投影和核对布局。
+
+{structure: polyester_complex | 查看酯化釜、真空集管与物料仓。}
+
+{structure: ssp_tower | 查看固相增粘塔的料斗、气仓与能源仓。}
 
 现实中，瓶用 PET 会进行固相增粘以获得吹瓶所需的强度和流动性。

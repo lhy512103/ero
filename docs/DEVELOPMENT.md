@@ -26,6 +26,17 @@ A separate quick-play client loaded a copy of the July 18 world archive from `ru
 - `n10_me_stock` tests a real ME controller, drive, crafting CPU and pattern provider. It requests just the shortage after withdrawing existing stock, reloads the requesting block entity during the job, and verifies the same job finishes without another request.
 - Scripted client captures inspected the formed and unformed tall structures from several heights and pitches, the silo and four-vessel tank displays with stock, the factory panels and the connected ME coupler. Clock validation covers shift scheduling, power and redstone. Audible chime playback was outside the capture.
 
+## Stage 4 acceptance
+
+- Java 25 offline build, generated content verification, JSON validation and all 16 balance checks passed. The final dedicated server run passed 186 required tests. The separate `-PregressionTests -Pstage4Benchmark` run passed 187, including the factory fixture.
+- `p3_eg_loop` runs six machines for 48,000 simulated ticks and checks 48 batches. Each batch returns 196 mB of ethylene glycol, consumes 804 mB of fresh makeup after priming, and produces 1,000 mB of melt and 4 mB of residue. `p3_ssp_nitrogen_loop` runs 48 batches and verifies that 990 of each 1,000 mB nitrogen charge return. The fixtures transfer material between actual tanks and refill machine power.
+- `p3_pet_bottle_finish` covers crystallized chips through bottled water. Other fixtures check ABS missing-feed diagnostics, selected biaxial lengths, recycling outlet rules, fission cooling, Aurora growth speed, diving gear recipe decoding, container round trips, and the fourth factory star.
+- The Spark fixture ran 100 coke ovens and 100 ceramic kilns with 25 formed multiblocks, four active. The mean of the last 100 server ticks was 4.050 ms and P95 was 5.607 ms. Spark 1.10.187 used the Windows Java sampler and saved `run-regression/config/spark/profile-2026-12-02_16.19.51.sparkprofile`. The fixture feeds machines directly. Full production lines and external logistics were outside this measurement.
+- The timed active-transfer workload across 2,000 pneumatic pipes and 300 ports was 0.451 ms per game tick in the factory benchmark run and 0.474 ms per game tick in the final dedicated run.
+- Model occupancy checks reported zero clipping and zero unrepresented occupied cells for polyester and recycling, for biaxial at 65, 97, and 129 blocks, and for fission at 17, 25, and 33 blocks.
+- The quick-play client loaded a copy of the existing Stage 3 packaging fixture. Its consolidated screenshot run formed all nine Stage 4 structures, captured the layouts and control panels, opened six updated guide pages, and switched the JEI biaxial preview and materials through all three lengths. Use `-PsmokeTest -PregressionTests -PguideShots=stage4 -PguideWorld=<save copy>` to reproduce the captures. A follow-up capture verified the Aurora Tower's new daytime status.
+- The crude-to-bottled-water line, continuously supplied ABS line, complete recycling loops, four remaining live chemistry loops, and a save fixture from the exact Stage 3 release commit remain open. [Stage 4 plan](STAGE4_PLAN.md)
+
 ## Commands
 
 ```powershell

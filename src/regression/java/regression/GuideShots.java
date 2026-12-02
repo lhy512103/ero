@@ -31,6 +31,7 @@ public final class GuideShots {
     private static int ticks, settle = -1, index, part;
     private static boolean started;
     private static BlockPos industrialOrigin;
+    private static final Set<net.minecraft.world.level.ChunkPos> stage4Chunks = new java.util.HashSet<>();
     private static final boolean REDRAW_STORAGE = "redraw-storage".equals(System.getProperty("iuce.guideShots"));
     private static final boolean REDRAW = REDRAW_STORAGE || "redraw".equals(System.getProperty("iuce.guideShots"));
     private static int redrawStage, sceneTick;
@@ -104,6 +105,21 @@ public final class GuideShots {
             if (industrialShots(minecraft, CLOCK_SHOTS)) minecraft.stop();
             return;
         }
+        String mode = System.getProperty("iuce.guideShots");
+        if ("stage4-aurora".equals(mode)) {
+            if (industrialShots(minecraft, AURORA_SHOT)) minecraft.stop();
+            return;
+        }
+        if ("stage4".equals(mode)) {
+            if (redrawStage == 0) {
+                if (!industrialShots(minecraft, STAGE4_SHOTS)) return;
+                redrawStage++;
+                settle = 0;
+                pages.clear();
+                pages.addAll(List.of("plastic/pet", "plastic/film_fibers", "plastic/surface_finishing",
+                    "plastic/recycling", "power/stage4_power", "automation/logistics_iv"));
+            }
+        }
         if (REDRAW) {
             redrawShots(minecraft);
             return;
@@ -121,7 +137,12 @@ public final class GuideShots {
             return;
         }
         if (index >= pages.size()) {
-            if (++settle > 20) minecraft.stop();
+            settle++;
+            if ("stage4".equals(mode)) {
+                if (settle == 1) minecraft.setScreen(null);
+                compat.jei.StructureChecks.captureStage4(minecraft, settle);
+            }
+            if (settle > 23) minecraft.stop();
             return;
         }
         if (!(minecraft.screen instanceof GuideScreen screen) || settle == 0) {
@@ -186,6 +207,18 @@ public final class GuideShots {
     private static final List<Shot> CLOCK_SHOTS = List.of(
         new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower.png", 0, 33, 29, -41, 5, 35),
         new Shot(ModBlocks.ASTRONOMICAL_CLOCK_TOWER, 49, "iuce_clock_tower_look_up.png", 56, -13, 4, -20, -48, -26));
+    private static final List<Shot> STAGE4_SHOTS = List.of(
+        new Shot(ModBlocks.POLYESTER_COMPLEX, 33, "stage4_polyester.png", 0, 27, 19, -13, 23, 45),
+        new Shot(ModBlocks.SSP_TOWER, 33, "stage4_ssp.png", 112, 26, 26, -26, 16, 44),
+        new Shot(ModBlocks.BIAXIAL_ORIENTATION_LINE, 65, "stage4_biaxial.png", 224, 36, 33, 3, 31, 52),
+        new Shot(ModBlocks.SPINNING_TOWER, 33, "stage4_spinning.png", 336, 26, 26, -26, 16, 44),
+        new Shot(ModBlocks.COATING_LINE, 33, "stage4_coating.png", 448, 28, 19, -13, 24, 45),
+        new Shot(ModBlocks.RECYCLING_CENTER, 33, "stage4_recycling.png", 560, 27, 18, -14, 23, 45),
+        new Shot(ModBlocks.FISSION_POWER_PLANT, 17, "stage4_fission.png", 672, 27, 23, -20, 24, 45),
+        new Shot(ModBlocks.AURORA_TOWER, 97, "stage4_aurora.png", 784, 54, 62, -54, 11, 45),
+        new Shot(ModBlocks.CONTAINER_DOCK, 65, "stage4_dock.png", 896, 46, 39, 4, 30, 55));
+    private static final List<Shot> AURORA_SHOT = List.of(
+        new Shot(ModBlocks.AURORA_TOWER, 97, "stage4_aurora.png", 0, 54, 62, -54, 11, 45));
 
     /** Builds and captures one machine of {@code shots} every 150 ticks; true once the list is done. */
     private static boolean industrialShots(Minecraft minecraft, List<Shot> shots) {
@@ -202,6 +235,7 @@ public final class GuideShots {
         boolean cracker = shots == CRACKER_SHOTS;
         boolean forming = shots == FORMING_SHOTS;
         boolean clock = shots == CLOCK_SHOTS;
+        boolean stage4 = shots == STAGE4_SHOTS || shots == AURORA_SHOT;
         boolean film = forming && shot.controller().get() == ModBlocks.BLOWN_FILM_TOWER.get();
         if (step == 0) {
             var uuid = minecraft.player.getUUID();
@@ -215,9 +249,25 @@ public final class GuideShots {
                 var player = server.getPlayerList().getPlayer(uuid);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
+                int height = stage4 ? 150 : cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
                     : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
+                if (stage4) {
+                    var controller = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false)
+                        .setValue(PlantControllerBlock.LENGTH, shot.length());
+                    var bounds = PlantStructure.bounds(origin, Direction.NORTH, controller);
+                    for (int x = bounds.minX() >> 4; x <= bounds.maxX() >> 4; x++) {
+                        for (int z = bounds.minZ() >> 4; z <= bounds.maxZ() >> 4; z++) {
+                            if (level.setChunkForced(x, z, true)) stage4Chunks.add(new net.minecraft.world.level.ChunkPos(x, z));
+                        }
+                    }
+                    for (int x = bounds.minX(); x <= bounds.maxX(); x++) {
+                        for (int z = bounds.minZ(); z <= bounds.maxZ(); z++) {
+                            level.setBlockAndUpdate(new BlockPos(x, bounds.minY() - 1, z), Blocks.SMOOTH_STONE.defaultBlockState());
+                        }
+                    }
+                    level.setBlockAndUpdate(origin, controller);
+                }
                 for (int x = -10; x <= 10; x++) {
                     for (int z = -12; z <= (cracker || forming ? Math.max(18, shot.length() + 3) : 40); z++) {
                         BlockPos floor = origin.offset(x, -2, z);
@@ -253,7 +303,7 @@ public final class GuideShots {
             var playerPos = industrialOrigin;
             server.execute(() -> {
                 var level = server.overworld();
-                int height = cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
+                int height = stage4 ? 150 : cracker ? 260 : tower ? 200 : forming ? 170 : clock ? 180
                     : Math.min(level.getMaxY() - 32, Math.max(playerPos.getY() + 28, 120));
                 var origin = new BlockPos(playerPos.getX() + shot.dx(), height, playerPos.getZ() + 8);
                 var state = shot.controller().get().defaultBlockState().setValue(PlantControllerBlock.LEGACY, false);
@@ -261,8 +311,8 @@ public final class GuideShots {
                 level.setBlockAndUpdate(origin, state);
                 if (level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity controller) {
                     controller.assembleCreative();
-                    if ((cracker || forming || clock || shots == COMPLEX_SHOTS || shots == STORAGE_SHOTS) && !controller.isFormed()) {
-                        throw new IllegalStateException(controller.describe().getString());
+                    if ((cracker || forming || clock || stage4 || shots == COMPLEX_SHOTS || shots == STORAGE_SHOTS) && !controller.isFormed()) {
+                        throw new IllegalStateException(shot.file() + ": " + controller.describe().getString());
                     }
                     if (tower) {
                         if (!controller.isFormed()) throw new IllegalStateException(controller.describe().getString());
@@ -278,14 +328,15 @@ public final class GuideShots {
             if (tower) System.out.println("[GuideShots] " + shot.file() + " from " + minecraft.player.position()
                 + " pitch=" + minecraft.player.getXRot() + " yaw=" + minecraft.player.getYRot());
             Screenshot.grab(minecraft.gameDirectory, shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
-        } else if (step == 129 && (clock && index == 0 || shots == STORAGE_SHOTS || REDRAW && shots != CRACKER_SHOTS || REDRAW && index == 0)) {
+        } else if (step == 129 && (stage4 || clock && index == 0 || shots == STORAGE_SHOTS || REDRAW && shots != CRACKER_SHOTS || REDRAW && index == 0)) {
+            if (stage4) minecraft.options.hideGui = false;
             var playerId = minecraft.player.getUUID();
             var start = industrialOrigin;
             server.execute(() -> {
                 var player = server.getPlayerList().getPlayer(playerId);
                 if (player == null) return;
                 var level = server.overworld();
-                int height = cracker ? 260 : forming ? 170 : clock ? 180 : Math.min(level.getMaxY() - 32, Math.max(start.getY() + 28, 120));
+                int height = stage4 ? 150 : cracker ? 260 : forming ? 170 : clock ? 180 : Math.min(level.getMaxY() - 32, Math.max(start.getY() + 28, 120));
                 var origin = new BlockPos(start.getX() + shot.dx(), height, start.getZ() + 8);
                 if (!(level.getBlockEntity(origin) instanceof blockentity.PlantControllerBlockEntity plant)) return;
                 player.setGameMode(GameType.CREATIVE);
@@ -307,9 +358,15 @@ public final class GuideShots {
                         storage.tanks().get(2).fill(init.ModFluids.chemical("hexane"), 193_000_000);
                     }
                 }
+                if (stage4) {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(plant.getBlockState().getBlock());
+                    System.out.println("[GuideShots] " + id + " formed=" + plant.isFormed());
+                    for (var chunk : stage4Chunks) level.setChunkForced(chunk.x(), chunk.z(), false);
+                    stage4Chunks.clear();
+                }
                 multiblock.MultiblockMenu.open(player, plant);
             });
-        } else if (step == 145 && (clock && index == 0 || shots == STORAGE_SHOTS || REDRAW)
+        } else if (step == 145 && (stage4 || clock && index == 0 || shots == STORAGE_SHOTS || REDRAW)
             && minecraft.screen instanceof client.gui.MultiblockScreen) {
             Screenshot.grab(minecraft.gameDirectory, "panel_" + shot.file(), minecraft.getMainRenderTarget(), 1, message -> { });
         }

@@ -78,6 +78,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
 
     private void controller(GuiGraphicsExtractor g, String picture) {
         var status = menu.status();
+        boolean aurora = picture.equals("aurora_tower");
         int color;
         switch (status) {
             case RUNNING -> color = GREEN;
@@ -89,7 +90,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int percent = menu.progress();
         g.blit(RenderPipelines.GUI_TEXTURED, texture(picture), leftPos, topPos + TOP, 0, 0, imageWidth, PICTURE_H, imageWidth, PICTURE_H);
         run(g, picture + "_progress", PLANT_WINDOW, percent, 100, running, status == MultiblockMenu.Status.BLOCKED);
-        hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
+        if (!aurora) hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
             List.of(Component.translatable("gui.iuce.multiblock.progress", percent)));
         energy(g, 8, 26, 7, 52, menu.energy(), menu.capacity());
         var state = menu.missingInput() != 0 ? recipe.InputStatus.message(menu.missingInput())
@@ -101,12 +102,12 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         List<String> right = new ArrayList<>();
         if (menu.parallel() > 1) right.add("x" + menu.parallel());
         if (menu.kind() == Kind.MILL) right.add(Integer.toString(menu.length()));
-        right.add(percent + "%");
+        if (!aurora) right.add(percent + "%");
         String tail = String.join("  ", right);
         g.text(font, tail, x + w - 2 - font.width(tail), y + 1, TEXT, false);
         List<Component> lines = new ArrayList<>();
         lines.add(state);
-        lines.add(Component.translatable("gui.iuce.multiblock.progress", percent));
+        if (!aurora) lines.add(Component.translatable("gui.iuce.multiblock.progress", percent));
         if (menu.parallel() > 1) lines.add(Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()));
         if (menu.kind() == Kind.MILL) lines.add(Component.translatable("gui.iuce.multiblock.length", menu.length()));
         hit(8, 85, w, 10, lines);

@@ -3,7 +3,7 @@ title: 塑料分选与回收
 category: plastic
 order: 59
 icon: iuce:recycling_center
-items: iuce:bag_opener, iuce:trommel_screen, iuce:magnetic_separator, iuce:eddy_current_separator, iuce:air_classifier, iuce:nir_sorter, iuce:color_sorter, iuce:float_sink_tank, iuce:friction_washer, iuce:hot_wash_tank, iuce:pyrolysis_furnace, iuce:pyrolysis_oil_hydrotreater, iuce:pet_glycolysis_reactor, iuce:recycling_center, iuce:sorting_station, iuce:mixed_plastic_flakes, iuce:screened_plastic, iuce:demagnetized_plastic, iuce:metal_free_plastic, iuce:rigid_plastic_flakes, iuce:mixed_plastic, iuce:pet_flakes, iuce:colored_pet_flakes, iuce:clear_pet_flakes, iuce:pet_recovered_monomer, iuce:dirty_pe_flakes, iuce:dirty_pp_flakes, iuce:dirty_pet_flakes, iuce:dirty_ps_flakes, iuce:wet_pe_flakes, iuce:wet_pp_flakes, iuce:wet_pet_flakes, iuce:wet_ps_flakes, iuce:clean_pe_flakes, iuce:clean_pp_flakes, iuce:clean_ps_flakes, iuce:recycled_pe_1, iuce:recycled_pe_2, iuce:recycled_pp_1, iuce:recycled_pp_2, iuce:recycled_pet_1, iuce:recycled_pet_2, iuce:recycled_ps_1, iuce:recycled_ps_2, iuce:wpc_floor, iuce:wpc_railing, iuce:trash_bin, iuce:traffic_barrier
+items: iuce:bag_opener, iuce:trommel_screen, iuce:magnetic_separator, iuce:eddy_current_separator, iuce:air_classifier, iuce:nir_sorter, iuce:color_sorter, iuce:float_sink_tank, iuce:friction_washer, iuce:hot_wash_tank, iuce:pyrolysis_furnace, iuce:pyrolysis_oil_hydrotreater, iuce:pet_glycolysis_reactor, iuce:recycling_center, iuce:sorting_station, iuce:mixed_plastic_flakes, iuce:screened_plastic, iuce:demagnetized_plastic, iuce:metal_free_plastic, iuce:rigid_plastic_flakes, iuce:mixed_plastic, iuce:pet_flakes, iuce:colored_pet_flakes, iuce:clear_pet_flakes, iuce:pet_recovered_monomer, iuce:dirty_pe_flakes, iuce:dirty_pp_flakes, iuce:dirty_pet_flakes, iuce:dirty_ps_flakes, iuce:wet_pe_flakes, iuce:wet_pp_flakes, iuce:wet_pet_flakes, iuce:wet_ps_flakes, iuce:clean_pe_flakes, iuce:clean_pp_flakes, iuce:clean_ps_flakes, iuce:recycled_pe_1, iuce:recycled_pe_2, iuce:recycled_pp_1, iuce:recycled_pp_2, iuce:recycled_pet_1, iuce:recycled_pet_2, iuce:recycled_ps_1, iuce:recycled_ps_2, iuce:wpc_floor, iuce:wpc_railing, iuce:trash_bin, iuce:traffic_barrier, iuce:sorting_belt, iuce:optical_scanner, iuce:shredder_housing
 ---
 
 ## 从废旧包装到分选料
@@ -19,6 +19,8 @@ items: iuce:bag_opener, iuce:trommel_screen, iuce:magnetic_separator, iuce:eddy_
 透明 PET 瓶片可以直接送增粘反应器，回到瓶级。综合回收站能在一个结构里完成分选、清洗和造粒，混合塑料从背面的最后一个出料仓单独送出。
 
 {recipe: iuce:friction_washer/pe, iuce:color_sorter/clear_pet, iuce:ssp_reactor/bottle_to_bottle}
+
+{structure: recycling_center | 查看分选输送带、光学扫描器和独立的混合料出口。}
 
 ## 化学回收与分流
 

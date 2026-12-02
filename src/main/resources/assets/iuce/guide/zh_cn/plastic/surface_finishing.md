@@ -3,7 +3,7 @@ title: 涂装、电镀与包装
 category: plastic
 order: 58
 icon: iuce:paint_booth
-items: iuce:paint_mixer, iuce:surface_pretreater, iuce:paint_booth, iuce:curing_oven, iuce:coating_line, iuce:plating_tank, iuce:gravure_printer, iuce:laminator, iuce:bag_maker, iuce:laser_marker, iuce:ultrasonic_welder, iuce:hot_plate_welder, iuce:pigment, iuce:coating_resin, iuce:abs_housing_half, iuce:platable_abs, iuce:welded_housing, iuce:pretreated_housing, iuce:primed_housing, iuce:wet_painted_housing, iuce:painted_housing, iuce:etched_abs, iuce:activated_abs, iuce:nickel_coated_abs, iuce:metalized_abs, iuce:chrome_trim, iuce:printed_film, iuce:laminated_film, iuce:packaging_bag, iuce:marked_housing, iuce:electric_fan, iuce:rc_car, iuce:sealed_storage_tank
+items: iuce:paint_mixer, iuce:surface_pretreater, iuce:paint_booth, iuce:curing_oven, iuce:coating_line, iuce:plating_tank, iuce:gravure_printer, iuce:laminator, iuce:bag_maker, iuce:laser_marker, iuce:ultrasonic_welder, iuce:hot_plate_welder, iuce:pigment, iuce:coating_resin, iuce:abs_housing_half, iuce:platable_abs, iuce:welded_housing, iuce:pretreated_housing, iuce:primed_housing, iuce:wet_painted_housing, iuce:painted_housing, iuce:etched_abs, iuce:activated_abs, iuce:nickel_coated_abs, iuce:metalized_abs, iuce:chrome_trim, iuce:printed_film, iuce:laminated_film, iuce:packaging_bag, iuce:marked_housing, iuce:electric_fan, iuce:rc_car, iuce:sealed_storage_tank, iuce:paint_booth_wall, iuce:overhead_conveyor
 ---
 
 ## 涂装和焊接
@@ -13,6 +13,8 @@ items: iuce:paint_mixer, iuce:surface_pretreater, iuce:paint_booth, iuce:curing_
 热板焊接机用硅橡胶密封件把滚塑储罐升级成密封罐，容量为 128 桶。
 
 {recipe: iuce:ultrasonic_welder/welded_housing, iuce:paint_booth/primed_housing, iuce:curing_oven/painted_housing, iuce:hot_plate_welder/industrial_tank}
+
+{structure: coating_line | 查看喷漆室、悬挂输送轨和进出料仓。}
 
 ## 塑料电镀
 

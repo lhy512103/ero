@@ -697,7 +697,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         return positions.stream().map(level::getBlockEntity).filter(PlantTankEntity.class::isInstance).map(PlantTankEntity.class::cast).toList();
     }
 
-    private boolean isAurora() {
+    public boolean isAurora() {
         return getBlockState().is(ModBlocks.AURORA_TOWER.get());
     }
 

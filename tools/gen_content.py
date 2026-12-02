@@ -24,6 +24,8 @@ import json
 import os
 import sys
 
+from stage4_recipes import STRUCTURE_PARTS, recipes as stage4_recipes
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")).replace("\\", "/")
 MAIN = "src/main/resources/"
 REGRESSION = "src/regression/resources/"
@@ -181,7 +183,8 @@ main_machines = sorted(by_output["main"], key=lambda machine: machine["id"])
 pickaxe_path = MAIN + "data/minecraft/tags/block/mineable/pickaxe.json"
 pickaxe = load(ROOT + "/" + pickaxe_path)
 present = [entry for entry in pickaxe.get("values", []) if entry not in regression_ids]
-absent = ["iuce:" + machine["id"] for machine in main_machines if "iuce:" + machine["id"] not in present]
+mineable = [machine["id"] for machine in main_machines] + [part[0] for part in STRUCTURE_PARTS]
+absent = ["iuce:" + name for name in mineable if "iuce:" + name not in present]
 if len(present) != len(pickaxe.get("values", [])) or absent:
     pickaxe["values"] = present + absent
     write(pickaxe_path, pickaxe)
@@ -202,6 +205,11 @@ for code, field in (("zh_cn", "name_zh"), ("en_us", "name_en")):
         name = machine.get(field)
         if name and "block.iuce." + machine["id"] not in lang:
             lang["block.iuce." + machine["id"]] = name
+            changed = True
+    for name, english, chinese, _ in STRUCTURE_PARTS:
+        key = "block.iuce." + name
+        if key not in lang:
+            lang[key] = chinese if code == "zh_cn" else english
             changed = True
     if changed:
         write(lang_path, lang)
@@ -226,7 +234,15 @@ from packing_recipes import recipes as packing_recipes
 for name, recipe in packing_recipes(ROOT):
     write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
 
-from stage4_recipes import recipes as stage4_recipes
+for name, _, _, _ in STRUCTURE_PARTS:
+    model = "iuce:block/" + name
+    write(MAIN + "assets/iuce/blockstates/" + name + ".json", {"variants": {"": {"model": model}}})
+    write(MAIN + "assets/iuce/models/block/" + name + ".json", {
+        "parent": "minecraft:block/cube_all", "textures": {"all": "iuce:block/structure/" + name},
+    })
+    write(MAIN + "assets/iuce/items/" + name + ".json", {"model": {"type": "minecraft:model", "model": model}})
+    write(MAIN + "data/iuce/loot_table/blocks/" + name + ".json", loot_table({"id": name}))
+
 for name, recipe in stage4_recipes():
     write(MAIN + "data/iuce/recipe/" + name + ".json", recipe)
 

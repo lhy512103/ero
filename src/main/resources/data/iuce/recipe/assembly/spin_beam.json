@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:tie_bar",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:spin_beam",
+    "count": 8
+  }
+}

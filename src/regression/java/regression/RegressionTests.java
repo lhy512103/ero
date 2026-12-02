@@ -101,7 +101,7 @@ public final class RegressionTests {
                 ResourceKey.create(Registries.TEST_FUNCTION, id(name)),
                 new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"),
                     switch (name) {
-                        case "stress_logistics_2000", "factory_benchmark" -> 100000;
+                        case "stress_logistics_2000", "factory_benchmark", "stage4_factory_benchmark" -> 100000;
                         case "n10_me_coupler" -> 200;
                         case "n10_me_stock" -> 1000;
                         default -> 100;
