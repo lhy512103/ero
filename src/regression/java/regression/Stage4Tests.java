@@ -30,6 +30,7 @@ final class Stage4Tests {
         tests.put("p4_abs_blend_balance", Stage4Tests::absBlend);
         tests.put("p5_formed_line_lengths", Stage4Tests::formedLineLengths);
         tests.put("p7_recycling_generations", Stage4Tests::sorting);
+        tests.put("p8_boat_and_rope", Stage4Tests::boatAndRope);
         tests.put("p9_fission_scale", Stage4Tests::fissionScale);
         tests.put("p9_aurora_planter", Stage4Tests::auroraPlanter);
         tests.put("p8_diving_gear_recipes", Stage4Tests::divingGearRecipes);
@@ -331,6 +332,25 @@ final class Stage4Tests {
         for (int i = 0; i < 130; i++) dock.tick(inputs, outputs, () -> 8192);
         test.assertTrue(output.getResource(0).equals(resource) && output.getAmountAsInt(0) == 64,
             "Unloading the container must return all 64 matching pallets");
+        test.succeed();
+    }
+
+    private static void boatAndRope(GameTestHelper test) {
+        var boat=entity.PlasticChestBoat.TYPE.get().create(test.getLevel(),net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        test.assertTrue(boat!=null && boat.getContainerSize()==27 && boat.getPickResult().is(ModItems.PLASTIC_CHEST_BOAT.get()),
+            "The cargo boat must have a working chest and drop its own item");
+        var player=test.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var cow=test.spawn(net.minecraft.world.entity.EntityType.COW,new BlockPos(1,1,1));
+        player.setPos(cow.position());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(block.ModBlockItems.NYLON_ROPE.get()));
+        var event=new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(player,net.minecraft.world.InteractionHand.MAIN_HAND,cow);
+        item.NylonLeash.interact(event);
+        player.setPos(cow.position().add(18,0,0));
+        net.minecraft.world.entity.Leashable.tickLeash(test.getLevel(),cow);
+        test.assertTrue(cow.isLeashed() && player.getMainHandItem().isEmpty(),"Nylon leash must hold at 18 blocks");
+        player.setPos(cow.position().add(26,0,0));
+        net.minecraft.world.entity.Leashable.tickLeash(test.getLevel(),cow);
+        test.assertTrue(!cow.isLeashed() && !item.NylonLeash.attached(cow),"Broken nylon leash must detach and clear its material");
         test.succeed();
     }
 

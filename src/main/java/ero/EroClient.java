@@ -32,11 +32,16 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = Ero.MOD_ID, dist = Dist.CLIENT)
 public class EroClient {
 
+    private static final net.minecraft.client.model.geom.ModelLayerLocation PLASTIC_BOAT =
+        new net.minecraft.client.model.geom.ModelLayerLocation(Identifier.parse("iuce:plastic_chest_boat"), "main");
+
     public EroClient(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         container.getEventBus().addListener(EroClient::registerScreens);
         container.getEventBus().addListener(EroClient::registerFluidModels);
         container.getEventBus().addListener(EroClient::registerRenderers);
+        container.getEventBus().addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+            event.registerLayerDefinition(PLASTIC_BOAT, net.minecraft.client.model.object.boat.BoatModel::createChestBoatModel));
         container.getEventBus().addListener((AddClientReloadListenersEvent event) -> event.addListener(
             Identifier.fromNamespaceAndPath("iuce", "plant_models"),
             (net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> client.PlantModel.invalidate()));
@@ -66,6 +71,7 @@ public class EroClient {
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(entity.PlasticChestBoat.TYPE.get(), ctx -> new net.minecraft.client.renderer.entity.BoatRenderer(ctx, PLASTIC_BOAT));
         event.registerBlockEntityRenderer(blockentity.ModBlockEntities.PLANT_CONTROLLER.get(), client.PlantControllerBlockEntityRenderer::new);
     }
 

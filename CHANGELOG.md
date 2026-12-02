@@ -311,6 +311,7 @@
 302. Fixed: Diving leggings and fins can be assembled from their shaped recipes.
 303. Improved: The Aurora Tower panel shows its night and power status.
 304. Fixed: Older process machines retain their inventories when an update adds a slot.
+305. Added: Plastic hulls can become faster chest boats, and nylon ropes can leash animals at twice the normal range.
 
 ### 中文
 
@@ -619,3 +620,4 @@
 302. 修复：潜水护腿和脚蹼可按有序配方装配。
 303. 优化：极光塔面板显示等待夜晚、缺电和运行状态。
 304. 修复：更新增加槽位后，旧存档中的工艺机器可正常读取原有库存。
+305. 新增：塑料船体可装成带货舱的快船，尼龙绳可用双倍距离牵引动物。

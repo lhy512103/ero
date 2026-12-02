@@ -1,4 +1,6 @@
 {
+  "item.iuce.plastic_chest_boat": "Plastic Cargo Boat",
+  "entity.iuce.plastic_chest_boat": "Plastic Cargo Boat",
   "item.iuce.steamed_coke_dust": "Steam-treated Coke Dust",
   "item.iuce.electrode_mix": "Electrode Mix",
   "message.iuce.configurator.cards": "Wrote %s process cards in adjacent machines",

@@ -57,6 +57,7 @@ public class Ero {
         NeoForge.EVENT_BUS.addListener(Ero::onPlayerLogin);
         NeoForge.EVENT_BUS.addListener(item.WorkwearItem::protectHead);
         NeoForge.EVENT_BUS.addListener(item.WorkwearItem::extendDive);
+        NeoForge.EVENT_BUS.addListener(item.NylonLeash::interact);
         NeoForge.EVENT_BUS.addListener(multiblock.AuroraFields::preventMonsters);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, block.MulchedFarmland::harvested);
     }

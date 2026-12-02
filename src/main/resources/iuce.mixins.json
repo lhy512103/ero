@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "iuce.mixin",
+  "mixins": ["NylonLeashMixin"],
+  "injectors": {"defaultRequire": 1}
+}

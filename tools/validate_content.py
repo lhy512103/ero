@@ -90,7 +90,7 @@ TERMINAL = set(STATION.values()) | {
     "pmma_pellet", "pmma_sheet", "silicone_seal",
     "biaxial_orientation_line", "spinning_tower", "finished_bopp_film_roll", "finished_bopet_film_roll",
     "filter_cloth", "canvas", "parachute_cloth", "frp_profile", "frp_grating", "copper_clad_laminate",
-    "aluminium_foil", "plastic_float", "rotomolded_tank", "plastic_boat_hull", "gear_mold",
+    "aluminium_foil", "plastic_float", "rotomolded_tank", "plastic_boat_hull", "plastic_chest_boat", "gear_mold",
     "coating_line", "sealed_storage_tank", "chrome_trim", "packaging_bag", "electric_fan", "rc_car",
     "recycling_center", "sorting_station", "wpc_floor", "wpc_railing", "trash_bin", "traffic_barrier",
     "pc_blast_panel", "light_pipe", "nylon_rope", "nylon_parachute",

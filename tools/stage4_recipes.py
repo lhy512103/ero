@@ -92,6 +92,7 @@ def recipes():
     yield from finishing_recipes(assembly)
     yield from recycling_recipes(assembly)
     yield from products()
+    yield assembly("plastic_chest_boat", ("nylon_rope", "minecraft:chest", "silicone_seal"), ("", "plastic_boat_hull", ""))
     yield from power()
     yield from logistics()
     for name, _, _, component in STRUCTURE_PARTS:

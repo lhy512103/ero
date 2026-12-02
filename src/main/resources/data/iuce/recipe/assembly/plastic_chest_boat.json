@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:nylon_rope",
+      "minecraft:chest",
+      "iuce:silicone_seal"
+    ],
+    [
+      "",
+      "iuce:plastic_boat_hull",
+      ""
+    ]
+  ],
+  "result": {
+    "id": "iuce:plastic_chest_boat",
+    "count": 1
+  }
+}

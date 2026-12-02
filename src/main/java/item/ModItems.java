@@ -272,6 +272,8 @@ public class ModItems {
     public static final DeferredItem<Item> BOAT_HULL_MOLD = registerSimpleItem("boat_hull_mold");
     public static final DeferredItem<Item> GEAR_MOLD = registerSimpleItem("gear_mold");
     public static final DeferredItem<Item> PLASTIC_BOAT_HULL = registerSimpleItem("plastic_boat_hull");
+    public static final DeferredItem<net.minecraft.world.item.BoatItem> PLASTIC_CHEST_BOAT = registerItem("plastic_chest_boat",
+        p -> new net.minecraft.world.item.BoatItem(entity.PlasticChestBoat.TYPE.get(), p.stacksTo(1)));
     public static final DeferredItem<Item> PIGMENT = registerSimpleItem("pigment");
     public static final DeferredItem<Item> COATING_RESIN = registerSimpleItem("coating_resin");
     public static final DeferredItem<Item> ABS_HOUSING_HALF = registerSimpleItem("abs_housing_half");

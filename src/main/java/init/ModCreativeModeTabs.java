@@ -520,6 +520,7 @@ public class ModCreativeModeTabs {
         ModItems.BOAT_HULL_MOLD,
         ModItems.GEAR_MOLD,
         ModItems.PLASTIC_BOAT_HULL,
+        ModItems.PLASTIC_CHEST_BOAT,
         ModItems.GRAFT_CRUMB,
         ModItems.DRAINED_GRAFT_CRUMB,
         ModItems.ABS_GRAFT_POWDER,

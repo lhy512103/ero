@@ -3,7 +3,7 @@ title: 双拉薄膜、纺丝与滚塑
 category: plastic
 order: 57
 icon: iuce:bopet_film_roll
-items: iuce:mdo_stretcher, iuce:tenter_frame, iuce:film_slitter, iuce:melt_spinner, iuce:draw_texturing_machine, iuce:rotomolder, iuce:glass_fiber_furnace, iuce:pultruder, iuce:compression_press, iuce:loom, iuce:biaxial_orientation_line, iuce:spinning_tower, iuce:cast_sheet, iuce:pp_cast_sheet, iuce:mdo_film, iuce:pp_mdo_film, iuce:bopp_film_roll, iuce:bopet_film_roll, iuce:finished_bopp_film_roll, iuce:finished_bopet_film_roll, iuce:polyester_poy, iuce:industrial_poy, iuce:nylon_poy, iuce:pp_poy, iuce:polyester_yarn, iuce:industrial_yarn, iuce:nylon_yarn, iuce:pp_yarn, iuce:filter_cloth, iuce:canvas, iuce:parachute_cloth, iuce:fabric_backing, iuce:glass_fiber, iuce:glass_fiber_cloth, iuce:frp_profile, iuce:frp_grating, iuce:copper_clad_laminate, iuce:aluminium_foil, iuce:solid_epoxy, iuce:plastic_float, iuce:rotomolded_tank, iuce:float_mold, iuce:boat_hull_mold, iuce:large_tank_mold, iuce:gear_mold, iuce:plastic_boat_hull, iuce:stretch_roll, iuce:tenter_rail, iuce:tenter_hood, iuce:spin_beam, iuce:quench_cabinet
+items: iuce:mdo_stretcher, iuce:tenter_frame, iuce:film_slitter, iuce:melt_spinner, iuce:draw_texturing_machine, iuce:rotomolder, iuce:glass_fiber_furnace, iuce:pultruder, iuce:compression_press, iuce:loom, iuce:biaxial_orientation_line, iuce:spinning_tower, iuce:cast_sheet, iuce:pp_cast_sheet, iuce:mdo_film, iuce:pp_mdo_film, iuce:bopp_film_roll, iuce:bopet_film_roll, iuce:finished_bopp_film_roll, iuce:finished_bopet_film_roll, iuce:polyester_poy, iuce:industrial_poy, iuce:nylon_poy, iuce:pp_poy, iuce:polyester_yarn, iuce:industrial_yarn, iuce:nylon_yarn, iuce:pp_yarn, iuce:filter_cloth, iuce:canvas, iuce:parachute_cloth, iuce:fabric_backing, iuce:glass_fiber, iuce:glass_fiber_cloth, iuce:frp_profile, iuce:frp_grating, iuce:copper_clad_laminate, iuce:aluminium_foil, iuce:solid_epoxy, iuce:plastic_float, iuce:rotomolded_tank, iuce:float_mold, iuce:boat_hull_mold, iuce:large_tank_mold, iuce:gear_mold, iuce:plastic_boat_hull, iuce:plastic_chest_boat, iuce:stretch_roll, iuce:tenter_rail, iuce:tenter_hood, iuce:spin_beam, iuce:quench_cabinet
 ---
 
 ## 双向拉伸
@@ -26,6 +26,6 @@ items: iuce:mdo_stretcher, iuce:tenter_frame, iuce:film_slitter, iuce:melt_spinn
 
 ## 滚塑和玻纤
 
-滚塑机以吹塑级 HDPE 粉为原料，换模具即可生产浮筒、大罐或船体。滚塑储罐可存 64 桶液体。玻璃拉成纤维后，可用环氧树脂拉挤成玻璃钢，也可织布后压制成环氧覆铜板。
+滚塑机以吹塑级 HDPE 粉为原料，换模具即可生产浮筒、大罐或船体。船体配上箱子、尼龙绳和硅橡胶密封件可装成塑料货船，带 27 格货舱，水中划行速度提高 25%。滚塑储罐可存 64 桶液体。玻璃拉成纤维后，可用环氧树脂拉挤成玻璃钢，也可织布后压制成环氧覆铜板。
 
-{recipe: iuce:rotomolder/tank, iuce:pultruder/profiles, iuce:compression_press/copper_clad_laminate}
+{recipe: iuce:rotomolder/tank, iuce:pultruder/profiles, iuce:compression_press/copper_clad_laminate, iuce:plastic_chest_boat}

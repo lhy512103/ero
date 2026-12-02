@@ -1,4 +1,6 @@
 {
+  "item.iuce.plastic_chest_boat": "塑料货船",
+  "entity.iuce.plastic_chest_boat": "塑料货船",
   "item.iuce.steamed_coke_dust": "蒸汽处理焦粉",
   "item.iuce.electrode_mix": "电极混合料",
   "message.iuce.configurator.cards": "已写入 %s 张相邻机器的工艺卡",
