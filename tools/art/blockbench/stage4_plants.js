@@ -6,9 +6,68 @@
 (function () {
     const A = window.IUCEArt, P = window.IUCEPlants;
     const {TEXTURES, BUILD} = P;
-    const {C, steel, weldH, weldV, rivet, grime, fbm, shape, within, box, fillet, sweep, tube, annulus, band, hbeam, strut,
+    const {C, steel, weldH, weldV, rivet, grime, fbm, shape, within, box, fillet, tube, annulus, band, hbeam,
         rail, ladder, cellX, ports, skid, hopper, vessel, drum} = P.helpers;
     const {mix, light, dark} = A;
+    const scene = P.helpers.scene;
+
+    // Every swept pipe records its two ends and the shapes it made, so check() can list ends that touch
+    // nothing (a pipe stopping in mid-air) and big pieces that cut into each other.
+    const joints = [];
+    const OPEN = new Set(['oven_exhaust', 'purge_vent', 'handrail_post', 'stair_stringer', 'stair_rail', 'strut', 'tower_leg',
+        'cooling_fan_blade', 'strand']);
+    function sweep(name, points, radius, tex, opt) {
+        const i0 = scene.length, r = typeof radius === 'function' ? Math.max(radius(0), 1) : radius;
+        const out = P.helpers.sweep(name, points, radius, tex, opt);
+        if (!OPEN.has(name) && !(opt && opt.open)) joints.push({name, a: points[0], b: points[points.length - 1], r, own: [i0, scene.length]});
+        return out;
+    }
+    const strut = (name, a, b, r) => P.helpers.sweep(name, [a, b], r || 1.6, 'frame', {seg: 4});
+    function bounds(sh) {
+        const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+        for (const k in sh.verts) { const p = sh.verts[k].p; for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } }
+        return [lo, hi];
+    }
+    // big: shape names whose boxes must not overlap each other by more than a few pixels
+    function check(name, big) {
+        scene.length = 0; joints.length = 0;
+        BUILD[name]();
+        const boxes = scene.map(s => s.faces.length ? bounds(s) : null);
+        // one bounding box per face, so a pipe end near one beam of the big shared frame shape is not taken as joined
+        const faceBoxes = [];
+        scene.forEach((sh, i) => {
+            const byId = {};
+            for (const k in sh.verts) byId[sh.verts[k].id] = sh.verts[k].p;
+            for (const f of sh.faces) {
+                const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+                for (const id of f.ids) { const p = byId[id]; for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } }
+                faceBoxes.push([lo, hi, i]);
+            }
+        });
+        const gap = (p, b) => Math.hypot(...[0, 1, 2].map(i => Math.max(b[0][i] - p[i], 0, p[i] - b[1][i])));
+        const loose = [];
+        for (const j of joints) for (const [end, p] of [['start', j.a], ['end', j.b]]) {
+            let best = 1e9, who = '';
+            for (const fb of faceBoxes) {
+                if (fb[2] >= j.own[0] && fb[2] < j.own[1]) continue;
+                const g = gap(p, fb); if (g < best) { best = g; who = scene[fb[2]].name; }
+            }
+            scene.forEach((sh, i) => { if (sh.smooth && boxes[i] && !(i >= j.own[0] && i < j.own[1]) && gap(p, boxes[i]) === 0) best = 0; });
+            if (best > j.r + 1) loose.push(j.name + ' ' + end + ' [' + p.map(v => Math.round(v)).join(',') + '] gap ' + best.toFixed(1) + ' to ' + who);
+        }
+        // big pieces: each shape on its own, pairs of different names only
+        const clash = [], seen = new Set();
+        const list = scene.map((sh, i) => [sh, boxes[i]]).filter(([sh, bx]) => bx && (big || []).includes(sh.name));
+        for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+            const [sa, A2] = list[a], [sb, B2] = list[b];
+            if (sa.name === sb.name) continue;
+            const o = [0, 1, 2].map(k => Math.min(A2[1][k], B2[1][k]) - Math.max(A2[0][k], B2[0][k]));
+            const key = sa.name + ' x ' + sb.name;
+            if (o.every(v => v > 3) && !seen.has(key)) { seen.add(key); clash.push(key + ' overlap ' + o.map(v => Math.round(v)).join('x')); }
+        }
+        scene.length = 0;
+        return {loose, clash};
+    }
 
     // ---- extra materials
     TEXTURES.cherenkov = [32, 32, t => {
@@ -134,31 +193,35 @@
             }
         });
         tube('finisher_dome', fx, z(12) + 8, 10, 92, 120, 'insul', {seg: 16, cap: 'pipe'});
-        sweep('vacuum_header', [[fx, 300, z(5)], [fx, 300, z(24)]], 5, 'pipe', {seg: 12});
         sweep('vacuum_header', [[fx, 120, z(12) + 8], [fx, 300, z(12) + 8]], 4, 'pipe', {seg: 10, cap: false});
         for (const cz of [z(6), z(12), z(18), z(23)]) hbeam(fr, [fx - 20, 16, cz], [fx - 20, 304, cz], 6);
         for (const cz of [z(6), z(12), z(18), z(23)]) hbeam(fr, [fx - 20, 292, cz], [fx + 10, 292, cz], 5);
         // vacuum ejector set (x10..12, d22..25)
         for (let k = 0; k < 3; k++) {
-            const jz = z(23) + k * 14 - 14;
+            const jz = z(24) - k * 14;
             drum('ejector', [x(11), 200 - k * 40, jz], [x(12) + 6, 200 - k * 40, jz], 5, 'pipe');
             sweep('ejector_leg', [[x(11) + 4, 200 - k * 40, jz], [x(11) + 4, 30, jz]], 1.6, 'pipe', {seg: 6});
         }
         drum('hotwell', [x(11) - 6, 30, z(22)], [x(11) - 6, 30, z(25)], 12, 'vessel');
-        sweep('header_drop', fillet([[fx, 300, z(24)], [x(11), 300, z(24)], [x(11), 200, z(24)]], 6, 4), 4, 'pipe', {seg: 10});
+        sweep('header_drop', fillet([[fx, 300, z(24)], [x(11) + 12, 300, z(24)], [x(11) + 12, 200, z(24)]], 6, 4), 4, 'pipe', {seg: 10});
 
-        // glycol recovery column (x11, d9..13), the tallest thing on the skid
-        vessel('glycol_column', x(11) + 6, z(11), 14, 16, 360, 'insul', 8, true);
-        for (let y = 50; y < 350; y += 40) band('glycol_tray', x(11) + 6, z(11), 13.8, 15.2, y, y + 1.5, 'water', 16);
-        ringWalk(x(11) + 6, z(11), 14, 300, 22);
-        ladder(x(11) - 2, z(11) - 24, 16, 300);
-        beacon(x(11) + 6, 368, z(11));
-        drum('glycol_condenser', [x(11) + 6, 380, z(9)], [x(11) + 6, 380, z(13)], 7, 'water');
+        // glycol recovery column (x9..10, d2..3) in front of the finisher, the tallest thing on the skid; the
+        // vacuum header starts in it
+        const gx = x(10) + 8, gz = z(2) + 8;
+        vessel('glycol_column', gx, gz, 14, 16, 360, 'insul', 8, true);
+        for (let y = 50; y < 350; y += 40) band('glycol_tray', gx, gz, 13.8, 15.2, y, y + 1.5, 'water', 16);
+        ringWalk(gx, gz, 14, 300, 22);
+        ladder(gx - 8, gz - 24, 16, 300);
+        beacon(gx + 10, 368, gz);
+        drum('glycol_condenser', [gx, 382, gz - 16], [gx, 382, gz + 16], 7, 'water');
+        for (const cz of [gz - 10, gz + 10]) box(shape('glycol_condenser', false), [gx - 2, 366, cz - 2], [gx + 2, 377, cz + 2], 'frame');
+        sweep('vacuum_header', fillet([[gx, 300, gz], [fx, 300, gz], [fx, 300, z(24)]], 8, 4), 5, 'pipe', {seg: 12});
 
         // pipe rack along the middle (x6..7)
-        for (const [i, y, m] of [[6, 140, 'gas'], [6.5, 140, 'water'], [7, 140, 'pipe'], [6.25, 112, 'orange']]) {
+        // each line drops into the deck at both ends instead of stopping in the air
+        for (const [i, y, m, a, b] of [[6, 140, 'gas', 24, 480], [6.5, 140, 'water', 24, 480], [7, 140, 'pipe', 24, 480], [6.25, 112, 'orange', 36, 468]]) {
             const px = X(6) + (i - 6) * 16 + 8;
-            sweep('pipe_rack', [[px, y, 16], [px, y, z(30)]], 3, m, {seg: 8, cap: false});
+            sweep('pipe_rack', fillet([[px, 12, a], [px, y, a], [px, y, b], [px, 12, b]], 6, 4), 3, m, {seg: 8, cap: false});
         }
         for (let d = 1; d < 30; d += 5) {
             hbeam(fr, [X(6) + 2, 16, z(d)], [X(6) + 2, 146, z(d)], 5);
@@ -171,15 +234,17 @@
         box(shape('strand_bath', false), [X(2) + 4, 16, z(25)], [X(5) - 4, 34, z(28)], {all: 'vessel', up: 'water'}, ['down']);
         for (let k = 0; k < 6; k++) sweep('strand', [[X(2) + 12 + k * 6, 46, z(24) + 10], [X(2) + 12 + k * 6, 35, z(25) + 4], [X(2) + 12 + k * 6, 35, z(28)]], 0.6, 'orange', {seg: 4});
         box(shape('pelletiser', false), [X(2), 16, z(28)], [X(5), 54, z(30)], {all: 'blue', up: 'cabinet', east: 'panel'}, ['down'], {east: true});
-        sweep('chip_line', fillet([[x(3) + 8, 54, z(29)], [x(3) + 8, 200, z(29)], [x(9), 200, z(29)], [x(9), 180, z(29)]], 6, 4), 2.4, 'pipe', {seg: 8});
+        sweep('chip_line', fillet([[x(3) + 8, 52, z(29)], [x(3) + 8, 200, z(29)], [x(9), 200, z(29)], [x(9), 200, z(28)], [x(9), 176, z(28)]], 6, 4), 2.4, 'pipe', {seg: 8});
         sweep('chip_silo', [[x(9), 40, z(28)], [x(9), 70, z(28)]], d => 5 + 20 * d / 30, 'vessel', {seg: 24, noTile: true, cap: 'vessel', capEnds: ['start']});
         vessel('chip_silo', x(9), z(28), 25, 70, 170, 'vessel', 10, true);
+        box(shape('rotary_valve', false), [x(9) - 6, 26, z(28) - 6], [x(9) + 6, 40, z(28) + 6], 'cast');
+        sweep('rotary_valve', [[x(9), 16, z(28)], [x(9), 26, z(28)]], 3, 'pipe', {seg: 8, cap: false});
         for (let n = 0; n < 4; n++) {
             const a = Math.PI / 4 + n * Math.PI / 2;
             hbeam(fr, [x(9) + 22 * Math.cos(a), 16, z(28) + 22 * Math.sin(a)], [x(9) + 22 * Math.cos(a), 74, z(28) + 22 * Math.sin(a)], 5);
         }
         beacon(x(9), 186, z(28));
-        box(shape('control_house', false), [X(10) + 2, 16, z(28)], [X(13) - 2, 64, z(31) + 6], {all: 'cabinet', west: 'panel', up: 'cabinet_top'}, ['down'], {west: true});
+        box(shape('control_house', false), [X(10) + 6, 16, z(30)], [X(13) - 2, 60, z(31) + 6], {all: 'cabinet', west: 'panel', up: 'cabinet_top'}, ['down'], {west: true});
     };
 
     // ---- Biaxial orientation line, 13 x 9 x 65 -> 129: the head (extruder, chill roll, machine-direction
@@ -322,9 +387,10 @@
         box(shape('scanner_head', false), [bL - 10, deckY + 30, z(12) - 2], [bR + 10, deckY + 44, z(12) + 10], {all: 'blue', up: 'cabinet', north: 'panel'}, [], {north: true});
         box(shape('glow_scan', false), [bL, deckY + 29, z(12) + 3], [bR, deckY + 30, z(12) + 5], 'scan');
         sweep('air_jet_bar', [[bL - 4, deckY + 12, z(15)], [bR + 4, deckY + 12, z(15)]], 2, 'pipe', {seg: 8});
+        for (const xx of [bL - 8, bR + 4]) box(shape('air_jet_post', false), [xx, deckY, z(15) - 2], [xx + 4, deckY + 15, z(15) + 2], 'frame');
         for (let xx = bL; xx < bR; xx += 6) box(shape('air_jet', false), [xx, deckY + 9, z(15) - 1], [xx + 2, deckY + 11, z(15) + 1], 'copper');
         // reject chute down the east side to the mixed-plastic outlet
-        sweep('reject_chute', fillet([[bR + 6, deckY + 4, z(16)], [x(13), deckY + 4, z(16)], [x(13), 30, z(16)], [x(13), 30, z(31)]], 6, 4), 6, 'hazard', {seg: 10});
+        sweep('reject_chute', fillet([[bR - 2, deckY + 4, z(16)], [x(13), deckY + 4, z(16)], [x(13), 30, z(16)], [x(13), 30, z(31) - 4], [x(13), 10, 520]], 6, 4), 6, 'hazard', {seg: 10});
         // operator cabin on the deck
         box(shape('sort_cabin', false), [X(11), deckY, z(10)], [X(15) - 2, deckY + 44, z(14)], {all: 'cabinet', west: 'panel', up: 'cabinet_top'}, [], {west: true});
         beacon(X(13), deckY + 44, z(12));
@@ -349,10 +415,10 @@
             box(shape('washer_stand', false), [wx - 6, 16, z(26)], [wx + 6, 80, z(27)], 'frame', ['down']);
         }
         // centrifugal dryer (x13..15, d27..29)
-        tube('dryer', x(14), z(28), 12, 16, 100, 'vessel', {seg: 18, cap: 'pipe'});
-        band('dryer', x(14), z(28), 11.8, 13, 60, 63, 'orange', 18);
-        box(shape('dryer_motor', false), [x(14) - 7, 100, z(28) - 7], [x(14) + 7, 116, z(28) + 7], {all: 'blue', up: 'cabinet'});
-        sweep('flake_line', fillet([[x(14), 116, z(28)], [x(14), 130, z(28)], [x(4), 130, z(28)], [x(4), 92, z(28)]], 6, 4), 2.6, 'pipe', {seg: 8});
+        tube('dryer', x(15), z(28), 12, 16, 100, 'vessel', {seg: 18, cap: 'pipe'});
+        band('dryer', x(15), z(28), 11.8, 13, 60, 63, 'orange', 18);
+        box(shape('dryer_motor', false), [x(15) - 7, 100, z(28) - 7], [x(15) + 7, 116, z(28) + 7], {all: 'blue', up: 'cabinet'});
+        sweep('flake_line', fillet([[x(15), 114, z(28)], [x(15), 130, z(28)], [x(4), 130, z(28)], [x(4), 130, z(30)], [x(4), 58, z(30)]], 6, 4), 2.6, 'pipe', {seg: 8});
         // pelletising extruder (x1..10, d28..31)
         const pz = z(30);
         box(shape('extruder_bed', false), [X(1), 16, pz - 10], [X(11), 20, pz + 10], 'cast', ['down']);
@@ -363,82 +429,109 @@
         hopper('extruder_hopper', x(4), pz, [8, 8], [3, 3], 42, 60, 'vessel');
         sweep('melt_filter', [[X(9), 34, pz], [X(9) + 10, 34, pz]], 9, 'cast', {seg: 16, cap: 'cast'});
         box(shape('pelletiser', false), [X(9) + 10, 18, pz - 12], [X(11) + 4, 52, pz + 12], {all: 'blue', up: 'cabinet', east: 'panel'}, [], {east: true});
-        box(shape('control_house', false), [X(13), 16, z(30) - 8], [X(17) - 2, 64, z(32)], {all: 'cabinet', north: 'panel', up: 'cabinet_top'}, ['down'], {north: true});
-        beacon(X(15), 64, z(31));
+        box(shape('control_house', false), [X(14) + 2, 16, z(30) + 4], [X(17) - 2, 60, z(32) - 2], {all: 'cabinet', north: 'panel', up: 'cabinet_top'}, ['down'], {north: true});
+        beacon(X(15) + 8, 60, z(31));
     };
 
     // ---- Fission power plant, 17^3, 25^3 or 33^3: the containment with its viewing window glowing
     // Cherenkov blue, two steam generators, the turbine hall and the hyperbolic cooling tower with its fan.
+    // Laid out in size-17 pixels from the controller (x across from 8, z back from 0) and scaled with the plant:
+    // containment front west, steam generators beside it, turbine hall east with the control building in front
+    // and the switchyard behind, cooling tower back west. Every line runs from one piece into another.
     for (const size of [17, 25, 33]) BUILD['fission_power_plant_' + size] = function () {
-        const w = size, X = i => cellX(w, i), D = size * 16, s = size / 17;
+        const w = size, s = size / 17;
+        const px = v => 8 + v * s, pz = v => v * s, n = v => v * s;
         const fr = shape('frame', false);
-        const row = [...'.'.repeat(size)];
-        const mid = w >> 1;
+        const row = [...'.'.repeat(size)], mid = w >> 1;
         [['@', 0], ['I', -1], ['O', 1], ['L', -2], ['R', 2], ['S', -3], ['M', 3], ['Q', 4]].forEach(([c, k]) => row[mid + k] = c);
         front(w, row.join(''), 0);
         skid(w, 0, w, 1, size);
-        // containment: on the west half, front
-        const cx = X(Math.round(w * 0.3)), cz = Math.round(D * 0.36), r = Math.round(72 * s), hc = Math.round(150 * s);
-        band('containment_base', cx, cz, r - 1, r + 6, 16, 28, 'concrete', 32);
-        tube('containment', cx, cz, r, 28, 28 + hc, 'dome', {seg: 32, noTile: false, cap: false});
+
+        // containment
+        const cx = px(-62), cz = pz(92), r = n(56), hc = n(110);
+        band('containment_base', cx, cz, r - 1, r + n(5), 16, 28, 'concrete', 32);
+        tube('containment', cx, cz, r, 28, 28 + hc, 'dome', {seg: 32, cap: false});
         sweep('containment', [[cx, 28 + hc, cz], [cx, 28 + hc + r, cz]], d => r * Math.sqrt(Math.max(0, 1 - (d / r) ** 2)), 'dome',
-            {seg: 32, noTile: true, cap: false, extra: [r * 0.3, r * 0.55, r * 0.75, r * 0.9, r * 0.97]});
-        for (let y = 28 + 40; y < 28 + hc; y += 40) band('containment_band', cx, cz, r - 0.2, r + 1.2, y, y + 2, 'frame', 32);
-        // viewing window on the front face, in a frame: the core's blue glow
-        const wz = cz - r - 0.2, ww = Math.round(18 * s);
-        box(shape('window_frame', false), [cx - ww - 3, 44, wz - 3], [cx + ww + 3, 44 + ww * 1.4 + 6, wz + 2], 'cast');
-        box(shape('glow_core', false), [cx - ww, 47, wz - 3.4], [cx + ww, 41 + ww * 1.4 + 6, wz - 3], 'cherenkov');
-        // equipment hatch and the polar crane rail ring
-        box(shape('equipment_hatch', false), [cx + r * 0.5, 28, cz - r - 6], [cx + r * 0.5 + 24, 60, cz - r + 4], {all: 'cast', north: 'door'});
+            {seg: 32, noTile: true, cap: false, extra: [r * 0.3, r * 0.55, r * 0.75, r * 0.9, r * 0.97], open: true});
+        for (let y = 28 + 40; y < 28 + hc - 10; y += 40) band('containment_band', cx, cz, r - 0.2, r + 1.2, y, y + 2, 'frame', 32);
         band('crane_ring', cx, cz, r - 0.2, r + 3, 28 + hc - 6, 28 + hc, 'hazard', 32);
-        beacon(cx, 28 + hc + r, cz);
-        // steam generators east of the containment
-        const gx = cx + r + Math.round(30 * s);
-        for (const [k, gz] of [[0, cz - Math.round(36 * s)], [1, cz + Math.round(36 * s)]]) {
-            vessel('steam_generator', gx, gz, Math.round(18 * s), 16, Math.round(140 * s), 'vessel', Math.round(10 * s), true);
-            for (let y = 50; y < 140 * s; y += 36) band('steam_generator_band', gx, gz, 18 * s - 0.2, 18 * s + 1.2, y, y + 2, 'blue', 24);
-            sweep('hot_leg', fillet([[cx + r - 2, 60, gz], [gx - 18 * s + 1, 60, gz]], 2, 2), 6 * s, 'orange', {seg: 12, cap: false});
-            sweep('steam_line', fillet([[gx, 140 * s + 10 * s, gz], [gx, 170 * s, gz], [gx + 50 * s, 170 * s, gz], [gx + 50 * s, 170 * s, cz + 110 * s]], 8, 4), 4 * s, 'insul', {seg: 10});
+        beacon(cx, 28 + hc + r - 1, cz);
+        // viewing window on the front, its frame let into the wall
+        const ww = n(14), wz = cz - Math.sqrt(r * r - ww * ww);
+        box(shape('window_frame', false), [cx - ww - 3, 40, cz - r - 3], [cx + ww + 3, 40 + ww * 1.6 + 6, wz + 2], 'cast');
+        box(shape('glow_core', false), [cx - ww, 43, cz - r - 3.4], [cx + ww, 37 + ww * 1.6 + 6, cz - r - 3], 'cherenkov');
+        // equipment hatch west of the window
+        const h0 = n(34), h1 = n(20), hz = cz - Math.sqrt(r * r - h0 * h0);
+        box(shape('equipment_hatch', false), [cx - h0, 28, cz - r - 6], [cx - h1, 28 + n(30), hz + 2], {all: 'cast', north: 'door'});
+
+        // steam generators, each fed from the containment by a hot leg
+        const gx = px(24), gr = n(14), gh = n(120), gzs = [pz(62), pz(122)];
+        for (const gz of gzs) {
+            vessel('steam_generator', gx, gz, gr, 16, gh, 'vessel', n(8), true);
+            for (let y = 50; y < gh - 6; y += 36) band('steam_generator_band', gx, gz, gr - 0.2, gr + 1.2, y, y + 2, 'blue', 24);
+            const surf = cx + Math.sqrt(r * r - (gz - cz) ** 2);
+            sweep('hot_leg', [[surf - 4, 54, gz], [gx - gr + 3, 54, gz]], n(5), 'orange', {seg: 12, cap: false});
+            box(shape('hot_leg_flange', false), [surf - 2, 54 - n(7), gz - n(7)], [surf + 2, 54 + n(7), gz + n(7)], 'cast');
         }
-        // turbine hall on the east side, behind the generators
-        const hx0 = gx + Math.round(30 * s), hx1 = X(w) - 8, hz0 = cz + Math.round(60 * s), hz1 = Math.min(D - 16, hz0 + Math.round(150 * s));
-        box(shape('turbine_hall', false), [hx0, 16, hz0], [hx1, Math.round(110 * s), hz1], {all: 'cabinet', up: 'cabinet_top'}, ['down']);
-        box(shape('turbine_hall_roof', false), [hx0 - 2, Math.round(110 * s), hz0 - 2], [hx1 + 2, Math.round(110 * s) + 4, hz1 + 2], 'frame');
-        for (let zz = hz0 + 12; zz < hz1 - 8; zz += 24) box(shape('hall_rib', false), [hx0 - 1.5, 16, zz], [hx0, 110 * s, zz + 3], 'blue');
-        // switchyard: transformers and insulators in front of the hall
-        for (let k = 0; k < 2; k++) {
-            const tz = hz0 - Math.round(40 * s) + k * 30, tx = hx1 - 40;
-            box(shape('transformer', false), [tx, 16, tz], [tx + 28, 48, tz + 22], {all: 'tank', up: 'cabinet_top'}, ['down']);
-            for (const bx of [tx + 6, tx + 14, tx + 22]) {
-                tube('insulator', bx, tz + 11, 2.4, 48, 64, 'ceramic', {seg: 8, cap: 'copper'});
-            }
+
+        // turbine hall; the steam lines go up out of the generator heads, across and down into its roof
+        const hx0 = px(54), hx1 = px(128), hz0 = pz(58), hz1 = pz(170), hy = n(84);
+        box(shape('turbine_hall', false), [hx0, 16, hz0], [hx1, hy, hz1], {all: 'cabinet', up: 'cabinet_top'}, ['down']);
+        box(shape('turbine_hall_roof', false), [hx0 - 2, hy, hz0 - 2], [hx1 + 2, hy + 4, hz1 + 2], 'frame');
+        for (let zz = hz0 + 12; zz < hz1 - 8; zz += 24) box(shape('hall_rib', false), [hx0 - 1.5, 16, zz], [hx0, hy, zz + 3], 'blue');
+        for (const gz of gzs) {
+            const top = gh + n(8), sx = px(76);
+            sweep('steam_line', fillet([[gx, top - 4, gz], [gx, hy + n(40), gz], [sx, hy + n(40), gz], [sx, hy + 2, gz]], n(8), 4), n(4), 'insul', {seg: 10});
         }
-        // cooling tower at the back west: a hyperbolic concrete shell on its legs, with the fan on top
-        const tx = X(Math.round(w * 0.3)), tz = D - Math.round(100 * s), R0 = Math.round(70 * s), H = Math.round(240 * s * (size === 17 ? 1 : 1));
-        const prof = d => { const t = d / H; return R0 * (0.62 + 0.38 * ((t - 0.72) / 0.72) ** 2); };
-        for (let n = 0; n < 16; n++) {
-            const a = n / 16 * Math.PI * 2;
-            strut('tower_leg', [tx + Math.cos(a) * R0, 16, tz + Math.sin(a) * R0], [tx + Math.cos(a + 0.2) * prof(24), 40, tz + Math.sin(a + 0.2) * prof(24)], 2.4);
+        // control building in front of the hall
+        box(shape('control_house', false), [px(60), 16, pz(18)], [px(124), n(54), pz(50)], {all: 'cabinet', north: 'panel', up: 'cabinet_top'}, ['down'], {north: true});
+        beacon(px(92), n(54), pz(34));
+        // switchyard behind the hall, cabled into its back wall
+        for (const k of [0, 1]) {
+            const tx = px(70 + k * 30), tz = pz(186);
+            box(shape('transformer', false), [tx, 16, tz], [tx + n(22), n(40), tz + n(20)], {all: 'tank', up: 'cabinet_top'}, ['down']);
+            for (const f of [0.25, 0.5, 0.75]) tube('insulator', tx + n(22) * f, tz + n(10), n(2), n(40), n(54), 'ceramic', {seg: 8, cap: 'copper', open: true});
+            sweep('bus_duct', [[tx + n(11), n(30), tz + 2], [tx + n(11), n(30), hz1 - 2]], n(3), 'cast', {seg: 8});
         }
-        sweep('cooling_tower', [[tx, 40, tz], [tx, 40 + H, tz]], d => prof(d + 24), 'concrete', {seg: 40, cap: false});
-        sweep('cooling_tower_inner', [[tx, 40 + H, tz], [tx, 40, tz]], d => prof(H - d + 24) - 2, 'cast', {seg: 40, cap: false});
+
+        // cooling tower back west on its basin, the fan on two beams across the throat
+        const tx = px(-56), tz = pz(212), R0 = n(54), H = n(200);
+        const prof = d => R0 * (0.62 + 0.38 * ((d / H - 0.72) / 0.72) ** 2);
+        box(shape('basin', false), [tx - R0 - 4, 16, tz - R0 - 4], [tx + R0 + 4, 22, tz + R0 + 4], {all: 'concrete', up: 'water'}, ['down']);
+        for (let k = 0; k < 16; k++) {
+            const a = k / 16 * Math.PI * 2;
+            strut('tower_leg', [tx + Math.cos(a) * (R0 - 2), 22, tz + Math.sin(a) * (R0 - 2)], [tx + Math.cos(a + 0.2) * prof(24), 40, tz + Math.sin(a + 0.2) * prof(24)], 2.4);
+        }
+        sweep('cooling_tower', [[tx, 40, tz], [tx, 40 + H, tz]], d => prof(d + 24), 'concrete', {seg: 40, cap: false, open: true});
+        sweep('cooling_tower_inner', [[tx, 40 + H, tz], [tx, 40, tz]], d => prof(H - d + 24) - 2, 'cast', {seg: 40, cap: false, open: true});
         annulus('cooling_tower_lip', tx, tz, prof(H + 24) - 2, prof(H + 24), 40 + H, true, 'concrete', 40);
-        box(shape('basin', false), [tx - R0 - 6, 16, tz - R0 - 6], [tx + R0 + 6, 22, tz + R0 + 6], {all: 'concrete', up: 'water'}, ['down']);
-        const fy = 40 + H - 6;
-        for (let n = 0; n < 4; n++) hbeam(fr, [tx - prof(H + 18), fy - 4, tz], [tx + prof(H + 18), fy - 4, tz], 4);
-        hbeam(fr, [tx, fy - 4, tz - prof(H + 18)], [tx, fy - 4, tz + prof(H + 18)], 4);
+        const fy = 40 + H - 6, reach = prof(H + 18) - 1;
+        hbeam(fr, [tx - reach, fy - 4, tz], [tx + reach, fy - 4, tz], 4);
+        hbeam(fr, [tx, fy - 4, tz - reach], [tx, fy - 4, tz + reach], 4);
         within('cooling_fan', [tx, fy, tz], () => {
-            tube('cooling_fan_hub', tx, tz, 6 * s, fy - 2, fy + 4, 'cast', {seg: 16, cap: 'cast'});
-            for (let n = 0; n < 6; n++) {
-                const a = n / 6 * Math.PI * 2, L = prof(H + 18) - 10;
-                strut('cooling_fan_blade', [tx + Math.cos(a) * 6 * s, fy + 1, tz + Math.sin(a) * 6 * s], [tx + Math.cos(a) * L, fy + 1, tz + Math.sin(a) * L], 2.2 * s);
+            tube('cooling_fan_hub', tx, tz, n(6), fy - 2, fy + 4, 'cast', {seg: 16, cap: 'cast', open: true});
+            for (let k = 0; k < 6; k++) {
+                const a = k / 6 * Math.PI * 2, L = reach - 8;
+                strut('cooling_fan_blade', [tx + Math.cos(a) * n(6), fy + 1, tz + Math.sin(a) * n(6)], [tx + Math.cos(a) * L, fy + 1, tz + Math.sin(a) * L], 2.2 * s);
             }
         });
-        sweep('cooling_water', fillet([[gx + 50 * s, 30, cz + 110 * s], [tx + R0 + 6, 30, cz + 110 * s], [tx + R0 + 6, 30, tz]], 6, 4), 5 * s, 'water', {seg: 12});
-        // control building at the front east
-        box(shape('control_house', false), [X(w) - 8 - Math.round(60 * s), 16, 24], [X(w) - 10, Math.round(70 * s), 24 + Math.round(50 * s)], {all: 'cabinet', north: 'panel', up: 'cabinet_top'}, ['down'], {north: true});
-        beacon(X(w) - 10 - Math.round(30 * s), Math.round(70 * s), 24 + Math.round(25 * s));
+        // condenser cooling water: out of the hall's west wall, west behind the generators, down into the basin
+        sweep('cooling_water', fillet([[hx0 + 4, 30, pz(160)], [px(10), 30, pz(160)], [px(10), 30, tz], [tx + R0, 30, tz], [tx + R0, 19, tz]], n(6), 4), n(4), 'water', {seg: 12});
     };
 
+    const BIG = {
+        polyester_complex: ['paste_mixer', 'esterifier', 'finisher', 'finisher_motor', 'glycol_column', 'hotwell', 'chip_silo', 'control_house',
+            'strand_die', 'strand_bath', 'pelletiser'],
+        biaxial_orientation_line: ['drive_motor', 'drive_gearbox', 'flat_die', 'water_bath', 'mdo_frame', 'cabinet', 'oven', 'burner', 'winder_arm'],
+        recycling_center: ['bag_opener', 'bag_opener_motor', 'shredder', 'shredder_motor', 'float_tank', 'friction_washer', 'dryer', 'extruder_bed',
+            'extruder_gearbox', 'pelletiser', 'control_house', 'sort_cabin', 'dryer'],
+        fission: ['containment', 'containment_base', 'steam_generator', 'turbine_hall', 'transformer', 'cooling_tower', 'basin', 'control_house'],
+    };
+    window.IUCEStage4Plants = {check, BIG, report: () => {
+        const out = {};
+        for (const n of ['polyester_complex', 'biaxial_orientation_line', 'recycling_center', 'fission_power_plant_17', 'fission_power_plant_25', 'fission_power_plant_33'])
+            out[n] = check(n, BIG[n.startsWith('fission') ? 'fission' : n]);
+        return out;
+    }};
     return 'stage 4 plants loaded';
 })();
