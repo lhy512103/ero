@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:activated_alumina",
+      "minecraft:quartz",
+      "iuce:activated_alumina"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fcc_catalyst",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "iuce:block/plant_drum",
+  "textures": {
+    "particle": "iuce:block/structure/stretch_roll",
+    "side": "iuce:block/structure/stretch_roll"
+  }
+}

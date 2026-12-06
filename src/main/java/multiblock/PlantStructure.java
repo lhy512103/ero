@@ -31,10 +31,19 @@ public final class PlantStructure {
         TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK,
         INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME,
         BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE,
-        COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT;
+        COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT, IV, SECOND_FEED, GENERATION_IV, GENERATION_ZPM, GENERATION_UV,
+        PRESSURE_VESSEL_WALL, CONTROL_ROD_DRIVE, COOLING_TOWER_SHELL, IONIZATION_COIL, PORCELAIN_INSULATOR_STACK,
+        GANTRY_RAIL, CONTAINER_WALL, ESTERIFIER_SHELL, VACUUM_HEADER, SSP_HOPPER, STRETCH_ROLL, TENTER_RAIL, TENTER_HOOD,
+        SPIN_BEAM, QUENCH_CABINET, PAINT_BOOTH_WALL, OVERHEAD_CONVEYOR, SORTING_BELT, OPTICAL_SCANNER, SHREDDER_HOUSING,
+        // Fission station building materials.
+        CONTAINMENT_CONCRETE, STATION_CONCRETE, TURBINE_CLADDING, FASCIA_PANEL, CURTAIN_GLAZING, SEAM_ROOF, STATION_ROAD, STATION_PAVING, LANDSCAPE_TURF, HEDGE, VENT_STACK_SEGMENT, POWER_TRANSFORMER;
 
         /** Layout symbol of each part, in declaration order. */
-        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:";
+        public static final String SYMBOLS = "CSIOEVABXYZLRMJHGgcfkutpqrswxyQelmnoD123abdhijvzFKNPTUW0456789#$%&*+-=?^~!<>[]{}|/;:_(ικλμνξοπρσαβγδεζηθΛΞΨΩΦБГДЖЗИЛПФЦЧШ";
+        private static final Part[] BY_SYMBOL = new Part[SYMBOLS.chars().max().orElseThrow()+1];
+        static {
+            for (Part part : values()) BY_SYMBOL[SYMBOLS.charAt(part.ordinal())] = part;
+        }
 
         public boolean canFillWithCasing() { return this == CASING || this == SOCKET; }
 
@@ -61,6 +70,42 @@ public final class PlantStructure {
                 case GENERATION -> ModBlocks.GENERATION_HATCH.get().defaultBlockState();
                 case HV -> ModBlocks.ENERGY_HATCH_HV.get().defaultBlockState();
                 case EV -> ModBlocks.ENERGY_HATCH_EV.get().defaultBlockState();
+                case IV -> ModBlocks.ENERGY_HATCH_IV.get().defaultBlockState();
+                case GENERATION_IV -> ModBlocks.GENERATION_HATCH_IV.get().defaultBlockState();
+                case GENERATION_ZPM -> ModBlocks.GENERATION_HATCH_ZPM.get().defaultBlockState();
+                case GENERATION_UV -> ModBlocks.GENERATION_HATCH_UV.get().defaultBlockState();
+                case PRESSURE_VESSEL_WALL -> ModBlocks.PRESSURE_VESSEL_WALL.get().defaultBlockState();
+                case CONTROL_ROD_DRIVE -> ModBlocks.CONTROL_ROD_DRIVE.get().defaultBlockState();
+                case COOLING_TOWER_SHELL -> ModBlocks.COOLING_TOWER_SHELL.get().defaultBlockState();
+                case IONIZATION_COIL -> ModBlocks.IONIZATION_COIL.get().defaultBlockState();
+                case PORCELAIN_INSULATOR_STACK -> ModBlocks.PORCELAIN_INSULATOR_STACK.get().defaultBlockState();
+                case GANTRY_RAIL -> ModBlocks.GANTRY_RAIL.get().defaultBlockState();
+                case CONTAINER_WALL -> ModBlocks.CONTAINER_WALL.get().defaultBlockState();
+                case ESTERIFIER_SHELL -> ModBlocks.ESTERIFIER_SHELL.get().defaultBlockState();
+                case VACUUM_HEADER -> ModBlocks.VACUUM_HEADER.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,facing.getAxis());
+                case SSP_HOPPER -> ModBlocks.SSP_HOPPER.get().defaultBlockState();
+                case STRETCH_ROLL -> ModBlocks.STRETCH_ROLL.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,facing.getClockWise().getAxis());
+                case TENTER_RAIL -> ModBlocks.TENTER_RAIL.get().defaultBlockState();
+                case TENTER_HOOD -> ModBlocks.TENTER_HOOD.get().defaultBlockState();
+                case SPIN_BEAM -> ModBlocks.SPIN_BEAM.get().defaultBlockState();
+                case QUENCH_CABINET -> ModBlocks.QUENCH_CABINET.get().defaultBlockState();
+                case PAINT_BOOTH_WALL -> ModBlocks.PAINT_BOOTH_WALL.get().defaultBlockState();
+                case OVERHEAD_CONVEYOR -> ModBlocks.OVERHEAD_CONVEYOR.get().defaultBlockState();
+                case SORTING_BELT -> ModBlocks.SORTING_BELT.get().defaultBlockState();
+                case OPTICAL_SCANNER -> ModBlocks.OPTICAL_SCANNER.get().defaultBlockState();
+                case SHREDDER_HOUSING -> ModBlocks.SHREDDER_HOUSING.get().defaultBlockState();
+                case CONTAINMENT_CONCRETE -> ModBlocks.CONTAINMENT_CONCRETE.get().defaultBlockState();
+                case STATION_CONCRETE -> ModBlocks.STATION_CONCRETE.get().defaultBlockState();
+                case TURBINE_CLADDING -> ModBlocks.TURBINE_CLADDING.get().defaultBlockState();
+                case FASCIA_PANEL -> ModBlocks.FASCIA_PANEL.get().defaultBlockState();
+                case CURTAIN_GLAZING -> ModBlocks.CURTAIN_GLAZING.get().defaultBlockState();
+                case SEAM_ROOF -> ModBlocks.SEAM_ROOF.get().defaultBlockState();
+                case STATION_ROAD -> ModBlocks.STATION_ROAD.get().defaultBlockState();
+                case STATION_PAVING -> ModBlocks.STATION_PAVING.get().defaultBlockState();
+                case LANDSCAPE_TURF -> ModBlocks.LANDSCAPE_TURF.get().defaultBlockState();
+                case HEDGE -> ModBlocks.HEDGE.get().defaultBlockState();
+                case VENT_STACK_SEGMENT -> ModBlocks.VENT_STACK_SEGMENT.get().defaultBlockState();
+                case POWER_TRANSFORMER -> ModBlocks.POWER_TRANSFORMER.get().defaultBlockState();
                 case CLOCK_MASONRY -> ModBlocks.CLOCK_MASONRY.get().defaultBlockState();
                 case CLOCK_BRASS -> ModBlocks.CLOCK_BRASS.get().defaultBlockState();
                 case CLOCK_GLASS -> ModBlocks.CLOCK_GLASS.get().defaultBlockState();
@@ -109,7 +154,7 @@ public final class PlantStructure {
                 case FLOODLIGHT -> ModBlocks.FLOODLIGHT.get().defaultBlockState();
                 case AVIATION_LIGHT -> ModBlocks.AVIATION_LIGHT.get().defaultBlockState();
                 case SEGMENT -> ModBlocks.MELTING_SEGMENT.get().defaultBlockState();
-                case INPUT -> ModBlocks.ITEM_INPUT_HATCH.get().defaultBlockState();
+                case INPUT, SECOND_FEED -> ModBlocks.ITEM_INPUT_HATCH.get().defaultBlockState();
                 case OUTPUT -> ModBlocks.ITEM_OUTPUT_HATCH.get().defaultBlockState();
                 case POWER -> ModBlocks.ENERGY_HATCH.get().defaultBlockState()
                     .setValue(block.MachineBlock.FACING, facing.getOpposite());
@@ -151,9 +196,15 @@ public final class PlantStructure {
             return switch (this) {
                 case SOCKET -> state.is(ModBlocks.PLANT_CASING.get()) || state.is(ModBlocks.ITEM_INPUT_HATCH.get())
                     || state.is(ModBlocks.ITEM_OUTPUT_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH.get())
-                    || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
-                case POWER -> state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get());
-                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV,
+                    || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get()) || state.is(ModBlocks.ENERGY_HATCH_IV.get());
+                case POWER -> state.getBlock() instanceof EnergyHatchBlock && !blockentity.EnergyHatchBlockEntity.generates(state);
+                case SECOND_FEED -> state.is(ModBlocks.CHECKER_PLATE.get()) || state.is(ModBlocks.ITEM_INPUT_HATCH.get());
+                case INPUT, OUTPUT, CASING, FLUID_IN, FLUID_OUT, GAS_OUT, MAINTENANCE, GENERATION, HV, EV, IV,
+                     GENERATION_IV, GENERATION_ZPM, GENERATION_UV, PRESSURE_VESSEL_WALL, CONTROL_ROD_DRIVE,
+                     COOLING_TOWER_SHELL, IONIZATION_COIL, PORCELAIN_INSULATOR_STACK, GANTRY_RAIL, CONTAINER_WALL,
+                     ESTERIFIER_SHELL, VACUUM_HEADER, SSP_HOPPER, STRETCH_ROLL, TENTER_RAIL, TENTER_HOOD,
+                     SPIN_BEAM, QUENCH_CABINET, PAINT_BOOTH_WALL, OVERHEAD_CONVEYOR, SORTING_BELT, OPTICAL_SCANNER, SHREDDER_HOUSING,
+                     CONTAINMENT_CONCRETE, STATION_CONCRETE, TURBINE_CLADDING, FASCIA_PANEL, CURTAIN_GLAZING, SEAM_ROOF, STATION_ROAD, STATION_PAVING, LANDSCAPE_TURF, HEDGE, VENT_STACK_SEGMENT, POWER_TRANSFORMER,
                      GRATING, CHECKER, HANDRAIL, REFRACTORY, SHELL, TANK, CLOCK_MASONRY, CLOCK_BRASS, CLOCK_GLASS,
                      COLUMN_SHELL, COLUMN_MANWAY, COLUMN_HEAD, COLUMN_SKIRT, REACTOR_JACKET, AGITATOR_DRIVE, EXCHANGER_SHELL, COMPRESSOR_CASING, COUPLING_GUARD, FURNACE_WALL, RADIANT_COIL, BURNER_BLOCK, FURNACE_PEEPHOLE, CONVECTION_BANK, STACK_SEGMENT, TANK_WALL, TANK_ROOF, SPIRAL_STAIR, SILO_HOPPER, BUCKET_ELEVATOR, BUND_WALL, STEEL_COLUMN, CROSS_BRACING, PIPE_RACK, INSULATED_PIPE, VALVE_STATION, HAZARD_PLATE, LOUVER_VENT, FILM_DIE_BLOCK, BUBBLE_CAGE, NIP_ROLL, COLLAPSING_FRAME, BARREL_HEATER, COOLING_TROUGH, HAUL_OFF, PLATEN, TIE_BAR, HOPPER_DRYER, ARCHED_WINDOW, CORNICE, COPPER_ROOF, CLOCK_FACE, FLOODLIGHT, AVIATION_LIGHT ->
                     state.is(sample(facing).getBlock());
@@ -207,17 +258,20 @@ public final class PlantStructure {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return switch(id) {
             case "twin_screw_extruder","bio_ethylene_plant","carbide_furnace_plant","coke_oven_battery","waste_heat_power_plant","pumpjack","atmospheric_distillation_tower","ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
-        "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower" -> id;
+        "blown_film_tower", "extrusion_line", "injection_island", "silo_tower", "tank_farm", "astronomical_clock_tower",
+        "polyester_complex", "ssp_tower", "biaxial_orientation_line", "spinning_tower", "coating_line", "recycling_center",
+        "fission_power_plant", "aurora_tower", "container_dock" -> id;
             default -> null;
         };
     }
     private static final java.util.Set<String> MODELLED = java.util.Set.of("twin_screw_extruder", "carbide_furnace_plant", "coke_oven_battery",
-        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower");
+        "bio_ethylene_plant", "waste_heat_power_plant", "pumpjack", "atmospheric_distillation_tower", "ethylene_cracker", "injection_island", "extrusion_line", "blown_film_tower", "polyolefin_complex", "chlor_alkali_vcm_complex", "silo_tower", "tank_farm", "astronomical_clock_tower", "polyester_complex", "biaxial_orientation_line", "recycling_center", "fission_power_plant", "ssp_tower", "coating_line", "aurora_tower", "container_dock");
     /** Name of the assembled 3D model drawn once the machine forms, or null when its blocks stay visible. A tower has one per tier: {@code <id>_<height>}. */
     public static String formedModel(BlockState state) {
         if (!(state.getBlock() instanceof PlantControllerBlock) || state.getValue(PlantControllerBlock.LEGACY)) return null;
         String id = industrialId(state);
         if (id == null) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? "rolling_mill" : "ore_processing_plant";
+        if (id.equals("spinning_tower")) return id + "_" + length(state);
         if (!MODELLED.contains(id)) return null;
         var tier = tier(state);
         return tier == null ? id : id + "_" + tier.height();
@@ -239,7 +293,15 @@ public final class PlantStructure {
         var d=definition(state);
         if(d.layouts()!=null && d.maximum()==0) return state.is(ModBlocks.MILL_CONTROLLER.get()) ? Math.clamp(state.getValue(PlantControllerBlock.LENGTH),9,17)
             : state.getValue(PlantControllerBlock.LEGACY)?5:ORE_LENGTH;
-        return Math.clamp(state.getValue(PlantControllerBlock.LENGTH),d.minimum(),d.maximum());
+        int selected = state.getValue(PlantControllerBlock.LENGTH);
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get()) && selected < d.minimum()) {
+            return switch (selected) { case 25, 73 -> 97; case 33, 113 -> 129; default -> d.minimum(); };
+        }
+        int requested = Math.clamp(selected, d.minimum(), d.maximum());
+        if (d.layouts() != null) {
+            while (requested > d.minimum() && !d.layouts().containsKey(Integer.toString(requested))) requested--;
+        }
+        return requested;
     }
     public static int minimumLength(BlockState state) { return definition(state).minimum(); }
     public static int maximumLength(BlockState state) { return definition(state).maximum(); }
@@ -260,7 +322,11 @@ public final class PlantStructure {
     }
     /** Input: a controller and a length. Output: whether its structure can be built at that length. */
     public static boolean buildable(BlockState state, int length) {
-        var tiers = definition(state).tiers();
+        var definition = definition(state);
+        if (definition.layouts() != null && definition.maximum() > 0) {
+            return definition.layouts().containsKey(Integer.toString(length));
+        }
+        var tiers = definition.tiers();
         return tiers == null || tiers.stream().anyMatch(t -> t.height() == length);
     }
     public static List<Cell> cells(BlockPos origin,Direction facing,BlockState state) {
@@ -278,7 +344,7 @@ public final class PlantStructure {
                     for(int x=0;x<row.length();x++) {
                         char symbol=row.charAt(x);
                         if(symbol=='.'||symbol=='@') continue;
-                        Part part = Part.values()[Part.SYMBOLS.indexOf(symbol)];
+                        Part part = Part.BY_SYMBOL[symbol];
                         int across = x - row.length() / 2;
                         Direction outward = depth == layer.size() - 1 ? facing.getOpposite() : facing;
                         if (atmosphericTower && part == Part.GAS_OUT) outward = Direction.UP;
@@ -296,7 +362,7 @@ public final class PlantStructure {
             for(int x=0;x<row.length();x++) {
                 char symbol=row.charAt(x);
                 if(symbol=='.'||symbol=='@') continue;
-                Part part=Part.values()[Part.SYMBOLS.indexOf(symbol)];
+                Part part=Part.BY_SYMBOL[symbol];
                 Direction outward = depth == length - 1 ? facing.getOpposite() : facing;
                 cells.add(new Cell(at(origin, facing, depth, x - row.length() / 2, y + d.base_y()), part, outward));
             }
@@ -311,6 +377,7 @@ public final class PlantStructure {
             return BoundingBox.fromCorners(at(origin,facing,0,-r,d.base_y()),at(origin,facing,base.size()-1,r,d.base_y()+d.maximum()-1));
         }
         int max=d.maximum()>0?d.maximum():state.is(ModBlocks.MILL_CONTROLLER.get())?17:length(state);
+        if (state.is(ModBlocks.FISSION_POWER_PLANT.get())) max = length(state);
         var layers=d.layersAt(max);
         int radius=layers.getFirst().getFirst().length()/2;
         return BoundingBox.fromCorners(at(origin,facing,0,-radius,d.base_y()),at(origin,facing,max-1,radius,d.base_y()+layers.size()-1));

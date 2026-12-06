@@ -558,6 +558,20 @@ def segments():
         state(name, {"formed=false": {"model": f"iuce:block/{name}"}, "formed=true": EMPTY})
 
 
+STATION = ("containment_concrete", "station_concrete", "turbine_cladding", "fascia_panel", "curtain_glazing", "seam_roof",
+           "station_road", "station_paving", "landscape_turf", "hedge", "vent_stack_segment", "power_transformer",
+           "cooling_tower_shell")
+
+
+def station():
+    # fission station materials: seamless panels; the trim only shows where a run of the same block ends
+    for name in STATION:
+        connected_cube(name,
+                       panel_model={"parent": "minecraft:block/cube_all", "textures": {"all": TEX + name}},
+                       item_model={"parent": "minecraft:block/cube_all", "textures": {"all": TEX + name + "_item"}},
+                       trim_tex=TEX + name + "_trim")
+
+
 def main():
     for name in ("refractory_bricks", "furnace_shell"):
         cube(name, name)
@@ -573,6 +587,7 @@ def main():
     ladder()
     hatches()
     segments()
+    station()
 
 
 if __name__ == "__main__":

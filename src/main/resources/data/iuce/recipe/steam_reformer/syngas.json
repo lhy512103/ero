@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "steam_reformer",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:methane",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:syngas",
+      "amount": 500
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

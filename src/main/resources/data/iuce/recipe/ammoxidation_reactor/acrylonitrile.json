@@ -1,0 +1,39 @@
+{
+  "type": "iuce:process",
+  "machine": "ammoxidation_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:propylene",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:ammonia",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:acrylonitrile",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:acetonitrile",
+      "amount": 150
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:ammonium_sulfate",
+      "count": 2
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:ammoxidation_catalyst"
+  }
+}

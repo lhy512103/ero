@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:reactor_casing",
+      "iuce:electric_motor",
+      "iuce:reactor_casing"
+    ]
+  ],
+  "result": {
+    "id": "iuce:control_rod_drive",
+    "count": 8
+  }
+}

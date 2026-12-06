@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_plant_fit import surfaces, cell, PLANTS, MODELS  # noqa: E402
 from export_plant_model import SETTINGS  # noqa: E402
 
-KEEP = set("SIOELRMJHQD@") | set("lmno")  # ports, controller, ladders (orientation matters)
+KEEP = set("SIOELRMJHQD@_(ικλ") | set("lmno")  # ports, controller, ladders (orientation matters)
 
 # name prefix -> layout symbol (see PlantStructure.Part.SYMBOLS); per plant, then shared defaults.
 SHARED = [
@@ -36,6 +36,25 @@ SHARED = [
     ("quench", "v"), ("tank", "0"), ("roof", "4"), ("hopper", "6"),
 ]
 PARTS = {
+    "polyester_complex": [("esterifier", "α"), ("vacuum_header", "β"), ("header_drop", "β"),
+                          ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
+    "biaxial_orientation_line": [("mdo_frame", "9"), ("mdo_hood", "ζ"), ("mdo_", "δ"), ("chill_roll", "δ"),
+                                 ("cooling_roll", "δ"), ("tenter_rail", "ε"), ("tenter_clip", "ε"),
+                                 ("oven_exhaust", "%"), ("oven_post", "9"), ("oven", "ζ"),
+                                 ("glow_beacon", ":"), ("beacon_cap", ":")],
+    "recycling_center": [("sorting_belt", "Ψ"), ("incline_belt", "Ψ"), ("belt_", "Ψ"), ("scanner", "Ω"),
+                         ("glow_scan", "Ω"), ("shredder_motor", "F"), ("shredder", "Φ"), ("bag_opener", "Φ"),
+                         ("glow_beacon", ":"), ("beacon_cap", ":"), ("grating", "g")],
+    "ssp_tower": [("ssp_hopper", "γ"), ("column_flange", "d"), ("nitrogen", "%"), ("feed_chute", "6")],
+    "spinning_tower": [("spin_beam", "η"), ("spinneret", "η"), ("quench", "θ"), ("filament", "η"),
+                       ("takeup_roll", "δ"), ("winder", "9")],
+    "coating_line": [("paint_booth", "Λ"), ("overhead", "Ξ"), ("carrier", "Ξ"), ("hanging", "Λ"),
+                     ("wash_tank", "v"), ("curing_oven", "K"), ("exhaust", "W"), ("runout", "Ψ")],
+    "aurora_tower": [("ionization", "ο"), ("insulator", "π"), ("emitter", "π"), ("core", "ο"),
+                     ("glow_tip", ":"), ("foundation", "1"), ("buttress", "9")],
+    "container_dock": [("gantry_rail", "ρ"), ("gantry_leg", "9"), ("bogie", "F"), ("bridge_brace", "#"),
+                       ("bridge", "ρ"), ("container", "σ"), ("spreader", "*"), ("hoist", "["),
+                       ("trolley", "F"), ("crane_cab", "C")],
     "blown_film_tower": [("glow", ";"), ("film_bubble", "="), ("bubble_cage", "="), ("collapsing", "^"),
                          ("winder", "?"), ("roller", "?"), ("key", "?"), ("nip", "?"), ("air_ring", "-"),
                          ("die", "-"), ("barrel", "~"), ("hopper", "]"), ("drive", "F"), ("cabinet", "C"),
@@ -149,7 +168,7 @@ def derive(plant, model, old, length=None):
     kept = 0
     for y in range(h):
         for d in range(dep):
-            for i in range(w):
+            for i in range(min(w, len(old[y][d]))):
                 if old[y][d][i] in KEEP and (old[y][d][i] not in 'lmno' or (i, d, y) in votes):
                     new[y][d][i] = old[y][d][i]
                     kept += 1
@@ -162,10 +181,17 @@ def derive(plant, model, old, length=None):
 def main(plant, write):
     path = PLANTS / f"{plant}.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    if plant == "fission_power_plant":
+        from fission_layout import build
+        data = build(MODELS)
+        if write:
+            path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
+        return data
     tiers = [t["height"] for t in data.get("tiers", [])]
     if data.get("layouts"):
         for key, old in list(data["layouts"].items()):
-            model = f"{plant}_{key}" if tiers else plant
+            variant = f"{plant}_{key}"
+            model = variant if tiers or (MODELS / f"{variant}.bbmodel").exists() else plant
             if not (MODELS / f"{model}.bbmodel").exists():
                 print(f"{plant} {key}: no model {model}.bbmodel")
                 continue

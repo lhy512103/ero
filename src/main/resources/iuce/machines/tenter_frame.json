@@ -1,0 +1,16 @@
+{
+  "id": "tenter_frame",
+  "voltage": "IV",
+  "buffer": 262144,
+  "base_time": 160,
+  "items_in": 1,
+  "items_out": 1,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [
+    16000,
+    16000
+  ],
+  "fluids_out": [],
+  "equipment_schematic": true
+}

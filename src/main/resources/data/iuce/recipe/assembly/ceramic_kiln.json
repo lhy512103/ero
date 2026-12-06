@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:refractory_bricks",
+      "iuce:electric_furnace",
+      "iuce:refractory_bricks"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:circuit",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:ceramic_kiln",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "nir_sorter",
+  "time": 100,
+  "energy": 44800,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:rigid_plastic_flakes",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:dirty_pp_flakes",
+      "count": 10
+    },
+    {
+      "id": "iuce:dirty_pet_flakes",
+      "count": 9
+    },
+    {
+      "id": "iuce:mixed_plastic",
+      "count": 1
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package recipe;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * A recipe for one of the data-driven process machines ({@code iuce:process}). Unlike
@@ -42,7 +44,9 @@ public record ProcessRecipe(String machine, List<ItemInput> items, List<FluidInp
                             Optional<Catalyst> catalyst, Optional<CardRequirement> card,
                             List<String> utilities, List<String> segments,
                             List<Output> results, List<FluidOutput> fluidResults,
-                            long energy, int time) implements Recipe<RecipeInput> {
+                            long energy, int time, Map<Item, String> rejects) implements Recipe<RecipeInput> {
+
+    public static final Set<String> GRADE_HINTS = Set.of("needs_crystallization", "needs_film_grade", "needs_plating_grade");
 
     public record ItemInput(Ingredient ingredient, int count) {
         public boolean test(ItemStack stack) { return !stack.isEmpty() && ingredient.test(stack); }
@@ -57,7 +61,7 @@ public record ProcessRecipe(String machine, List<ItemInput> items, List<FluidInp
     /** @param damage durability taken per operation; 0 = not worn, and ignored for undamageable items */
     public record Catalyst(Ingredient ingredient, int damage) {}
 
-    /** @param options option name → required level (1-4); options not listed may be set to anything */
+    /** @param options option name → required level (1-5); options not listed may be set to anything */
     public record CardRequirement(String family, Map<String, Integer> options) {}
 
     public record Output(ItemStackTemplate template, float chance) {

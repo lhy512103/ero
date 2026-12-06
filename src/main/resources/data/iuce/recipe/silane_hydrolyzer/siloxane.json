@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "silane_hydrolyzer",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:dimethyldichlorosilane",
+      "amount": 700
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:siloxane",
+      "amount": 470
+    },
+    {
+      "fluid": "iuce:hydrogen_chloride",
+      "amount": 480
+    }
+  ]
+}

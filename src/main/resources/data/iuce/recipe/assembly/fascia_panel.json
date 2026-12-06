@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:blue_dye",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fascia_panel",
+    "count": 8
+  }
+}

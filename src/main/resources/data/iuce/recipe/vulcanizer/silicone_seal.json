@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "vulcanizer",
+  "time": 120,
+  "energy": 11520,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "steam"
+  ],
+  "items": [
+    {
+      "item": "iuce:silicone_rubber",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:silicone_seal",
+      "count": 8
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:seal_mold"
+  }
+}

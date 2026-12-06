@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "iuce:wpc_floor",
+    "iuce:wpc_railing",
+    "iuce:trash_bin",
+    "iuce:traffic_barrier"
+  ]
+}

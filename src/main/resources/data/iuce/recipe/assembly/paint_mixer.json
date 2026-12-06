@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:agitator_drive",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:electric_motor",
+      "iuce:pet_slurry_tank",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_ev_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:paint_mixer",
+    "count": 1
+  }
+}

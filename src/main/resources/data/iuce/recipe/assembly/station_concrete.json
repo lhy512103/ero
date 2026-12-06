@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:light_gray_concrete",
+      "iuce:steel_plate",
+      "minecraft:light_gray_concrete"
+    ]
+  ],
+  "result": {
+    "id": "iuce:station_concrete",
+    "count": 8
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "iuce:process",
+  "machine": "vent_stack",
+  "time": 20,
+  "energy": 0,
+  "fluids": [
+    {
+      "fluid": "iuce:diethylene_glycol",
+      "amount": 20
+    }
+  ],
+  "fluid_results": []
+}

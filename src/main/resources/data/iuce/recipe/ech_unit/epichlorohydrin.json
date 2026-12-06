@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "ech_unit",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:propylene",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:chlorine",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:caustic_solution",
+      "amount": 400
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:epichlorohydrin",
+      "amount": 550
+    },
+    {
+      "fluid": "iuce:raw_brine",
+      "amount": 500
+    }
+  ]
+}

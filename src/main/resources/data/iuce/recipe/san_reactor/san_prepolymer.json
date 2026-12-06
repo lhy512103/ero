@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "san_reactor",
+  "time": 140,
+  "energy": 71680,
+  "fluids": [
+    {
+      "fluid": "iuce:styrene",
+      "amount": 560
+    },
+    {
+      "fluid": "iuce:acrylonitrile",
+      "amount": 400
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:san_prepolymer",
+      "amount": 900
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

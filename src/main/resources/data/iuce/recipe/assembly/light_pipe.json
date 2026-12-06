@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:pc_optical_pellet",
+      "minecraft:glass",
+      "iuce:pc_optical_pellet"
+    ],
+    [
+      "iuce:aluminium_foil",
+      "minecraft:glass",
+      "iuce:aluminium_foil"
+    ]
+  ],
+  "result": {
+    "id": "iuce:light_pipe",
+    "count": 1
+  }
+}

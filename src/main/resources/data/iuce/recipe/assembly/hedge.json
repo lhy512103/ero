@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:oak_leaves",
+      "minecraft:stick",
+      "minecraft:oak_leaves"
+    ]
+  ],
+  "result": {
+    "id": "iuce:hedge",
+    "count": 8
+  }
+}

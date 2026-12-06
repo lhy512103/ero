@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "pyrolysis_furnace",
+  "time": 160,
+  "energy": 122880,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:plastic_pyrolysis_oil",
+      "amount": 700
+    },
+    {
+      "fluid": "iuce:plastic_offgas",
+      "amount": 150
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:mixed_plastic",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:carbon_black",
+      "count": 1
+    }
+  ]
+}

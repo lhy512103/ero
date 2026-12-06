@@ -16,16 +16,19 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.*;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import recipe.ProcessRecipe;
+import recipe.InputStatus;
 
 /** One run of an integrated plant. {@code height} is the only tower height it runs at, or 0 for every length. */
 public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integer> outputs,
                          Map<String,Integer> fluids, Map<String,Integer> products, Map<String,Integer> tools,
                          long energy, int time, List<String> segments, int height, List<String> utilities,
-                         ProcessRecipe.CardRequirement card) {
+                         ProcessRecipe.CardRequirement card, int feeds, Map<String, Integer> outlets) {
     public static final Set<String> ROUTED_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex");
+    public static final Set<String> CARD_PLANTS = Set.of("polyolefin_complex", "chlor_alkali_vcm_complex", "twin_screw_extruder");
 
     public PlantBatch {
         utilities = utilities == null ? List.of() : List.copyOf(utilities);
+        outlets = outlets == null ? Map.of() : Map.copyOf(outlets);
     }
 
     public ProcessRecipe designPreview(String plant) {
@@ -37,7 +40,7 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
             .map(entry -> new ProcessRecipe.FluidOutput(BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey())), entry.getValue()))
             .toList();
         return new ProcessRecipe(plant, List.of(), List.of(), Optional.empty(), Optional.of(card),
-            utilities, segments, items, fluids, energy, time);
+            utilities, segments, items, fluids, energy, time, Map.of());
     }
     private static final Map<String,List<PlantBatch>> CACHE=new HashMap<>();
     public static synchronized List<PlantBatch> all(String plant) {
@@ -55,6 +58,41 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
     }
     public record Ports(List<ItemStacksResourceHandler> in,List<ItemStacksResourceHandler> out,
                         List<ItemStacksResourceHandler> maintenance,List<PlantTankEntity> supply,List<PlantTankEntity> drain,List<PlantTankEntity> vent) {}
+
+    /** Names a shortage in a selected route or a route with at least one matching input. */
+    public int missingInput(Ports ports, int batches, boolean selected) {
+        boolean stocked = false;
+        int missing = 0;
+        for (var entry : inputs.entrySet()) {
+            long available = 0;
+            for (var inventory : ports.in) {
+                for (int slot = 0; slot < inventory.size(); slot++) {
+                    var stored = inventory.getResource(slot);
+                    if (!stored.isEmpty() && matches(stored.toStack(1), entry.getKey())) {
+                        available += inventory.getAmountAsInt(slot);
+                    }
+                }
+            }
+            stocked |= available > 0;
+            if (missing == 0 && available < (long) entry.getValue() * batches && !entry.getKey().startsWith("#")) {
+                missing = InputStatus.item(BuiltInRegistries.ITEM.getValue(Identifier.parse(entry.getKey())));
+            }
+        }
+        for (var entry : fluids.entrySet()) {
+            var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(entry.getKey()));
+            var resource = FluidResource.of(fluid);
+            long available = 0;
+            for (var hatch : ports.supply) {
+                for (var tank : hatch.getTanks()) {
+                    if (tank.getResource().equals(resource)) available += tank.getAmount();
+                }
+            }
+            stocked |= available > 0;
+            if (missing == 0 && available < (long) entry.getValue() * batches) missing = InputStatus.fluid(fluid);
+        }
+        return selected || stocked ? missing : 0;
+    }
+
     public boolean transfer(Ports ports,int batches,boolean commit) {
         try(var tx=Transaction.openRoot()){
             net.minecraft.world.item.DyeColor color=null;
@@ -110,7 +148,13 @@ public record PlantBatch(String id, Map<String,Integer> inputs, Map<String,Integ
                     stack.set(DataComponents.DYE,color);
                     stack.set(DataComponents.DYED_COLOR,new net.minecraft.world.item.component.DyedItemColor(color.getTextureDiffuseColor()));
                 }
-                if(!insert(ports.out,stack,batches*entry.getValue(),tx))return false;
+                var destinations = ports.out;
+                if (outlets.containsKey(entry.getKey())) {
+                    int index = outlets.get(entry.getKey());
+                    if (index < 0 || index >= destinations.size()) return false;
+                    destinations = List.of(destinations.get(index));
+                }
+                if(!insert(destinations,stack,batches*entry.getValue(),tx))return false;
             }
             if(commit)tx.commit();
             return true;

@@ -39,29 +39,41 @@ public final class PlantModelRenderer {
         }
     }
 
+    enum Parts { ALL, STATIC, MOVING_AND_TRANSLUCENT }
+
     public static void draw(PlantModel model, Sink sink, PoseStack poseStack, int length, float spin, boolean working, int light) {
+        draw(model, sink, poseStack, length, spin, working, light, Parts.ALL);
+    }
+
+    static void draw(PlantModel model, Sink sink, PoseStack poseStack, int length, float spin, boolean working, int light, Parts parts) {
         PlantModel.Stretch stretch = model.stretch;
-        section(model, sink, poseStack, "head", 0, spin, working, light);
+        section(model, sink, poseStack, "head", 0, spin, working, light, parts);
         if (stretch.baseLength() == 0) return;
         int extra = Math.max(0, length - stretch.baseLength());
-        section(model, sink, poseStack, "tail", extra, spin, working, light);
+        section(model, sink, poseStack, "tail", extra, spin, working, light, parts);
         // A stand is a complete slice of its own, so bays leave its depths free.
         for (int depth = stretch.bayFirst(); depth <= length - 1 - stretch.bayLast(); depth++) {
             boolean stand = stretch.standAt(depth, length);
             section(model, sink, poseStack, stand ? "stand" : "bay", depth - (stand ? stretch.standFirst() : stretch.bayFirst()),
-                spin, working, light);
+                spin, working, light, parts);
         }
     }
 
     private static void section(PlantModel model, Sink sink, PoseStack poseStack, String name, float shift,
-                                float spin, boolean working, int light) {
+                                float spin, boolean working, int light, Parts parts) {
         PlantModel.Section section = model.sections.get(name);
         if (section == null) return;
         RenderType solid = RenderTypes.entityCutoutCull(model.texture);
         poseStack.pushPose();
         poseStack.translate(0, 0, shift);
-        sink.draw(poseStack, solid, section.solid(), light);
-        sink.draw(poseStack, solid, section.glow(), working ? LightCoordsUtil.FULL_BRIGHT : light);
+        if (parts != Parts.MOVING_AND_TRANSLUCENT) {
+            sink.draw(poseStack, solid, section.solid(), light);
+            sink.draw(poseStack, solid, section.glow(), working ? LightCoordsUtil.FULL_BRIGHT : light);
+        }
+        if (parts == Parts.STATIC) {
+            poseStack.popPose();
+            return;
+        }
         for (PlantModel.Spinner spinner : section.spinners()) {
             poseStack.pushPose();
             poseStack.translate(spinner.pivot().x, spinner.pivot().y, spinner.pivot().z);

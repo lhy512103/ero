@@ -1,0 +1,26 @@
+{
+  "type": "iuce:process",
+  "machine": "eo_hydrator",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene_oxide",
+      "amount": 420
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 220
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ethylene_glycol",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:diethylene_glycol",
+      "amount": 20
+    }
+  ]
+}

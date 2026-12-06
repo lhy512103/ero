@@ -230,17 +230,19 @@ public final class LogisticsManager {
             if(group.fluid) continue;
             ResourceHandler<ItemResource> handler = source.handler();
             if (handler == null) continue;
-            boolean storage = source.isStorage();
+            Boolean storage = null;
             int budget = source.itemRate() * INTERVAL;
             for (int index = 0; index < handler.size() && budget > 0; index++) {
                 ItemResource resource = handler.getResource(index);
                 long stored = handler.getAmountAsLong(index);
                 if (resource.isEmpty() || stored <= 0 || !source.passes(resource)) continue;
+                if (storage == null) storage = source.isStorage();
                 int offered = (int) Math.min(stored, budget);
                 // machines that can use it come first; what a machine made and nobody needs goes into storage
                 for (int pass = 0; pass < (storage ? 1 : 2) && offered > 0; pass++) {
                     for (LogisticsPortBlockEntity target : ports) {
-                        if (target == source || offered <= 0 || target.getChannel() != source.getChannel()) continue;
+                        if (offered <= 0) break;
+                        if (target == source || target.getChannel() != source.getChannel()) continue;
                         int moved = transfer(handler, index, resource, offered, target, pass == 1);
                         offered -= moved;
                         budget -= moved;

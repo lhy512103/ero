@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:tank_shell",
+      "minecraft:white_concrete",
+      "iuce:tank_shell"
+    ]
+  ],
+  "result": {
+    "id": "iuce:cooling_tower_shell",
+    "count": 8
+  }
+}

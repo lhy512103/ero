@@ -1,0 +1,7 @@
+{
+  "parent": "iuce:block/process_pipe",
+  "textures": {
+    "particle": "iuce:block/structure/vacuum_header",
+    "side": "iuce:block/structure/vacuum_header"
+  }
+}

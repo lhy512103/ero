@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:silver_ingot",
+      "iuce:activated_alumina",
+      "iuce:silver_ingot"
+    ]
+  ],
+  "result": {
+    "id": "iuce:silver_catalyst",
+    "count": 1
+  }
+}

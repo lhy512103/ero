@@ -31,15 +31,23 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = Ero.MOD_ID, dist = Dist.CLIENT)
 public class EroClient {
+    private static final net.minecraft.client.model.geom.ModelLayerLocation PLASTIC_BOAT =
+        new net.minecraft.client.model.geom.ModelLayerLocation(Identifier.parse("iuce:plastic_chest_boat"), "main");
 
     public EroClient(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         container.getEventBus().addListener(EroClient::registerScreens);
         container.getEventBus().addListener(EroClient::registerFluidModels);
         container.getEventBus().addListener(EroClient::registerRenderers);
+        container.getEventBus().addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+            event.registerLayerDefinition(PLASTIC_BOAT, net.minecraft.client.model.object.boat.BoatModel::createChestBoatModel));
         container.getEventBus().addListener((AddClientReloadListenersEvent event) -> event.addListener(
             Identifier.fromNamespaceAndPath("iuce", "plant_models"),
-            (net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> client.PlantModel.invalidate()));
+            (net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
+                client.FormedPlantMeshes.release();
+                client.PlantModel.invalidate();
+                client.StructureProjection.invalidate();
+            }));
         client.guide.Guide.init(container.getEventBus());
         if (System.getProperty("iuce.guideShots") != null) {
             try {
@@ -61,11 +69,15 @@ public class EroClient {
         // 手持传送带、滑槽时显示摆放预览和方向箭头
         NeoForge.EVENT_BUS.addListener(client.PlacementPreview::onOutline);
         // 准星对着未成型的大机器控制器时，标出还缺的方块
-        NeoForge.EVENT_BUS.addListener(client.StructureProjection::onOutline);
+        container.getEventBus().addListener(client.FormedPlantMeshes::register);
+        NeoForge.EVENT_BUS.addListener(client.FormedPlantMeshes::draw);
+        NeoForge.EVENT_BUS.addListener(client.StructureProjection::unload);
+        NeoForge.EVENT_BUS.addListener(client.StructureProjection::leave);
         NeoForge.EVENT_BUS.addListener(client.StructureProjection::onRenderLevel);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(entity.PlasticChestBoat.TYPE.get(), ctx -> new net.minecraft.client.renderer.entity.BoatRenderer(ctx, PLASTIC_BOAT));
         event.registerBlockEntityRenderer(blockentity.ModBlockEntities.PLANT_CONTROLLER.get(), client.PlantControllerBlockEntityRenderer::new);
     }
 
@@ -102,6 +114,7 @@ public class EroClient {
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
         event.register(ModMenus.FACTORY_HUB.get(), client.gui.FactoryHubScreen::new);
         event.register(ModMenus.ORDER_BOARD.get(), client.gui.OrderBoardScreen::new);
+        event.register(ModMenus.SORTING_STATION.get(), client.gui.SortingStationScreen::new);
         event.register(ModMenus.MULTIBLOCK.get(), client.gui.MultiblockScreen::new);
         event.register(ModMenus.ORE_WASHER.get(), OreWasherScreen::new);
         event.register(ModMenus.ELECTROLYZER.get(), ElectrolyzerScreen::new);

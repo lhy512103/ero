@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pet",
+    "inputs": {
+      "iuce:pet_film_chip": 6
+    },
+    "outputs": {
+      "iuce:finished_bopet_film_roll": 5,
+      "iuce:waste_film": 1
+    },
+    "fluids": {
+      "iuce:high_pressure_steam": 100,
+      "iuce:process_water": 200
+    },
+    "products": {},
+    "tools": {
+      "iuce:sheet_die": 0
+    },
+    "energy": 246080,
+    "time": 510,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pp",
+    "inputs": {
+      "iuce:pp_homopolymer_pellet": 6
+    },
+    "outputs": {
+      "iuce:finished_bopp_film_roll": 5,
+      "iuce:waste_film": 1
+    },
+    "fluids": {
+      "iuce:high_pressure_steam": 100,
+      "iuce:process_water": 200
+    },
+    "products": {},
+    "tools": {
+      "iuce:sheet_die": 0
+    },
+    "energy": 246080,
+    "time": 510,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  }
+]

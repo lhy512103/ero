@@ -1,0 +1,35 @@
+{
+  "type": "iuce:process",
+  "machine": "pta_oxidizer",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:para_xylene",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 250
+    },
+    {
+      "fluid": "iuce:acetic_acid",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:acetic_acid_vapor",
+      "amount": 970
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:crude_pta",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

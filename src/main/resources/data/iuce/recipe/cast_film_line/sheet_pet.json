@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "cast_film_line",
+  "time": 120,
+  "energy": 32640,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:pet_film_chip",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:cast_sheet",
+      "count": 6
+    }
+  ],
+  "rejects": {
+    "iuce:pet_bottle_chip": "needs_film_grade",
+    "iuce:pet_fiber_chip": "needs_film_grade"
+  },
+  "catalyst": {
+    "item": "iuce:sheet_die"
+  }
+}

@@ -7,7 +7,7 @@ For each tools/models/<model>.bbmodel the boxes of its meshes and cubes are mapp
 (cell i spans x (i - w//2)*16 .. +16, depth d spans z d*16 .. +16, layer y spans y*16 .. +16).
 Reports cells the model reaches that the layout leaves empty (clipping into the player's blocks) and
 layout cells the model never touches (blocks left floating once the model replaces them).
-Stretching plants are checked at their minimum length.
+Stretching plants default to their minimum length. Pass a name as model:length for a specific layout.
 """
 import json
 import sys
@@ -25,7 +25,7 @@ MODELS = ROOT / "tools/models"
 ALIAS = {"rolling_mill": "mill", "ore_processing_plant": "ore"}
 
 
-def layout_for(model):
+def layout_for(model, length=None):
     model = ALIAS.get(model, model)
     base, _, tail = model.rpartition("_")
     if tail.isdigit() and (PLANTS / f"{base}.json").exists():
@@ -33,8 +33,18 @@ def layout_for(model):
         return d["layouts"][tail]
     d = json.loads((PLANTS / f"{model}.json").read_text(encoding="utf-8"))
     if d.get("layers"):
-        return d["layers"]
-    key = str(d.get("minimum") or 0)
+        layers = d["layers"]
+        if length is None or length == d["minimum"]:
+            return layers
+        if not d["minimum"] <= length <= d["maximum"]:
+            raise ValueError(f"{model}: unsupported length {length}")
+        extra, start, size = length - d["minimum"], d["repeat_start"], d["repeat_size"]
+        indices = [i if i < start else start + (i - start) % size if i < start + extra else i - extra
+                   for i in range(length)]
+        return [layers[i] for i in indices] if d.get("axis") == "y" else [[rows[i] for i in indices] for rows in layers]
+    key = str(length if length is not None else d.get("minimum") or 0)
+    if length is not None:
+        return d["layouts"][key]
     return d["layouts"].get(key) or next(iter(d["layouts"].values()))
 
 
@@ -90,8 +100,42 @@ def cell(c, centre):
     return int(c // 16)
 
 
-def check(model):
-    layers = layout_for(model)
+def missed_by_sampling(model, gaps, half):
+    """Check thin shell crossings against the exported triangles using the separating axis test."""
+    missing = {(i-half, y, z) for i, z, y in gaps}
+    runtime = ROOT / "src/main/resources/assets/iuce/models/multiblock" / (model + ".json")
+    if not missing or not runtime.exists():
+        return gaps
+
+    def cross(a, b):
+        return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+    for quad in json.loads(runtime.read_text(encoding="utf8")).get("quads", []):
+        corners = [quad["v"][i:i+3] for i in range(0, 32, 8)]
+        for tri in (corners[:3], [corners[0], corners[2], corners[3]]):
+            low = [min(p[i] for p in tri) for i in range(3)]
+            high = [max(p[i] for p in tri) for i in range(3)]
+            candidates = [p for p in missing if all(p[i]-1e-6 <= high[i] and p[i]+1.000001 >= low[i] for i in range(3))]
+            if not candidates:
+                continue
+            edges = [tuple(b-a for a, b in zip(tri[j-1], tri[j])) for j in range(3)]
+            normal = cross(edges[0], edges[1])
+            if sum(x*x for x in normal) < 1e-16:
+                continue
+            axes = [normal] + [cross(e, a) for e in edges for a in ((1,0,0),(0,1,0),(0,0,1))]
+            for axis in axes:
+                projection = [sum(a*b for a, b in zip(p, axis)) for p in tri]
+                radius = .500001 * sum(abs(a) for a in axis)
+                lo, hi = min(projection)-radius, max(projection)+radius
+                candidates = [p for p in candidates if lo <= sum((v+.5)*a for v, a in zip(p, axis)) <= hi]
+                if not candidates:
+                    break
+            missing.difference_update(candidates)
+    return [(i, z, y) for i, z, y in gaps if (i-half, y, z) in missing]
+
+
+def check(model, length=None):
+    layers = layout_for(model, length)
     h, dep, w = len(layers), len(layers[0]), len(layers[0][0])
     half = w // 2
     touched, clip = set(), {}
@@ -101,8 +145,10 @@ def check(model):
         return 0 <= y < h and 0 <= d < dep and 0 <= i < w and layers[y][d][i] != "."
 
     def shifts(section):
-        if section in ("head", "tail") or not st:
+        if section == "head" or not st:
             return [0]
+        if section == "tail":
+            return [(dep - st["base_length"]) * 16]
         first, last = st["bay_first"], dep - st["bay_last"]
         def stand(d):
             lo, every = st["stand_first"], st["stand_every"]
@@ -138,6 +184,8 @@ def check(model):
                 if layers[y][d][i] != "." and (i, d, y) not in reach}
     gaps = [(i, d, y) for y in range(h) for d in range(dep) for i in range(w)
             if layers[y][d][i] != "." and (i, d, y) not in touched]
+    if model.startswith("fission_power_plant_"):
+        gaps = missed_by_sampling(model, gaps, half)
     print(f"{model}: {w}x{dep}x{h}, clipping {len(clip)} cells, floating {len(gaps)} cells")
     for (i, d, y), name in sorted(clip.items(), key=lambda kv: (kv[0][2], kv[0][1], kv[0][0]))[:12]:
         print(f"  clip  x{i} d{d} y{y} by {name}")
@@ -151,7 +199,8 @@ if __name__ == "__main__":
     ok = True
     for n in names:
         try:
-            ok &= check(n)
+            model, _, length = n.partition(":")
+            ok &= check(model, int(length) if length else None)
         except (KeyError, FileNotFoundError) as ex:
             print(f"{n}: skipped ({ex})")
     sys.exit(0 if ok else 1)

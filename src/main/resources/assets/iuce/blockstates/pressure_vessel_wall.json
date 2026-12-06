@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "iuce:block/pressure_vessel_wall"
+    }
+  }
+}

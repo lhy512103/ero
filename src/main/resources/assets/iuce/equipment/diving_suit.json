@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "iuce:diving_suit"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "iuce:diving_suit"
+      }
+    ]
+  }
+}

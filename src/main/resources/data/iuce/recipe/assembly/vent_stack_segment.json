@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "minecraft:red_dye",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:vent_stack_segment",
+    "count": 8
+  }
+}

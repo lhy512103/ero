@@ -1,0 +1,34 @@
+{
+  "type": "iuce:process",
+  "machine": "fuel_reprocessor",
+  "time": 350,
+  "energy": 537600,
+  "fluids": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 350
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 250
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:spent_fuel_rod",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:recovered_uranium",
+      "count": 1
+    },
+    {
+      "id": "iuce:vitrified_waste",
+      "count": 1
+    }
+  ]
+}

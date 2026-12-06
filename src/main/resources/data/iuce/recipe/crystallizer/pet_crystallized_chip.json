@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "crystallizer",
+  "time": 160,
+  "energy": 3840,
+  "fluids": [
+    {
+      "fluid": "iuce:pet_melt",
+      "amount": 600
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_crystallized_chip",
+      "count": 6
+    }
+  ]
+}

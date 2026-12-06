@@ -1,0 +1,37 @@
+{
+  "type": "iuce:process",
+  "machine": "pta_hydrorefiner",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 200
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 350
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 250
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:crude_pta",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pta_powder",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

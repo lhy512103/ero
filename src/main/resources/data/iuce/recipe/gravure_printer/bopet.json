@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "gravure_printer",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:finished_bopet_film_roll",
+      "count": 4
+    },
+    {
+      "item": "iuce:pigment",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:printed_film",
+      "count": 4
+    }
+  ]
+}

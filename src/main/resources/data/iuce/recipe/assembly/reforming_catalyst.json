@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:nickel_ingot",
+      "iuce:activated_alumina",
+      "iuce:nickel_ingot"
+    ]
+  ],
+  "result": {
+    "id": "iuce:reforming_catalyst",
+    "count": 1
+  }
+}

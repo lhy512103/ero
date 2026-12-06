@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "compression_press",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:glass_fiber_cloth",
+      "count": 2
+    },
+    {
+      "item": "iuce:copper_plate",
+      "count": 2
+    },
+    {
+      "item": "iuce:solid_epoxy",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:copper_clad_laminate",
+      "count": 4
+    }
+  ]
+}

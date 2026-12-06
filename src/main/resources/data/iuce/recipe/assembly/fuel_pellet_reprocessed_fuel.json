@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:recovered_uranium",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fuel_pellet",
+    "count": 1
+  }
+}

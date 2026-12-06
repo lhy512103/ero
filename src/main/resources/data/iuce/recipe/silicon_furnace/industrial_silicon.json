@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "silicon_furnace",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:carbon_dioxide",
+      "amount": 350
+    }
+  ],
+  "items": [
+    {
+      "item": "minecraft:quartz",
+      "count": 5
+    },
+    {
+      "item": "iuce:carbon_electrode",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:industrial_silicon",
+      "count": 4
+    }
+  ]
+}

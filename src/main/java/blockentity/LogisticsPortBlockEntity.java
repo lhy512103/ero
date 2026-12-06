@@ -48,12 +48,14 @@ public class LogisticsPortBlockEntity extends BlockEntity {
     }
 
     public int itemRate() {
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_IV.get())) return 16_777_216;
         if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_III.get())) return 65_536;
         if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get())) return 4_096;
         return LogisticsManager.RATE;
     }
 
     public int fluidRate() {
+        if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_IV.get())) return 65_536_000;
         if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_III.get())) return 1_024_000;
         if (getBlockState().is(block.ModBlocks.LOGISTICS_PORT_II.get())) return 64_000;
         return LogisticsManager.FLUID_RATE;
@@ -121,6 +123,10 @@ public class LogisticsPortBlockEntity extends BlockEntity {
     /** True when the block behind is plain storage rather than something that asks for specific items. */
     public boolean isStorage() {
         BlockEntity target = level == null ? null : level.getBlockEntity(targetPos());
+        return isStorage(target);
+    }
+
+    private static boolean isStorage(@Nullable BlockEntity target) {
         return !(target instanceof MachineBlockEntity) && !(target instanceof FactoryHubBlockEntity)
             && !(target instanceof OrderBoardBlockEntity) && !(target instanceof HatchBlockEntity);
     }
@@ -139,19 +145,13 @@ public class LogisticsPortBlockEntity extends BlockEntity {
             int slot = machine.requestSlot(resource);
             return slot < 0 ? 0 : machine.getItemHandler().insert(slot, resource, amount, transaction);
         }
-        ResourceHandler<ItemResource> handler = handler();
-        if (handler == null) return 0;
+        if (leftovers != isStorage(target)) return 0;
         // an input hatch asks for what its machine can process; an output hatch takes nothing
-        if (target instanceof HatchBlockEntity hatch) {
-            return leftovers || !hatch.wants(resource) ? 0 : handler.insert(resource, amount, transaction);
-        }
-        if (target instanceof FactoryHubBlockEntity hub) {
-            return leftovers || !hub.accepts(resource) ? 0 : handler.insert(resource, amount, transaction);
-        }
-        if (target instanceof OrderBoardBlockEntity board) {
-            return leftovers || !board.accepts(resource.toStack()) ? 0 : handler.insert(resource, amount, transaction);
-        }
-        return leftovers ? handler.insert(resource, amount, transaction) : 0;
+        if (target instanceof HatchBlockEntity hatch && !hatch.wants(resource)) return 0;
+        if (target instanceof FactoryHubBlockEntity hub && !hub.accepts(resource)) return 0;
+        if (target instanceof OrderBoardBlockEntity board && !board.accepts(resource.toStack())) return 0;
+        ResourceHandler<ItemResource> handler = handler();
+        return handler == null ? 0 : handler.insert(resource, amount, transaction);
     }
 
     @Override

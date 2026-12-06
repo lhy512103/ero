@@ -2548,6 +2548,9 @@
         return scene.length + ' shapes, ' + faces + ' faces, ' + Object.keys(tex).length + ' textures';
     }
 
-    window.IUCEPlants = { TEXTURES, BUILD, build, Tex };
+    // the drawing helpers, for builds kept in other files (stage4_plants.js)
+    const helpers = { C, steel, weldH, weldV, rivet, grime, fbm, shape, within, plane, box, fillet, sweep, tube, annulus, band,
+        hbeam, strut, rail, ladder, cellX, ports, skid, hopper, vessel, drum, para, scene };
+    window.IUCEPlants = { TEXTURES, BUILD, build, Tex, helpers };
     return 'plants loaded';
 })();

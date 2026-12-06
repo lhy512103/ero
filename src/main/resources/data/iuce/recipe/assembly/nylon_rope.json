@@ -1,0 +1,18 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:nylon_yarn"
+    ],
+    [
+      "iuce:nylon_yarn"
+    ],
+    [
+      "iuce:nylon_yarn"
+    ]
+  ],
+  "result": {
+    "id": "iuce:nylon_rope",
+    "count": 1
+  }
+}

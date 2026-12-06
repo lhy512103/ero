@@ -62,6 +62,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     private String routeBatch = "";
     private int changeover;
     private int operations, burnTicks;
+    private int missingInput;
     /** True while the pumpjack runs a paid stroke; drives the nodding beam. Not saved: the next tick sets it again. */
     private boolean pumping;
     private long batchPaid;
@@ -127,11 +128,20 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         super(ModBlockEntities.PLANT_CONTROLLER.get(), pos, state);
         bulkStorage = logistics.BulkStorage.create(this, state);
         clock = state.is(ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get()) ? new multiblock.ClockTowerSchedule(this) : null;
+        fission = state.is(ModBlocks.FISSION_POWER_PLANT.get()) ? new multiblock.FissionCycle() : null;
+        dock = state.is(ModBlocks.CONTAINER_DOCK.get()) ? new multiblock.ContainerDockCycle() : null;
     }
 
     @Nullable private final multiblock.ClockTowerSchedule clock;
+    @Nullable private final multiblock.FissionCycle fission;
+    @Nullable private final multiblock.ContainerDockCycle dock;
+    // Before the campus layouts, formed stations hid parts across a wide row of substations.
+    private int oldStationDepth, oldStationColumn;
     private boolean shiftPaused;
+    private boolean auroraWorking;
     @Nullable public multiblock.ClockTowerSchedule clock() { return clock; }
+    @Nullable public multiblock.FissionCycle fission() { return fission; }
+    @Nullable public multiblock.ContainerDockCycle dock() { return dock; }
     public boolean shiftPaused() { return shiftPaused; }
 
     @Nullable public logistics.BulkStorage bulkStorage() { return bulkStorage; }
@@ -147,9 +157,13 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     }
 
     public boolean isFormed() { return formed || (level != null && level.isClientSide() && getBlockState().getValue(PlantControllerBlock.FORMED)); }
-    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !shiftPaused && (!pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0 || pumping)); }
+    public boolean isWorking() { return (level != null && level.isClientSide()) ? clientWorking : !shiftPaused &&
+        (!pending.isEmpty() || formed && (!batchId.isEmpty() || burnTicks>0 || pumping
+            || fission != null && fission.generated() > 0 || dock != null && dock.working() || auroraWorking)); }
     public int getProgress() { return progress; }
     public int progressPercent() {
+        if (fission != null) return fission.progress();
+        if (dock != null) return dock.progress();
         int duration = DURATION;
         if (!batchId.isEmpty() && industrial() != null) {
             for (var batch : multiblock.PlantBatch.all(industrial())) {
@@ -167,6 +181,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public boolean isStarved() { return starved || stageStatus.equals("message.iuce.plant.starved"); }
     public boolean isWaitingForUtilities() { return stageStatus.equals("message.iuce.plant.waiting_utilities"); }
     public boolean isWaitingForRoute() { return stageStatus.equals("message.iuce.plant.choose_route"); }
+    public boolean needsMainFeed() { return stageStatus.equals("message.iuce.plant.missing_main_feed"); }
+    public int missingInput() { return formed && !shiftPaused ? missingInput : 0; }
     public int changeoverTicks() { return changeover; }
     public void markStructureDirty() { structureDirty = true; }
 
@@ -179,6 +195,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scan = null;
         scanParts.clear();
         level.setBlock(worldPosition, state.setValue(PlantControllerBlock.FORMED, false).setValue(PlantControllerBlock.LENGTH, nextLength), Block.UPDATE_ALL);
+        MultiblockManager.register(level, worldPosition, box());
         if (bulkStorage != null) level.invalidateCapabilities(worldPosition);
         structureDirty = true;
     }
@@ -236,6 +253,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if (level instanceof ServerLevel server) {
             UtilityNetwork.of(server).remove(worldPosition);
             if (clock != null) clock.detach(server);
+            if (isAurora()) multiblock.AuroraFields.set(server, auroraCenter(), false);
         }
         super.setRemoved();
     }
@@ -243,12 +261,15 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     @Override
     public void onChunkUnloaded() {
         if (clock != null && level instanceof ServerLevel server) clock.detach(server);
+        if (isAurora() && level instanceof ServerLevel server) updateAurora(server, false);
         super.onChunkUnloaded();
     }
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
+        if (level instanceof ServerLevel server)
+            while (oldStationDepth != 0) restoreOldStation(server, false);
         setFormedParts(state, false);
         if (level != null && !getMold().isEmpty())
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), swapMold(ItemStack.EMPTY));
@@ -281,7 +302,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         else if (!scanParts.get(pos).accepts(state, facing())) {
             scanFailure = Component.translatable("message.iuce.plant.wrong_part", pos.toShortString(), scanParts.get(pos).sample(facing()).getBlock().getName());
         }
-        else if (state.is(ModBlocks.ENERGY_HATCH.get()) || state.is(ModBlocks.ENERGY_HATCH_HV.get()) || state.is(ModBlocks.ENERGY_HATCH_EV.get()) || state.is(ModBlocks.GENERATION_HATCH.get())) energyHatches.add(pos);
+        else if (state.getBlock() instanceof block.EnergyHatchBlock) energyHatches.add(pos);
         else if(state.is(ModBlocks.FLUID_INPUT_HATCH.get())) fluidIn.add(pos);
         else if(state.is(ModBlocks.FLUID_OUTPUT_HATCH.get())) fluidOut.add(pos);
         else if(state.is(ModBlocks.GAS_OUTPUT_HATCH.get())) gasOut.add(pos);
@@ -297,8 +318,8 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         scanParts.clear();
         if (scanFailure == null && bulkStorage == null) {
             if (energyHatches.isEmpty()) scanFailure = Component.translatable("message.iuce.plant.no_energy_hatch");
-            else if (clock == null && inputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
-            else if (clock == null && outputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
+            else if (clock == null && !isAurora() && inputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_input_hatch");
+            else if (clock == null && !isAurora() && outputHatches.isEmpty() && !fluidOnly()) scanFailure = Component.translatable("message.iuce.plant.no_output_hatch");
         }
         if(scanFailure==null && screwSegments.contains("side_feed") && (screwSegments.indexOf("melting")<0 || screwSegments.indexOf("side_feed")<screwSegments.indexOf("melting"))) scanFailure=Component.translatable("message.iuce.plant.segment_order");
         if(scanFailure==null && getBlockState().is(ModBlocks.CARBIDE_FURNACE_PLANT.get()) && energyHatches.size()>4) scanFailure=Component.translatable("message.iuce.plant.too_many_hatches");
@@ -334,6 +355,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         if (level == null || level.isClientSide()) return;
         boolean hide = value && PlantStructure.formedModel(controllerState) != null;
         Direction facing = controllerState.getValue(PlantControllerBlock.FACING);
+        if (fission != null) {
+            for (var cell : layout()) setHidden(cell.pos(), hide);
+            return;
+        }
         java.util.Set<BlockPos> own = new java.util.HashSet<>();
         for (PlantStructure.Cell cell : PlantStructure.cells(worldPosition, facing, controllerState)) {
             own.add(cell.pos());
@@ -344,9 +369,19 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         BoundingBox box = PlantStructure.bounds(worldPosition, facing, controllerState);
         for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             if (own.contains(pos) || pos.equals(worldPosition)) continue;
+            if (!level.isLoaded(pos)) continue;
+            BlockState part = level.getBlockState(pos);
+            if (!isHiddenPart(part)) continue;
             if (MultiblockManager.hiddenByOther(level, worldPosition, pos)) continue;
             setHidden(pos.immutable(), false);
         }
+    }
+
+    private static boolean isHiddenPart(BlockState state) {
+        return !(state.getBlock() instanceof PlantControllerBlock)
+            && state.getBlock().getStateDefinition().getProperty("formed") instanceof net.minecraft.world.level.block.state.properties.BooleanProperty flag
+            && state.getValue(flag)
+            && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("iuce");
     }
 
     private void setHidden(BlockPos pos, boolean hide) {
@@ -592,6 +627,10 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
 
     /** True when the machine has a process for the item. */
     public boolean canProcess(ItemResource resource) {
+        if (isAurora()) return false;
+        if (fission != null) return formed && resource.is(item.ModItems.FUEL_ROD.get());
+        if (dock != null) return formed && (resource.is(item.ModItems.PACKED_PALLET.get()) || resource.is(item.ModItems.CONTAINER.get()))
+            && item.PackedGoodsItem.contents(resource.toStack(1)) != null;
         if(formed && industrial()!=null) return getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get()) || multiblock.PlantBatch.all(industrial()).stream().anyMatch(b->b.inputs().keySet().stream().anyMatch(k->multiblock.PlantBatch.matches(resource.toStack(1),k)));
         return formed && level instanceof ServerLevel server && ProcessChain.get(server, steps(), resource.getItem()).isPresent();
     }
@@ -599,6 +638,7 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public Component describe() {
         if (scan != null) return Component.translatable("message.iuce.plant.scanning");
         if (!formed) return Component.translatable("message.iuce.plant.unformed", problem);
+        if (missingInput() != 0) return recipe.InputStatus.message(missingInput());
         if(!stageStatus.isEmpty()) return Component.translatable(stageStatus);
         if (isMill() && getMold().isEmpty()) return Component.translatable("message.iuce.plant.no_mold");
         if (pending.isEmpty()) return Component.translatable("message.iuce.plant.idle", parallel);
@@ -606,12 +646,50 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         return Component.translatable(starved ? "message.iuce.plant.starved" : "message.iuce.plant.working", progress * 100 / DURATION);
     }
 
+    private void restoreOldStation(ServerLevel server, boolean updateController) {
+        int width = oldStationDepth * (oldStationDepth == 33 ? 11 : oldStationDepth == 25 ? 5 : 3);
+        int end = Math.min(width, oldStationColumn + 4);
+        for (int column = oldStationColumn; column < end; column++) {
+            for (int depth = 0; depth < oldStationDepth; depth++) {
+                var base = PlantStructure.at(worldPosition, facing(), depth, column-width/2, 0);
+                // Formerly assembled cells may be outside the player's current view distance.
+                var chunk = server.getChunkAt(base);
+                var pos = base.mutable();
+                for (int y = 0; y < oldStationDepth; y++) {
+                    pos.setY(base.getY()+y);
+                    var state = chunk.getBlockState(pos);
+                    if (isHiddenPart(state) && !MultiblockManager.hiddenByOther(server, worldPosition, pos)) {
+                        setHidden(pos.immutable(), false);
+                    }
+                }
+            }
+        }
+        oldStationColumn = end;
+        if (end == width) {
+            int depth = oldStationDepth == 33 ? 129 : oldStationDepth == 25 ? 97 : 65;
+            oldStationDepth = oldStationColumn = 0;
+            if (updateController) {
+                server.setBlockAndUpdate(worldPosition, getBlockState().setValue(PlantControllerBlock.FORMED, false)
+                    .setValue(PlantControllerBlock.LENGTH, depth));
+                structureDirty = true;
+            }
+        } else if (updateController && getBlockState().getValue(PlantControllerBlock.FORMED)) {
+            server.setBlockAndUpdate(worldPosition, getBlockState().setValue(PlantControllerBlock.FORMED, false));
+        }
+        setChanged();
+    }
+
     public void tick() {
         if (!(level instanceof ServerLevel server)) return;
+        if (oldStationDepth != 0) {
+            restoreOldStation(server, true);
+            return;
+        }
         if (structureDirty) beginScan();
         if (scan != null) {
             if (!scan.step(level, StructureScan.BUDGET, this::visit)) {
                 if (clock != null) clock.tick(server, false);
+                if (isAurora()) updateAurora(server, false);
                 return;
             }
             finishScan();
@@ -626,6 +704,14 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
                 powered = true;
             }
             clock.tick(server, powered);
+            return;
+        }
+        if (isAurora()) {
+            boolean powered = false;
+            if (formed && multiblock.AuroraFields.night(server) && hatchEnergy()[0] >= multiblock.AuroraFields.DRAW) {
+                powered = drawEnergy(multiblock.AuroraFields.DRAW) == multiblock.AuroraFields.DRAW;
+            }
+            updateAurora(server, powered);
             return;
         }
         if (bulkStorage != null) return;
@@ -667,28 +753,96 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
         return positions.stream().map(level::getBlockEntity).filter(PlantTankEntity.class::isInstance).map(PlantTankEntity.class::cast).toList();
     }
 
+    public boolean isAurora() {
+        return getBlockState().is(ModBlocks.AURORA_TOWER.get());
+    }
+
+    private BlockPos auroraCenter() {
+        return worldPosition.relative(facing().getOpposite(), 12);
+    }
+
+    private void updateAurora(ServerLevel server, boolean powered) {
+        if (auroraWorking != powered) {
+            auroraWorking = powered;
+            multiblock.AuroraFields.set(server, auroraCenter(), powered);
+            syncWorking();
+        }
+    }
+
+    public int fissionTankLevel(boolean coolant) {
+        if (fission == null || !formed) return 0;
+        int amount = 0, capacity = 0;
+        for (var port : tankPorts(coolant ? fluidIn : gasOut)) {
+            for (var tank : port.getTanks()) {
+                amount += tank.getAmount();
+                capacity += tank.getCapacity();
+            }
+        }
+        return capacity > 0 ? amount * 100 / capacity : 0;
+    }
+
     private void industrialTick(ServerLevel server) {
+        if (dock != null) {
+            if (dock.working() || server.getGameTime() % 10 == 0) {
+                long cost = multiblock.ContainerDockCycle.EU_PER_TICK;
+                if (dock.tick(inventories(inputHatches), inventories(outputHatches), () -> hatchEnergy()[0] >= cost ? drawEnergy(cost) : 0)) {
+                    setChanged();
+                }
+            }
+            return;
+        }
+        if (fission != null) {
+            if (!energyHatches.isEmpty()) {
+                var outputs = energyHatches.stream().map(level::getBlockEntity).filter(EnergyHatchBlockEntity.class::isInstance)
+                    .map(EnergyHatchBlockEntity.class::cast).toList();
+                int previousLoad = fission.load();
+                fission.tick(length, outputs, inventories(inputHatches), inventories(outputHatches), tankPorts(fluidIn), tankPorts(gasOut));
+                if (fission.generated() > 0 || fission.load() != previousLoad) setChanged();
+            }
+            return;
+        }
         if(getBlockState().is(ModBlocks.WASTE_HEAT_POWER_PLANT.get())) { generatePower(server);return; }
         if(isPumpjack()) { pump(server);return; }
         String industrial = industrial();
         boolean routed = PlantBatch.ROUTED_PLANTS.contains(industrial);
-        if (!routed && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        boolean acceptsCards = PlantBatch.CARD_PLANTS.contains(industrial);
+        if (!acceptsCards && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
         var recipes = PlantBatch.all(industrial);
         List<ItemStacksResourceHandler> maintenance = inventories(service);
-        PlantBatch route = null;
-        if (routed) {
-            route = route(maintenance, recipes);
-            if (!routeReady(server, route)) return;
-            if (batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        PlantBatch route = acceptsCards ? route(maintenance, recipes) : null;
+        if (!routed && route == null && !routeBatch.isEmpty()) {
+            routeBatch = "";
+            batchId = "";
+            batchPaid = 0;
+            progress = 0;
+            changeover = 0;
+            setChanged();
         }
+        if (routed || route != null) {
+            if (!routeReady(server, route)) {
+                missingInput = 0;
+                return;
+            }
+        }
+        if (acceptsCards && batchId.isEmpty() && idleTicks++ % 10 != 0) return;
+        missingInput = 0;
         var ports=new PlantBatch.Ports(inventories(inputHatches),inventories(outputHatches),maintenance,tankPorts(fluidIn),tankPorts(fluidOut),tankPorts(gasOut));
         PlantBatch selected=null;
         if(batchId.isEmpty()){
             stageStatus="";
             for(var recipe:recipes){
                 if (route != null && route != recipe) continue;
+                if (route == null && recipe.card() != null) continue;
                 if(recipe.height()!=0 && recipe.height()!=length)continue;
-                if(!recipe.transfer(ports,1,false))continue;
+                if (recipe.feeds() > inputHatches.size()) {
+                    stageStatus = "message.iuce.plant.missing_main_feed";
+                    continue;
+                }
+                if (!recipe.transfer(ports, 1, false)) {
+                    if (missingInput == 0) missingInput = recipe.missingInput(ports, 1, route != null);
+                    continue;
+                }
+                missingInput = 0;
                 if(!screwSegments.containsAll(recipe.segments())){stageStatus="message.iuce.plant.missing_segments";continue;}
                 if (!utilitiesReady(server, recipe.utilities())) {
                     stageStatus = "message.iuce.plant.waiting_utilities";
@@ -703,7 +857,13 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
             }
         }else for(var recipe:recipes)if(recipe.id().equals(batchId)){selected=recipe;break;}
         if(selected==null){batchId="";UtilityNetwork.of(server).setDemand(worldPosition, Map.of());return;}
+        if (selected.feeds() > inputHatches.size()) {
+            stageStatus = "message.iuce.plant.missing_main_feed";
+            UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
+            return;
+        }
         if(!screwSegments.containsAll(selected.segments()) || !selected.transfer(ports,operations,false)){
+            missingInput = selected.missingInput(ports, operations, true);
             stageStatus = screwSegments.containsAll(selected.segments()) ? "message.iuce.plant.batch_stalled" : "message.iuce.plant.missing_segments";
             UtilityNetwork.of(server).setDemand(worldPosition, Map.of());
             return;
@@ -999,6 +1159,15 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         if (clock != null) clock.save(output);
+        if (fission != null) {
+            fission.save(output);
+            output.putBoolean("StationCampus", true);
+            if (oldStationDepth != 0) {
+                output.putInt("OldStationDepth", oldStationDepth);
+                output.putInt("OldStationColumn", oldStationColumn);
+            }
+        }
+        if (dock != null) dock.save(output);
         output.putString("IndustrialBatch",batchId);output.putInt("Operations",operations);output.putLong("BatchPaid",batchPaid);output.putInt("BurnTicks",burnTicks);
         if (!routeBatch.isEmpty()) output.putString("RouteBatch", routeBatch);
         if (changeover > 0) output.putInt("Changeover", changeover);
@@ -1049,6 +1218,18 @@ public class PlantControllerBlockEntity extends BlockEntity implements machine.u
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         if (clock != null) clock.load(input);
+        if (fission != null) {
+            fission.load(input);
+            var state = getBlockState();
+            int previous = input.getIntOr("OldStationDepth", 0);
+            if (previous == 0 && !input.getBooleanOr("StationCampus", false) && state.getValue(PlantControllerBlock.FORMED)) {
+                int raw = state.getValue(PlantControllerBlock.LENGTH);
+                previous = raw == 9 ? 17 : raw;
+            }
+            oldStationDepth = previous == 17 || previous == 25 || previous == 33 ? previous : 0;
+            oldStationColumn = Math.max(0, input.getIntOr("OldStationColumn", 0));
+        }
+        if (dock != null) dock.load(input);
         batchId=input.getStringOr("IndustrialBatch","");operations=input.getIntOr("Operations",0);batchPaid=input.getLongOr("BatchPaid",0);burnTicks=input.getIntOr("BurnTicks",0);
         routeBatch = input.getStringOr("RouteBatch", "");
         changeover = Math.clamp(input.getIntOr("Changeover", 0), 0, CHANGEOVER_TICKS);

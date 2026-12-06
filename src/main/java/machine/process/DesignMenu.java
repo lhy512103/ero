@@ -32,7 +32,7 @@ public class DesignMenu extends AbstractContainerMenu {
         ((ServerLevel)level).recipeAccess().recipeMap().byType(ModRecipes.PROCESS_TYPE.get()).stream()
             .filter(h -> h.value().card().isPresent()).sorted(Comparator.comparing(h -> h.id().toString()))
             .map(RecipeHolder::value).forEach(recipe -> choices.putIfAbsent(recipe.card().orElseThrow(), recipe));
-        for (String plant : new java.util.TreeSet<>(multiblock.PlantBatch.ROUTED_PLANTS)) {
+        for (String plant : new java.util.TreeSet<>(multiblock.PlantBatch.CARD_PLANTS)) {
             for (var batch : multiblock.PlantBatch.all(plant)) {
                 if (batch.card() != null && !choices.containsKey(batch.card())) choices.put(batch.card(), batch.designPreview(plant));
             }

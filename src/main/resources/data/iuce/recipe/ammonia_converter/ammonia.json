@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "ammonia_converter",
+  "time": 140,
+  "energy": 100800,
+  "fluids": [
+    {
+      "fluid": "iuce:hydrogen",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ammonia",
+      "amount": 540
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

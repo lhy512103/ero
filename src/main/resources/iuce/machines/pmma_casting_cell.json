@@ -1,0 +1,15 @@
+{
+  "id": "pmma_casting_cell",
+  "voltage": "EV",
+  "buffer": 65536,
+  "base_time": 180,
+  "items_in": 0,
+  "items_out": 1,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [
+    16000
+  ],
+  "fluids_out": [],
+  "equipment_schematic": true
+}

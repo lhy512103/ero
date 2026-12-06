@@ -85,16 +85,21 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
 
     @Override
     public void submit(PlantControllerRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (!state.formed || state.legacy) return;
+        if (!init.ClientOptions.SHOW_FORMED_MODELS.get() || !state.formed || state.legacy) return;
         PlantModel model = PlantModel.get(state.model);
         if (model == null) return;
 
         poseStack.pushPose();
-        poseStack.translate(0.5F, 0.0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(facingAngle(state.facing)));
-        poseStack.translate(-0.5F, 0.0F, -0.5F);
-        PlantModelRenderer.draw(model, PlantModelRenderer.Sink.of(collector), poseStack, state.length, state.spinAngle, state.working, state.lightCoords);
+        orient(poseStack, state.facing);
+        PlantModelRenderer.draw(model, PlantModelRenderer.Sink.of(collector), poseStack, state.length, state.spinAngle, state.working, state.lightCoords,
+            state.breakProgress == null ? PlantModelRenderer.Parts.MOVING_AND_TRANSLUCENT : PlantModelRenderer.Parts.ALL);
         poseStack.popPose();
+    }
+
+    static void orient(PoseStack pose, Direction facing) {
+        pose.translate(0.5F, 0, 0.5F);
+        pose.mulPose(Axis.YP.rotationDegrees(facingAngle(facing)));
+        pose.translate(-0.5F, 0, -0.5F);
     }
 
     private static float facingAngle(Direction facing) {
@@ -114,7 +119,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
 
     @Override
     public boolean shouldRender(PlantControllerBlockEntity blockEntity, Vec3 cameraPosition) {
-        return blockEntity.getBlockState().getValue(PlantControllerBlock.FORMED)
+        return init.ClientOptions.SHOW_FORMED_MODELS.get() && blockEntity.getBlockState().getValue(PlantControllerBlock.FORMED)
             && PlantStructure.renderModel(blockEntity.getBlockState()) != null
             && getRenderBoundingBox(blockEntity).distanceToSqr(cameraPosition) <= (double) getViewDistance() * getViewDistance();
     }
@@ -122,7 +127,7 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
     @Override
     public AABB getRenderBoundingBox(PlantControllerBlockEntity blockEntity) {
         BlockState state = blockEntity.getBlockState();
-        if (!state.getValue(PlantControllerBlock.FORMED)) return new AABB(blockEntity.getBlockPos());
+        if (!init.ClientOptions.SHOW_FORMED_MODELS.get() || !state.getValue(PlantControllerBlock.FORMED)) return new AABB(blockEntity.getBlockPos());
         String name = PlantStructure.renderModel(state);
         if (name == null) return new AABB(blockEntity.getBlockPos());
 
@@ -154,6 +159,6 @@ public class PlantControllerBlockEntityRenderer implements BlockEntityRenderer<P
 
     @Override
     public int getViewDistance() {
-        return 96;
+        return Math.max(96, net.minecraft.client.Minecraft.getInstance().options.getEffectiveRenderDistance() * 16);
     }
 }

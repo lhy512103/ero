@@ -1,0 +1,30 @@
+{
+  "type": "iuce:process",
+  "machine": "friction_washer",
+  "time": 110,
+  "energy": 49280,
+  "fluids": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 220
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:dirty_pet_flakes",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:wet_pet_flakes",
+      "count": 8
+    }
+  ]
+}

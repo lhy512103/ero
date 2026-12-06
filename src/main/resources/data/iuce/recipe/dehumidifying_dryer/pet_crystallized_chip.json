@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dehumidifying_dryer",
+  "time": 200,
+  "energy": 4800,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_fiber_chip",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pet_crystallized_chip",
+      "count": 6
+    }
+  ]
+}

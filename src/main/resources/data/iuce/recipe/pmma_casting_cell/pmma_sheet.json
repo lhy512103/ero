@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "pmma_casting_cell",
+  "time": 180,
+  "energy": 103680,
+  "fluids": [
+    {
+      "fluid": "iuce:pmma_prepolymer",
+      "amount": 550
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:pmma_sheet",
+      "count": 4
+    }
+  ]
+}

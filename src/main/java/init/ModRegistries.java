@@ -10,6 +10,7 @@ public class ModRegistries {
     public static void registerAll(IEventBus modEventBus) {
         machine.process.ProcessMachines.bootstrap();   // adds blocks, items and types before the registers attach
         ModBlocks.BLOCKS.register(modEventBus);
+        entity.PlasticChestBoat.ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         machine.process.PlasticComponents.initialize();
         logistics.BulkStorage.initialize();

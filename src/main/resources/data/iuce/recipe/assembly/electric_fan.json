@@ -1,0 +1,14 @@
+{
+  "type": "iuce:crafting",
+  "input": [
+    [
+      "iuce:painted_housing",
+      "iuce:electric_motor",
+      "iuce:insulated_copper_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:electric_fan",
+    "count": 1
+  }
+}

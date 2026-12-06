@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:reactor_casing",
+      "iuce:energy_hatch_iv",
+      "iuce:reactor_casing"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:fission_controller",
+      "iuce:advanced_circuit"
+    ],
+    [
+      "iuce:steel_plate",
+      "iuce:bronze_rotor",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fission_power_plant",
+    "count": 1
+  }
+}

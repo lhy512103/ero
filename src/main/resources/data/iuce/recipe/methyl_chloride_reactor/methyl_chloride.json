@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "methyl_chloride_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:methanol",
+      "amount": 450
+    },
+    {
+      "fluid": "iuce:hydrogen_chloride",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:methyl_chloride",
+      "amount": 700
+    },
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 220
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

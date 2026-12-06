@@ -32,7 +32,7 @@ import java.util.List;
 public record ProcessMachineDef(String id, EUVoltage voltage, long buffer, int itemsIn, int itemsOut,
                                 List<Integer> fluidsIn, List<Integer> fluidsOut,
                                 boolean catalystSlot, boolean cardSlot, int upgrades, int baseTime, String model,
-                                ProgressStyle progress) {
+                                ProgressStyle progress, boolean equipmentSchematic) {
 
     private static final Codec<EUVoltage> VOLTAGE = Codec.STRING.xmap(EUVoltage::valueOf, EUVoltage::name);
 
@@ -49,7 +49,8 @@ public record ProcessMachineDef(String id, EUVoltage voltage, long buffer, int i
         Codec.intRange(0, 4).optionalFieldOf("upgrades", 4).forGetter(ProcessMachineDef::upgrades),
         Codec.intRange(1, 100_000).optionalFieldOf("base_time", 200).forGetter(ProcessMachineDef::baseTime),
         Codec.STRING.optionalFieldOf("model", "box").forGetter(ProcessMachineDef::model),
-        ProgressStyle.CODEC.optionalFieldOf("progress", ProgressStyle.ARROW).forGetter(ProcessMachineDef::progress)
+        ProgressStyle.CODEC.optionalFieldOf("progress", ProgressStyle.ARROW).forGetter(ProcessMachineDef::progress),
+        Codec.BOOL.optionalFieldOf("equipment_schematic", false).forGetter(ProcessMachineDef::equipmentSchematic)
     ).apply(i, ProcessMachineDef::new));
 
     public int outputStart() { return itemsIn; }

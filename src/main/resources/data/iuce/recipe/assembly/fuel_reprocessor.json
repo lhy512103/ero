@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:reactor_casing",
+      "iuce:advanced_circuit",
+      "iuce:reactor_casing"
+    ],
+    [
+      "iuce:vacuum_segment",
+      "iuce:centrifuge",
+      "iuce:insulated_iv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:fuel_reprocessor",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:haul_off",
+      "iuce:steel_plate"
+    ],
+    [
+      "iuce:electric_motor",
+      "iuce:cast_film_line",
+      "iuce:process_pipe"
+    ],
+    [
+      "iuce:advanced_circuit",
+      "iuce:insulated_ev_cable",
+      "iuce:advanced_circuit"
+    ]
+  ],
+  "result": {
+    "id": "iuce:loom",
+    "count": 1
+  }
+}

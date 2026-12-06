@@ -36,6 +36,7 @@ public final class EUCapabilityRegistry {
         // 储能箱
         register(event, ModBlockEntities.TRANSFORMER.get());
         register(event, ModBlockEntities.EV_TRANSFORMER.get());
+        register(event, ModBlockEntities.IV_TRANSFORMER.get());
         register(event, ModBlockEntities.BATBOX.get());
         register(event, ModBlockEntities.CESU.get());
         register(event, ModBlockEntities.MFE.get());
@@ -58,6 +59,8 @@ public final class EUCapabilityRegistry {
         // 工厂中枢：只进不出
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.FACTORY_HUB.get(), (hub, direction) -> hub.getIntake());
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.ORDER_BOARD.get(), (board, direction) -> board.automation());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SORTING_STATION.get(),
+            (station, direction) -> station.getAutomationItemHandler(direction));
         // 料仓与储罐
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SILO.get(), (silo, direction) -> silo.getInventory());
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.FLUID_TANK.get(), (tank, direction) -> tank.getTank());
@@ -83,6 +86,8 @@ public final class EUCapabilityRegistry {
         registerCable(event, ModBlockEntities.IRON_CABLE.get());
         registerCable(event, ModBlockEntities.GLASS_CABLE.get());
         registerCable(event, ModBlockEntities.SINGULAR_CABLE.get());
+        registerCable(event, ModBlockEntities.INSULATED_IV_CABLE.get());
+        registerCable(event, ModBlockEntities.STATION_BUSBAR.get());
 
         // 充电电池物品能量能力
         registerBatteryItems(event);

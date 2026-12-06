@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "eo_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ethylene",
+      "amount": 350
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:ethylene_oxide",
+      "amount": 420
+    },
+    {
+      "fluid": "iuce:carbon_dioxide",
+      "amount": 100
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:silver_catalyst"
+  }
+}

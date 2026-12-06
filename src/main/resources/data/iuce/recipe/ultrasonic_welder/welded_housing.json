@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "ultrasonic_welder",
+  "time": 120,
+  "energy": 53760,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:abs_housing_half",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:welded_housing",
+      "count": 1
+    }
+  ]
+}

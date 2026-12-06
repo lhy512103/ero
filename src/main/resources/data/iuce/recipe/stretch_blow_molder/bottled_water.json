@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "stretch_blow_molder",
+  "time": 80,
+  "energy": 15360,
+  "fluids": [
+    {
+      "fluid": "iuce:process_water",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_bottle",
+      "count": 5
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:bottled_water",
+      "count": 5
+    }
+  ]
+}

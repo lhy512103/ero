@@ -253,7 +253,7 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
 
     /** 获取当前时间阶段名称 */
     public String getPhaseName() {
-        int time = getClockTime();
+        int time = getGrowthClockTime();
         if (time < 2000) return "tooltip.iuce.planter.phase.0";
         if (time < 6000) return "tooltip.iuce.planter.phase.1";
         if (time < 8000) return "tooltip.iuce.planter.phase.2";
@@ -319,8 +319,7 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
      * 使用与太阳能发电机相同的检测逻辑
      */
     public boolean isDaytime() {
-        if (level == null) return false;
-        return level.getOverworldClockTime() % 24000 < 12000;
+        return level != null && getGrowthClockTime() < 12000;
     }
 
     /**
@@ -328,7 +327,14 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
      */
     public int getClockTime() {
         if (level == null) return 0;
-        return (int) (level.getOverworldClockTime() % 24000);
+        return Math.floorMod(level.getOverworldClockTime(), 24000);
+    }
+
+    private int getGrowthClockTime() {
+        int time = getClockTime();
+        if (time >= 12000 && level instanceof net.minecraft.server.level.ServerLevel server
+            && multiblock.AuroraFields.covers(server, worldPosition)) return 6000;
+        return time;
     }
 
     /**
@@ -336,7 +342,7 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
      * 凌晨 1.5x, 清晨 2x, 正午 3x, 下午 2x, 夜晚 1x
      */
     private float getTimeSpeedMultiplier() {
-        int time = getClockTime();
+        int time = getGrowthClockTime();
         if (time < 2000) return PHASE_DAWN_MULT;
         if (time < 6000) return PHASE_MORNING_MULT;
         if (time < 8000) return PHASE_NOON_MULT;
@@ -349,7 +355,7 @@ public class PlanterBlockEntity extends PoweredMachineBlockEntity implements Men
      * 夜晚 2x, 其他时段 1x
      */
     private long getTimeEnergyMultiplier() {
-        int time = getClockTime();
+        int time = getGrowthClockTime();
         return time >= 12000 ? NIGHT_ENERGY_MULT : 1;
     }
 

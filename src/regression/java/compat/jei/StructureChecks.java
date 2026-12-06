@@ -64,7 +64,8 @@ public final class StructureChecks {
                 var runtime = Internal.getJeiRuntime();
                 gui = (RecipesGui) runtime.getRecipesGui();
                 pages = runtime.getRecipeManager().createRecipeLookup(StructureCategory.TYPE).get().toList();
-                require(pages.size() == 15 && pages.stream().map(StructureCategory.Page::name).distinct().count() == 15,
+                require(pages.size() == StructureCategory.NAMES.size()
+                    && pages.stream().map(StructureCategory.Page::name).distinct().count() == StructureCategory.NAMES.size(),
                     "JEI must register one page per machine");
                 gui.showTypes(List.of(StructureCategory.TYPE));
                 movePointerOffPreview(minecraft);
@@ -112,7 +113,7 @@ public final class StructureChecks {
             case 5 -> {
                 checkMaterials(21);
                 shot(minecraft, "jei_structure_extrusion_21");
-                System.out.println("[StructureChecks] PASS 15 unique pages, fixed layout, supported heights and lengths, material counts, click sounds");
+                System.out.println("[StructureChecks] PASS " + pages.size() + " unique pages, fixed layout, supported heights and lengths, material counts, click sounds");
                 if (ModList.get().isLoaded("ae2")) placeTerminal(minecraft);
                 else minecraft.stop();
             }
@@ -158,6 +159,28 @@ public final class StructureChecks {
         var category = Internal.getJeiRuntime().getRecipeManager().getRecipeCategory(StructureCategory.TYPE);
         var page = pages.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
         gui.showRecipes(category, List.of(page), List.of());
+    }
+
+    public static void captureStage4(Minecraft minecraft, int step) {
+        if (step == 1) {
+            var runtime = Internal.getJeiRuntime();
+            gui = (RecipesGui) runtime.getRecipesGui();
+            pages = runtime.getRecipeManager().createRecipeLookup(StructureCategory.TYPE).get().toList();
+            require(pages.size() == StructureCategory.NAMES.size(), "Every structure must have a JEI page");
+            open("biaxial_orientation_line");
+            movePointerOffPreview(minecraft);
+        } else if (step == 12) {
+            checkMaterials(65);
+            require(click(163, 26), "Could not select the 97-block biaxial layout");
+            checkMaterials(97);
+            require(click(163, 26), "Could not select the 129-block biaxial layout");
+            checkMaterials(129);
+            require(click(135, 138), "Could not display the formed biaxial layout");
+        } else if (step == 20) {
+            checkMaterials(129);
+            shot(minecraft, "jei_stage4_biaxial_129");
+            System.out.println("[StructureChecks] PASS Stage 4 structures and biaxial lengths 65, 97 and 129");
+        }
     }
 
     private static void placeTerminal(Minecraft minecraft) {

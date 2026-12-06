@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:pc_optical_pellet",
+      "iuce:glass_fiber_cloth",
+      "iuce:pc_optical_pellet"
+    ],
+    [
+      "iuce:pc_optical_pellet",
+      "minecraft:glass",
+      "iuce:pc_optical_pellet"
+    ]
+  ],
+  "result": {
+    "id": "iuce:pc_blast_panel",
+    "count": 1
+  }
+}

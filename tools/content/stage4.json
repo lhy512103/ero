@@ -1,0 +1,1624 @@
+{
+  "machines": [
+    {
+      "id": "steam_reformer",
+      "name_en": "Steam Reformer",
+      "name_zh": "蒸汽重整炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "methanol_reactor",
+      "name_en": "Methanol Reactor",
+      "name_zh": "甲醇合成塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ammonia_converter",
+      "name_en": "Ammonia Converter",
+      "name_zh": "合成氨塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nitric_acid_plant",
+      "name_en": "Nitric Acid Plant",
+      "name_zh": "硝酸装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "sulfuric_acid_plant",
+      "name_en": "Sulfuric Acid Plant",
+      "name_zh": "硫酸装置",
+      "model": "column",
+      "voltage": "HV",
+      "buffer": 32768,
+      "base_time": 120,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "fcc_unit",
+      "name_en": "Fluid Catalytic Cracker",
+      "name_zh": "催化裂化装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000,
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "px_separator",
+      "name_en": "Para-Xylene Separator",
+      "name_zh": "对二甲苯吸附分离塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pta_oxidizer",
+      "name_en": "PTA Oxidation Reactor",
+      "name_zh": "PTA 氧化反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pta_hydrorefiner",
+      "name_en": "PTA Hydrorefiner",
+      "name_zh": "PTA 加氢精制器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "eo_reactor",
+      "name_en": "Ethylene Oxide Reactor",
+      "name_zh": "环氧乙烷反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "eo_hydrator",
+      "name_en": "Ethylene Oxide Hydrator",
+      "name_zh": "环氧乙烷水合塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "carbonate_reactor",
+      "name_en": "Carbonate Reactor",
+      "name_zh": "碳酸酯反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "dmc_column",
+      "name_en": "Dimethyl Carbonate Column",
+      "name_zh": "碳酸二甲酯酯交换塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "dpc_reactor",
+      "name_en": "Diphenyl Carbonate Reactor",
+      "name_zh": "碳酸二苯酯反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "cumene_reactor",
+      "name_en": "Cumene Reactor",
+      "name_zh": "异丙苯反应器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "phenol_unit",
+      "name_en": "Phenol and Acetone Unit",
+      "name_zh": "苯酚丙酮装置",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "bpa_reactor",
+      "name_en": "Bisphenol A Reactor",
+      "name_zh": "双酚 A 反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ammoxidation_reactor",
+      "name_en": "Ammoxidation Reactor",
+      "name_zh": "丙烯腈反应器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "cyclohexane_reactor",
+      "name_en": "Cyclohexane Reactor",
+      "name_zh": "环己烷加氢反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ka_oil_oxidizer",
+      "name_en": "KA Oil Oxidizer",
+      "name_zh": "环己烷氧化塔",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "adipic_acid_reactor",
+      "name_en": "Adipic Acid Reactor",
+      "name_zh": "己二酸反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "adiponitrile_reactor",
+      "name_en": "Adiponitrile Reactor",
+      "name_zh": "己二腈反应器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "hmda_reactor",
+      "name_en": "Hexamethylenediamine Reactor",
+      "name_zh": "己二胺加氢反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "mma_oxidizer",
+      "name_en": "Methacrylic Acid Oxidizer",
+      "name_zh": "甲基丙烯酸氧化反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "mma_esterifier",
+      "name_en": "Methyl Methacrylate Esterifier",
+      "name_zh": "甲酯化反应器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "silicon_furnace",
+      "name_en": "Silicon Furnace",
+      "name_zh": "工业硅电炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "methyl_chloride_reactor",
+      "name_en": "Methyl Chloride Reactor",
+      "name_zh": "氯甲烷反应器",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "direct_process_reactor",
+      "name_en": "Direct Process Reactor",
+      "name_zh": "有机硅流化床",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "silane_hydrolyzer",
+      "name_en": "Silane Hydrolyzer",
+      "name_zh": "水解釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ech_unit",
+      "name_en": "Epichlorohydrin Unit",
+      "name_zh": "环氧氯丙烷装置",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "vacuum_pump",
+      "name_en": "Vacuum Pump",
+      "name_zh": "真空泵",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 80,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_slurry_tank",
+      "name_en": "PET Slurry Tank",
+      "name_zh": "PET 打浆罐",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_esterifier",
+      "name_en": "PET Esterification Vessel",
+      "name_zh": "PET 酯化釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_prepolymerizer",
+      "name_en": "PET Prepolymerizer",
+      "name_zh": "PET 预缩聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_finisher",
+      "name_en": "PET Finisher",
+      "name_zh": "PET 终缩聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 200,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "eg_recovery_column",
+      "name_en": "Ethylene Glycol Recovery Column",
+      "name_zh": "乙二醇回收塔",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ssp_reactor",
+      "name_en": "Solid-State Polymerization Reactor",
+      "name_zh": "固相增粘反应器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 800,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nitrogen_purifier",
+      "name_en": "Nitrogen Purifier",
+      "name_zh": "氮气净化器",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "stretch_blow_molder",
+      "name_en": "Stretch Blow Molder",
+      "name_zh": "拉伸吹塑机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "graft_reactor",
+      "name_en": "Graft Reactor",
+      "name_zh": "接枝釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "san_reactor",
+      "name_en": "SAN Reactor",
+      "name_zh": "SAN 本体聚合釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nylon_salt_tank",
+      "name_en": "Nylon Salt Tank",
+      "name_zh": "尼龙成盐罐",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 150,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nylon_polycondenser",
+      "name_en": "Nylon Polycondenser",
+      "name_zh": "尼龙缩聚釜",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pc_transesterifier",
+      "name_en": "Polycarbonate Transesterifier",
+      "name_zh": "聚碳酸酯酯交换釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pc_finisher",
+      "name_en": "Polycarbonate Finisher",
+      "name_zh": "聚碳酸酯终缩聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 180,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pmma_prepolymerizer",
+      "name_en": "PMMA Prepolymerizer",
+      "name_zh": "有机玻璃预聚釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pmma_casting_cell",
+      "name_en": "PMMA Casting Cell",
+      "name_zh": "有机玻璃浇铸槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 180,
+      "items_in": 0,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "epoxy_reactor",
+      "name_en": "Epoxy Reactor",
+      "name_zh": "环氧缩合釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "mdo_stretcher",
+      "name_en": "Machine-Direction Stretcher",
+      "name_zh": "纵向拉伸机",
+      "model": "box",
+      "voltage": "IV",
+      "buffer": 262144,
+      "base_time": 140,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "tenter_frame",
+      "name_en": "Tenter Frame",
+      "name_zh": "横向拉伸机",
+      "model": "tank",
+      "voltage": "IV",
+      "buffer": 262144,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "film_slitter",
+      "name_en": "Film Slitter",
+      "name_zh": "薄膜分切机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "melt_spinner",
+      "name_en": "Melt Spinning Machine",
+      "name_zh": "熔融纺丝机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "draw_texturing_machine",
+      "name_en": "Draw Texturing Machine",
+      "name_zh": "拉伸变形机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "rotomolder",
+      "name_en": "Rotational Molder",
+      "name_zh": "滚塑机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 200,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "glass_fiber_furnace",
+      "name_en": "Glass Fiber Furnace",
+      "name_zh": "玻纤拉丝炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pultruder",
+      "name_en": "Pultrusion Machine",
+      "name_zh": "拉挤机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "compression_press",
+      "name_en": "Compression Press",
+      "name_zh": "压制机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 3,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "loom",
+      "name_en": "Loom",
+      "name_zh": "织布机",
+      "model": "box",
+      "voltage": "MV",
+      "buffer": 16000,
+      "base_time": 140,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "paint_mixer",
+      "name_en": "Paint Mixer",
+      "name_zh": "调漆罐",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 2,
+      "items_out": 0,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "surface_pretreater",
+      "name_en": "Surface Pretreater",
+      "name_zh": "前处理机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "paint_booth",
+      "name_en": "Paint Booth",
+      "name_zh": "喷房",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "curing_oven",
+      "name_en": "Curing Oven",
+      "name_zh": "固化炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "plating_tank",
+      "name_en": "Plating Tank",
+      "name_zh": "电镀槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": true,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "gravure_printer",
+      "name_en": "Gravure Printer",
+      "name_zh": "凹版印刷机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "laminator",
+      "name_en": "Laminator",
+      "name_zh": "复合机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "bag_maker",
+      "name_en": "Bag Maker",
+      "name_zh": "制袋机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "laser_marker",
+      "name_en": "Laser Marker",
+      "name_zh": "激光打标机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ultrasonic_welder",
+      "name_en": "Ultrasonic Welder",
+      "name_zh": "超声波焊接机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 120,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "hot_plate_welder",
+      "name_en": "Hot-Plate Welder",
+      "name_zh": "热板焊接机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 140,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "bag_opener",
+      "name_en": "Bag Opener",
+      "name_zh": "破袋机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "trommel_screen",
+      "name_en": "Trommel Screen",
+      "name_zh": "滚筒筛",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "magnetic_separator",
+      "name_en": "Magnetic Separator",
+      "name_zh": "磁选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "eddy_current_separator",
+      "name_en": "Eddy Current Separator",
+      "name_zh": "涡电流分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "air_classifier",
+      "name_en": "Air Classifier",
+      "name_zh": "风选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "nir_sorter",
+      "name_en": "Near-Infrared Sorter",
+      "name_zh": "近红外分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 100,
+      "items_in": 1,
+      "items_out": 3,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "color_sorter",
+      "name_en": "Color Sorter",
+      "name_zh": "颜色分选机",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 90,
+      "items_in": 1,
+      "items_out": 3,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "float_sink_tank",
+      "name_en": "Float-Sink Tank",
+      "name_zh": "浮选槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "friction_washer",
+      "name_en": "Friction Washer",
+      "name_zh": "摩擦清洗机",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 110,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "hot_wash_tank",
+      "name_en": "Hot Wash Tank",
+      "name_zh": "热洗槽",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pyrolysis_furnace",
+      "name_en": "Pyrolysis Furnace",
+      "name_zh": "热解炉",
+      "model": "box",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 160,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [
+        16000,
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pyrolysis_oil_hydrotreater",
+      "name_en": "Pyrolysis Oil Hydrotreater",
+      "name_zh": "裂解油精制装置",
+      "model": "column",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 130,
+      "items_in": 0,
+      "items_out": 0,
+      "catalyst_slot": true,
+      "card_slot": false,
+      "fluids_in": [
+        16000,
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "pet_glycolysis_reactor",
+      "name_en": "PET Glycolysis Reactor",
+      "name_zh": "PET 醇解釜",
+      "model": "tank",
+      "voltage": "EV",
+      "buffer": 65536,
+      "base_time": 170,
+      "items_in": 1,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [],
+      "equipment_schematic": true
+    },
+    {
+      "id": "fuel_reprocessor",
+      "name_en": "Fuel Reprocessor",
+      "name_zh": "燃料后处理装置",
+      "model": "tank",
+      "voltage": "IV",
+      "buffer": 262144,
+      "base_time": 350,
+      "items_in": 1,
+      "items_out": 2,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [
+        16000
+      ],
+      "fluids_out": [
+        16000
+      ],
+      "equipment_schematic": true
+    },
+    {
+      "id": "ceramic_kiln",
+      "name_en": "Ceramic Kiln",
+      "name_zh": "陶瓷窑",
+      "model": "box",
+      "voltage": "MV",
+      "buffer": 16000,
+      "base_time": 160,
+      "items_in": 2,
+      "items_out": 1,
+      "catalyst_slot": false,
+      "card_slot": false,
+      "fluids_in": [],
+      "fluids_out": [],
+      "equipment_schematic": true
+    }
+  ]
+}

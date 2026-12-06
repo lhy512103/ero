@@ -21,6 +21,7 @@ import json
 import os
 import sys
 from collections import defaultdict
+from math import isclose
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 ROOT = os.path.abspath(args[0] if args else os.path.join(os.path.dirname(__file__), "..")).replace("\\", "/")
@@ -107,7 +108,10 @@ for path in sorted(glob.glob(RES + "data/iuce/recipe/*/*.json")):
 # ------------------------------------------------------------------ matter creation
 # The producers of each ref. Fluids are per bucket in the recipe, so a cycle carries both.
 producers = defaultdict(list)
+consumers = defaultdict(list)
 for name, recipe in recipes.items():
+    for ref in recipe["in"]:
+        consumers[ref].append(name)
     for ref, amount in recipe["out"].items():
         producers[ref].append(name)
 
@@ -131,6 +135,23 @@ for loop in table.get("loops", []):
         for ref, amount in recipe["out"].items():
             net[ref] += amount
     if len(used) != len(loop["recipes"]):
+        continue
+    if "makeup" in loop:
+        fluid = loop["makeup"]["fluid"]
+        source = loop["makeup"]["recipe"]
+        purge = loop["purge"]["fluid"]
+        outlet = loop["purge"]["recipe"]
+        if source not in producers[fluid]:
+            errors.append("%s: %s does not supply make-up %s" % (name, source, fluid))
+        if outlet not in consumers[purge] or net[purge] <= 0:
+            errors.append("%s: no net %s for purge outlet %s" % (name, purge, outlet))
+        if -net[fluid] <= 0:
+            errors.append("%s: %s needs no fresh make-up" % (name, fluid))
+        if "recovery" in loop:
+            feed = sum(recipe["in"].get(fluid, 0) for recipe in used)
+            recovered = sum(recipe["out"].get(fluid, 0) for recipe in used)
+            if feed == 0 or not isclose(recovered / feed, loop["recovery"]):
+                errors.append("%s: recovered %s of %s %s" % (name, recovered, feed, fluid))
         continue
     if "loss" in loop:
         if -net[loop["main"]] != loop["amount"] * loop["loss"]:
@@ -173,7 +194,7 @@ for loop in table.get("loops", []):
 # Gains are compared after scaling each recipe to a fixed mass, so a loop that returns the same
 # fluid at another concentration is not mistaken for a multiplier.
 CYCLE_DEPTH = 6
-CYCLE_BUDGET = 200000
+CYCLE_BUDGET = 1000000
 
 
 def edges():

@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "emulsion_reactor",
+  "time": 120,
+  "energy": 34560,
+  "fluids": [
+    {
+      "fluid": "iuce:butadiene",
+      "amount": 500
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 400
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:polybutadiene_latex",
+      "amount": 800
+    }
+  ],
+  "utilities": [
+    "cooling_water"
+  ]
+}

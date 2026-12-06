@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:mdo_stretcher",
+      "iuce:plant_casing",
+      "iuce:tenter_frame"
+    ],
+    [
+      "iuce:film_slitter",
+      "iuce:energy_hatch_iv",
+      "iuce:haul_off"
+    ]
+  ],
+  "result": {
+    "id": "iuce:biaxial_orientation_line",
+    "count": 1
+  }
+}

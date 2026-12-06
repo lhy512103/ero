@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "dryer",
+  "time": 60,
+  "energy": 1440,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:ammonium_sulfate",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "count": 6
+    }
+  ]
+}

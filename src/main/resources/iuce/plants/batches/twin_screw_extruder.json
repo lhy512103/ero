@@ -225,5 +225,336 @@
       "mixing",
       "die"
     ]
+  },
+  {
+    "id": "abs_general",
+    "inputs": {
+      "iuce:abs_graft_powder": 4,
+      "iuce:san_resin": 8
+    },
+    "outputs": {
+      "iuce:abs_general_pellet": 12
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 1
+      }
+    },
+    "feeds": 2
+  },
+  {
+    "id": "abs_high_impact",
+    "inputs": {
+      "iuce:abs_graft_powder": 6,
+      "iuce:san_resin": 6
+    },
+    "outputs": {
+      "iuce:abs_high_impact_pellet": 12
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 2
+      }
+    },
+    "feeds": 2
+  },
+  {
+    "id": "abs_plating",
+    "inputs": {
+      "iuce:abs_graft_powder": 5,
+      "iuce:san_resin": 8
+    },
+    "outputs": {
+      "iuce:abs_plating_pellet": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 48000,
+    "time": 140,
+    "segments": [
+      "filter"
+    ],
+    "card": {
+      "family": "abs_blend",
+      "options": {
+        "abs_grade": 3
+      }
+    },
+    "feeds": 2
+  },
+  {
+    "id": "recycled_pe_1",
+    "inputs": {
+      "iuce:clean_pe_flakes": 5
+    },
+    "outputs": {
+      "iuce:recycled_pe_1": 5
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_pe_2",
+    "inputs": {
+      "iuce:recycled_pe_1": 5
+    },
+    "outputs": {
+      "iuce:recycled_pe_2": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_pp_1",
+    "inputs": {
+      "iuce:clean_pp_flakes": 5
+    },
+    "outputs": {
+      "iuce:recycled_pp_1": 5
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_pp_2",
+    "inputs": {
+      "iuce:recycled_pp_1": 5
+    },
+    "outputs": {
+      "iuce:recycled_pp_2": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_pet_1",
+    "inputs": {
+      "iuce:colored_pet_flakes": 5
+    },
+    "outputs": {
+      "iuce:recycled_pet_1": 5
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_pet_2",
+    "inputs": {
+      "iuce:recycled_pet_1": 5
+    },
+    "outputs": {
+      "iuce:recycled_pet_2": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_ps_1",
+    "inputs": {
+      "iuce:clean_ps_flakes": 5
+    },
+    "outputs": {
+      "iuce:recycled_ps_1": 5
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "recycled_ps_2",
+    "inputs": {
+      "iuce:recycled_ps_1": 5
+    },
+    "outputs": {
+      "iuce:recycled_ps_2": 4
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 52000,
+    "time": 150,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ]
+  },
+  {
+    "id": "pe_recycled_blend",
+    "inputs": {
+      "iuce:hdpe_injection_pellet": 7,
+      "iuce:recycled_pe_1": 3
+    },
+    "outputs": {
+      "iuce:hdpe_injection_pellet": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 45000,
+    "time": 140,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ],
+    "feeds": 2
+  },
+  {
+    "id": "pp_recycled_blend",
+    "inputs": {
+      "iuce:pp_homopolymer_pellet": 7,
+      "iuce:recycled_pp_1": 3
+    },
+    "outputs": {
+      "iuce:pp_homopolymer_pellet": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 45000,
+    "time": 140,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ],
+    "feeds": 2
+  },
+  {
+    "id": "pet_recycled_blend",
+    "inputs": {
+      "iuce:pet_bottle_chip": 7,
+      "iuce:recycled_pet_1": 3
+    },
+    "outputs": {
+      "iuce:pet_bottle_chip": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 45000,
+    "time": 140,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ],
+    "feeds": 2
+  },
+  {
+    "id": "ps_recycled_blend",
+    "inputs": {
+      "iuce:gpps_pellet": 7,
+      "iuce:recycled_ps_1": 3
+    },
+    "outputs": {
+      "iuce:gpps_pellet": 10
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 45000,
+    "time": 140,
+    "segments": [
+      "vacuum",
+      "filter"
+    ],
+    "utilities": [
+      "vacuum"
+    ],
+    "feeds": 2
   }
 ]

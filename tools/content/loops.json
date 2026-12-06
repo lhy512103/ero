@@ -121,6 +121,119 @@
         "iuce:hot_vcm",
         "iuce:crude_ethylene_vcm"
       ]
+    },
+    {
+      "name": "PET ethylene glycol circulation",
+      "recipes": [
+        "pet_slurry_tank/pet_slurry",
+        "pet_esterifier/first",
+        "pet_esterifier/second",
+        "pet_prepolymerizer/pet_oligomer",
+        "pet_finisher/pet_melt",
+        "eg_recovery_column/ethylene_glycol",
+        "eg_recovery_column/ethylene_glycol"
+      ],
+      "makeup": {
+        "fluid": "iuce:ethylene_glycol",
+        "recipe": "eo_hydrator/ethylene_glycol"
+      },
+      "purge": {
+        "fluid": "iuce:diethylene_glycol",
+        "recipe": "vent_stack/glycol_residue"
+      }
+    },
+    {
+      "name": "PET solvent separation",
+      "recipes": [
+        "eg_recovery_column/ethylene_glycol"
+      ],
+      "feed": "iuce:ethylene_glycol_vapor",
+      "product": "iuce:ethylene_glycol",
+      "recovery": 0.98
+    },
+    {
+      "name": "SSP nitrogen circulation",
+      "recipes": [
+        "ssp_reactor/pet_bottle_chip",
+        "nitrogen_purifier/nitrogen"
+      ],
+      "makeup": {
+        "fluid": "iuce:nitrogen",
+        "recipe": "air_rectifier/nitrogen"
+      },
+      "purge": {
+        "fluid": "iuce:aldehyde_offgas",
+        "recipe": "vent_stack/aldehyde_offgas"
+      },
+      "recovery": 0.99
+    },
+    {
+      "name": "PTA acetic acid circulation",
+      "recipes": [
+        "pta_oxidizer/crude_pta",
+        "pta_hydrorefiner/pta_powder",
+        "scrubber/acetic_acid"
+      ],
+      "makeup": {
+        "fluid": "iuce:acetic_acid",
+        "recipe": "fermenter/acetic_acid"
+      },
+      "purge": {
+        "fluid": "iuce:waste_water",
+        "recipe": "scrubber/process_effluent"
+      },
+      "recovery": 0.97
+    },
+    {
+      "name": "PC phenol circulation",
+      "recipes": [
+        "dpc_reactor/diphenyl_carbonate",
+        "pc_transesterifier/pc_oligomer",
+        "pc_finisher/pc_melt"
+      ],
+      "makeup": {
+        "fluid": "iuce:phenol",
+        "recipe": "phenol_unit/phenol"
+      },
+      "purge": {
+        "fluid": "iuce:methanol_purge_gas",
+        "recipe": "vent_stack/methanol_purge"
+      },
+      "recovery": 0.99
+    },
+    {
+      "name": "Carbonate methanol circulation",
+      "recipes": [
+        "dmc_column/dimethyl_carbonate",
+        "dpc_reactor/diphenyl_carbonate"
+      ],
+      "makeup": {
+        "fluid": "iuce:methanol",
+        "recipe": "methanol_reactor/methanol"
+      },
+      "purge": {
+        "fluid": "iuce:methanol_purge_gas",
+        "recipe": "vent_stack/methanol_purge"
+      },
+      "recovery": 0.98
+    },
+    {
+      "name": "Silicone HCl circulation",
+      "recipes": [
+        "methyl_chloride_reactor/methyl_chloride",
+        "direct_process_reactor/crude_silane",
+        "distillation_column/dimethyldichlorosilane",
+        "silane_hydrolyzer/siloxane"
+      ],
+      "makeup": {
+        "fluid": "iuce:hydrogen_chloride",
+        "recipe": "hcl_furnace/synthesis"
+      },
+      "purge": {
+        "fluid": "iuce:waste_water",
+        "recipe": "scrubber/process_effluent"
+      },
+      "recovery": 0.96
     }
   ]
 }

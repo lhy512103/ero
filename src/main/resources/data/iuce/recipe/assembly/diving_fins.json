@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:nylon_yarn",
+      "",
+      "iuce:nylon_yarn"
+    ],
+    [
+      "iuce:silicone_rubber",
+      "",
+      "iuce:silicone_rubber"
+    ]
+  ],
+  "result": {
+    "id": "iuce:diving_fins",
+    "count": 1
+  }
+}

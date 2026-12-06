@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:pc_optical_pellet",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:optical_scanner",
+    "count": 8
+  }
+}

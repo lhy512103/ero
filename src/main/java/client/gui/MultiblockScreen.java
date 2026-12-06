@@ -1,6 +1,7 @@
 package client.gui;
 
 import blockentity.PlantControllerBlockEntity;
+import energy.EUVoltage;
 import client.StructureProjection;
 import multiblock.MultiblockMenu;
 import multiblock.MultiblockMenu.Kind;
@@ -66,7 +67,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     @Override
     protected void machine(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         switch (menu.kind()) {
-            case PLANT, MILL, STORAGE, CLOCK -> side(g, mouseX, mouseY);
+            case PLANT, MILL, STORAGE, CLOCK, FISSION, DOCK -> side(g, mouseX, mouseY);
             case INPUT, OUTPUT -> hatch(g);
             case ENERGY -> energyHatch(g);
         }
@@ -78,10 +79,11 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
 
     private void controller(GuiGraphicsExtractor g, String picture) {
         var status = menu.status();
+        boolean aurora = picture.equals("aurora_tower");
         int color;
         switch (status) {
             case RUNNING -> color = GREEN;
-            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT -> color = AMBER;
+            case CHECKING, NO_MOLD, LOW_POWER, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED -> color = AMBER;
             case INCOMPLETE, BLOCKED -> color = RED;
             default -> color = DIM;
         }
@@ -89,23 +91,24 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         int percent = menu.progress();
         g.blit(RenderPipelines.GUI_TEXTURED, texture(picture), leftPos, topPos + TOP, 0, 0, imageWidth, PICTURE_H, imageWidth, PICTURE_H);
         run(g, picture + "_progress", PLANT_WINDOW, percent, 100, running, status == MultiblockMenu.Status.BLOCKED);
-        hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
+        if (!aurora) hit(PLANT_WINDOW.x(), PLANT_WINDOW.y(), PLANT_WINDOW.w(), PLANT_WINDOW.h(),
             List.of(Component.translatable("gui.iuce.multiblock.progress", percent)));
         energy(g, 8, 26, 7, 52, menu.energy(), menu.capacity());
-        var state = Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT),
-            menu.changeoverSeconds());
+        var state = menu.missingInput() != 0 ? recipe.InputStatus.message(menu.missingInput())
+            : Component.translatable("gui.iuce.multiblock.status." + status.name().toLowerCase(Locale.ROOT), menu.changeoverSeconds());
+        if (menu.missingInput() != 0) color = AMBER;
         int x = leftPos + 8, y = topPos + 85, w = imageWidth - 16;
         inset(g, x, y, w, 10, SCREEN);
         g.text(font, font.plainSubstrByWidth(state.getString(), w - 50), x + 2, y + 1, color, false);
         List<String> right = new ArrayList<>();
         if (menu.parallel() > 1) right.add("x" + menu.parallel());
         if (menu.kind() == Kind.MILL) right.add(Integer.toString(menu.length()));
-        right.add(percent + "%");
+        if (!aurora) right.add(percent + "%");
         String tail = String.join("  ", right);
         g.text(font, tail, x + w - 2 - font.width(tail), y + 1, TEXT, false);
         List<Component> lines = new ArrayList<>();
         lines.add(state);
-        lines.add(Component.translatable("gui.iuce.multiblock.progress", percent));
+        if (!aurora) lines.add(Component.translatable("gui.iuce.multiblock.progress", percent));
         if (menu.parallel() > 1) lines.add(Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()));
         if (menu.kind() == Kind.MILL) lines.add(Component.translatable("gui.iuce.multiblock.length", menu.length()));
         hit(8, 85, w, 10, lines);
@@ -186,6 +189,8 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         if (tab == MACHINE) {
             String id = plant == null ? null : multiblock.PlantStructure.industrialId(plant.getBlockState());
             if (menu.kind() == Kind.CLOCK) clock(g, mouseX, mouseY);
+            else if (menu.kind() == Kind.FISSION) fission(g);
+            else if (menu.kind() == Kind.DOCK) dock(g);
             else if (menu.kind() == Kind.STORAGE && id != null) storage(g, id);
             else controller(g, id != null ? id : menu.kind() == Kind.MILL ? "mill_controller" : "plant_controller");
             return;
@@ -196,6 +201,48 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
             case MATERIALS -> materials(g, plant);
             default -> build(g, plant, mouseX, mouseY);
         }
+    }
+
+    private void fission(GuiGraphicsExtractor g) {
+        int x = leftPos, y = topPos + TOP;
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel"), x, y, 0, 0, 176, 84, 176, 84);
+        int rods = menu.generated() == 0 ? 0 : switch (menu.length()) {
+            case 65 -> 4;
+            case 97 -> 6;
+            default -> 8;
+        };
+        g.blit(RenderPipelines.GUI_TEXTURED, texture("fission_power_plant_panel_rods"), x + 11, y + 9,
+            0, rods * 55, 55, 55, 55, 495);
+        fissionGauge(g, 72, 9, 3, 54, menu.thermalLoad(), AMBER);
+        fissionGauge(g, 105, 14, 11, 33, menu.coolantLevel(), CYAN);
+        fissionGauge(g, 141, 14, 11, 33, menu.steamLevel(), 0xFFDFE9E9);
+        g.text(font, Component.literal(menu.progress() + "%"), x + 13, y + 69, TEXT, false);
+        g.text(font, Component.literal(menu.generated() + " EU/t"), x + 101, y + 63, TEXT, false);
+        var status = Component.translatable("gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(g, status, 8, TOP + 88, LABEL);
+    }
+
+    private void fissionGauge(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int percent, int color) {
+        int filled = height * percent / 100;
+        if (filled > 0) graphics.fill(leftPos + x, topPos + TOP + y + height - filled,
+            leftPos + x + width, topPos + TOP + y + height, color);
+    }
+
+    private void dock(GuiGraphicsExtractor graphics) {
+        int x = leftPos, y = topPos + TOP;
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_panel"), x, y, 0, 0, 176, 84, 176, 84);
+        int progress = menu.progress();
+        int loaded = progress * 64 / 100;
+        if (menu.unloading()) loaded = 64 - loaded;
+        for (int slot = 0; slot < loaded; slot++) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_crate"),
+                x + 80 + slot % 8 * 9, y + 25 + slot / 8 * 6, 0, 0, 8, 5, 8, 5);
+        }
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture("container_dock_trolley"),
+            x + 62 + progress * 90 / 100, y + 10, 0, 0, 12, 10, 12, 10);
+        graphics.text(font, Component.literal(progress + "%"), x + 12, y + 68, TEXT, false);
+        var status = Component.translatable("gui.iuce.multiblock.status." + menu.status().name().toLowerCase(Locale.ROOT));
+        text(graphics, status, 8, TOP + 88, LABEL);
     }
 
     private void clock(GuiGraphicsExtractor g, int mx, int my) {
@@ -342,7 +389,7 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
         hit(8, 52, cw, ch, List.of(Component.translatable("gui.iuce.multiblock.uptime", running * 100 / history.length)));
 
         // energy pie
-        int energy = menu.energy(), capacity = menu.capacity();
+        long energy = menu.energy(), capacity = menu.capacity();
         float share = capacity > 0 ? (float) energy / capacity : 0f;
         int r = 17, ox = leftPos + 150, oy = topPos + 73;
         for (int dy = -r; dy <= r; dy++) {
@@ -477,13 +524,16 @@ public final class MultiblockScreen extends MachineScreen<MultiblockMenu> {
     }
 
     private void energyHatch(GuiGraphicsExtractor g) {
-        int energy = menu.energy(), capacity = menu.capacity();
+        long energy = menu.energy(), capacity = menu.capacity();
         int percent = capacity > 0 ? (int) (energy * 100L / capacity) : 0;
         display(g, 8, 20, 120, 46);
         line(g, 0, Component.translatable("gui.iuce.multiblock.charge", percent), percent > 0 ? GREEN : AMBER);
         line(g, 1, Component.translatable("gui.iuce.multiblock.stored", compact(energy), compact(capacity)), TEXT);
-        line(g, 2, Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
-        line(g, 3, Component.translatable("gui.iuce.multiblock.voltage", menu.parallel() >= 64 ? "HV" : "MV"), DIM);
+        var voltage = menu.hatchVoltage();
+        long rate = voltage == EUVoltage.HV ? voltage.getMaxVoltage() : multiblock.FissionCycle.unitOutput(voltage);
+        line(g, 2, menu.generator() ? Component.literal(compact(rate) + " EU/t")
+            : Component.translatable("gui.iuce.multiblock.parallel", menu.parallel()), TEXT);
+        line(g, 3, Component.translatable("gui.iuce.multiblock.voltage", voltage.getName()), DIM);
         energy(g, 133, 21, 12, 54, energy, capacity);
         lamp(g, 154, 23, 12, percent > 0 ? LAMP_GREEN : LAMP_AMBER);
     }

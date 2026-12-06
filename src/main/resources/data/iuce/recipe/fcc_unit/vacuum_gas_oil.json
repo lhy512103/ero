@@ -1,0 +1,36 @@
+{
+  "type": "iuce:process",
+  "machine": "fcc_unit",
+  "time": 170,
+  "energy": 103360,
+  "fluids": [
+    {
+      "fluid": "iuce:vacuum_gas_oil",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:gasoline",
+      "amount": 480
+    },
+    {
+      "fluid": "iuce:propylene",
+      "amount": 220
+    },
+    {
+      "fluid": "iuce:lpg",
+      "amount": 180
+    },
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 100
+    }
+  ],
+  "utilities": [
+    "steam"
+  ],
+  "catalyst": {
+    "item": "iuce:fcc_catalyst"
+  }
+}

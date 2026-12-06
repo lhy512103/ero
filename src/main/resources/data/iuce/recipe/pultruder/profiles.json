@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "pultruder",
+  "time": 140,
+  "energy": 67200,
+  "fluids": [
+    {
+      "fluid": "iuce:liquid_epoxy",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:glass_fiber",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:frp_profile",
+      "count": 6
+    }
+  ]
+}

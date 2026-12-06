@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "nitrogen_purifier",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [
+    {
+      "fluid": "iuce:aldehyde_nitrogen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:nitrogen",
+      "amount": 990
+    },
+    {
+      "fluid": "iuce:aldehyde_offgas",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:activated_carbon"
+  }
+}

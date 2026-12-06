@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "side": "iuce:block/light_pipe",
+    "end": "iuce:block/light_pipe_end"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:porcelain_insulator",
+      "iuce:refined_steel_ingot",
+      "iuce:porcelain_insulator"
+    ],
+    [
+      "iuce:iv_conductor",
+      "iuce:iv_conductor",
+      "iuce:iv_conductor"
+    ],
+    [
+      "iuce:copper_plate",
+      "iuce:copper_plate",
+      "iuce:copper_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:station_busbar",
+    "count": 4
+  }
+}

@@ -26,9 +26,9 @@ import java.util.List;
  * </p>
  */
 public class ProcessMachineMenu extends AbstractContainerMenu {
-    /** energy low/high, capacity low/high, progress, max progress, reason, short utility, have, need, mold, EU/t. */
-    private static final int FIXED_DATA = 12;
-    private static final int SHORT_UTILITY = 7, HAVE_SHARES = 8, NEED_SHARES = 9;
+    /** energy, capacity, progress, reason, utility shortage, mould, draw and input shortage. */
+    private static final int FIXED_DATA = 13;
+    private static final int SHORT_UTILITY = 7, HAVE_SHARES = 8, NEED_SHARES = 9, MISSING_INPUT = 12;
 
     private final ProcessMachineBlockEntity blockEntity;
     private final ProcessMachineDef def;
@@ -94,6 +94,7 @@ public class ProcessMachineMenu extends AbstractContainerMenu {
                     case 11 -> (int) Math.min(Integer.MAX_VALUE, blockEntity.currentEnergyPerTick());
                     case HAVE_SHARES -> blockEntity.freeShares();
                     case NEED_SHARES -> blockEntity.neededShares();
+                    case MISSING_INPUT -> blockEntity.missingInput();
                     default -> {
                         MachineTank tank = blockEntity.getTanks().get((index - FIXED_DATA) / 2);
                         if ((index - FIXED_DATA) % 2 == 1) yield tank.getAmount();
@@ -158,6 +159,7 @@ public class ProcessMachineMenu extends AbstractContainerMenu {
     /** Shares of {@link #shortUtility()} still free at the suppliers, and how many the machine needs. */
     public int haveShares() { return data[HAVE_SHARES]; }
     public int needShares() { return data[NEED_SHARES]; }
+    public int missingInput() { return data[MISSING_INPUT]; }
 
     public Fluid tankFluid(int tank) {
         int id = data[FIXED_DATA + tank * 2];

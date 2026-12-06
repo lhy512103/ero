@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "iuce:block/trash_bin_top",
+    "side": "iuce:block/trash_bin",
+    "bottom": "iuce:block/trash_bin"
+  }
+}

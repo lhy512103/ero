@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "iuce:steel_plate",
+    "iuce:circuit",
+    "iuce:electric_motor",
+    "iuce:advanced_circuit",
+    "iuce:bottled_water",
+    "iuce:electric_fan",
+    "iuce:rc_car",
+    "iuce:pc_blast_panel",
+    "iuce:finished_bopet_film_roll",
+    "iuce:finished_bopp_film_roll",
+    "iuce:wpc_floor",
+    "iuce:wpc_railing",
+    "iuce:trash_bin",
+    "iuce:traffic_barrier",
+    "iuce:packaging_bag",
+    "iuce:frp_grating"
+  ]
+}

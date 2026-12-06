@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:hazard_plate",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:gantry_rail",
+    "count": 8
+  }
+}

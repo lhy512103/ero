@@ -1,0 +1,23 @@
+{
+  "type": "iuce:process",
+  "machine": "adipic_acid_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ka_oil",
+      "amount": 740
+    },
+    {
+      "fluid": "iuce:nitric_acid",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [],
+  "results": [
+    {
+      "id": "iuce:adipic_acid",
+      "count": 6
+    }
+  ]
+}

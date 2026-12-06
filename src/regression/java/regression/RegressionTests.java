@@ -70,6 +70,7 @@ public final class RegressionTests {
         StressTests.register(TESTS);
         IntegratedPlantTests.register(TESTS);
         N0Tests.register(TESTS);
+        Stage4Tests.register(TESTS);
         N1Tests.register(TESTS);
         N2Tests.register(TESTS);
         N3Tests.register(TESTS);
@@ -91,6 +92,11 @@ public final class RegressionTests {
         });
     }
     public static void register(IEventBus bus) {
+        String only = System.getProperty("iuce.onlyTests");
+        if (only != null && !only.isBlank()) {
+            var keep = java.util.Set.of(only.split(","));
+            TESTS.keySet().retainAll(keep);
+        }
         var functions = DeferredRegister.<Consumer<GameTestHelper>>create(Registries.TEST_FUNCTION, "iuce");
         TESTS.forEach((name, function) -> functions.register(name, () -> function));
         functions.register(bus);
@@ -100,7 +106,7 @@ public final class RegressionTests {
                 ResourceKey.create(Registries.TEST_FUNCTION, id(name)),
                 new TestData<>(environment, id(LARGE.contains(name) ? "regression_large" : "regression_empty"),
                     switch (name) {
-                        case "stress_logistics_2000", "factory_benchmark" -> 100000;
+                        case "stress_logistics_2000", "factory_benchmark", "stage4_factory_benchmark" -> 100000;
                         case "n10_me_coupler" -> 200;
                         case "n10_me_stock" -> 1000;
                         default -> 100;
@@ -166,6 +172,10 @@ public final class RegressionTests {
         meter.setData(4, (short) (40000 & 0xFFFF));
         meter.setData(5, (short) (40000 >>> 16));
         check(helper, meter.energy() == 40000, "Synced EU halves must rebuild the full reading");
+        meter.setData(8, 2);
+        meter.setData(10, 3);
+        check(helper, meter.energy() == (2L << 32) + 40000 && meter.capacity() == (3L << 32) + 80000,
+            "Large generator hatches must sync energy and capacity beyond 32 bits independently");
         helper.setBlock(pos, ModBlocks.MILL_CONTROLLER.get());
         var mill = new multiblock.MultiblockMenu(4, player.getInventory(), helper.getBlockEntity(pos, blockentity.PlantControllerBlockEntity.class));
         check(helper, !mill.getSlot(0).mayPlace(new ItemStack(Items.IRON_INGOT)) && mill.getSlot(0).getMaxStackSize() == 1,

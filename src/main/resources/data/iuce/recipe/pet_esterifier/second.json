@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "pet_esterifier",
+  "time": 120,
+  "energy": 61440,
+  "fluids": [
+    {
+      "fluid": "iuce:pet_first_ester",
+      "amount": 1450
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pet_second_ester",
+      "amount": 1300
+    },
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 100
+    }
+  ],
+  "card": {
+    "family": "pet_esterification",
+    "options": {
+      "esterification_pass": 2
+    }
+  }
+}

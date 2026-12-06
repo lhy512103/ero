@@ -1,0 +1,13 @@
+{
+  "id": "color_sorter",
+  "voltage": "EV",
+  "buffer": 65536,
+  "base_time": 90,
+  "items_in": 1,
+  "items_out": 3,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [],
+  "fluids_out": [],
+  "equipment_schematic": true
+}

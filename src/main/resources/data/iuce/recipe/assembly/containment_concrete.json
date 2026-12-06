@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:white_concrete",
+      "iuce:refined_steel_ingot",
+      "minecraft:white_concrete"
+    ]
+  ],
+  "result": {
+    "id": "iuce:containment_concrete",
+    "count": 8
+  }
+}

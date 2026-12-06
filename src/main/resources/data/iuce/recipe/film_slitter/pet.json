@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "film_slitter",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:bopet_film_roll",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:finished_bopet_film_roll",
+      "count": 5
+    },
+    {
+      "id": "iuce:waste_film",
+      "count": 1
+    }
+  ]
+}

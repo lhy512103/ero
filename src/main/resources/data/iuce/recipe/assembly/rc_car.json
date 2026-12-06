@@ -1,0 +1,19 @@
+{
+  "type": "iuce:crafting",
+  "input": [
+    [
+      "iuce:marked_housing",
+      "iuce:electric_motor",
+      "iuce:advanced_circuit"
+    ],
+    [
+      "iuce:rubber_tire",
+      "iuce:re_battery",
+      "iuce:rubber_tire"
+    ]
+  ],
+  "result": {
+    "id": "iuce:rc_car",
+    "count": 1
+  }
+}

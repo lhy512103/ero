@@ -82,6 +82,8 @@ neoForge {
                 systemProperty 'iuce.guideShots', providers.gradleProperty('guideShots').get() ?: 'true'
                 if (providers.gradleProperty('guideFormed').isPresent()) systemProperty 'iuce.guideShots.formed', 'true'
                 if (providers.gradleProperty('guideStep').isPresent()) systemProperty 'iuce.guideShots.step', providers.gradleProperty('guideStep').get()
+                if (providers.gradleProperty('stage3RecipeIds').isPresent()) systemProperty 'iuce.stage3RecipeIds',
+                    file(providers.gradleProperty('stage3RecipeIds').get()).absolutePath
                 programArguments.addAll '--width', '1280', '--height', '720'
                 if (providers.gradleProperty('guideWorld').isPresent()) {
                     systemProperty 'iuce.guideShots.world', 'true'
@@ -110,6 +112,8 @@ neoForge {
                 systemProperty 'iuce.regressionTests', 'true'
                 if (providers.gradleProperty('sparkBenchmark').isPresent()) systemProperty 'iuce.sparkBenchmark', 'true'
                 if (providers.gradleProperty('factoryBenchmark').isPresent()) systemProperty 'iuce.factoryBenchmark', 'true'
+                if (providers.gradleProperty('stage4Benchmark').isPresent()) systemProperty 'iuce.stage4Benchmark', 'true'
+                if (providers.gradleProperty('onlyTests').isPresent()) systemProperty 'iuce.onlyTests', providers.gradleProperty('onlyTests').get()
             }
         }
 

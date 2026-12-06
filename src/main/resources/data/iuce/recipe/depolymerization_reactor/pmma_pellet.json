@@ -1,0 +1,19 @@
+{
+  "type": "iuce:process",
+  "machine": "depolymerization_reactor",
+  "time": 160,
+  "energy": 17920,
+  "fluids": [],
+  "fluid_results": [
+    {
+      "fluid": "iuce:methyl_methacrylate",
+      "amount": 600
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:pmma_pellet",
+      "count": 8
+    }
+  ]
+}

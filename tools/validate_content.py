@@ -70,9 +70,9 @@ VOLTAGE = {"ULV": 8, "LV": 32, "MV": 128, "HV": 512, "EV": 2048, "IV": 8192,
 # Process machines (iuce:process) come from the generated definitions, not from STATION.
 PROCESS_SOURCES = (RES, ROOT + "/src/regression/resources/")
 # Whoever supplies these arrives with M1; a recipe may reference them, nothing else checks them.
-UTILITIES = {"steam", "cooling_water", "lubricant", "air"}
-SEGMENTS = {"side_feed", "screen", "filter", "die"}
-CARD_OPTIONS = 4          # each option may be set from 1 to this level
+UTILITIES = {"steam", "cooling_water", "lubricant", "air", "vacuum"}
+SEGMENTS = {"side_feed", "screen", "filter", "die", "vacuum"}
+CARD_OPTIONS = 5          # each option may be set from 1 to this level
 CARD_SLOTS_MAX = 8        # module slots on a process card
 
 # Items that are an end in themselves: machines, tools, upgrades, fuel, decoration.
@@ -84,6 +84,25 @@ for plant, batches in compile_plants(ROOT).items():
             raise SystemExit("Stale integrated plant batches: " + plant)
 
 TERMINAL = set(STATION.values()) | {
+    "iv_transformer", "energy_hatch_iv", "insulated_iv_cable", "station_busbar", "vacuum_segment", "filter_segment",
+    "polyester_complex", "ssp_tower", "bottled_water", "pet_film_chip", "pet_industrial_chip",
+    "abs_general_pellet", "abs_high_impact_pellet", "abs_plating_pellet", "pa66_chip", "pc_optical_pellet",
+    "pmma_pellet", "pmma_sheet", "silicone_seal",
+    "biaxial_orientation_line", "spinning_tower", "finished_bopp_film_roll", "finished_bopet_film_roll",
+    "filter_cloth", "canvas", "parachute_cloth", "frp_profile", "frp_grating", "copper_clad_laminate",
+    "aluminium_foil", "plastic_float", "rotomolded_tank", "plastic_boat_hull", "plastic_chest_boat", "gear_mold",
+    "coating_line", "sealed_storage_tank", "chrome_trim", "packaging_bag", "electric_fan", "rc_car",
+    "recycling_center", "sorting_station", "wpc_floor", "wpc_railing", "trash_bin", "traffic_barrier",
+    "pc_blast_panel", "light_pipe", "nylon_rope", "nylon_parachute",
+    "diving_helmet", "diving_suit", "diving_leggings", "diving_fins", "engineering_gear",
+    "fission_power_plant", "generation_hatch_uv", "vitrified_waste", "fuel_rod",
+    "aurora_tower", "pressure_vessel_wall", "control_rod_drive", "cooling_tower_shell",
+    "ionization_coil", "porcelain_insulator_stack",
+    "logistics_port_iv", "container_dock", "gantry_rail", "container_wall", "container",
+    "esterifier_shell", "vacuum_header", "ssp_hopper", "stretch_roll", "tenter_rail", "tenter_hood",
+    "spin_beam", "quench_cabinet", "paint_booth_wall", "overhead_conveyor", "sorting_belt",
+    "optical_scanner", "shredder_housing",
+    "containment_concrete", "station_concrete", "turbine_cladding", "fascia_panel", "curtain_glazing", "seam_roof", "station_road", "station_paving", "landscape_turf", "hedge", "vent_stack_segment", "power_transformer",
     "twin_screw_extruder",
     "bio_ethylene_plant",
     "carbide_furnace_plant",
@@ -150,7 +169,7 @@ WORLD_SOURCES = {"oil_shale", "rubber_wood", "rubber_leaves", "rubber_sapling", 
 # Registered but intentionally unobtainable / not shown.
 NOT_CRAFTABLE = {"logo", "coolant", "creative_utility_source", "structure_manual"}
 # Process machines that only take fluids away (venting, flaring): no output slot or tank on purpose.
-SINKS = {"vent_stack"}
+SINKS = {"vent_stack", "vacuum_pump"}
 # Test-only process machines (tools/content/regression.json): never crafted and never used.
 TEST_ONLY = {"test_press"}
 

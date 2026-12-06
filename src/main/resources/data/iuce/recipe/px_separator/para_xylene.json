@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "px_separator",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:xylene",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:para_xylene",
+      "amount": 320
+    },
+    {
+      "fluid": "iuce:xylene_raffinate",
+      "amount": 160
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "iuce:process",
+  "machine": "melt_spinner",
+  "time": 130,
+  "energy": 66560,
+  "fluids": [],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "items": [
+    {
+      "item": "iuce:pp_random_pellet",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:pp_poy",
+      "count": 6
+    }
+  ]
+}

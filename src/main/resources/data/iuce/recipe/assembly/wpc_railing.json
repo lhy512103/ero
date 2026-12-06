@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:recycled_pp_2",
+      "minecraft:oak_planks",
+      "iuce:recycled_pp_2"
+    ],
+    [
+      "iuce:recycled_pp_2",
+      "iuce:iron_stick",
+      "iuce:recycled_pp_2"
+    ]
+  ],
+  "result": {
+    "id": "iuce:wpc_railing",
+    "count": 1
+  }
+}

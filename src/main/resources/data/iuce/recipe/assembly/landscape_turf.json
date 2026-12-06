@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:moss_block",
+      "minecraft:dirt",
+      "minecraft:moss_block"
+    ]
+  ],
+  "result": {
+    "id": "iuce:landscape_turf",
+    "count": 8
+  }
+}

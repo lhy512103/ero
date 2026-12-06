@@ -15,7 +15,9 @@ import java.util.List;
 /** Slot-less menu that only carries the hub's numbers to the screen. */
 public class FactoryHubMenu extends AbstractContainerMenu {
     private static final int FIXED = 4;
-    private final int[] values = new int[FIXED + FactoryRating.MAX_CANDIDATES];
+    private static final int CANDIDATES = FactoryRating.MAX_CANDIDATES;
+    private static final int RECYCLED_SHARE = FIXED + CANDIDATES * 2;
+    private final int[] values = new int[RECYCLED_SHARE + 1];
 
     public FactoryHubMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf data) {
         this(containerId, inventory, (FactoryHubBlockEntity) inventory.player.level().getBlockEntity(data.readBlockPos()));
@@ -27,6 +29,7 @@ public class FactoryHubMenu extends AbstractContainerMenu {
             @Override
             public int get(int index) {
                 int stars = hub.getStars();
+                if (index == RECYCLED_SHARE) return hub.recycledShare();
                 switch (index) {
                     case 0: return stars;
                     case 1: return hub.getProgressMinutes();
@@ -34,7 +37,9 @@ public class FactoryHubMenu extends AbstractContainerMenu {
                     case 3: return hub.getMisses();
                     default:
                         List<Item> items = FactoryRating.candidates(stars);
-                        return index - FIXED < items.size() ? hub.getStock(items.get(index - FIXED)) : 0;
+                        int candidate = (index - FIXED) % CANDIDATES;
+                        int stock = candidate < items.size() ? hub.getStock(items.get(candidate)) : 0;
+                        return index - FIXED < CANDIDATES ? stock & 0xffff : stock >>> 16;
                 }
             }
 
@@ -50,7 +55,10 @@ public class FactoryHubMenu extends AbstractContainerMenu {
     public int getMinutes() { return values[1]; }
     public int getSeconds() { return values[2]; }
     public int getMisses() { return values[3]; }
-    public int getStock(int candidate) { return values[FIXED + candidate]; }
+    public int getStock(int candidate) {
+        return (values[FIXED + candidate] & 0xffff) | (values[FIXED + CANDIDATES + candidate] << 16);
+    }
+    public int recycledShare() { return values[RECYCLED_SHARE]; }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }

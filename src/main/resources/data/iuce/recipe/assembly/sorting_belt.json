@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:steel_plate",
+      "iuce:haul_off",
+      "iuce:steel_plate"
+    ]
+  ],
+  "result": {
+    "id": "iuce:sorting_belt",
+    "count": 8
+  }
+}

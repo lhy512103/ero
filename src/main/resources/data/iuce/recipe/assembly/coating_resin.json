@@ -1,0 +1,13 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:solid_epoxy",
+      "minecraft:slime_ball"
+    ]
+  ],
+  "result": {
+    "id": "iuce:coating_resin",
+    "count": 1
+  }
+}

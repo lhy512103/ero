@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "mma_oxidizer",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:raffinate_c4",
+      "amount": 400
+    },
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 230
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:methacrylic_acid",
+      "amount": 500
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

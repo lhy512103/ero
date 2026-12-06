@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "iuce:steel_ladder"
+    "iuce:steel_ladder",
+    "iuce:nylon_rope"
   ]
 }

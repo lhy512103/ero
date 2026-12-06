@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "internal_mixer",
+  "time": 150,
+  "energy": 52800,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:silicone_gum",
+      "count": 6
+    },
+    {
+      "item": "iuce:carbon_black",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:silicone_rubber",
+      "count": 8
+    }
+  ]
+}

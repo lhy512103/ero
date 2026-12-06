@@ -1,0 +1,20 @@
+{
+  "type": "iuce:process",
+  "machine": "bag_maker",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:laminated_film",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:packaging_bag",
+      "count": 8
+    }
+  ]
+}

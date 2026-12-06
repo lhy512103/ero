@@ -1,0 +1,25 @@
+{
+  "type": "iuce:process",
+  "machine": "pet_finisher",
+  "time": 200,
+  "energy": 128000,
+  "fluids": [
+    {
+      "fluid": "iuce:pet_oligomer",
+      "amount": 1150
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pet_melt",
+      "amount": 1000
+    },
+    {
+      "fluid": "iuce:ethylene_glycol_vapor",
+      "amount": 100
+    }
+  ],
+  "utilities": [
+    "vacuum"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "minecraft:smooth_stone",
+      "minecraft:gravel",
+      "minecraft:smooth_stone"
+    ]
+  ],
+  "result": {
+    "id": "iuce:station_paving",
+    "count": 8
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "iuce:process",
+  "machine": "pc_transesterifier",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:diphenyl_carbonate",
+      "amount": 660
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pc_oligomer",
+      "amount": 900
+    },
+    {
+      "fluid": "iuce:phenol",
+      "amount": 400
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:bisphenol_a",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

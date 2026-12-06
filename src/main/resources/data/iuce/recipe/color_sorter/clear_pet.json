@@ -1,0 +1,28 @@
+{
+  "type": "iuce:process",
+  "machine": "color_sorter",
+  "time": 90,
+  "energy": 31680,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:pet_flakes",
+      "count": 16
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:clear_pet_flakes",
+      "count": 10
+    },
+    {
+      "id": "iuce:colored_pet_flakes",
+      "count": 5
+    },
+    {
+      "id": "iuce:mixed_plastic",
+      "count": 1
+    }
+  ]
+}

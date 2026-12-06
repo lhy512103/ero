@@ -226,7 +226,7 @@ public final class GuideStructure {
         // The book shows the machine facing the reader: controller front towards south-west.
         Direction facing = Direction.SOUTH;
         var state = controller.defaultBlockState().setValue(PlantControllerBlock.LEGACY, false).setValue(PlantControllerBlock.FACING, facing);
-        if (length > 0) state = state.setValue(PlantControllerBlock.LENGTH, Math.clamp(length, 9, 65));
+        if (length > 0) state = state.setValue(PlantControllerBlock.LENGTH, length);
         var layout = PlantStructure.cells(BlockPos.ZERO, facing, state);
         // The bounds of the parts actually placed: a mill's bounds cover its longest setting.
         var bounds = net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingPositions(

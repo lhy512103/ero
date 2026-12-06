@@ -132,6 +132,12 @@ public final class PlantModel {
         }
     }
 
+    static void releaseTextures() {
+        var textures = Minecraft.getInstance().getTextureManager();
+        CACHE.values().forEach(model -> model.ifPresent(mesh -> textures.release(mesh.texture)));
+        invalidate();
+    }
+
     public static void invalidate() {
         CACHE.clear();
     }

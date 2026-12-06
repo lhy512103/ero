@@ -1,0 +1,35 @@
+{
+  "type": "iuce:process",
+  "machine": "sulfuric_acid_plant",
+  "time": 120,
+  "energy": 42240,
+  "fluids": [
+    {
+      "fluid": "iuce:oxygen",
+      "amount": 300
+    },
+    {
+      "fluid": "iuce:process_water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:sulfuric_acid",
+      "amount": 600
+    },
+    {
+      "fluid": "iuce:high_pressure_steam",
+      "amount": 150
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:sulfur",
+      "count": 1
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

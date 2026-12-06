@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pet",
+    "inputs": {
+      "iuce:pet_fiber_chip": 6
+    },
+    "outputs": {
+      "iuce:polyester_yarn": 6
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 56320,
+    "time": 250,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "industrial",
+    "inputs": {
+      "iuce:pet_industrial_chip": 6
+    },
+    "outputs": {
+      "iuce:industrial_yarn": 6
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 56320,
+    "time": 250,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "nylon",
+    "inputs": {
+      "iuce:pa66_chip": 6
+    },
+    "outputs": {
+      "iuce:nylon_yarn": 6
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 56320,
+    "time": 250,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "pp",
+    "inputs": {
+      "iuce:pp_random_pellet": 6
+    },
+    "outputs": {
+      "iuce:pp_yarn": 6
+    },
+    "fluids": {},
+    "products": {},
+    "tools": {},
+    "energy": 56320,
+    "time": 250,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  },
+  {
+    "id": "direct_pet",
+    "inputs": {},
+    "outputs": {
+      "iuce:polyester_yarn": 6
+    },
+    "fluids": {
+      "iuce:pet_melt": 600
+    },
+    "products": {},
+    "tools": {},
+    "energy": 75000,
+    "time": 240,
+    "segments": [],
+    "utilities": [
+      "cooling_water"
+    ]
+  }
+]

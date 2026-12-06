@@ -43,7 +43,8 @@ import java.util.Map;
 final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
     static final List<String> PLANTS = List.of("twin_screw_extruder", "bio_ethylene_plant", "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant",
         "atmospheric_distillation_tower", "ethylene_cracker", "polyolefin_complex", "chlor_alkali_vcm_complex",
-        "blown_film_tower", "extrusion_line", "injection_island");
+        "blown_film_tower", "extrusion_line", "injection_island", "polyester_complex", "ssp_tower",
+        "biaxial_orientation_line", "spinning_tower", "coating_line", "recycling_center", "container_dock");
     static final Map<String, IRecipeType<PlantBatch>> TYPES = new LinkedHashMap<>();
     static { for (String name : PLANTS) TYPES.put(name, IRecipeType.create(Identifier.parse("iuce:" + name), PlantBatch.class)); }
 
@@ -54,7 +55,7 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
         return switch (name) {
             case "carbide_furnace_plant", "coke_oven_battery", "waste_heat_power_plant", "atmospheric_distillation_tower",
                  "ethylene_cracker" -> ProgressStyle.SMOKE;
-            case "blown_film_tower" -> ProgressStyle.WINDER;
+            case "blown_film_tower", "biaxial_orientation_line", "spinning_tower" -> ProgressStyle.WINDER;
             case "extrusion_line" -> ProgressStyle.SAW;
             case "injection_island" -> ProgressStyle.PRESS;
             default -> ProgressStyle.WAVE;
@@ -85,8 +86,8 @@ final class PlantRecipeCategory extends AbstractRecipeCategory<PlantBatch> {
 
     static List<PlantBatch> recipes(String name) {
         if (name.equals("waste_heat_power_plant"))
-            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null),
-                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null));
+            return List.of(new PlantBatch("power", Map.of("minecraft:coal", 1), Map.of(), Map.of(), Map.of(), Map.of(), POWER, 1600, List.of(), 0, List.of(), null, 0, Map.of()),
+                new PlantBatch("power", Map.of(), Map.of(), Map.of("iuce:high_pressure_steam", 250), Map.of(), Map.of(), POWER, 50, List.of(), 0, List.of(), null, 0, Map.of()));
         return PlantBatch.all(name);
     }
 

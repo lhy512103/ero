@@ -1,0 +1,13 @@
+{
+  "id": "vacuum_pump",
+  "voltage": "EV",
+  "buffer": 65536,
+  "base_time": 80,
+  "items_in": 0,
+  "items_out": 0,
+  "catalyst_slot": false,
+  "card_slot": false,
+  "fluids_in": [],
+  "fluids_out": [],
+  "equipment_schematic": true
+}

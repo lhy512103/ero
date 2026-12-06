@@ -63,13 +63,20 @@ public final class OrderBoardBlockEntity extends BlockEntity implements MenuProv
         return level instanceof ServerLevel server ? Math.floorDiv(server.getOverworldClockTime(), 24000) : 0;
     }
 
-    public int orderIndex() { return Math.floorMod(day(), FactoryOrder.DAILY.size()); }
+    public int orderIndex() {
+        int options = level instanceof ServerLevel server && FactoryData.get(server).stars(owner) >= 3
+            ? FactoryOrder.DAILY.size() : FactoryOrder.EARLY_ORDERS;
+        return Math.floorMod(day(), options);
+    }
     public int points() { return level instanceof ServerLevel server ? FactoryData.get(server).points(owner) : 0; }
     public int status() {
         if (!(level instanceof ServerLevel server) || owner.equals(FactoryHubBlockEntity.NO_OWNER)) return 0;
         var data = FactoryData.get(server);
         if (data.stars(owner) <= 0) return 0;
-        return data.orderAvailable(owner, day()) ? 1 : 2;
+        if (!data.orderAvailable(owner, day())) return 2;
+        var order = FactoryOrder.DAILY.get(orderIndex());
+        if (order.scrap() > 0 && inventory.getAmountAsInt(1) + order.scrap() > ModItems.WASTE_PACKAGING.get().getDefaultMaxStackSize()) return 3;
+        return 1;
     }
 
     public boolean accepts(ItemStack stack) {

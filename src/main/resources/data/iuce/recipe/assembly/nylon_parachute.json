@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:parachute_cloth",
+      "iuce:parachute_cloth",
+      "iuce:parachute_cloth"
+    ],
+    [
+      "iuce:nylon_rope",
+      "minecraft:leather",
+      "iuce:nylon_rope"
+    ]
+  ],
+  "result": {
+    "id": "iuce:nylon_parachute",
+    "count": 1
+  }
+}

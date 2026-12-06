@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:iv_conductor",
+      "iuce:advanced_circuit",
+      "iuce:iv_conductor"
+    ],
+    [
+      "iuce:insulated_iv_cable",
+      "iuce:energy_hatch_ev",
+      "iuce:insulated_iv_cable"
+    ]
+  ],
+  "result": {
+    "id": "iuce:energy_hatch_iv",
+    "count": 1
+  }
+}

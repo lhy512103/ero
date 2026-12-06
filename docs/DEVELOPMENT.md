@@ -26,6 +26,26 @@ A separate quick-play client loaded a copy of the July 18 world archive from `ru
 - `n10_me_stock` tests a real ME controller, drive, crafting CPU and pattern provider. It requests just the shortage after withdrawing existing stock, reloads the requesting block entity during the job, and verifies the same job finishes without another request.
 - Scripted client captures inspected the formed and unformed tall structures from several heights and pitches, the silo and four-vessel tank displays with stock, the factory panels and the connected ME coupler. Clock validation covers shift scheduling, power and redstone. Audible chime playback was outside the capture.
 
+## Stage 4 acceptance
+
+- The Java 25 offline build and all 195 required GameTests passed with `-PregressionTests -Pstage4Benchmark`. Generated content was up to date. Validation covered 5,134 JSON files and 1,399 recipes. All 16 material-balance checks passed.
+- The process fixtures produced five filled bottles from 166 buckets of light crude, supplied six ABS batches from the graft and SAN branches, and followed recovered film through both mechanical and chemical recycling. Six recirculation routes each completed 48 batches. Each station uses real machines, recipe cards, catalysts, tanks, silos and IV logistics ports. The fixture schedules transfers between station buffers and supplies power and utilities. The four-star delivery fixture requires a recycled product.
+- The Spark workload ran 200 small machines and 25 formed plants, four active. The last 100 server ticks averaged 5.027 ms with a 7.584 ms P95. The Windows Java sampler saved `run-regression/config/spark/profile-2026-12-02_19.34.52.sparkprofile`. The separate active-transfer workload across 2,000 pipes and 300 ports averaged 0.386 ms per tick.
+- All nine Stage 4 controllers formed in the client. Fit checks covered the new tower heights, base and extended coating and biaxial lines, and all three fission site meshes. The coastal station measures 43×41×25 blocks, the inland station 75×73×44 and the twin-tower station 115×113×67 (width, depth, height). The generator tests cover dry and cooled output, 2,400-tick fuel cycles and spent rods. A real UV outlet sent 8,388,608 EU through a busbar to 64 IV transformers in one network tick.
+- At 1280×720 on an RTX 5060 Laptop, the stationary 2,327-cell ethylene cracker preview took 36.300 ms median and 38.483 ms P95 per frame on `04291d83`. With GPU section caching, the same view took 1.553 ms median and 2.751 ms P95. Preview-off medians were 1.547 and 1.625 ms respectively. The client counted all 2,327 cells after the upload. Vsync and frame limiting were off. These measurements cover settled geometry. Initial uploads and changes are scheduled by section.
+- The rebuilt largest station submits 6,739 faces. The former repeated mesh submitted 82,302. On the 2,327-cell preview lifecycle test, median frame times were 1.716 ms before pinning, 1.646 ms pinned and 1.359 ms after unpinning. It passed the count and cleanup assertions and disconnected with the preview active.
+- With the largest station in view at 1280×720 on the RTX 5060 Laptop, five seconds of uncapped rendering took 1.693 ms median and 2.940 ms P95 per frame. Its static mesh was drawn 2,702 times with zero repeat uploads. The renderer owned 1,051,284 bytes of vertex and index buffers. With formed models disabled at the same view, median frame time was 1.630 ms and P95 was 2.793 ms. Buffer allocations and model submissions dropped to zero, and both the disable and actual logout checks verified that the atlas texture was closed.
+- `-PguideShots=fission-sites` builds all three campuses, checks the complete projection and takes before/after screenshots. It also disables world rendering, enables it again, and disconnects with a live mesh. `-PguideShots=projection-benchmark` measures the same camera before, during and after pinning, and disconnects with a live preview. Both use a disposable single-player save with `-PsmokeTest -PregressionTests -PguideWorld=<save-copy>`.
+- A client save made at `7c3817f` was reopened on a copy. Checks verified the older controller inventories, 614,400,000 iron ingots in the bulk silo, all three fluid stocks, and the presence of 944 Stage 3 recipe IDs. The same client run captured the nine layouts and panels, six guide pages, the three biaxial JEI lengths, and views into the cooling tower and beneath its shell.
+
+The migration fixture used the Stage 3 `bulk_storage` capture on a copy of the existing guide test world, which has a depolymerization reactor at (16, −56, 26). Its saved player position is in front of the tank farm. Place a copy under the new checkout’s `run-smoke/saves`. The manifest lists one Stage 3 recipe ID per line. The projection benchmark uses a separate copy of the original guide test world.
+
+```powershell
+.\gradlew.bat build runGameTestServer -PregressionTests -Pstage4Benchmark --offline
+.\gradlew.bat runClient -PsmokeTest -PregressionTests -PguideShots=stage4-migration -PguideWorld=<save-copy> -Pstage3RecipeIds=<recipe-list>
+.\gradlew.bat runClient -PsmokeTest -PregressionTests -PguideShots=projection-benchmark -PguideWorld=<benchmark-save>
+```
+
 ## Commands
 
 ```powershell

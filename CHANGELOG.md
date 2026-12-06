@@ -285,6 +285,44 @@
 276. Removed: The coloured outlines around recipe slots in JEI and the guide.
 277. Added: Guide pages for polyolefin grades, PVC and rubber products, films and pipes, molds and dies, molded goods, packing, intermediates, building materials, multiblock parts, Logistics III and metals.
 278. Improved: Pressing G on almost every stage 3 machine, product and intermediate now opens its guide page.
+279. Added: IV cables, transformers and energy hatches expand power distribution and multiblock parallel processing.
+280. Added: Twin-screw extruders accept vacuum devolatilization and screen-changer segments.
+281. Added: Six chemical machines and updated air separation and fermentation produce methanol, acids and more refinery products.
+282. Added: Twenty-four chemical machines make feedstocks for PET, ABS, nylon, polycarbonate, acrylic, silicone and epoxy.
+283. Added: The PET processing line, Polyester Complex and solid-state polymerization tower produce graded chips, bottles and bottled water.
+284. Improved: Process machines and multiblock controllers name missing feedstocks, and the PET reactor explains when chips need crystallization.
+285. Added: Engineering plastic lines make ABS, PA66, polycarbonate, acrylic, silicone and epoxy.
+286. Added: A second feed hatch and design cards let the twin-screw extruder make three ABS grades.
+287. Added: Film stretching, melt spinning, rotational molding and fiberglass machines produce new films, fabrics and building materials.
+288. Added: The Biaxial Orientation Line and Spinning Tower combine multiple processing steps in expandable structures.
+289. Added: Coating, plating, printing and welding machines make finished housings, trim, packaging and sealed tanks.
+290. Added: Electric fans and RC cars can be assembled at the industrial workbench.
+291. Added: Sorting and washing equipment recovers first- and second-generation plastic pellets from waste.
+292. Added: The Recycling Center separates mixed waste for pyrolysis, and clean PET flakes can return to bottle production.
+293. Added: A programmable sorting station routes items to two outlets, and recycled plastic can become floors, railings, bins and traffic barriers.
+294. Added: Polycarbonate blast panels, daylight pipes, climbing ropes, parachutes and diving equipment use engineering plastics.
+295. Added: Engineering plastic gears reduce machine power use, and copper-clad laminate provides another advanced circuit recipe.
+296. Added: Three fission power plant sizes support cooling, steam recovery and fuel reprocessing.
+297. Added: The powered Aurora Tower suppresses nearby natural monster spawns at night and displays an aurora.
+298. Added: Logistics Port IV and the Container Dock move and pack goods in larger units.
+299. Added: Fourth-star factory ratings require packed goods and recycled products, and the order board offers new contracts.
+300. Added: Stage 4 structures, guide pages and JEI layout entries cover polyester, stretching, spinning, coating, recycling, fission, aurora and container-dock plants.
+301. Improved: Planters run at noon speed inside an active Aurora field.
+302. Fixed: Diving leggings and fins can be assembled from their shaped recipes.
+303. Improved: The Aurora Tower panel shows its night and power status.
+304. Fixed: Older process machines retain their inventories when an update adds a slot.
+305. Added: Plastic hulls can become faster chest boats, and nylon ropes can leash animals at twice the normal range.
+306. Improved: Large construction previews reuse their rendered sections while retaining every missing block.
+307. Improved: All nine Stage 4 multiblocks now have formed models and construction layouts shaped around their machinery.
+308. Fixed: Cooling towers now have visible interior walls, basins and foundations, and overlapping opaque machine surfaces no longer compete at the same depth.
+309. Improved: Fission stations now span up to 363 blocks and deliver up to 92,274,688 EU/t through individual generator outlets and station busbars.
+310. Fixed: Connecting multiple high-capacity utility sources no longer interrupts supply to process machines.
+311. Improved: Fission stations now have separate coastal, inland and twin-tower site layouts with matching construction footprints.
+312. Improved: Assembled multiblocks reuse static geometry and release their world rendering resources when disabled or when leaving a save.
+313. Fixed: Turning off a pinned construction preview now clears it immediately, even while aiming at its controller.
+314. Fixed: Overlapping surfaces on assembled large machines no longer flicker.
+315. Added: Twelve fission station building blocks such as containment concrete, curtain glazing, and turbine hall cladding, all merging seamlessly with their neighbours like the cooling tower shell.
+316. Improved: The three fission stations are redesigned after real nuclear plants and grow to 81×65×58, 141×97×85, and 201×129×101 blocks.
 
 ### 中文
 
@@ -567,3 +605,41 @@
 276. 移除：JEI 和指南配方里槽位周围的彩色边框。
 277. 新增：聚烯烃牌号、PVC 与橡胶制品、薄膜管材、模具模头、成型制品、包装出货、化工中间品、建材工装、大型机器部件、物流第三层和金属的指南页面。
 278. 优化：阶段 3 的机器、产品和中间品几乎都能按 G 跳到对应指南页面。
+279. 新增：IV 导线、变压器和能源仓提高了配电能力与多方块并行数。
+280. 新增：双螺杆挤出机可以安装真空脱挥段和过滤段。
+281. 新增：六台化工机器以及扩展后的空分与发酵配方可以生产甲醇、酸和更多炼油产物。
+282. 新增：二十四台化工设备可制备 PET、ABS、尼龙、聚碳酸酯、有机玻璃、有机硅和环氧的原料。
+283. 新增：PET 产线、聚酯联合装置和固相增粘塔可生产各牌号切片、PET 瓶与瓶装水。
+284. 优化：工艺机器和多方块控制器会标出缺少的原料，PET 增粘反应器会提示先对切片结晶。
+285. 新增：工程塑料产线可生产 ABS、PA66、聚碳酸酯、有机玻璃、有机硅和环氧。
+286. 新增：双螺杆挤出机可通过第二个主喂料仓和工艺卡生产三种 ABS 牌号。
+287. 新增：薄膜拉伸、熔融纺丝、滚塑和玻纤设备可生产新薄膜、织物和建材。
+288. 新增：双向拉伸线与纺丝塔可扩建，并能在一台设备中完成多道工序。
+289. 新增：涂装、电镀、印刷和焊接设备可加工外壳、饰件、包装和密封储罐。
+290. 新增：工业工作台可以装配电风扇和遥控车。
+291. 新增：分选和清洗设备可以把废塑料加工成一代和二代再生粒料。
+292. 新增：综合回收站可分出混合塑料供热解，透明 PET 瓶片可回到瓶用产线。
+293. 新增：分流站可用规则将物品送往两侧，再生塑料可以制成地板、护栏、垃圾桶和隔离墩。
+294. 新增：工程塑料可制成透明防爆板、导光管、攀爬绳、降落伞和潜水服。
+295. 新增：工程塑料齿轮可降低机器耗电，环氧覆铜板可用于新的高级电路板配方。
+296. 新增：裂变电站有三档规模，可冷却、回收蒸汽和后处理燃料。
+297. 新增：通电的极光塔可在夜间抑制附近敌对生物自然生成，并显示极光。
+298. 新增：四级物流接口与装柜码头支持更高吞吐和集装箱装卸。
+299. 新增：四星工厂评级要求包装交付和再生制品，订单板增加新的合同。
+300. 新增：阶段 4 结构方块、指南页面和 JEI 布局覆盖聚酯、拉伸、纺丝、涂装、回收、裂变、极光与装柜码头。
+301. 优化：活跃的极光塔范围内，种植机按正午速度运行。
+302. 修复：潜水护腿和脚蹼可按有序配方装配。
+303. 优化：极光塔面板显示等待夜晚、缺电和运行状态。
+304. 修复：更新增加槽位后，旧存档中的工艺机器可正常读取原有库存。
+305. 新增：塑料船体可装成带货舱的快船，尼龙绳可用双倍距离牵引动物。
+306. 优化：大型搭建预览缓存已绘制的区段，保留每个缺失方块的位置。
+307. 优化：阶段四九台多方块均有成型模型，搭建时也能辨认釜体、塔架、辊组和门吊。
+308. 修复：冷却塔补齐内壁、集水池与落地基础，整机模型的重叠表面经过裁切以消除共面闪烁。
+309. 优化：裂变电站最大宽度增至 363 格，通过分机组发电仓和电站母线可输出 92,274,688 EU/t。
+310. 修复：多个大容量公用工程源并联时，工艺机器可持续获得供应。
+311. 优化：裂变电站分为滨水、内陆单塔和大型双塔三套独立厂区，搭建时即可辨认厂房、取水渠与开关场。
+312. 优化：成型多方块复用静态模型，关闭显示或退出存档时释放世界渲染资源。
+313. 修复：关闭固定的搭建预览后，即使继续瞄准控制器也会立即停止投影。
+314. 修复：成型后大型机器模型的重叠表面不再闪烁。
+315. 新增：安全壳混凝土、幕墙玻璃、汽机厂房压型板等十二种裂变电站建筑方块，与冷却塔壳体一样相邻时无缝连接。
+316. 优化：三座裂变电站参照真实核电站重新设计，尺寸扩大到 81×65×58、141×97×85 和 201×129×101 格。

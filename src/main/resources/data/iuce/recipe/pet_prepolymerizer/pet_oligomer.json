@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "pet_prepolymerizer",
+  "time": 160,
+  "energy": 92160,
+  "fluids": [
+    {
+      "fluid": "iuce:pet_second_ester",
+      "amount": 1300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:pet_oligomer",
+      "amount": 1150
+    },
+    {
+      "fluid": "iuce:ethylene_glycol_vapor",
+      "amount": 100
+    }
+  ]
+}

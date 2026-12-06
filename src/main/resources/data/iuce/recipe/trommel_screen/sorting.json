@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "trommel_screen",
+  "time": 90,
+  "energy": 34560,
+  "fluids": [],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:mixed_plastic_flakes",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:screened_plastic",
+      "count": 19
+    },
+    {
+      "id": "minecraft:sand",
+      "count": 1
+    }
+  ]
+}

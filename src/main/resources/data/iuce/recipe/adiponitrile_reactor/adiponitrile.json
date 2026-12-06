@@ -1,0 +1,31 @@
+{
+  "type": "iuce:process",
+  "machine": "adiponitrile_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:ammonia",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:adiponitrile",
+      "amount": 480
+    },
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 180
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:adipic_acid",
+      "count": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

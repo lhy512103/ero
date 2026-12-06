@@ -1,0 +1,24 @@
+{
+  "type": "iuce:process",
+  "machine": "scrubber",
+  "time": 120,
+  "energy": 2880,
+  "fluids": [
+    {
+      "fluid": "iuce:spent_plating_bath",
+      "amount": 640
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:waste_water",
+      "amount": 360
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:nickel_ingot",
+      "count": 1
+    }
+  ]
+}

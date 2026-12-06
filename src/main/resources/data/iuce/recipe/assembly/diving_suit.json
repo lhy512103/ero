@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:silicone_rubber",
+      "iuce:fabric_backing",
+      "iuce:silicone_rubber"
+    ],
+    [
+      "iuce:silicone_rubber",
+      "iuce:silicone_seal",
+      "iuce:silicone_rubber"
+    ]
+  ],
+  "result": {
+    "id": "iuce:diving_suit",
+    "count": 1
+  }
+}

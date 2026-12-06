@@ -47,12 +47,13 @@ public class FactoryHubScreen extends MachineScreen<FactoryHubMenu> {
         if (tier == null) {
             text(g, Component.translatable("gui.iuce.hub.maxed"), 12, 30, GREEN);
             text(g, Component.translatable("gui.iuce.hub.hint"), 12, 140, LABEL);
+            text(g, Component.translatable("gui.iuce.hub.recycled_share", menu.recycledShare()), 12, 150, LABEL);
             return;
         }
         text(g, Component.translatable("gui.iuce.hub.goal", tier.kinds(), tier.rate()), 12, 25, TEXT);
         text(g, Component.translatable("gui.iuce.hub.goal_time", tier.minutes()), 12, 36, DIM);
         List<Item> items = FactoryRating.candidates(stars);
-        int stocked = 0, plastics = 0;
+        int stocked = 0, plastics = 0, recycled = 0;
         for (int i = 0; i < items.size(); i++) {
             int cx = GRID_X + (i % COLUMNS) * CELL, cy = GRID_Y + (i / COLUMNS) * ROW;
             int stock = menu.getStock(i);
@@ -66,12 +67,13 @@ public class FactoryHubScreen extends MachineScreen<FactoryHubMenu> {
             if (stock >= tier.rate()) {
                 stocked++;
                 if (FactoryRating.isPlastic(items.get(i))) plastics++;
+                if (FactoryRating.isRecycled(items.get(i))) recycled++;
             }
             hit(cx - 1, cy - 1, 18, 22, List.of(stack.getHoverName(),
                 Component.translatable("gui.iuce.hub.item", stock, tier.capacity(), tier.rate()).withStyle(ChatFormatting.GRAY)));
         }
         // the lamp in the corner of the goal display: are enough products stocked for this minute?
-        boolean enough = tier.enough(stocked, plastics);
+        boolean enough = tier.enough(stocked, plastics, recycled);
         lamp(g, 180, 24, 5, enough ? LAMP_GREEN : LAMP_AMBER);
         Component count = Component.translatable("gui.iuce.hub.stocked", stocked, tier.kinds());
         text(g, count, 177 - font.width(count), 36, enough ? GREEN : AMBER);
@@ -84,9 +86,11 @@ public class FactoryHubScreen extends MachineScreen<FactoryHubMenu> {
         inset(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, 6, SCREEN_EDGE);
         int done = Math.min(BAR_W, (menu.getMinutes() * 60 + menu.getSeconds()) * BAR_W / (tier.minutes() * 60));
         if (done > 0) g.fill(leftPos + BAR_X, topPos + BAR_Y, leftPos + BAR_X + done, topPos + BAR_Y + 6, missed ? LAMP_RED : LAMP_GREEN);
-        Component hint = Component.translatable(tier.packedOnly() ? "gui.iuce.hub.packed_hint"
+        Component hint = Component.translatable(tier.recycledKinds() > 0 ? "gui.iuce.hub.recycled_hint"
+            : tier.packedOnly() ? "gui.iuce.hub.packed_hint"
             : missed ? "gui.iuce.hub.grace" : "gui.iuce.hub.hint");
         text(g, hint, 12, 140, missed ? 0xFFB02818 : LABEL);
+        text(g, Component.translatable("gui.iuce.hub.recycled_share", menu.recycledShare()), 12, 150, LABEL);
         lamp(g, 178, 141, 5, missed ? LAMP_RED : enough ? LAMP_GREEN : LAMP_AMBER);
     }
 

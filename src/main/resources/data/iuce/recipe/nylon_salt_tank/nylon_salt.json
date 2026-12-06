@@ -1,0 +1,29 @@
+{
+  "type": "iuce:process",
+  "machine": "nylon_salt_tank",
+  "time": 150,
+  "energy": 74400,
+  "fluids": [
+    {
+      "fluid": "iuce:hexamethylenediamine",
+      "amount": 700
+    },
+    {
+      "fluid": "iuce:deionized_water",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [],
+  "items": [
+    {
+      "item": "iuce:adipic_acid",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "id": "iuce:nylon_salt",
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:pet_esterifier",
+      "iuce:plant_casing",
+      "iuce:pet_slurry_tank"
+    ],
+    [
+      "iuce:pet_finisher",
+      "iuce:energy_hatch_iv",
+      "iuce:eg_recovery_column"
+    ]
+  ],
+  "result": {
+    "id": "iuce:polyester_complex",
+    "count": 1
+  }
+}

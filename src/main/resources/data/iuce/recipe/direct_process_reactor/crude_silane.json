@@ -1,0 +1,27 @@
+{
+  "type": "iuce:process",
+  "machine": "direct_process_reactor",
+  "time": 160,
+  "energy": 102400,
+  "fluids": [
+    {
+      "fluid": "iuce:methyl_chloride",
+      "amount": 700
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "iuce:crude_silane",
+      "amount": 750
+    }
+  ],
+  "items": [
+    {
+      "item": "iuce:industrial_silicon",
+      "count": 4
+    }
+  ],
+  "catalyst": {
+    "item": "iuce:reforming_catalyst"
+  }
+}

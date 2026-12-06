@@ -15,6 +15,7 @@ final class N0Tests {
 
     static void register(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("ev_energy_hatch_tier", N0Tests::evHatch);
+        tests.put("iv_energy_hatch_tier", N0Tests::ivHatch);
         tests.put("oil_reservoir_draw_and_floor", N0Tests::oil);
         tests.put("seismic_survey_snapshot", N0Tests::survey);
     }
@@ -67,6 +68,17 @@ final class N0Tests {
         var hatch = helper.getBlockEntity(pos, blockentity.EnergyHatchBlockEntity.class);
         helper.assertTrue(hatch.parallel() == 256, "EV hatch must allow 256 parallel, got " + hatch.parallel());
         helper.assertTrue(hatch.storage().getMaxEnergyStored() == 320000, "EV hatch must buffer 320k EU");
+        helper.succeed();
+    }
+
+    private static void ivHatch(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.ENERGY_HATCH_IV.get());
+        var hatch = helper.getBlockEntity(pos, blockentity.EnergyHatchBlockEntity.class);
+        helper.assertTrue(hatch.parallel() == 1024, "IV hatch must allow 1024 parallel operations");
+        helper.assertTrue(hatch.storage().getVoltage() == energy.EUVoltage.IV, "IV hatch must accept IV power");
+        helper.assertTrue(multiblock.PlantStructure.Part.POWER.accepts(hatch.getBlockState(), net.minecraft.core.Direction.NORTH),
+            "Tier-neutral power positions must accept an IV hatch");
         helper.succeed();
     }
 

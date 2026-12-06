@@ -1,0 +1,22 @@
+{
+  "type": "iuce:process",
+  "machine": "strand_pelletizer",
+  "time": 120,
+  "energy": 2880,
+  "fluids": [
+    {
+      "fluid": "iuce:nylon_melt",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [],
+  "utilities": [
+    "cooling_water"
+  ],
+  "results": [
+    {
+      "id": "iuce:pa66_chip",
+      "count": 10
+    }
+  ]
+}

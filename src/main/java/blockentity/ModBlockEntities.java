@@ -100,7 +100,8 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<LogisticsPortBlockEntity>> LOGISTICS_PORT =
         BLOCK_ENTITIES.register("logistics_port", () ->
-            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(), ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get())
+            new BlockEntityType<>(LogisticsPortBlockEntity::new, false, ModBlocks.LOGISTICS_PORT.get(),
+                ModBlocks.LOGISTICS_PORT_II.get(), ModBlocks.LOGISTICS_PORT_III.get(), ModBlocks.LOGISTICS_PORT_IV.get())
         );
 
     public static final Supplier<BlockEntityType<MeCouplerBlockEntity>> ME_COUPLER = BLOCK_ENTITIES.register("me_coupler",
@@ -118,7 +119,8 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<FluidTankBlockEntity>> FLUID_TANK =
         BLOCK_ENTITIES.register("fluid_tank", () ->
-            new BlockEntityType<>(FluidTankBlockEntity::new, false, ModBlocks.FLUID_TANK.get(), ModBlocks.GAS_TANK.get())
+            new BlockEntityType<>(FluidTankBlockEntity::new, false, ModBlocks.FLUID_TANK.get(),
+                ModBlocks.GAS_TANK.get(), ModBlocks.ROTOMOLDED_TANK.get(), ModBlocks.SEALED_STORAGE_TANK.get())
         );
 
     public static final Supplier<BlockEntityType<PlantControllerBlockEntity>> PLANT_CONTROLLER =
@@ -127,17 +129,34 @@ public class ModBlockEntities {
                 ModBlocks.TWIN_SCREW_EXTRUDER.get(), ModBlocks.BIO_ETHYLENE_PLANT.get(), ModBlocks.CARBIDE_FURNACE_PLANT.get(), ModBlocks.COKE_OVEN_BATTERY.get(), ModBlocks.WASTE_HEAT_POWER_PLANT.get(), ModBlocks.PUMPJACK.get(),
                 ModBlocks.ATMOSPHERIC_DISTILLATION_TOWER.get(), ModBlocks.ETHYLENE_CRACKER.get(), ModBlocks.POLYOLEFIN_COMPLEX.get(), ModBlocks.CHLOR_ALKALI_VCM_COMPLEX.get(),
                 ModBlocks.BLOWN_FILM_TOWER.get(), ModBlocks.EXTRUSION_LINE.get(), ModBlocks.INJECTION_ISLAND.get(),
+                ModBlocks.POLYESTER_COMPLEX.get(), ModBlocks.SSP_TOWER.get(),
+                ModBlocks.BIAXIAL_ORIENTATION_LINE.get(), ModBlocks.SPINNING_TOWER.get(),
+                ModBlocks.COATING_LINE.get(),
+                ModBlocks.RECYCLING_CENTER.get(),
+                ModBlocks.FISSION_POWER_PLANT.get(), ModBlocks.AURORA_TOWER.get(),
+                ModBlocks.CONTAINER_DOCK.get(),
                 ModBlocks.SILO_TOWER.get(), ModBlocks.TANK_FARM.get(), ModBlocks.ASTRONOMICAL_CLOCK_TOWER.get())
         );
+
+    public static final Supplier<BlockEntityType<SortingStationBlockEntity>> SORTING_STATION =
+        BLOCK_ENTITIES.register("sorting_station", () ->
+            new BlockEntityType<>(SortingStationBlockEntity::new, false, ModBlocks.SORTING_STATION.get()));
 
     public static final Supplier<BlockEntityType<HatchBlockEntity>> ITEM_HATCH =
         BLOCK_ENTITIES.register("item_hatch", () ->
             new BlockEntityType<>(HatchBlockEntity::new, false, ModBlocks.ITEM_INPUT_HATCH.get(), ModBlocks.ITEM_OUTPUT_HATCH.get(), ModBlocks.MAINTENANCE_HATCH.get())
         );
 
+    public static final Supplier<BlockEntityType<machine.transformer.IvTransformerBlockEntity>> IV_TRANSFORMER =
+        BLOCK_ENTITIES.register("iv_transformer", () ->
+            new BlockEntityType<>(machine.transformer.IvTransformerBlockEntity::new, false, ModBlocks.IV_TRANSFORMER.get())
+        );
+
     public static final Supplier<BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH =
         BLOCK_ENTITIES.register("energy_hatch", () ->
-            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(), ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.GENERATION_HATCH.get())
+            new BlockEntityType<>(EnergyHatchBlockEntity::new, false, ModBlocks.ENERGY_HATCH.get(), ModBlocks.ENERGY_HATCH_HV.get(),
+                ModBlocks.ENERGY_HATCH_EV.get(), ModBlocks.ENERGY_HATCH_IV.get(), ModBlocks.GENERATION_HATCH.get(),
+                ModBlocks.GENERATION_HATCH_IV.get(), ModBlocks.GENERATION_HATCH_ZPM.get(), ModBlocks.GENERATION_HATCH_UV.get())
         );
 
     public static final Supplier<BlockEntityType<RepairBenchBlockEntity>> REPAIR_BENCH =
@@ -311,6 +330,12 @@ public class ModBlockEntities {
         BLOCK_ENTITIES.register("insulated_ev_cable", () ->
             new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_EV_CABLE.get())
         );
+    public static final Supplier<BlockEntityType<CableBlockEntity>> INSULATED_IV_CABLE =
+        BLOCK_ENTITIES.register("insulated_iv_cable", () ->
+            new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.INSULATED_IV_CABLE.get())
+        );
+    public static final Supplier<BlockEntityType<CableBlockEntity>> STATION_BUSBAR = BLOCK_ENTITIES.register("station_busbar",
+        () -> new BlockEntityType<>(CableBlockEntity::new, false, ModBlocks.STATION_BUSBAR.get()));
 
     // 裂变反应堆控制器 (Fission Controller)
     public static final Supplier<BlockEntityType<FissionControllerBlockEntity>> FISSION_CONTROLLER =
@@ -322,3 +347,4 @@ public class ModBlockEntities {
         BLOCK_ENTITIES.register(modEventBus);
     }
 }
+    // Sorting stations are standalone so their two outputs can be exposed on separate sides.

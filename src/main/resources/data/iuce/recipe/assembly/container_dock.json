@@ -1,0 +1,24 @@
+{
+  "type": "iuce:standard_crafting",
+  "input": [
+    [
+      "iuce:gantry_rail",
+      "iuce:builder_ii",
+      "iuce:gantry_rail"
+    ],
+    [
+      "iuce:logistics_port_iv",
+      "iuce:energy_hatch_iv",
+      "iuce:container_wall"
+    ],
+    [
+      "iuce:refined_steel_ingot",
+      "iuce:plant_casing",
+      "iuce:refined_steel_ingot"
+    ]
+  ],
+  "result": {
+    "id": "iuce:container_dock",
+    "count": 1
+  }
+}

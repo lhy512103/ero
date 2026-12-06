@@ -216,7 +216,7 @@ def twin_screw_extruder():
         g.set(2, d, 2, "p")
 
     def head(g):
-        g.row(0, 0, "cI@Oc"); g.row(1, 0, ".LMR.")
+        g.row(0, 0, "(I@Oc"); g.row(1, 0, ".LMR.")
         # Drive motor and gearbox, then the feed segment with its hopper.
         g.fill(0, 4, 1, 1, 0, 0, "c"); g.row(1, 1, ".CCC.")
         bay(g, 2); g.set(2, 2, 2, "t")

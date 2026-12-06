@@ -16,6 +16,12 @@
     "iuce:refinery_gas",
     "iuce:flowing_refinery_gas",
     "iuce:raffinate_c4",
-    "iuce:flowing_raffinate_c4"
+    "iuce:flowing_raffinate_c4",
+    "iuce:methanol_purge_gas",
+    "iuce:flowing_methanol_purge_gas",
+    "iuce:lpg",
+    "iuce:flowing_lpg",
+    "iuce:plastic_offgas",
+    "iuce:flowing_plastic_offgas"
   ]
 }

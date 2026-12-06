@@ -1,5 +1,7 @@
 package multiblock;
 
+import java.util.List;
+
 import blockentity.EnergyHatchBlockEntity;
 import blockentity.HatchBlockEntity;
 import blockentity.PlantControllerBlockEntity;
@@ -24,8 +26,8 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 public final class MultiblockMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176, CONTROLLER_HEIGHT = 190, HATCH_HEIGHT = 172, INVENTORY_X = 8;
     public static final int HATCH_X = 63, HATCH_Y = 21, MOLD_X = 152, MOLD_Y = 21;
-    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK }
-    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT }
+    public enum Kind { PLANT, MILL, INPUT, OUTPUT, ENERGY, STORAGE, CLOCK, FISSION, DOCK }
+    public enum Status { CHECKING, INCOMPLETE, NO_MOLD, IDLE, BLOCKED, LOW_POWER, RUNNING, NO_UTILITY, NO_ROUTE, CHANGEOVER, OFF_SHIFT, MAIN_FEED, WAIT_NIGHT }
     public static final int ROLL_X = 145, ROLL_Y = 61;
     public static final int CLOCK_START_DOWN = 10, CLOCK_START_UP = 11, CLOCK_END_DOWN = 12, CLOCK_END_UP = 13, CLOCK_MELODY = 14;
 
@@ -39,10 +41,13 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private final DataSlot parallel = DataSlot.standalone();
     private final DataSlot length = DataSlot.standalone();
     private final DataSlot changeover = DataSlot.standalone();
+    private final DataSlot missingInput = DataSlot.standalone();
+    private final DataSlot generationLow = DataSlot.standalone(), generationHigh = DataSlot.standalone();
+    private final DataSlot thermalLoad = DataSlot.standalone(), coolantLevel = DataSlot.standalone(), steamLevel = DataSlot.standalone();
+    private final DataSlot unloading = DataSlot.standalone();
     private final DataSlot clockMinute = DataSlot.standalone(), shiftStart = DataSlot.standalone(), shiftEnd = DataSlot.standalone();
-    // Data slots travel as 16-bit values, so EU readings are split into two halves.
-    private final DataSlot energyLow = DataSlot.standalone(), energyHigh = DataSlot.standalone();
-    private final DataSlot capacityLow = DataSlot.standalone(), capacityHigh = DataSlot.standalone();
+    private final DataSlot[] energyWords = new DataSlot[4], capacityWords = new DataSlot[4];
+    private final DataSlot hatchTier = DataSlot.standalone(), generator = DataSlot.standalone();
     /** Kinds of structure block shown in the side panel; per kind: stored, fitted, wrong. */
     public static final int KINDS = 24;
     private final DataSlot[] stored = new DataSlot[KINDS], fitted = new DataSlot[KINDS], wrong = new DataSlot[KINDS];
@@ -88,7 +93,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     private static Kind kindOf(BlockEntity target) {
         return switch (target) {
             case PlantControllerBlockEntity plant -> plant.clock() != null ? Kind.CLOCK
-                : plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL : Kind.PLANT;
+                : plant.bulkStorage() != null ? Kind.STORAGE : plant.isMill() ? Kind.MILL
+                    : plant.fission() != null ? Kind.FISSION : plant.dock() != null ? Kind.DOCK : Kind.PLANT;
             case HatchBlockEntity hatch -> hatch.isOutput() ? Kind.OUTPUT : Kind.INPUT;
             case EnergyHatchBlockEntity ignored -> Kind.ENERGY;
             default -> throw new IllegalArgumentException("Not a multiblock terminal: " + target);
@@ -144,10 +150,13 @@ public final class MultiblockMenu extends AbstractContainerMenu {
         addDataSlot(progress);
         addDataSlot(parallel);
         addDataSlot(length);
-        addDataSlot(energyLow);
-        addDataSlot(energyHigh);
-        addDataSlot(capacityLow);
-        addDataSlot(capacityHigh);
+        for (int offset = 0; offset < 4; offset += 2) {
+            for (var words : List.of(energyWords, capacityWords)) {
+                addDataSlot(words[offset] = DataSlot.standalone());
+                addDataSlot(words[offset + 1] = DataSlot.standalone());
+            }
+        }
+        if (kind == Kind.ENERGY) { addDataSlot(hatchTier); addDataSlot(generator); }
         addDataSlot(kindCount);
         for (int i = 0; i < KINDS; i++) {
             addDataSlot(stored[i] = DataSlot.standalone());
@@ -166,11 +175,25 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 for (int j = 0; j < reading.length; j++) addDataSlot(reading[j] = DataSlot.standalone());
             }
         }
+        addDataSlot(missingInput);
+        if (kind == Kind.FISSION) {
+            addDataSlot(generationLow);
+            addDataSlot(generationHigh);
+            addDataSlot(thermalLoad);
+            addDataSlot(coolantLevel);
+            addDataSlot(steamLevel);
+        }
+        if (kind == Kind.DOCK) addDataSlot(unloading);
         updateReadings();
     }
 
-    public static boolean isController(Kind kind) { return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE || kind == Kind.CLOCK; }
-    public static int height(Kind kind) { return isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT; }
+    public static boolean isController(Kind kind) {
+        return kind == Kind.PLANT || kind == Kind.MILL || kind == Kind.STORAGE || kind == Kind.CLOCK
+            || kind == Kind.FISSION || kind == Kind.DOCK;
+    }
+    public static int height(Kind kind) {
+        return kind == Kind.FISSION || kind == Kind.DOCK ? 211 : isController(kind) ? CONTROLLER_HEIGHT : HATCH_HEIGHT;
+    }
     public static int inventoryY(Kind kind) { return height(kind) - 82; }
 
     private void updateReadings() {
@@ -179,16 +202,21 @@ public final class MultiblockMenu extends AbstractContainerMenu {
             if (plant.isScanning()) current = Status.CHECKING;
             else if (!plant.isFormed()) current = Status.INCOMPLETE;
             else if (plant.clock() != null) current = plant.clock().powered() ? Status.RUNNING : Status.LOW_POWER;
+            else if (plant.isAurora() && plant.getLevel() instanceof net.minecraft.server.level.ServerLevel server) {
+                current = !AuroraFields.night(server) ? Status.WAIT_NIGHT : plant.isWorking() ? Status.RUNNING : Status.LOW_POWER;
+            }
             else if (plant.shiftPaused()) current = Status.OFF_SHIFT;
             else if (plant.isWaitingForRoute()) current = Status.NO_ROUTE;
             else if (plant.changeoverTicks() > 0) current = Status.CHANGEOVER;
             else if (plant.isWaitingForUtilities()) current = Status.NO_UTILITY;
+            else if (plant.needsMainFeed()) current = Status.MAIN_FEED;
             else if (plant.isWorking()) current = plant.isBlocked() ? Status.BLOCKED : plant.isStarved() ? Status.LOW_POWER : Status.RUNNING;
             else current = plant.isMill() && plant.getMold().isEmpty() ? Status.NO_MOLD : Status.IDLE;
             changeover.set((plant.changeoverTicks() + 19) / 20);
+            missingInput.set(plant.missingInput());
             status.set(current.ordinal());
-            progress.set(plant.progressPercent());
-            parallel.set(plant.isFormed() ? plant.getParallel() : 0);
+            progress.set(plant.isAurora() ? (current == Status.RUNNING ? 100 : 0) : plant.progressPercent());
+            parallel.set(plant.isFormed() && !plant.isAurora() ? plant.getParallel() : 0);
             length.set(PlantControllerBlockEntity.targetLength(plant.getBlockState()));
             long[] energy = plant.hatchEnergy();
             setEnergy(energy[0], energy[1]);
@@ -198,6 +226,15 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 shiftStart.set(plant.clock().start());
                 shiftEnd.set(plant.clock().end());
             }
+            if (kind == Kind.FISSION && plant.fission() != null) {
+                int generation = plant.isFormed() && !plant.shiftPaused() ? (int) plant.fission().generated() : 0;
+                generationLow.set(generation & 0xffff);
+                generationHigh.set(generation >>> 16);
+                thermalLoad.set(plant.fission().load());
+                coolantLevel.set(plant.fissionTankLevel(true));
+                steamLevel.set(plant.fissionTankLevel(false));
+            }
+            if (kind == Kind.DOCK && plant.dock() != null) unloading.set(plant.dock().unloading() ? 1 : 0);
             var store = plant.materials();
             kindCount.set(Math.min(KINDS, store.size()));
             int i = 0;
@@ -209,6 +246,8 @@ public final class MultiblockMenu extends AbstractContainerMenu {
                 i++;
             }
         } else if (target instanceof EnergyHatchBlockEntity hatch) {
+            hatchTier.set(hatch.storage().getVoltage().ordinal());
+            generator.set(EnergyHatchBlockEntity.generates(hatch.getBlockState()) ? 1 : 0);
             parallel.set(hatch.parallel());
             setEnergy(hatch.getEnergyStorage().getEnergyStored(), hatch.getEnergyStorage().getMaxEnergyStored());
         }
@@ -245,11 +284,10 @@ public final class MultiblockMenu extends AbstractContainerMenu {
     }
 
     private void setEnergy(long stored, long max) {
-        int value = (int) Math.min(stored, Integer.MAX_VALUE), limit = (int) Math.min(max, Integer.MAX_VALUE);
-        energyLow.set(value & 0xFFFF);
-        energyHigh.set(value >>> 16);
-        capacityLow.set(limit & 0xFFFF);
-        capacityHigh.set(limit >>> 16);
+        for (int i=0;i<4;i++) {
+            energyWords[i].set((int)(stored >>> (i*16)) & 0xffff);
+            capacityWords[i].set((int)(max >>> (i*16)) & 0xffff);
+        }
     }
 
     @Override
@@ -306,12 +344,25 @@ public final class MultiblockMenu extends AbstractContainerMenu {
 
     public Kind kind() { return kind; }
     public Status status() { return Status.values()[status.get()]; }
+    public int missingInput() { return missingInput.get(); }
+    public int generated() { return generationHigh.get() << 16 | generationLow.get() & 0xffff; }
+    public int thermalLoad() { return thermalLoad.get(); }
+    public int coolantLevel() { return coolantLevel.get(); }
+    public int steamLevel() { return steamLevel.get(); }
+    public boolean unloading() { return unloading.get() != 0; }
     public int changeoverSeconds() { return changeover.get(); }
     public int progress() { return progress.get(); }
     public int parallel() { return parallel.get(); }
     public int length() { return length.get(); }
-    public int energy() { return energyHigh.get() << 16 | energyLow.get() & 0xFFFF; }
-    public int capacity() { return capacityHigh.get() << 16 | capacityLow.get() & 0xFFFF; }
+    private static long reading(DataSlot[] words) {
+        long value = 0;
+        for (int i=0;i<words.length;i++) value |= (words[i].get() & 0xffffL) << (i*16);
+        return value;
+    }
+    public long energy() { return reading(energyWords); }
+    public long capacity() { return reading(capacityWords); }
+    public energy.EUVoltage hatchVoltage() { return energy.EUVoltage.values()[hatchTier.get()]; }
+    public boolean generator() { return generator.get()!=0; }
     public int clockMinute() { return clockMinute.get(); }
     public int shiftStart() { return shiftStart.get(); }
     public int shiftEnd() { return shiftEnd.get(); }
